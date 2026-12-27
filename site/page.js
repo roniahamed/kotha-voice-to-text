@@ -4,6 +4,7 @@ const SITE = 'https://kotha.softnove.com';
 
 // Lucide icons, https://lucide.dev (ISC licence in public/fonts/LICENSES.txt)
 const ICONS = {
+  up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
   out: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
   download: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
   moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
@@ -34,7 +35,7 @@ export function page(lang) {
   const description = t(
     'A free Chrome extension that types what you say into chats, emails and forms. Bangla, Banglish, English and 37 more languages.',
     'ফ্রি Chrome এক্সটেনশন। মুখে বলুন, চ্যাট, ইমেইল আর ফর্মে লেখা হয়ে যাবে। বাংলা, বাংলিশ, ইংরেজিসহ ৩৯টি ভাষায় চলে।');
-  const ext = (href, label, cls = 'link') => `<a class="${cls}" href="${href}">${label} ${I('out')}</a>`;
+  const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
   const download = `<a class="btn" href="${DOWNLOAD}">${I('download')}${t('Download for Chrome', 'Chrome-এর জন্য ডাউনলোড')}</a>`;
   const nav = `<a href="#features">${t('What it does', 'যা যা পারে')}</a><a href="#install">${t('Install', 'ইনস্টল')}</a><a href="#questions">${t('Questions', 'প্রশ্ন')}</a><a href="#review">${t('Review', 'রিভিউ')}</a>`;
   const share = encodeURIComponent(t('Kotha types what you say, in any text box. Free: ', 'Kotha দিয়ে মুখে বললেই লেখা হয়ে যায়। একদম ফ্রি: ') + url);
@@ -75,6 +76,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
   <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}<a class="lang" href="${t('/bn', '/?lang=en')}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a></nav>
   <div class="tools">
     <button class="round" id="theme-toggle" type="button" aria-label="${t('Dark mode', 'গাঢ় রং')}">${I('moon', 'moon')}${I('sun', 'sun')}</button>
+    <softnove-bar><a class="btn small" href="https://accounts.softnove.com/account?ui_locales=${lang}">${t('Log in', 'লগইন')}</a></softnove-bar>
     <button class="round burger" id="menu" type="button" aria-expanded="false" aria-label="${t('Menu', 'মেনু')}">${I('menu')}</button>
   </div>
 </div></header>
@@ -86,7 +88,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
       <h1>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</h1>
       <p>${t('Kotha puts a mic on the text box you are using. Click it and speak. Your words are typed right there, in chats, emails and forms.', 'যে টেক্সট বক্সে লিখছেন, Kotha তার কোণায় একটা মাইক দেখায়। ক্লিক করে কথা বলুন। চ্যাট, ইমেইল বা ফর্মে আপনার কথা সেখানেই লেখা হয়ে যাবে।')}</p>
       <div class="actions">${download}<a class="btn alt" href="#install">${t('How to install', 'যেভাবে ইনস্টল করবেন')}</a></div>
-      <small>${t('Free for everyone. No account, no ads. For Chrome on a computer.', 'সবার জন্য ফ্রি। অ্যাকাউন্ট বা বিজ্ঞাপন নেই। কম্পিউটারের Chrome-এ চলে।')}</small>
+      <small>${t('Free for everyone. No account needed, no ads. For Chrome on a computer.', 'সবার জন্য ফ্রি। অ্যাকাউন্ট লাগে না, বিজ্ঞাপনও নেই। কম্পিউটারের Chrome-এ চলে।')}</small>
     </div>
     <div class="demo">
       <div class="pick" role="group" aria-label="${t('Example language', 'নমুনার ভাষা')}">${EXAMPLES.map(([code, name, said, typed], i) => `<button type="button" aria-pressed="${i === 0}" data-said="${said}" data-typed="${typed}" lang="${code}">${name}</button>`).join('')}</div>
@@ -128,7 +130,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 <section class="wrap space ask" id="questions">
   <h2>${t('Questions', 'প্রশ্ন ও উত্তর')}</h2>
   ${[
-    [t('Is it really free?', 'সত্যিই কি ফ্রি?'), t('Yes. There is no paid version, no account and no ads.', 'হ্যাঁ। কোনো পেইড ভার্সন, অ্যাকাউন্ট বা বিজ্ঞাপন নেই।')],
+    [t('Is it really free?', 'সত্যিই কি ফ্রি?'), t('Yes. There is no paid version, there are no ads, and you do not need an account.', 'হ্যাঁ। কোনো পেইড ভার্সন বা বিজ্ঞাপন নেই, অ্যাকাউন্টও লাগে না।')],
     [t('Where does my voice go?', 'আমার কণ্ঠ কোথায় যায়?'), t(`While you dictate, Chrome sends the audio to Google’s speech service to turn it into text. Kotha has no server and keeps neither your voice nor your words. <a class="link" href="${REPO}/blob/main/PRIVACY.md">Privacy policy</a>`, `কথা বলার সময় Chrome অডিওটা Google-এর স্পিচ সার্ভিসে পাঠায়, সেখানে তা লেখা হয়। Kotha-র কোনো সার্ভার নেই। আপনার কণ্ঠ বা লেখা কিছুই জমা রাখে না। <a class="link" href="${REPO}/blob/main/PRIVACY.md">গোপনীয়তা নীতি</a>`)],
     [t('Why does Chrome say it can read data on all sites?', 'Chrome কেন বলে এটা সব সাইটের ডেটা পড়তে পারে?'), t('The mic has to appear in text boxes on every site. Kotha checks only the text box you are using, and listens only after you click the mic, the icon or the shortcut.', 'সব সাইটের টেক্সট বক্সে মাইক দেখাতে এই অনুমতি লাগে। Kotha শুধু আপনার ব্যবহার করা বক্সটা দেখে। মাইক, আইকন বা শর্টকাট চাপার আগে কিছু শোনে না।')],
     [t('Does it work on a phone or in Firefox?', 'মোবাইলে বা Firefox-এ চলে?'), t('No. It is made for Chrome on a computer and needs the internet.', 'না। এটা কম্পিউটারের Chrome-এর জন্য, আর ইন্টারনেট লাগে।')],
@@ -149,12 +151,13 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 </main>
 <footer><div class="wrap">
   <div class="foot">
-    <div><a class="brand" href="https://softnove.com${t('/', '/bn')}"><img class="symbol" src="/brand/SoftNove.svg" width="39" height="39" alt="">SoftNove</a><p>${t('Kotha is made by SoftNove.', 'Kotha বানিয়েছে SoftNove।')}</p></div>
+    <div><a class="brand" href="#top"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext('https://sumtiko.softnove.com/', 'Sumtiko', '')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko', '')}${ext('https://boimix.com', 'BoiMix', '')}${ext(REPO, 'GitHub', '')}</div>
+    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}<a href="${REPO}/blob/main/PRIVACY.md">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
-  <div class="legal">${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</div>
+  <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
+<script async src="https://accounts.softnove.com/bar.js"></script>
 </body>
 </html>`;
 }
