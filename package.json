@@ -1,0 +1,13 @@
+{
+  "name": "kotha-voice-to-text",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/e2e.mjs",
+    "package": "rm -f kotha.zip && cd extension && zip -qr -X ../kotha.zip . -x '.*'"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

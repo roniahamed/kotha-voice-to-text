@@ -1,0 +1,345 @@
+(() => {
+  if (globalThis.kothaToggle) return;
+
+  const LANGUAGES = {
+    'bn-BD': 'বাংলা (বাংলাদেশ)', 'bn-IN': 'বাংলা (ভারত)',
+    'en-US': 'English (US)', 'en-GB': 'English (UK)', 'en-IN': 'English (India)',
+    'hi-IN': 'हिन्दी', 'ur-PK': 'اردو', 'ar-SA': 'العربية', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు',
+    'es-ES': 'Español', 'fr-FR': 'Français', 'de-DE': 'Deutsch', 'pt-BR': 'Português (Brasil)',
+    'it-IT': 'Italiano', 'nl-NL': 'Nederlands', 'pl-PL': 'Polski', 'ru-RU': 'Русский',
+    'tr-TR': 'Türkçe', 'id-ID': 'Bahasa Indonesia', 'ms-MY': 'Bahasa Melayu', 'vi-VN': 'Tiếng Việt',
+    'th-TH': 'ไทย', 'ja-JP': '日本語', 'ko-KR': '한국어', 'zh-CN': '中文 (普通话)',
+  };
+  const UNSPACED = /^(ja|zh|th)/;
+  const ERRORS = {
+    'not-allowed': 'Kotha needs your microphone.',
+    'service-not-allowed': 'This browser has speech recognition turned off.',
+    'audio-capture': 'No microphone found. Connect one and try again.',
+    network: 'Could not reach the speech service. Check your internet connection.',
+    'language-not-supported': 'This browser cannot recognise that language. Start again and choose another.',
+  };
+
+  const CSS = `
+    :host { all: initial; }
+    .bar {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 2147483647;
+      box-sizing: border-box; width: min(600px, calc(100vw - 24px)); padding: 0 10px 0 18px;
+      display: flex; align-items: center; gap: 14px; min-height: 60px;
+      background: #0a4f58; color: #fff; border-top: 4px solid #ffb81c; border-radius: 0 0 18px 18px;
+      box-shadow: 0 6px 22px rgb(4 40 46 / .38);
+      font: 500 15px/1.4 system-ui, "Kohinoor Bangla", "Nirmala UI", sans-serif;
+      animation: drop .22s ease-out;
+    }
+    @keyframes drop { from { transform: translate(-50%, -100%); } }
+    .voice { align-self: flex-start; display: flex; gap: 4px; height: 40px; flex: none; }
+    .voice i {
+      width: 5px; height: var(--h); background: #ffb81c; border-radius: 0 0 3px 3px;
+      transform: scaleY(.28); transform-origin: top; transition: transform .2s;
+    }
+    .speaking .voice i { animation: speak .5s ease-in-out var(--d) infinite alternate; }
+    @keyframes speak { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+    .text {
+      flex: 1; min-width: 0; padding: 10px 0; max-height: 4.2em; overflow-y: auto;
+      overflow-wrap: anywhere; user-select: text;
+    }
+    select, button {
+      font: inherit; font-size: 14px; color: inherit; height: 36px; border-radius: 8px; cursor: pointer;
+      background: #0d6570; border: 1px solid #3f8d96; box-sizing: border-box; flex: none;
+    }
+    select { width: 164px; padding: 0 6px; }
+    option { background: #fff; color: #10272b; }
+    button { padding: 0 14px; }
+    button.main { background: #ffb81c; border-color: #ffb81c; color: #10272b; font-weight: 650; }
+    :is(select, button):hover { filter: brightness(1.12); }
+    :is(select, button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .mic {
+      position: fixed; z-index: 2147483647; width: 36px; height: 26px; padding: 0;
+      display: grid; place-items: center;
+      background: #0a4f58; border: 0; border-top: 3px solid #ffb81c; border-radius: 0 0 9px 9px;
+      box-shadow: 0 2px 8px rgb(4 40 46 / .35);
+    }
+    .mic i {
+      width: 16px; height: 16px; background: #fff;
+      clip-path: path("M8 0a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V3a3 3 0 0 1 3-3zM2.8 7h1.6a3.6 3.6 0 0 0 7.2 0h1.6a5.2 5.2 0 0 1-4.4 5.1V14h2.4v1.6H4.8V14h2.4v-1.9A5.2 5.2 0 0 1 2.8 7z");
+    }
+    [hidden] { display: none; }
+    @media (max-width: 480px) { .voice { display: none; } .bar { gap: 8px; padding-left: 12px; } select { width: 90px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .speaking .voice i { animation: none; }
+      .speaking .voice i { transform: scaleY(1); }
+    }`;
+
+  let ui = null;
+  let port = null;
+  let lang = null;
+  let target = null;
+  let mic = null;
+  let focusedAt = 0;
+  let pending = ''; // Speech that had no text box to go into; kept so the user can copy it.
+
+  function activeElement() {
+    let el = document.activeElement;
+    while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+    return el;
+  }
+
+  // Password fields are left out on purpose.
+  const isEditable = (el) =>
+    !!el && !el.readOnly && !el.disabled &&
+    (el.isContentEditable || el.localName === 'textarea' ||
+      (el.localName === 'input' && ['text', 'search', 'url', 'email', 'tel'].includes(el.type)));
+
+  function trackTarget() {
+    const el = activeElement();
+    if (isEditable(el)) target = el;
+    return el;
+  }
+
+  function characterBefore(el) {
+    if (!el.isContentEditable) return el.value.slice(0, el.selectionStart ?? 0).slice(-1);
+    const selection = el.ownerDocument.getSelection();
+    if (!selection.rangeCount) return '';
+    const { startContainer, startOffset } = selection.getRangeAt(0);
+    if (startContainer.nodeType === Node.TEXT_NODE) return startContainer.data.slice(0, startOffset).slice(-1);
+    const previous = startContainer.childNodes[startOffset - 1];
+    return previous?.nodeType === Node.TEXT_NODE ? previous.data.slice(-1) : '';
+  }
+
+  const spaced = (before, text) =>
+    before && !/[\s(\[{"'“‘]/.test(before) && !UNSPACED.test(lang) ? ` ${text}` : text;
+
+  function insert(text) {
+    const active = trackTarget();
+    if (!target?.isConnected) return false;
+    if (active !== target) {
+      // Never pull focus out of another field, such as a password.
+      if (['input', 'textarea', 'select', 'iframe'].includes(active?.localName)) return false;
+      target.focus();
+    }
+    const data = spaced(characterBefore(target), text);
+    // execCommand skips beforeinput, which editors such as Slate rely on, so send it as typing would.
+    if (target.isContentEditable) {
+      const typed = new InputEvent('beforeinput', { inputType: 'insertText', data, bubbles: true, cancelable: true, composed: true });
+      if (!target.dispatchEvent(typed)) return true;
+    }
+    return target.ownerDocument.execCommand('insertText', false, data);
+  }
+
+  function copy(text) {
+    const onCopy = (event) => {
+      event.clipboardData.setData('text/plain', text);
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    window.addEventListener('copy', onCopy, { capture: true, once: true });
+    const done = document.execCommand('copy');
+    window.removeEventListener('copy', onCopy, { capture: true });
+    return done;
+  }
+
+  function make(tag, props, ...children) {
+    const el = Object.assign(document.createElement(tag), props);
+    el.append(...children);
+    return el;
+  }
+
+  function mount(name, content) {
+    const host = document.createElement(name);
+    const root = host.attachShadow({ mode: 'closed' });
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(CSS);
+    root.adoptedStyleSheets = [sheet];
+    root.append(content);
+    // Clicking a button must not take focus away from the text box.
+    content.addEventListener('mousedown', (event) => { if (event.target.closest('button')) event.preventDefault(); });
+    // Everything outside an open modal dialog is inert, so go inside it.
+    (target?.closest(':modal') ?? document.documentElement).append(host);
+    return host;
+  }
+
+  // The small button on the corner of the text box in use.
+  function placeMic() {
+    if (!mic) return;
+    const box = mic.field.getBoundingClientRect();
+    if (!box.width) return hideMic();
+    // Sits on top of the box, so it never covers what is being typed.
+    mic.button.style.left = `${Math.min(box.right, innerWidth) - 44}px`;
+    mic.button.style.top = `${box.top >= 26 ? box.top - 26 : box.bottom}px`;
+  }
+
+  function hideMic() {
+    mic?.host.remove();
+    mic?.observer.disconnect();
+    mic = null;
+  }
+
+  function showMic(field) {
+    hideMic();
+    if (ui || field.getBoundingClientRect().width < 120) return;
+    const button = make('button', { type: 'button', className: 'mic', title: 'Dictate with Kotha', ariaLabel: 'Dictate with Kotha' }, make('i'));
+    button.addEventListener('click', start);
+    const observer = new ResizeObserver(placeMic);
+    mic = { field, button, observer, host: mount('kotha-mic', button) };
+    observer.observe(field);
+    placeMic();
+  }
+
+  function onFocus() {
+    const el = trackTarget();
+    if (el !== target) return hideMic();
+    focusedAt = Date.now();
+    showMic(el);
+  }
+
+  function buildUi() {
+    const bars = [18, 30, 24, 38, 27, 34, 20].map((height, i) => {
+      const bar = make('i');
+      bar.style.setProperty('--h', `${height}px`);
+      bar.style.setProperty('--d', `${-i * 0.13}s`);
+      return bar;
+    });
+    const text = make('div', { className: 'text', role: 'status', dir: 'auto' });
+    const select = make('select', { ariaLabel: 'Language you are speaking' },
+      ...Object.entries(LANGUAGES).map(([value, name]) => make('option', { value, textContent: name })));
+    const extra = make('button', { type: 'button', hidden: true });
+    const main = make('button', { type: 'button', className: 'main' });
+    const bar = make('div', { className: 'bar', role: 'region', ariaLabel: 'Kotha dictation' },
+      make('div', { className: 'voice', ariaHidden: 'true' }, ...bars), text, select, extra, main);
+    select.addEventListener('change', () => {
+      lang = select.value;
+      chrome.storage.local.set({ lang });
+      port?.postMessage({ type: 'language', lang });
+      target?.focus();
+    });
+    return { host: mount('kotha-dictation', bar), bar, text, select, extra, main };
+  }
+
+  function setButton(button, label, onClick) {
+    button.hidden = !label;
+    button.textContent = label ?? '';
+    button.onclick = onClick ?? null;
+  }
+
+  function say(text) {
+    ui.text.textContent = text;
+    ui.text.scrollTop = ui.text.scrollHeight;
+  }
+
+  function offerCopy() {
+    setButton(ui.extra, 'Copy', () => {
+      if (!copy(pending)) return;
+      pending = '';
+      if (port) { say('Copied'); setButton(ui.extra); } else close();
+    });
+  }
+
+  function close() {
+    window.removeEventListener('keydown', onKeydown, true);
+    document.removeEventListener('visibilitychange', onHidden);
+    ui?.host.remove();
+    ui = port = target = null;
+    pending = '';
+    const el = trackTarget();
+    if (el && el === target) showMic(el);
+  }
+
+  function stop() {
+    if (!port) return close();
+    say('Finishing…');
+    port.postMessage({ type: 'stop' });
+  }
+
+  function onKeydown(event) {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    stop();
+  }
+
+  function onHidden() {
+    if (document.hidden && port) stop();
+  }
+
+  function finish(error) {
+    port = null;
+    ui.bar.classList.remove('speaking');
+    if (error) {
+      say(ERRORS[error] ?? 'Dictation stopped unexpectedly. Start it again.');
+      if (error === 'not-allowed') {
+        setButton(ui.extra, 'Allow microphone', () => {
+          chrome.runtime.sendMessage({ type: 'open-welcome' });
+          close();
+        });
+      }
+    } else if (!pending) {
+      return close();
+    } else {
+      say(pending);
+    }
+    if (pending) offerCopy();
+    ui.select.hidden = true;
+    setButton(ui.main, 'Close', close);
+  }
+
+  function onMessage({ type, text, on, error }) {
+    if (type === 'listening') {
+      trackTarget();
+      if (!pending) say(target ? 'Listening…' : 'Listening… Click a text box, or speak and copy.');
+    } else if (type === 'speech') {
+      ui.bar.classList.toggle('speaking', on);
+    } else if (type === 'interim') {
+      trackTarget();
+      if (text) say(text.trim());
+    } else if (type === 'final') {
+      const words = text.trim();
+      if (!words) return;
+      if (insert(words)) {
+        say(words);
+      } else {
+        pending += spaced(pending.slice(-1), words);
+        say(pending);
+        offerCopy();
+      }
+    } else if (type === 'ended') {
+      finish(error);
+    }
+  }
+
+  async function start() {
+    trackTarget();
+    hideMic();
+    ui = buildUi();
+    const opened = ui;
+    setButton(ui.main, 'Stop', stop);
+    say('Starting…');
+    window.addEventListener('keydown', onKeydown, true);
+    document.addEventListener('visibilitychange', onHidden);
+
+    ({ lang } = await chrome.storage.local.get('lang'));
+    const codes = Object.keys(LANGUAGES);
+    lang ??= navigator.languages
+      .map((want) => codes.find((code) => code === want) ?? codes.find((code) => code.split('-')[0] === want.split('-')[0]))
+      .find(Boolean) ?? 'en-US';
+    const ready = await chrome.runtime.sendMessage({ type: 'prepare' });
+    if (ui !== opened) return; // Closed while starting.
+    ui.select.value = lang;
+    if (!ready) return finish('unknown');
+
+    const session = chrome.runtime.connect({ name: 'dictation' });
+    port = session;
+    session.onMessage.addListener((message) => { if (port === session) onMessage(message); });
+    session.onDisconnect.addListener(() => { if (port === session) finish(pending ? null : 'unknown'); });
+    session.postMessage({ type: 'start', lang });
+  }
+
+  document.addEventListener('focusin', onFocus);
+  document.addEventListener('focusout', hideMic);
+  document.addEventListener('input', placeMic);
+  document.addEventListener('scroll', placeMic, { capture: true, passive: true });
+  window.addEventListener('resize', placeMic);
+  if (isEditable(activeElement())) onFocus();
+
+  globalThis.kothaToggle = () => (ui ? stop() : start());
+  // Every frame has this script. The icon acts on the one dictating, else the one typed in last.
+  globalThis.kothaPriority = () => (ui ? Number.MAX_SAFE_INTEGER : focusedAt);
+})();
