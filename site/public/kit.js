@@ -24,10 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-/** Pictures, cards and headings rise into view the first time they are scrolled to. Without this script everything is simply there. */
+/** Pictures, cards and headings rise into view the first time they are on screen. Without this script everything is simply there. */
 function appear() {
   if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const all = [...document.querySelectorAll('main :is(.cards,.trio,.duo,.split)>*,main :is(.photo,figure,.book),main section h2')];
+  const all = [...document.querySelectorAll('main :is(.cards,.trio,.duo,.split,.benefit-grid,.step-cards,.does)>*,main :is(.photo,figure,.book),main section h2')];
   const waiting = new Map();
   const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;
@@ -35,7 +35,7 @@ function appear() {
     waiting.get(target).play();
   }), { rootMargin: '0px 0px -8% 0px' });
   for (const el of all) {
-    if (el.closest('.hero,.doc-hero') || all.some(other => other !== el && other.contains(el)) || el.getBoundingClientRect().top < innerHeight) continue;
+    if (el.closest('.hero,.doc-hero') || all.some(other => other !== el && other.contains(el))) continue;
     const picture = el.matches('img,figure');
     const show = el.animate(
       [{ opacity: 0, transform: picture ? 'translateY(28px) scale(.95)' : 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
