@@ -12,7 +12,7 @@
     <div class="voice" aria-hidden="true"></div>
     <p class="name"><span lang="bn">কথা</span> Kotha</p>
     <h1>Talk, and it lands in the text box</h1>
-    <p class="lead">Messages, email, search, forms. Speak in Bangla, English or 21 more languages.</p>
+    <p class="lead">Messages, email, search, forms. Speak in Bangla, English or 37 more languages.</p>
   </header>
   <main>
     <p id="blocked" class="notice" hidden>The browser does not let extensions work on that page. You can dictate here instead and copy the text.</p>
@@ -33,17 +33,34 @@
         <p>Press <kbd>Esc</kbd> to stop.</p>
       </li>
     </ol>
-    <section>
+    <section class="try">
       <label for="pad">Try it here</label>
       <textarea id="pad" rows="6" placeholder="Your words will appear here" dir="auto"></textarea>
       <button id="try" type="button">Start dictating</button>
+    </section>
+    <section class="marks">
+      <h2>Full stops, commas and question marks</h2>
+      <p>Pause at the end of a sentence and Kotha adds <b>।</b> or <b>?</b> for you. Say a mark's name to place it yourself.</p>
+      <dl>
+        <div><dt>।</dt><dd><span lang="bn">দাঁড়ি</span></dd></div>
+        <div><dt>,</dt><dd><span lang="bn">কমা</span></dd></div>
+        <div><dt>?</dt><dd><span lang="bn">প্রশ্নবোধক চিহ্ন</span></dd></div>
+        <div><dt>!</dt><dd><span lang="bn">বিস্ময়বোধক চিহ্ন</span></dd></div>
+      </dl>
+      <p>In English, say full stop, comma, question mark or exclamation mark.</p>
+    </section>
+    <section class="marks">
+      <h2>Banglish</h2>
+      <p>Choose Banglish in the language menu and speak Bangla. <span lang="bn">আমি কাল আসব</span> is typed as Ami kal asbo.</p>
     </section>
     <footer>
       <h2>Where your voice goes</h2>
       <p>While you dictate, your browser sends the audio to its own speech service (Google for Chrome, Microsoft for Edge) to turn it into text. Kotha has no server and never keeps your audio or your words. It saves one thing on this computer: the language you chose.</p>
       <p>Kotha runs on every site so the mic can appear in any text box. It listens only after you click the mic, the icon or the shortcut. To limit it to sites you choose, right-click the Kotha icon and change its site access.</p>
+      <p class="maker">Kotha is made by <a href="https://softnove.com">SoftNove</a>.</p>
     </footer>
   </main>
+  <script src="writing.js"></script>
   <script src="content.js"></script>
   <script src="welcome.js"></script>
 </body>

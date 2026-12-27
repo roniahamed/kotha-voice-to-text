@@ -32,11 +32,19 @@ const PAGE = `<!doctype html><meta charset="utf-8"><title>Test</title>
 <div id="rich" contenteditable style="border:1px solid;margin:12px 0;padding:8px">Note:</div>
 <div id="own" contenteditable style="border:1px solid;margin:12px 0;padding:8px"></div>
 <input id="secret" type="password">
+<textarea id="search" role="combobox"></textarea>
 <iframe id="widget" style="display:block;margin:12px 0;width:360px;height:150px"></iframe>
 <dialog id="dialog"><input id="inside" size="30"></dialog>
 <script>
   // Behaves like Slate: cancels the browser's edit and writes the text itself.
-  own.addEventListener('beforeinput', (e) => { e.preventDefault(); own.dataset.text = (own.dataset.text ?? '') + e.data; });
+  own.addEventListener('beforeinput', (e) => { 
+    e.preventDefault();
+    const text = own.dataset.text ?? '';
+    own.dataset.text = e.inputType === 'deleteContentBackward' ? text.slice(0, -1) : text + e.data;
+    own.textContent = own.dataset.text;
+    getSelection().selectAllChildren(own);
+    getSelection().collapseToEnd();
+  });
   // A chat widget from another site.
   if (location.hostname === 'localhost') widget.src = location.href.replace('localhost', '127.0.0.1');
   area.addEventListener('input', () => { area.dataset.inputs = +(area.dataset.inputs ?? 0) + 1; });
@@ -108,19 +116,32 @@ try {
   assert.equal(await area(), 'Hi', 'unfinished words are only previewed');
   await hear('there friend');
   await hear(' how are you');
-  await until(async () => await area() === 'Hi there friend how are you', 'text box filled');
+  await until(async () => await area() === 'Hi there friend. How are you?', 'text box filled');
   assert.equal(await page.$eval('#area', (el) => el.dataset.inputs), '2');
+
+  // Carrying on after a pause corrects the mark added before it.
+  await hear('see you soon');
+  await hear('but not today');
+  await until(async () => (await area()).endsWith('? See you soon, but not today.'), 'full stop became a comma');
+
+  // Search boxes get bare words.
+  await page.focus('#search');
+  await hear('weather today');
+  await until(async () => await page.$eval('#search', (el) => el.value) === 'weather today', 'search filled');
 
   // Follows the focus to other kinds of editor.
   await page.focus('#rich');
   await page.evaluate(() => getSelection().selectAllChildren(document.querySelector('#rich')));
   await page.evaluate(() => getSelection().collapseToEnd());
-  await hear('আমি কাল আসব');
-  await until(async () => await page.$eval('#rich', (el) => el.textContent.replace(/\u00a0/g, ' ')) === 'Note: আমি কাল আসব', 'rich editor filled');
+  await hear('see you tomorrow');
+  await until(async () => await page.$eval('#rich', (el) => el.textContent.replace(/\u00a0/g, ' ')) === 'Note: see you tomorrow.', 'rich editor filled');
   await shot(page, 'typing');
+  await hear('or later');
+  await until(async () => (await page.$eval('#rich', (el) => el.textContent.replace(/\u00a0/g, ' '))).endsWith('tomorrow, or later.'), 'rich editor corrected');
   await page.focus('#own');
   await hear('own editor');
-  await until(async () => await page.$eval('#own', (el) => el.dataset.text) === 'own editor', 'self-managed editor filled');
+  await hear('question mark');
+  await until(async () => await page.$eval('#own', (el) => el.dataset.text) === 'Own editor?', 'self-managed editor filled and corrected');
   assert.deepEqual((await bar()).buttons, ['Stop'], 'nothing was reported as unsaved');
 
   // Never writes near a password, and keeps the words for copying.
@@ -143,6 +164,18 @@ try {
   });
   await until(() => engine.evaluate(() => globalThis.engine.starts === 3 && globalThis.engine.lang === 'bn-BD'), 'language changes');
   assert.equal((await worker.evaluate(() => chrome.storage.local.get('lang'))).lang, 'bn-BD');
+
+  // Banglish listens for Bangla and types it in English letters.
+  await page.evaluate(() => {
+    const select = document.querySelector('kotha-dictation').shadowRoot.querySelector('select');
+    select.value = 'bn-Latn';
+    select.dispatchEvent(new Event('change'));
+  });
+  await until(() => engine.evaluate(() => globalThis.engine.starts === 4 && globalThis.engine.lang === 'bn-BD'), 'Banglish listens for Bangla');
+  await page.$eval('#area', (el) => { el.value = ''; el.focus(); });
+  await hear('তুমি কখন আসবে');
+  await until(async () => await area() === 'Tumi kokhon asbe?', 'Banglish typed');
+  await page.focus('#secret');
 
   // Esc stops the microphone. Unsaved words stay until closed.
   await page.keyboard.press('Escape');
@@ -176,7 +209,7 @@ try {
   await barSays('Listening', widget);
   await barGone();
   await hear('from the widget');
-  await until(async () => (await widget.$eval('#area', (el) => el.value)).includes('from the widget'), 'widget filled');
+  await until(async () => (await widget.$eval('#area', (el) => el.value)).includes('From the widget.'), 'widget filled');
   await shot(page, 'widget');
   await extension.triggerAction(page);
   await barGone(widget);
@@ -221,13 +254,14 @@ try {
   await barGone();
 
   // The welcome page can dictate, by button and by icon.
+  await worker.evaluate(() => chrome.storage.local.set({ lang: 'bn-BD' }));
   const welcome = await browser.newPage();
   await welcome.goto(`chrome-extension://${extension.id}/welcome.html`);
   await shot(welcome, 'welcome');
   await welcome.click('#try');
   await barSays('Listening', welcome);
-  await hear('হ্যালো');
-  await until(async () => await welcome.$eval('#pad', (el) => el.value) === 'হ্যালো', 'pad filled');
+  await hear('আমি আসছি');
+  await until(async () => await welcome.$eval('#pad', (el) => el.value) === 'আমি আসছি।', 'pad filled');
   await extension.triggerAction(welcome);
   await barGone(welcome);
 

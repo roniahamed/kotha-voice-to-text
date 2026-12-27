@@ -2,7 +2,7 @@
 
 <img src="store/screenshot-1-bangla.png" alt="Dictating a Bangla message with Kotha" width="720">
 
-A browser extension that puts a mic on every text box. Click it, speak, and your words are typed there. It works in Bangla, English and 21 more languages.
+A browser extension that puts a mic on every text box. Click it, speak, and your words are typed there. It works in Bangla, Banglish, English and 37 more languages. Made by [SoftNove](https://softnove.com).
 
 ## Use it
 
@@ -11,6 +11,23 @@ A browser extension that puts a mic on every text box. Click it, speak, and your
 3. Speak. Press `Esc` or **Stop** to finish.
 
 Dictation also stops when you leave the tab. If no text box is selected, Kotha keeps the words and offers **Copy**.
+
+## Punctuation
+
+Pause at the end of a sentence and Kotha adds a full stop or a question mark. It guesses from the words, so check important messages. You can also say the mark:
+
+| Mark | Bangla | English |
+| --- | --- | --- |
+| । or . | দাঁড়ি | full stop |
+| , | কমা | comma |
+| ? | প্রশ্নবোধক চিহ্ন | question mark |
+| ! | বিস্ময়বোধক চিহ্ন | exclamation mark |
+
+Search boxes and single-line fields get no automatic marks. Spoken marks work in Bangla, Banglish and English. Tamil, Telugu, Thai and some other languages have no automatic marks yet.
+
+## Banglish
+
+Choose **Banglish** in the language menu and speak Bangla. আমি কাল আসব is typed as Ami kal asbo. English words in the speech follow their Bangla spelling, so মোবাইল becomes mobail.
 
 ## Install from this repository
 
@@ -31,13 +48,14 @@ There is no build step. After a change, reload the extension on `chrome://extens
 
 ```bash
 npm install
-npm test          # runs the extension in Chrome with a fake speech engine
+npm test          # checks the writing rules, then runs the extension in Chrome with a fake speech engine
 npm run package   # makes kotha.zip for the stores
 ```
 
 | File | Job |
 | --- | --- |
 | `extension/content.js` | The mic, the dictation bar, and typing into the page |
+| `extension/writing.js` | Punctuation, capitals and Banglish |
 | `extension/offscreen.js` | Speech recognition, in one place so one microphone permission covers every site |
 | `extension/background.js` | The toolbar icon and shortcut |
 | `extension/welcome.*` | Setup page |

@@ -8,13 +8,13 @@ Upload `kotha.zip` (made by `npm run package`).
 | Category | Tools |
 | Language | English |
 | Icon | `extension/icons/128.png` |
-| Screenshots | `store/screenshot-1` to `screenshot-4` |
+| Screenshots | `store/screenshot-1` to `screenshot-5` |
 | Small promo tile | `store/promo-440x280.png` |
 | Privacy policy | Public link to `PRIVACY.md` |
 
 ## Summary
 
-A mic in every text box. Speak, and Kotha types for you. Works in Bangla, English and 21 more languages.
+A mic in every text box. Speak, and Kotha types for you. Works in Bangla, Banglish, English and 37 more languages.
 
 ## Description
 
@@ -24,6 +24,8 @@ Use it for chat messages, email, search, comments and forms.
 
 - One click to start. Esc to stop.
 - See your words as you speak them.
+- Full stops and question marks are added when you pause, or say "comma" and "question mark".
+- Speak Bangla and get Banglish: Ami kal asbo.
 - Switch between Bangla, English, Hindi, Arabic, Urdu, Spanish and more while dictating.
 - Allow the microphone once, and it works on every site.
 - Never appears on password fields.
@@ -39,7 +41,9 @@ Kotha uses your browser's own speech recognition, so it needs an internet connec
 
 - এক ক্লিকে শুরু, Esc চাপলে বন্ধ।
 - বলার সাথে সাথেই লেখা দেখা যায়।
-- বাংলা, ইংরেজি, হিন্দি, আরবিসহ ২৩টি ভাষা।
+- থামলে দাঁড়ি বা প্রশ্নচিহ্ন নিজে থেকে বসে। মুখে "কমা" বা "প্রশ্নবোধক চিহ্ন" বললেও বসে।
+- বাংলায় বলে বাংলিশে লেখা যায়: Ami kal asbo.
+- বাংলা, ইংরেজি, হিন্দি, আরবিসহ ৩৯টি ভাষা।
 - মাইক্রোফোনের অনুমতি একবার দিলেই সব সাইটে চলে।
 - পাসওয়ার্ডের ঘরে কখনো আসে না।
 - অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই।

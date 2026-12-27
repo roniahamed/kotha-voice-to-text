@@ -2,15 +2,18 @@
   if (globalThis.kothaToggle) return;
 
   const LANGUAGES = {
-    'bn-BD': 'বাংলা (বাংলাদেশ)', 'bn-IN': 'বাংলা (ভারত)',
+    'bn-BD': 'বাংলা (বাংলাদেশ)', 'bn-IN': 'বাংলা (ভারত)', 'bn-Latn': 'Banglish',
     'en-US': 'English (US)', 'en-GB': 'English (UK)', 'en-IN': 'English (India)',
     'hi-IN': 'हिन्दी', 'ur-PK': 'اردو', 'ar-SA': 'العربية', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు',
+    'mr-IN': 'मराठी', 'gu-IN': 'ગુજરાતી', 'kn-IN': 'ಕನ್ನಡ', 'ml-IN': 'മലയാളം', 'ne-NP': 'नेपाली', 'si-LK': 'සිංහල',
+    'fa-IR': 'فارسی', 'he-IL': 'עברית', 'tr-TR': 'Türkçe',
     'es-ES': 'Español', 'fr-FR': 'Français', 'de-DE': 'Deutsch', 'pt-BR': 'Português (Brasil)',
-    'it-IT': 'Italiano', 'nl-NL': 'Nederlands', 'pl-PL': 'Polski', 'ru-RU': 'Русский',
-    'tr-TR': 'Türkçe', 'id-ID': 'Bahasa Indonesia', 'ms-MY': 'Bahasa Melayu', 'vi-VN': 'Tiếng Việt',
-    'th-TH': 'ไทย', 'ja-JP': '日本語', 'ko-KR': '한국어', 'zh-CN': '中文 (普通话)',
+    'it-IT': 'Italiano', 'nl-NL': 'Nederlands', 'sv-SE': 'Svenska', 'pl-PL': 'Polski', 'cs-CZ': 'Čeština',
+    'ro-RO': 'Română', 'hu-HU': 'Magyar', 'el-GR': 'Ελληνικά', 'ru-RU': 'Русский', 'uk-UA': 'Українська',
+    'id-ID': 'Bahasa Indonesia', 'ms-MY': 'Bahasa Melayu', 'fil-PH': 'Filipino', 'vi-VN': 'Tiếng Việt',
+    'th-TH': 'ไทย', 'ja-JP': '日本語', 'ko-KR': '한국어', 'zh-CN': '中文 (普通话)', 'sw-KE': 'Kiswahili',
   };
-  const UNSPACED = /^(ja|zh|th)/;
+  const { compose, listenFor, preview } = globalThis.kothaWriting;
   const ERRORS = {
     'not-allowed': 'Kotha needs your microphone.',
     'service-not-allowed': 'This browser has speech recognition turned off.',
@@ -25,15 +28,15 @@
       position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 2147483647;
       box-sizing: border-box; width: min(600px, calc(100vw - 24px)); padding: 0 10px 0 18px;
       display: flex; align-items: center; gap: 14px; min-height: 60px;
-      background: #0a4f58; color: #fff; border-top: 4px solid #ffb81c; border-radius: 0 0 18px 18px;
-      box-shadow: 0 6px 22px rgb(4 40 46 / .38);
-      font: 500 15px/1.4 system-ui, "Kohinoor Bangla", "Nirmala UI", sans-serif;
+      background: #092a24; color: #f4fff9; border-top: 4px solid #92efc6; border-radius: 0 0 18px 18px;
+      box-shadow: 0 6px 22px rgb(3 28 23 / .4);
+      font: 500 15px/1.4 Manrope, system-ui, "Kohinoor Bangla", "Nirmala UI", sans-serif;
       animation: drop .22s ease-out;
     }
     @keyframes drop { from { transform: translate(-50%, -100%); } }
     .voice { align-self: flex-start; display: flex; gap: 4px; height: 40px; flex: none; }
     .voice i {
-      width: 5px; height: var(--h); background: #ffb81c; border-radius: 0 0 3px 3px;
+      width: 5px; height: var(--h); background: #92efc6; border-radius: 0 0 3px 3px;
       transform: scaleY(.28); transform-origin: top; transition: transform .2s;
     }
     .speaking .voice i { animation: speak .5s ease-in-out var(--d) infinite alternate; }
@@ -44,19 +47,19 @@
     }
     select, button {
       font: inherit; font-size: 14px; color: inherit; height: 36px; border-radius: 8px; cursor: pointer;
-      background: #0d6570; border: 1px solid #3f8d96; box-sizing: border-box; flex: none;
+      background: #1c5043; border: 1px solid #ffffff24; box-sizing: border-box; flex: none;
     }
     select { width: 164px; padding: 0 6px; }
-    option { background: #fff; color: #10272b; }
+    option { background: #fff; color: #0c3029; }
     button { padding: 0 14px; }
-    button.main { background: #ffb81c; border-color: #ffb81c; color: #10272b; font-weight: 650; }
+    button.main { background: #9df6cc; border-color: #9df6cc; color: #073328; font-weight: 650; }
     :is(select, button):hover { filter: brightness(1.12); }
     :is(select, button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
     .mic {
       position: fixed; z-index: 2147483647; width: 36px; height: 26px; padding: 0;
       display: grid; place-items: center;
-      background: #0a4f58; border: 0; border-top: 3px solid #ffb81c; border-radius: 0 0 9px 9px;
-      box-shadow: 0 2px 8px rgb(4 40 46 / .35);
+      background: #08674f; border: 0; border-top: 3px solid #92efc6; border-radius: 0 0 9px 9px;
+      box-shadow: 0 2px 8px rgb(3 28 23 / .35);
     }
     .mic i {
       width: 16px; height: 16px; background: #fff;
@@ -75,6 +78,7 @@
   let target = null;
   let mic = null;
   let focusedAt = 0;
+  let added = ''; // The sentence mark Kotha typed last. It may be corrected if the user carries on.
   let pending = ''; // Speech that had no text box to go into; kept so the user can copy it.
 
   function activeElement() {
@@ -91,7 +95,10 @@
 
   function trackTarget() {
     const el = activeElement();
-    if (isEditable(el)) target = el;
+    if (isEditable(el)) {
+      if (el !== target) added = '';
+      target = el;
+    }
     return el;
   }
 
@@ -105,10 +112,11 @@
     return previous?.nodeType === Node.TEXT_NODE ? previous.data.slice(-1) : '';
   }
 
-  const spaced = (before, text) =>
-    before && !/[\s(\[{"'“‘]/.test(before) && !UNSPACED.test(lang) ? ` ${text}` : text;
+  // Messages and documents take sentence marks. Search boxes, names and addresses do not.
+  const isProse = (el) =>
+    (el.isContentEditable || el.localName === 'textarea') && !['combobox', 'searchbox'].includes(el.role);
 
-  function insert(text) {
+  async function insert(text) {
     const active = trackTarget();
     if (!target?.isConnected) return false;
     if (active !== target) {
@@ -116,13 +124,24 @@
       if (['input', 'textarea', 'select', 'iframe'].includes(active?.localName)) return false;
       target.focus();
     }
-    const data = spaced(characterBefore(target), text);
+    const next = compose({ text, lang, before: characterBefore(target), added, prose: isProse(target) });
+    if (next.replace) {
+      edit('deleteContentBackward', 'delete');
+      // Lexical applies the deletion a moment later and would overwrite text typed before that.
+      await new Promise((resolve) => setTimeout(resolve));
+    }
+    if (!edit('insertText', 'insertText', next.text)) return false;
+    added = next.mark;
+    return true;
+  }
+
+  function edit(inputType, command, data = null) {
     // execCommand skips beforeinput, which editors such as Slate rely on, so send it as typing would.
     if (target.isContentEditable) {
-      const typed = new InputEvent('beforeinput', { inputType: 'insertText', data, bubbles: true, cancelable: true, composed: true });
+      const typed = new InputEvent('beforeinput', { inputType, data, bubbles: true, cancelable: true, composed: true });
       if (!target.dispatchEvent(typed)) return true;
     }
-    return target.ownerDocument.execCommand('insertText', false, data);
+    return target.ownerDocument.execCommand(command, false, data);
   }
 
   function copy(text) {
@@ -208,7 +227,7 @@
     select.addEventListener('change', () => {
       lang = select.value;
       chrome.storage.local.set({ lang });
-      port?.postMessage({ type: 'language', lang });
+      port?.postMessage({ type: 'language', lang: listenFor(lang) });
       target?.focus();
     });
     return { host: mount('kotha-dictation', bar), bar, text, select, extra, main };
@@ -238,7 +257,7 @@
     document.removeEventListener('visibilitychange', onHidden);
     ui?.host.remove();
     ui = port = target = null;
-    pending = '';
+    pending = added = '';
     const el = trackTarget();
     if (el && el === target) showMic(el);
   }
@@ -281,7 +300,7 @@
     setButton(ui.main, 'Close', close);
   }
 
-  function onMessage({ type, text, on, error }) {
+  async function onMessage({ type, text, on, error }) {
     if (type === 'listening') {
       trackTarget();
       if (!pending) say(target ? 'Listening…' : 'Listening… Click a text box, or speak and copy.');
@@ -289,14 +308,16 @@
       ui.bar.classList.toggle('speaking', on);
     } else if (type === 'interim') {
       trackTarget();
-      if (text) say(text.trim());
+      if (text) say(preview(text, lang));
     } else if (type === 'final') {
       const words = text.trim();
       if (!words) return;
-      if (insert(words)) {
-        say(words);
+      if (await insert(words)) {
+        say(preview(words, lang));
       } else {
-        pending += spaced(pending.slice(-1), words);
+        const next = compose({ text: words, lang, before: pending.slice(-1), added, prose: true });
+        pending = (next.replace ? pending.slice(0, -1) : pending) + next.text;
+        added = next.mark;
         say(pending);
         offerCopy();
       }
@@ -327,9 +348,14 @@
 
     const session = chrome.runtime.connect({ name: 'dictation' });
     port = session;
-    session.onMessage.addListener((message) => { if (port === session) onMessage(message); });
-    session.onDisconnect.addListener(() => { if (port === session) finish(pending ? null : 'unknown'); });
-    session.postMessage({ type: 'start', lang });
+    // One at a time and in order, because typing can take a moment.
+    let queue = Promise.resolve();
+    const inOrder = (handle) => (message) => {
+      queue = queue.then(() => (port === session ? handle(message) : undefined)).catch(console.error);
+    };
+    session.onMessage.addListener(inOrder(onMessage));
+    session.onDisconnect.addListener(inOrder(() => finish(pending ? null : 'unknown')));
+    session.postMessage({ type: 'start', lang: listenFor(lang) });
   }
 
   document.addEventListener('focusin', onFocus);

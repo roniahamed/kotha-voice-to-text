@@ -10,7 +10,7 @@ chrome.action.onClicked.addListener(async (tab) => {
   const target = { tabId: tab.id, allFrames: true };
   try {
     // Tabs opened before the extension was installed do not have the script yet.
-    await chrome.scripting.executeScript({ target, files: ['content.js'] });
+    await chrome.scripting.executeScript({ target, files: ['writing.js', 'content.js'] });
     const frames = await chrome.scripting.executeScript({ target, func: () => globalThis.kothaPriority() });
     const { frameId } = frames.reduce((best, frame) => (frame.result > best.result ? frame : best));
     await chrome.scripting.executeScript({
