@@ -2,7 +2,7 @@
 // The country comes from the computer's time zone, so it needs no location permission and no request.
 (() => {
   const ZONES = {
-    'bn-Mix': 'Asia/Dhaka Asia/Dacca',
+    'bn-BD': 'Asia/Dhaka Asia/Dacca',
     'hi-IN': 'Asia/Kolkata Asia/Calcutta',
     'ur-PK': 'Asia/Karachi',
     'ne-NP': 'Asia/Kathmandu Asia/Katmandu',

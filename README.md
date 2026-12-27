@@ -1,31 +1,92 @@
+<p align="center">
+  <a href="https://kotha.softnove.com"><img src="store/banner.png" alt="Kotha. Say it, and it’s written." width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://kotha.softnove.com"><b>Website</b></a> &nbsp;&nbsp;
+  <a href="https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/kotha.zip"><b>Download</b></a> &nbsp;&nbsp;
+  <a href="#install"><b>Install</b></a> &nbsp;&nbsp;
+  <a href="PRIVACY.md"><b>Privacy</b></a> &nbsp;&nbsp;
+  <a href="https://github.com/roniahamed/kotha-voice-to-text/issues"><b>Report a problem</b></a>
+</p>
+
 # Kotha: Voice to Text
 
-<img src="store/screenshot-1-bangla.png" alt="Dictating a Bangla message with Kotha" width="720">
+Kotha (কথা, “words”) is a free Chrome extension that puts a mic on every text box. Click it and speak, and your words are typed right there: in a chat, an email, a comment or a form.
 
-A browser extension that puts a mic on every text box. Click it, speak, and your words are typed there. It works in Bangla, Banglish, English and 37 more languages. Free for everyone. Made by [SoftNove](https://softnove.com).
+It is built for the way people in Bangladesh really talk, with English words in the middle of a Bangla sentence, and it also writes in 37 other languages.
 
-**[kotha.softnove.com](https://kotha.softnove.com)** has the download and the steps to install it.
+<p align="center">
+  <img src="site/public/img/demo.webp" alt="Spoken Bangla being typed into a chat, with the English words in English" width="860">
+</p>
+
+## What it writes
+
+| You say | Language menu | Kotha types |
+| --- | --- | --- |
+| কাল অফিসে মিটিং আছে | বাংলা + English | কাল office-এ meeting আছে। |
+| আজকের কাজটা শেষ করে ফোন দিব | Banglish | Ajker kaj ta shesh kore phone dibo. |
+| তুমি কখন আসবে | শুধু বাংলা অক্ষর | তুমি কখন আসবে? |
+| are you bringing the report | English | Are you bringing the report? |
+| آپ کب آئیں گے | اردو | آپ کب آئیں گے؟ |
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%"><img src="store/screenshot-1-mixed.png" alt="A Bangla message with office, meeting, report and email in English"></td>
+    <td width="50%"><img src="store/screenshot-3-banglish.png" alt="A Bangla sentence typed in Banglish"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>English words stay English.</b> Kotha knows about 1,600 English words that people use in Bangla, and types them in English.</td>
+    <td valign="top"><b>Natural Banglish.</b> Speak Bangla and get it in English letters, spelled the way people write in chats.</td>
+  </tr>
+  <tr>
+    <td><img src="store/screenshot-4-english.png" alt="An English message with a comma, a full stop and a question mark"></td>
+    <td><img src="store/screenshot-5-shortcuts.png" alt="The keyboard shortcuts"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Punctuation without typing.</b> Pause, and Kotha adds the mark your language uses. You can also say “comma” or “দাঁড়ি”.</td>
+    <td valign="top"><b>No mouse needed.</b> Start, stop and change language from the keyboard.</td>
+  </tr>
+</table>
+
+- **Starts in your language.** Hindi in India, Urdu in Pakistan, Japanese in Japan. Kotha reads the country from your computer’s time zone, so it asks for no location permission.
+- **One permission for every site.** Allow the microphone once and it works everywhere.
+- **Private.** There is no account, server, advertising or tracking. Password fields never get a mic.
+
+## Install
+
+Kotha is not in the Chrome Web Store yet, so you add it by hand. It takes about two minutes.
+
+1. [Download kotha.zip](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/kotha.zip) and unzip it. Keep the folder, because Chrome runs Kotha from there.
+2. Open `chrome://extensions` and turn on **Developer mode** at the top right.
+3. Choose **Load unpacked** and select the unzipped folder.
+4. On the page that opens, click **Allow microphone**.
+
+**To update,** download the new file, replace the contents of the folder, and press the reload button on Kotha’s card in `chrome://extensions`. Then refresh the tabs you have open.
 
 ## Use it
 
-1. Click a text box: a chat, an email, a search field, a form.
-2. Click the mic on its corner, the Kotha icon, or press `Alt+Shift+V` (`⌥⇧V` on a Mac).
+1. Click a text box.
+2. Click the mic on its corner, or press `Ctrl` twice.
 3. Speak. Press `Esc` or **Stop** to finish.
-
-Dictation also stops when you leave the tab. If no text box is selected, Kotha keeps the words and offers **Copy**.
-
-## Shortcuts
 
 | Keys | What they do |
 | --- | --- |
-| Ctrl twice | Start or stop, in a text box |
-| Alt+Shift+V | Start or stop, anywhere in Chrome. Change it on `chrome://extensions/shortcuts` |
-| Esc | Stop |
-| Alt+Shift+L | While dictating, switch between your last two languages |
+| `Ctrl` `Ctrl` | Start or stop, in a text box |
+| `Alt` `Shift` `V` (`⌥` `⇧` `V` on a Mac) | Start or stop, anywhere in Chrome. Change it on `chrome://extensions/shortcuts` |
+| `Alt` `Shift` `L` | While dictating, switch between your last two languages |
+| `Esc` | Stop |
 
-## Punctuation
+Dictation also stops when you leave the tab. If no text box is selected, Kotha keeps the words and offers **Copy**.
 
-Pause at the end of a sentence and Kotha adds the mark your language uses: । in Bangla and Hindi, ؟ in Urdu and Arabic, 。 in Japanese and Chinese, ¿…? in Spanish. Short cheers such as "happy birthday" get an exclamation mark, and some commas are added. It guesses from the words, so check important messages.
+<details>
+<summary><b>Punctuation in detail</b></summary>
+
+<br>
+
+Pause at the end of a sentence and Kotha adds the mark your language uses: । in Bangla and Hindi, ؟ in Urdu and Arabic, 。 in Japanese and Chinese, ¿…? in Spanish. Short cheers such as “happy birthday” get an exclamation mark, and some commas are added. It guesses from the words, so check important messages.
 
 You can also say the mark, in the language you are dictating:
 
@@ -40,41 +101,31 @@ You can also say the mark, in the language you are dictating:
 | - – | হাইফেন, ড্যাশ | hyphen, em dash |
 | ; : … / | সেমিকোলন, কোলন, ডট ডট ডট, স্ল্যাশ | semicolon, colon, dot dot dot, forward slash |
 
-Search boxes and single-line fields get no automatic marks. Thai has none, because Thai does not end sentences with a mark. The rules for each language are in `extension/writing.js`; corrections from native speakers are welcome.
+Search boxes and single-line fields get no automatic marks. Thai has none, because Thai does not end sentences with a mark.
 
-## Banglish
+</details>
 
-Choose **Banglish** in the language menu and speak Bangla. আমি কাল আসব is typed as Ami kal asbo.
+## Good to know
 
-## Bangla with English words
-
-Choose **বাংলা + English** and everyday English words are typed in English: কাল office-এ meeting আছে। The browser returns those words in Bangla letters, so Kotha looks them up in a list of about 500. Missing one? Add it to `extension/english-words.js`. Banglish uses the same list.
-
-## First language
-
-Until you choose a language, Kotha uses the main language of your country: Hindi in India, Urdu in Pakistan, Japanese in Japan. It reads the country from your computer's time zone, so it needs no location permission.
-
-## Install from this repository
-
-1. Download the code and open `chrome://extensions`.
-2. Turn on **Developer mode**, choose **Load unpacked** and select the `extension` folder.
-3. On the page that opens, click **Allow microphone**.
-
-## Limits
-
-- Needs an internet connection. The browser's own speech service does the recognition.
-- Made for Chrome. Edge has the same feature but is not tested yet. Firefox has no speech recognition, so Kotha cannot run there.
+- Kotha needs an internet connection. The browser’s own speech service does the recognition.
+- It is made for Chrome on a computer. Edge has the same feature but is not tested yet. Firefox has no speech recognition, so Kotha cannot run there.
 - Google Docs draws its own text area, so words are offered for copying instead of typed.
-- Password fields never get a mic.
+
+## Help make it better
+
+- **An English word came out in Bangla letters?** Add it to [`extension/english-words.js`](extension/english-words.js), or [open an issue](https://github.com/roniahamed/kotha-voice-to-text/issues) with the word.
+- **The marks are wrong in your language?** The rules are in [`extension/writing.js`](extension/writing.js). Corrections from native speakers are very welcome.
+- **Kotha helps you?** Give the repository a star, so other people can find it.
 
 ## Develop
 
-There is no build step. After a change, reload the extension on `chrome://extensions`.
+There is no build step. Load the `extension` folder in Chrome, and reload it on `chrome://extensions` after a change.
 
 ```bash
 npm install
 npm test          # checks the writing rules, then runs the extension in Chrome with a fake speech engine
-npm run package   # makes kotha.zip for the stores
+npm run images    # draws the pictures in this file, on the website and for the store
+npm run package   # makes kotha.zip
 ```
 
 | File | Job |
@@ -86,7 +137,11 @@ npm run package   # makes kotha.zip for the stores
 | `extension/offscreen.js` | Speech recognition, in one place so one microphone permission covers every site |
 | `extension/background.js` | The toolbar icon and shortcut |
 | `extension/welcome.*` | Setup page |
-| `store/` | Store text and images |
-| `site/` | kotha.softnove.com |
+| `site/` | [kotha.softnove.com](https://kotha.softnove.com) |
+| `store/` | Store text and pictures |
+| `test/` | The checks |
 
-[Privacy policy](PRIVACY.md)
+<p align="center">
+  <br>
+  Made by <a href="https://softnove.com"><b>SoftNove</b></a>
+</p>

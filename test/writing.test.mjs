@@ -15,6 +15,7 @@ const all = (lang, cases) => {
 
 all('bn-BD', {
   'আমি কাল সকালে আসব': 'আমি কাল সকালে আসব।',
+  'সেফটি আগে': 'Safety আগে।',
   'আপনি কেমন আছেন': 'আপনি কেমন আছেন?',
   'তুমি কি কাল আসবে': 'তুমি কি কাল আসবে?',
   'কোথায় যাচ্ছ': 'কোথায় যাচ্ছ?',
@@ -66,9 +67,19 @@ all('bn-Latn', {
   'অফিসে মিটিংটা কখন': 'Office e meeting ta kokhon?',
   'মোবাইলের ক্যামেরার দাম কত': 'Mobile er camerar dam koto?',
   'আমার বয়স ২৫': 'Amar boyos 25.',
+  'এখনো আসলে ভিতরে আছে': 'Ekhono asole bhitore ache.',
+  'গতকাল একজন আপনার জন্য এসেছিল': 'Gotokal ekjon apnar jonno esechilo.',
+  'আজকের কাজটা একটু সুন্দরভাবে করো': 'Ajker kaj ta ektu sundor bhabe koro.',
+  'দুঃখিত আমি ব্যস্ত আছি': 'Dukkhito ami besto achi.',
+  'তোমার জন্য ওয়েট করতেছি': 'Tomar jonno wait kortechi.',
+  'বিশ্ববিদ্যালয়ে সহজে আলোচনা হবে': 'Bisshobiddaloye sohoje alochona hobe.',
+  'এগুলো আরও প্রিয় একই জিনিস': 'Egulo aro priyo eki jinis.',
+  'ভিডিও কলে সমস্যা হচ্ছে': 'Video call e somossa hocche.',
+  'ফ্রি হলে ফোন দিও': 'Free hole phone dio.',
+  'করছি করবে বলতে দেখলে চলছে': 'Korchi korbe bolte dekhle cholche.',
 });
 
-all('bn-Mix', {
+all('bn-BD', {
   'কাল অফিসে মিটিং আছে': 'কাল office-এ meeting আছে।',
   'মিটিংটা কখন শুরু হবে': 'Meeting-টা কখন শুরু হবে?',
   'রিপোর্টগুলো ইমেইলে পাঠিয়ে দাও প্লিজ': 'Report-গুলো email-এ পাঠিয়ে দাও please।',
@@ -76,18 +87,31 @@ all('bn-Mix', {
   'আমাকে কল দিও': 'আমাকে call দিও।',
   'থ্যাংক ইউ ভাই': 'Thank you ভাই।',
   'বসকে বলো আমি আসছি': 'Boss-কে বলো আমি আসছি।',
+  'রেগুলার যেসব শব্দ ইউজ করি': 'Regular যেসব শব্দ use করি।',
+  'ব্র্যান্ডিং ঠিক করো আর শর্টকাটও অ্যাড করো': 'Branding ঠিক করো আর shortcut-ও add করো।',
+  'আদার যা আছে পাবলিশ করে দাও': 'Other যা আছে publish করে দাও।',
+  'ভিডিও কলে সমস্যা হচ্ছে': 'Video call-এ সমস্যা হচ্ছে।',
   // Bangla words that look like English ones stay Bangla.
+  'আদার রস দাও': 'আদার রস দাও।',
+  'লোকজনকে ডেকে আনো': 'লোকজনকে ডেকে আনো।',
+  'সে টিকে থাকবে': 'সে টিকে থাকবে।',
+  'এটা সরিয়ে রাখো': 'এটা সরিয়ে রাখো।',
+  'গোল হয়ে বসো': 'গোল হয়ে বসো।',
   'সে বসে আছে': 'সে বসে আছে।',
   'কল থেকে পানি পড়ছে': 'কল থেকে পানি পড়ছে।',
   'ওকে বল কাল আসতে': 'ওকে বল কাল আসতে।',
   'আমি ভাত খেয়ে বাসায় ফিরে এসেছি': 'আমি ভাত খেয়ে বাসায় ফিরে এসেছি।',
 });
-all('bn-BD', { 'অফিসে মিটিং আছে': 'অফিসে মিটিং আছে।' });
+all('bn-Only', { 'অফিসে মিটিং আছে': 'অফিসে মিটিং আছে।' });
+
+// Every spelling in the word list belongs to one English word.
+const spellings = globalThis.kothaEnglishWords.trim().split(/\s+/).flatMap((entry) => entry.split('=')[1].split('|').map(nfc));
+assert.equal(new Set(spellings).size, spellings.length);
 
 // First language by country. Every time zone must be one the platform knows, and every language must be in the menu.
 const menu = [...(await readFile(new URL('../extension/content.js', import.meta.url), 'utf8')).split('const LANGUAGES')[1].split('};')[0].matchAll(/'([a-z]{2,3}-\w+)':/g)].map((m) => m[1]);
 for (const [zone, code] of Object.entries({
-  'Asia/Dhaka': 'bn-Mix', 'Asia/Kolkata': 'hi-IN', 'Asia/Calcutta': 'hi-IN', 'Asia/Karachi': 'ur-PK', 'Asia/Shanghai': 'zh-CN',
+  'Asia/Dhaka': 'bn-BD', 'Asia/Kolkata': 'hi-IN', 'Asia/Calcutta': 'hi-IN', 'Asia/Karachi': 'ur-PK', 'Asia/Shanghai': 'zh-CN',
   'Asia/Tokyo': 'ja-JP', 'America/New_York': 'en-US', 'Europe/London': 'en-GB', 'Asia/Dubai': 'ar-SA', 'America/Mexico_City': 'es-MX',
 })) assert.equal(globalThis.kothaLocalLanguage(menu, zone, ['en-US']), code, zone);
 assert.equal(globalThis.kothaLocalLanguage(menu, 'Europe/Zurich', ['de-CH']), 'de-DE');
@@ -158,6 +182,6 @@ assert.deepEqual(compose({ text: 'but not today', lang: 'en-US', before: '.', ad
 assert.equal(compose({ text: 'but not today', lang: 'en-US', before: '.', added: '', prose: true }).replace, false, 'a mark the user typed is never removed');
 
 assert.equal(listenFor('bn-Latn'), 'bn-BD');
-assert.equal(listenFor('bn-Mix'), 'bn-BD');
+assert.equal(listenFor('bn-Only'), 'bn-BD');
 assert.equal(preview('আমি আসছি', 'bn-Latn'), 'ami aschi');
 console.log('Writing checks passed');

@@ -1,30 +1,9 @@
 // Drives the extension in real Chrome with a fake speech engine.
-// The fake matters: Chrome's own engine listens to the real microphone even when
-// --use-fake-device-for-media-stream is set, so never run these tests without it.
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import http from 'node:http';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import puppeteer from 'puppeteer-core';
+import { launch } from './launch.mjs';
 
-const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SHOTS = process.env.SHOTS; // Folder for screenshots, if wanted.
-
-const FAKE_ENGINE = `
-globalThis.webkitSpeechRecognition = class {
-  constructor() { globalThis.engine = this; this.starts = 0; this.results = []; }
-  start() { this.starts++; this.results = []; this.running = true; setTimeout(() => this.onstart()); }
-  stop() { setTimeout(() => this.finish()); }
-  abort() { this.running = false; }
-  finish(error) { if (error) this.onerror({ error }); this.running = false; this.onend(); }
-  hear(transcript, isFinal = true) {
-    const result = Object.assign([{ transcript }], { isFinal });
-    if (this.results.at(-1)?.isFinal === false) this.results.pop();
-    this.results.push(result);
-    this.onresult({ results: this.results, resultIndex: this.results.length - 1 });
-  }
-};`;
 
 const PAGE = `<!doctype html><meta charset="utf-8"><title>Test</title>
 <body style="font:16px sans-serif;padding:110px 40px">
@@ -50,25 +29,7 @@ const PAGE = `<!doctype html><meta charset="utf-8"><title>Test</title>
   area.addEventListener('input', () => { area.dataset.inputs = +(area.dataset.inputs ?? 0) + 1; });
 </script>`;
 
-const dir = await mkdtemp(join(tmpdir(), 'kotha-test-'));
-await cp(new URL('../extension', import.meta.url), dir, { recursive: true });
-await writeFile(join(dir, 'fake.js'), FAKE_ENGINE);
-const patch = async (file, from, to) => {
-  const source = await readFile(join(dir, file), 'utf8');
-  assert.ok(source.includes(from), `${file} no longer contains ${from}`);
-  await writeFile(join(dir, file), source.replace(from, to));
-};
-await patch('offscreen.html', '<script src="offscreen.js">', '<script src="fake.js"></script><script src="offscreen.js">');
-await patch('content.js', "mode: 'closed'", "mode: 'open'");
-
-const server = http.createServer((_request, response) => {
-  response.writeHead(200, { 'content-type': 'text/html', 'content-security-policy': "style-src 'unsafe-inline'" });
-  response.end(PAGE);
-}).listen(0);
-const url = `http://localhost:${server.address().port}/`;
-const browser = await puppeteer.launch({
-  executablePath: CHROME, pipe: true, enableExtensions: [dir], defaultViewport: { width: 960, height: 600 },
-});
+const { browser, url, close } = await launch(PAGE, { width: 960, height: 600 });
 
 try {
   const worker = await (await browser.waitForTarget((t) => t.type() === 'service_worker')).worker();
@@ -179,7 +140,7 @@ try {
   // Bangla with the English words in English.
   await page.evaluate(() => {
     const select = document.querySelector('kotha-dictation').shadowRoot.querySelector('select');
-    select.value = 'bn-Mix';
+    select.value = 'bn-BD';
     select.dispatchEvent(new Event('change'));
   });
   await until(() => engine.evaluate(() => globalThis.engine.starts === 5 && globalThis.engine.lang === 'bn-BD'), 'mixed listens for Bangla');
@@ -310,7 +271,5 @@ try {
 
   console.log('All checks passed');
 } finally {
-  await browser.close();
-  server.close();
-  await rm(dir, { recursive: true, force: true });
+  await close();
 }

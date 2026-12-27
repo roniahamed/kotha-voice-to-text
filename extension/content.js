@@ -2,7 +2,7 @@
   if (globalThis.kothaToggle) return;
 
   const LANGUAGES = {
-    'bn-BD': 'বাংলা (বাংলাদেশ)', 'bn-Mix': 'বাংলা + English', 'bn-IN': 'বাংলা (ভারত)', 'bn-Latn': 'Banglish',
+    'bn-BD': 'বাংলা + English', 'bn-Latn': 'Banglish', 'bn-IN': 'বাংলা (ভারত)', 'bn-Only': 'শুধু বাংলা অক্ষর',
     'en-US': 'English (US)', 'en-GB': 'English (UK)', 'en-IN': 'English (India)',
     'hi-IN': 'हिन्दी', 'ur-PK': 'اردو', 'ar-SA': 'العربية', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు',
     'mr-IN': 'मराठी', 'gu-IN': 'ગુજરાતી', 'kn-IN': 'ಕನ್ನಡ', 'ml-IN': 'മലയാളം', 'ne-NP': 'नेपाली', 'si-LK': 'සිංහල',
@@ -279,7 +279,7 @@
   async function swapLanguage() {
     const { previous } = await chrome.storage.local.get('previous');
     if (!ui) return;
-    ui.select.value = previous ?? (lang.startsWith('en') ? 'bn-Mix' : 'en-US');
+    ui.select.value = previous ?? (lang.startsWith('en') ? 'bn-BD' : 'en-US');
     ui.select.dispatchEvent(new Event('change'));
   }
 
@@ -361,7 +361,8 @@
     document.addEventListener('visibilitychange', onHidden);
 
     ({ lang } = await chrome.storage.local.get('lang'));
-    lang ??= globalThis.kothaLocalLanguage(Object.keys(LANGUAGES));
+    // Versions before 1.3 could store languages this menu no longer has.
+    if (!LANGUAGES[lang]) lang = lang === 'bn-Mix' ? 'bn-BD' : globalThis.kothaLocalLanguage(Object.keys(LANGUAGES));
     const ready = await chrome.runtime.sendMessage({ type: 'prepare' });
     if (ui !== opened) return; // Closed while starting.
     ui.select.value = lang;

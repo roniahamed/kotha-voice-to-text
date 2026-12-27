@@ -15,7 +15,7 @@ const I = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-h
 
 // What the speech service hears, and what Kotha types. Checked against the extension in test/writing.test.mjs.
 export const EXAMPLES = [
-  ['bn-Mix', 'বাংলা + English', 'কাল অফিসে মিটিং আছে', 'কাল office-এ meeting আছে।'],
+  ['bn-BD', 'বাংলা + English', 'কাল অফিসে মিটিং আছে', 'কাল office-এ meeting আছে।'],
   ['bn-Latn', 'Banglish', 'তুমি কখন আসবে', 'Tumi kokhon asbe?'],
   ['en-US', 'English', 'are you free tomorrow', 'Are you free tomorrow?'],
   ['hi-IN', 'हिन्दी', 'तुम कब आओगे', 'तुम कब आओगे?'],
@@ -89,7 +89,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
       <small>${t('Free for everyone. No account, no ads. For Chrome on a computer.', 'সবার জন্য ফ্রি। অ্যাকাউন্ট বা বিজ্ঞাপন নেই। কম্পিউটারের Chrome-এ চলে।')}</small>
     </div>
     <div class="demo">
-      <div class="pick" role="group" aria-label="${t('Example language', 'নমুনার ভাষা')}">${EXAMPLES.map(([code, name, said, typed], i) => `<button type="button" aria-pressed="${i === 0}" data-said="${said}" data-typed="${typed}" lang="${code === 'bn-Mix' ? 'bn' : code}">${name}</button>`).join('')}</div>
+      <div class="pick" role="group" aria-label="${t('Example language', 'নমুনার ভাষা')}">${EXAMPLES.map(([code, name, said, typed], i) => `<button type="button" aria-pressed="${i === 0}" data-said="${said}" data-typed="${typed}" lang="${code}">${name}</button>`).join('')}</div>
       <div class="listen"><div class="voice" aria-hidden="true">${bars(7, 40)}</div><div><small>${t('You say', 'আপনি বলেন')}</small><span id="said" dir="auto">${EXAMPLES[0][2]}</span></div></div>
       <div class="typed"><small>${t('Kotha types', 'Kotha লেখে')}</small><p id="typed" dir="auto" aria-live="polite">${EXAMPLES[0][3]}</p></div>
     </div>
@@ -98,13 +98,14 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 
 <section class="wrap space" id="features">
   <h2>${t('It writes the way you talk', 'আপনি যেভাবে বলেন, সেভাবেই লেখে')}</h2>
+  <picture><source media="(prefers-reduced-motion:reduce)" srcset="/img/demo-still.webp"><img class="clip" src="/img/demo.webp" width="1440" height="741" loading="lazy" alt="${t('A chat. Spoken Bangla is typed into the message box, with the English words in English.', 'একটা চ্যাট। মুখে বলা বাংলা মেসেজ বক্সে লেখা হচ্ছে, ইংরেজি শব্দগুলো ইংরেজিতে।')}"></picture>
   <div class="does">${[
     [t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')],
-    [t('English words stay English', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows about 500 of them.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন প্রায় ৫০০ শব্দ Kotha চেনে।')],
+    [t('English words stay English', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows about 1,600 of them.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন প্রায় ১,৬০০ শব্দ Kotha চেনে।')],
     [t('Adds your punctuation', 'বিরাম চিহ্ন নিজেই বসায়'), t('Pause, and it adds the mark your language uses: . ? ! or । or ؟ or 。 You can also say “comma” or “question mark”.', 'বাক্য শেষে একটু থামলে দাঁড়ি, প্রশ্নচিহ্ন বা বিস্ময়চিহ্ন বসে যায়। মুখে “কমা” বা “উদ্ধৃতি শুরু” বললেও বসে। অন্য ভাষায় সেই ভাষার চিহ্ন বসে, যেমন ؟ আর 。')],
     [t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়।')],
     [t('No mouse needed', 'মাউস লাগে না'), t('Press <kbd>Ctrl</kbd> twice to start, and twice again to stop. <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> switches between your last two languages.', '<kbd>Ctrl</kbd> দুবার চাপলে চালু, আবার দুবার চাপলে বন্ধ। <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> চাপলে শেষ দুই ভাষার মধ্যে বদলে যায়।')],
-    [t('Banglish too', 'বাংলিশেও লেখে'), t('Speak Bangla and get it in English letters: “আমি কাল আসব” becomes “Ami kal asbo.”', 'বাংলায় বলুন, ইংরেজি অক্ষরে লেখা হবে: “আমি কাল আসব” হয়ে যাবে “Ami kal asbo.”')],
+    [t('Banglish too', 'বাংলিশেও লেখে'), t('Speak Bangla and get it in English letters: “আজকের কাজটা শেষ” becomes “Ajker kaj ta shesh.”', 'বাংলায় বলুন, ইংরেজি অক্ষরে লেখা হবে: “আজকের কাজটা শেষ” হয়ে যাবে “Ajker kaj ta shesh.”')],
   ].map(([h, p]) => `<article><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
   <ul class="tongues" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map((name) => `<li dir="auto">${name}</li>`).join('')}</ul>
 </section>

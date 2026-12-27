@@ -1,6 +1,6 @@
 # Store listing
 
-Upload `kotha.zip` (made by `npm run package`).
+Upload `kotha.zip` (made by `npm run package`). The pictures are made by `npm run images`.
 
 | Field | Value |
 | --- | --- |
@@ -25,8 +25,8 @@ Use it for chat messages, email, search, comments and forms.
 - One click to start, or press Ctrl twice. Esc to stop.
 - See your words as you speak them.
 - Full stops and question marks are added when you pause, or say "comma" and "question mark".
-- Speak Bangla and get Banglish: Ami kal asbo.
-- Mix English words into Bangla and they are typed in English.
+- Speak Bangla and get Banglish: Ajker kaj ta shesh kore phone dibo.
+- Mix English words into Bangla and they are typed in English. Kotha knows about 1,600 of them.
 - Starts in the main language of your country.
 - Switch between Bangla, English, Hindi, Arabic, Urdu, Spanish and more while dictating.
 - Allow the microphone once, and it works on every site.
@@ -44,8 +44,8 @@ Kotha uses your browser's own speech recognition, so it needs an internet connec
 - এক ক্লিকে বা Ctrl দুবার চেপে শুরু, Esc চাপলে বন্ধ।
 - বলার সাথে সাথেই লেখা দেখা যায়।
 - থামলে দাঁড়ি বা প্রশ্নচিহ্ন নিজে থেকে বসে। মুখে "কমা" বা "প্রশ্নবোধক চিহ্ন" বললেও বসে।
-- বাংলায় বলে বাংলিশে লেখা যায়: Ami kal asbo.
-- বাংলার মধ্যে বলা প্রচলিত ইংরেজি শব্দ ইংরেজিতেই লেখা হয়।
+- বাংলায় বলে বাংলিশে লেখা যায়: Ajker kaj ta shesh kore phone dibo.
+- বাংলার মধ্যে বলা প্রচলিত ইংরেজি শব্দ ইংরেজিতেই লেখা হয়। এমন প্রায় ১,৬০০ শব্দ Kotha চেনে।
 - বাংলা, ইংরেজি, হিন্দি, আরবিসহ ৩৯টি ভাষা।
 - মাইক্রোফোনের অনুমতি একবার দিলেই সব সাইটে চলে।
 - পাসওয়ার্ডের ঘরে কখনো আসে না।

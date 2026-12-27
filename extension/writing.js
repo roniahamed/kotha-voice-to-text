@@ -206,13 +206,35 @@
     মত: 'moto', ছোট: 'choto', বড়: 'boro', ভাল: 'bhalo', কেন: 'keno', যেন: 'jeno', হয়ত: 'hoyto', আছ: 'acho', গেল: 'gelo', এল: 'elo', হল: 'holo',
     ছিল: 'chilo', দিল: 'dilo', নিল: 'nilo', পেল: 'pelo', খেল: 'khelo', করল: 'korlo', বলল: 'bollo', দেখল: 'dekhlo', এক: 'ek', এখন: 'ekhon', শুভ: 'shubho',
     দিব: 'dibo', নিব: 'nibo', জানাব: 'janabo', পাঠাব: 'pathabo', দেখাব: 'dekhabo', বানাব: 'banabo', লাগাব: 'lagabo', চালাব: 'chalabo', ঘুমাব: 'ghumabo',
+    আসলে: 'asole', সকলে: 'sokole', বদলে: 'bodole', কেমনে: 'kemne', শুকনো: 'shukno', উচিত: 'uchit', দুঃখ: 'dukkho', জ্বর: 'jor', ঈদ: 'eid', ঈদের: 'eider', ঈদে: 'eide', ইনশাআল্লাহ: 'inshallah',
+    মাশাআল্লাহ: 'mashallah', মাশাল্লাহ: 'mashallah', সুবহানাল্লাহ: 'subhanallah', আল্লাহ: 'allah', ভাইয়া: 'bhaiya', মা: 'ma', হ্যাঁ: 'hae', হ্যা: 'hae', না: 'na',
+    স্বভাবে: 'shobhabe', প্রভাবে: 'probhabe', পরোটা: 'porota', চিমটা: 'chimta', কিছুটা: 'kichuta', অনেকটা: 'onekta', পুরোটা: 'purota', কোনটা: 'konta', কোনগুলো: 'kongulo',
+    সেইটা: 'seita', যেইটা: 'jeita', দুইটা: 'duita', তিনটা: 'tinta', চারটা: 'charta', পাঁচটা: 'pachta', ছয়টা: 'choyta', সাতটা: 'satta', নয়টা: 'noyta', দশটা: 'doshta', কয়টা: 'koyta',
+    সেইটার: 'seitar', যেইটার: 'jeitar', কোনটার: 'kontar', কয়টায়: 'koytay', পাঁচটায়: 'pachtay', দশটায়: 'doshtay', প্রতিটা: 'protita', প্রতিটি: 'protiti', ত্রুটি: 'truti', গত: 'goto', 
+    আজকের: 'ajker', কালকের: 'kalker', আজকেরটা: 'ajker ta', সবসময়: 'sobsomoy', এসব: 'esob', যেসব: 'jesob', সেসব: 'sesob', ওসব: 'osob', দ্রুত: 'druto', বৈধ: 'boidho', অবৈধ: 'oboidho',
+    অন্তত: 'ontoto', সাধারণত: 'sadharonoto', মূলত: 'muloto', প্রধানত: 'prodhanoto', ব্যবসা: 'bebsa', ব্যবসার: 'bebsar', ভাবনা: 'bhabna', খেলনা: 'khelna', ঝরনা: 'jhorna', পুনরায়: 'punoray',
+    কেনাকাটা: 'kenakata', কাটাকাটি: 'katakati', হাঁটাহাঁটি: 'hatahati', পরিপাটি: 'poripati', বাহ: 'bah', শাহ: 'shah', আহ: 'ah', ওহ: 'oh', উহ: 'uh',
+    লাগল: 'laglo', থাকল: 'thaklo', চলল: 'chollo', পড়ল: 'porlo', বসল: 'boslo', উঠল: 'uthlo', শুনল: 'shunlo', পারল: 'parlo', আনল: 'anlo', জানল: 'janlo', রাখল: 'rakhlo', লিখল: 'likhlo',
+    করত: 'korto', বলত: 'bolto', থাকত: 'thakto', দেখত: 'dekhto', যেত: 'jeto', হত: 'hoto', পারত: 'parto', আসত: 'asto', লাগত: 'lagto', জানত: 'janto',
   }).map(([word, latin]) => [nfc(word), latin]));
+  // Endings people type as a separate word: kaj ta, sundor bhabe. Short words keep them: eta, ekta, kibhabe.
+  const APART = new RegExp(nfc('^((?:[^ঁ]ঁ?){3,}?)(?<!্)((?:টা|টি|গুলো|গুলা|গুলি|সমূহ)(?:র|য়|কে|তে|রে|ই|ও)?|ভাবেই?|(?<=ো)ও)$'), 'u');
+  // এত, কত and the like keep their last vowel in front of another word: kotodin, gotokal.
+  const HOW_MUCH = new RegExp(nfc('^(এত|কত|যত|তত|গত)([ক-হ].+)$'), 'u');
+  // এক, সব and লোক end on their consonant there: ekjon, sobgulo.
+  const ONE_OR_ALL = new RegExp(nfc('^(এক|সব|লোক)([ক-হ].+)$'), 'u');
+  // A noun keeps the "o" before its last consonant when it takes an ending: ভিতরে bhitore, এখনো ekhono.
+  // ছ, ল, ত and ব before ে are nearly always verbs, which lose it: করছে korche, বলতে bolte. কে and দের are endings themselves.
+  const NOUN_ENDING = new RegExp(nfc('(?:(?<!দ)েরও?|(?<![ছলতবক])ে[ইও]?|(?<=ন)ো|(?:তা|(?<!আপ)না)(?:র|য়|কে)?|নীর?|তির?)$'), 'u');
+  // Words that say their last "o": নিশ্চিত nishchito, ব্যক্তিগত bektigoto, প্রিয় priyo, এসেছিল esechilo.
+  const FINAL_O = new RegExp(nfc('(?:[িৃ]ত|গত|[িী]য়|(?<!মি)ছিল|(?<!লা)হ)$'), 'u');
   const NUKTA = '\u09bc', HASANTA = '\u09cd';
   // English words end on these clusters; Bangla words that end on a cluster keep a final "o".
   const ENGLISH_ENDING = /(?:র্[টডকস]|ন্[টড]|স্[টক]|ক্[টস]|[ফলপ]্ট|ল্ড)$/;
 
   // Spelling differences that do not change the word.
-  const fold = (word) => nfc(word).replace(/ী/g, 'ি').replace(/ূ/g, 'ু').replace(/ণ/g, 'ন').replace(/ঙ্ক/g, 'ংক');
+  const JOINERS = /[\u200c\u200d]/g;
+  const fold = (word) => nfc(word).replace(JOINERS, '').replace(/^এ্যা/, 'অ্যা').replace(/ী/g, 'ি').replace(/ূ/g, 'ু').replace(/ণ/g, 'ন').replace(/ঙ্ক/g, 'ংক');
   // Bangla endings an English word can carry, and how each is written once it stands apart.
   const ENDINGS = new Map(Object.entries({
     '': '', 'ে': 'এ', 'েই': 'এই', 'েও': 'এও', 'ের': 'এর', 'েরই': 'এরই', 'েরও': 'এরও', 'য়ে': 'এ', 'য়ের': 'এর', 'েরা': 'রা', 'েদের': 'দের', 'েরটা': 'এরটা',
@@ -220,7 +242,7 @@
       'গুলো গুলোই গুলোও গুলোর গুলোকে গুলোতে গুলা গুলার গুলাকে গুলি গুলির ভাবে ভাবেই').split(' ').map((ending) => [ending, ending])),
   }).map(([joined, apart]) => [fold(joined), nfc(apart)]));
   // An English word plus an ending can spell a Bangla word: বসে is "sitting", not "boss-এ".
-  const BANGLA_FIRST = new Set('বসে বসেই বসেও বসতে বসতেই বসেরও ফির ফিরা ফিতে ফিকে বাগে বিলে'.split(' ').map(fold));
+  const BANGLA_FIRST = new Set('বসে বসেই বসেও বসতে বসতেই বসেরও ফির ফিরা ফিতে ফিকে বাগে বিলে টিকে টিকেই টপকে টুকে অনে সরিয়ে সরিয়েই সরিয়েও শিউরে'.split(' ').map(fold));
   let englishWords;
 
   function findEnglish(word) {
@@ -238,16 +260,23 @@
     return null;
   }
 
-  const BANGLA_WORD = /[\u0980-\u0983\u0985-\u09cd\u09ce\u09d7-\u09e3]+/g;
+  const BANGLA_WORD = /[\u0980-\u0983\u0985-\u09cd\u09ce\u09d7-\u09e3\u200c\u200d]+/g;
   // কল is also a tap, so it is "call" only next to the verbs people use with a phone.
   const PHRASES = [
     [words('থ্যাংক ইউ|থ্যাঙ্ক ইউ|থ্যাংকিউ'), 'thank you'],
     [words('ই[- ]মেইল'), 'email'],
     [words('টি[- ]শার্ট'), 't-shirt'],
     [words('কল(?= (?:দি|দে|কর|আস|ধর|রিসিভ|ব্যাক))'), 'call'],
+    // আদার is also "of ginger", ফেল "throw" and ওকে "to them".
+    [words('আদার(?= (?:যা|যে|কিছু|কোন|সব|ল্যা|অপশ|ফিচ))'), 'other'],
+    [words('ফেল(?= (?:কর|হ))'), 'fail'],
+    [words('ওকে(?= (?:ভাই|স্যার|ঠিক আছে|ফাইন)|[।?!]?$)'), 'OK'],
+    [words('নো প্রবলেম'), 'no problem'], [words('গুড লাক'), 'good luck'], [words('অফ কোর্স'), 'of course'], [words('এট লিস্ট|অ্যাট লিস্ট'), 'at least'],
   ].map(([pattern, english]) => [new RegExp(pattern.source, 'giu'), english]);
 
-  const withPhrases = (text) => PHRASES.reduce((result, [pattern, english]) => result.replace(pattern, english), text);
+  // After these words কল is always "call", with or without an ending. কঅল is its entry in the word list.
+  const CALL = new RegExp(nfc('(?<=(?:ভিডিও|অডিও|ফোন|মিসড|গ্রুপ) )কল(?=ে|টা|গুলো|\\s|$)'), 'gu');
+  const withPhrases = (text) => PHRASES.reduce((result, [pattern, english]) => result.replace(pattern, english), text.replace(CALL, 'কঅল'));
 
   const mixEnglish = (text) => withPhrases(text).replace(BANGLA_WORD, (word) => {
     const found = findEnglish(word);
@@ -258,12 +287,22 @@
     const found = findEnglish(word);
     if (found) {
       const ending = found.ending && romaniseWord(found.ending);
-      return found.english + (ending.length > 1 || ending === 'e' ? ' ' : '') + ending;
+      return found.english + (/^.$/.test(ending) && !'eo'.includes(ending) ? '' : ending && ' ') + ending;
     }
+    return spell(word.replace(JOINERS, ''));
+  }
+
+  function spell(word) {
     if (COMMON[word]) return COMMON[word];
+    const apart = word.match(APART);
+    if (apart) return `${spell(apart[1])} ${spell(apart[2])}`;
+    const one = word.match(ONE_OR_ALL);
+    if (one) return spell(one[1]) + spell(one[2]);
+    const howMuch = word.match(HOW_MUCH);
+    if (howMuch) return `${spell(howMuch[1])}o${spell(howMuch[2])}`.replace('oo', 'o');
     // Split into syllable parts: a consonant cluster with its vowel, or a vowel alone.
     const units = [];
-    const chars = [...word.replace(/^অ্যা/, 'আ')]; // অ্যা is one short vowel.
+    const chars = [...word.replace(/^[অএ]্যা/, 'আ').replace('ঃখ', 'ক্খ').replace(/^ব্যবহ/, 'বেবোহ').replace(/^ব্যব/, 'বেবো').replace(/^ব্য(?=[ক-হ])/, 'বে')]; // অ্যা is one short vowel.
     for (let i = 0; i < chars.length; i++) {
       let letter = chars[i];
       if (chars[i + 1] === NUKTA) letter += chars[++i];
@@ -277,28 +316,31 @@
         else units.push({ letters: [letter], vowel: null, closed: 'ংৎ'.includes(letter) });
       } else units.push({ letters: [], vowel: letter });
     }
+    const nounVowel = NOUN_ENDING.test(word) ? units.findLastIndex((unit) => unit.letters.length && unit.vowel) - 1 : -1;
     return units.map((unit, i) => {
       const previous = units[i - 1], next = units[i + 1], first = i === 0;
-      let sound = cluster(unit.letters, first);
+      let sound = cluster(unit.letters, first || previous.letters[0] === 'ং');
       if (!unit.letters.length) return unit.vowel;
       if (unit.vowel !== null) return sound + unit.vowel;
       if (unit.closed || unit.joined) return next && unit.letters[0] === 'ং' && 'কখ'.includes(next.letters[0]) ? 'n' : sound;
       const single = unit.letters.length === 1;
+      if (!first && next && !next.letters.length) return sound; // এখনই ekhoni, আরও aro
       if (!next) {
         // Future and "you" verb endings: করব korbo, করছ korcho, খেয়েছ kheyecho.
         const verb = single && previous && ((unit.letters[0] === 'ছ' && previous.vowel === 'e') ||
           ('বছ'.includes(unit.letters[0]) && units.length > 2 && previous.vowel === null && previous.letters.length === 1));
-        return sound + (verb || (!single && !ENGLISH_ENDING.test(word)) ? 'o' : '');
+        const adjective = FINAL_O.test(word);
+        return sound + (verb || adjective || (!single && !ENGLISH_ENDING.test(word)) ? 'o' : '');
       }
       // The unwritten vowel drops between two spoken syllables: আমরা amra, করছি korchi.
       const previousSpoken = previous && !previous.closed && !previous.dropped;
       const beforeVerbEnding = i === units.length - 2 && 'বছ'.includes(next.letters[0] ?? '-') && next.letters.length === 1 && next.vowel === null && !next.closed;
-      if (!first && single && previousSpoken && ((next.letters.length === 1 && next.vowel !== null) || beforeVerbEnding)) {
+      if (!first && single && previousSpoken && i !== nounVowel && ((next.letters.length === 1 && next.vowel !== null) || beforeVerbEnding)) {
         unit.dropped = true;
         return sound;
       }
       return `${sound}o`;
-    }).join('').replace(/chch/g, 'cch').replace(/([aeiou])oy(?=a)/g, '$1w');
+    }).join('').replace(/^oy(?=[aei])/, 'w').replace(/chch/g, 'cch').replace(/([aeiou])oy(?=a)/g, '$1w');
   }
 
   function cluster(letters, first) {
@@ -308,7 +350,7 @@
     let sound = '';
     letters.forEach((letter, i) => {
       const before = letters[i - 1];
-      const silent = i > 0 && (letter === 'য' || (letter === 'ব' && !'মবলর'.includes(before)));
+      const silent = i > 0 && ((letter === 'য' && before !== 'র') || (letter === 'ব' && !'মবলর'.includes(before)));
       if (!silent) sound += CONSONANTS[letter];
       else if (!first && i === 1) sound = sound[0] + sound; // সত্য sotto, বিশ্ব bissho
     });
@@ -324,11 +366,11 @@
 
   const speechOf = (lang) => lang.split('-')[0];
   const isBanglish = (lang) => lang === 'bn-Latn';
-  const inScript = (text, lang) => (isBanglish(lang) ? romanise(text) : lang === 'bn-Mix' ? mixEnglish(text) : text);
+  const inScript = (text, lang) => (isBanglish(lang) ? romanise(text) : speechOf(lang) === 'bn' && lang !== 'bn-Only' ? mixEnglish(text) : text);
 
   globalThis.kothaWriting = {
     /** The language the browser should listen for. */
-    listenFor: (lang) => (isBanglish(lang) || lang === 'bn-Mix' ? 'bn-BD' : lang),
+    listenFor: (lang) => (isBanglish(lang) || lang === 'bn-Only' ? 'bn-BD' : lang),
 
     /** Unfinished speech, as shown while the user is still talking. */
     preview(text, lang) {
