@@ -1,7 +1,7 @@
 const REPO = 'https://github.com/roniahamed/kotha-voice-to-text';
 const DOWNLOAD = `${REPO}/releases/latest/download/kotha.zip`;
 const SITE = 'https://kotha.softnove.com';
-const EMAIL = 'ronideveloper0@gmail.com';
+const EMAIL = 'support@softnove.com';
 
 // Lucide icons, https://lucide.dev (ISC licence in public/fonts/LICENSES.txt)
 const ICONS = {
