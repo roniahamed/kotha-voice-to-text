@@ -94,7 +94,7 @@ ${main}</main>
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}<a href="${t('', '/bn')}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}<a href="${t('', '/bn')}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${t('', '/bn')}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
@@ -108,7 +108,7 @@ ${main}</main>
 export function page(lang) {
   const t = words(lang);
   const url = t(`${SITE}/`, `${SITE}/bn`);
-  const title = t('Kotha: free voice typing in any text box', 'Kotha (কথা): মুখে বলুন, লেখা হয়ে যাবে');
+  const title = t('Kotha: free voice typing in any text box', 'Kotha (কথা): বাংলা ভয়েস টাইপিং, যেকোনো টেক্সট বক্সে');
   const description = t(
     'A free Chrome extension that types what you say into chats, emails and forms. Bangla, Banglish, English and 37 more languages.',
     'ফ্রি Chrome এক্সটেনশন। মুখে বলুন, চ্যাট, ইমেইল আর ফর্মে লেখা হয়ে যাবে। বাংলা, বাংলিশ, ইংরেজিসহ ৩৯টি ভাষায় চলে।');
@@ -231,6 +231,58 @@ export function review(lang) {
     main: `<h1>${t('Write a review', 'রিভিউ লিখুন')}</h1>
 <p>${t('Tell us what works and what does not. You do not need an account, and we never show your email.', 'কী ভালো লাগছে আর কী লাগছে না, দুটোই লিখুন। কোনো অ্যাকাউন্ট লাগে না। আপনার ইমেইল কাউকে দেখাব না।')}</p>
 ${form(t, stars, t('Your review', 'আপনার রিভিউ'), show, t('Send review', 'রিভিউ পাঠান'))}
+`,
+  });
+}
+
+/** Answers "how do I type Bangla by voice", for people who search for it and do not know Kotha yet. */
+export function guide(lang) {
+  const t = words(lang);
+  const home = t('/', '/bn');
+  const list = (items) => `<ol>${items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+  return shell(lang, '/bangla-voice-typing', {
+    title: t('How to type Bangla by voice on a computer or phone', 'বাংলা ভয়েস টাইপিং: কম্পিউটার ও মোবাইলে মুখে বলে লেখার নিয়ম'),
+    description: t(
+      'Three free ways to type Bangla by speaking: in Google Docs, in any text box in Chrome, and on an Android phone. With steps and fixes for common problems.',
+      'মুখে বলে বাংলা লেখার তিনটি ফ্রি উপায়: Google Docs-এ, Chrome-এর যেকোনো টেক্সট বক্সে আর Android মোবাইলে। ধাপে ধাপে নিয়ম ও সাধারণ সমস্যার সমাধান।'),
+    main: `<h1>${t('How to type Bangla by voice', 'বাংলা ভয়েস টাইপিং করার নিয়ম')}</h1>
+<p>${t('You can type Bangla by speaking, without learning a keyboard layout and without paying. Which way suits you depends on where you write:', 'কিবোর্ড না শিখে, টাকা খরচ না করেও মুখে বলে বাংলা লেখা যায়। কোন উপায়টা আপনার জন্য ভালো, তা নির্ভর করে আপনি কোথায় লেখেন:')}</p>
+<ul>
+<li>${t('<b>A long document on a computer:</b> Google Docs.', '<b>কম্পিউটারে বড় লেখা:</b> Google Docs।')}</li>
+<li>${t('<b>Chats, emails, comments and forms on a computer:</b> a Chrome extension such as Kotha, which we make.', '<b>কম্পিউটারে চ্যাট, ইমেইল, কমেন্ট বা ফর্ম:</b> Chrome এক্সটেনশন, যেমন আমাদের বানানো Kotha।')}</li>
+<li>${t('<b>Anything on an Android phone:</b> the Gboard keyboard.', '<b>Android মোবাইলে যেকোনো লেখা:</b> Gboard কিবোর্ড।')}</li>
+</ul>
+<h2>${t('1. In Google Docs', '১. Google Docs-এ')}</h2>
+${list([
+    t('Open a document at docs.google.com in Chrome.', 'Chrome-এ docs.google.com থেকে একটা ডকুমেন্ট খুলুন।'),
+    t('In the menu, choose <b>Tools</b>, then <b>Voice typing</b>.', 'মেনু থেকে <b>Tools</b>, তারপর <b>Voice typing</b> বেছে নিন।'),
+    t('Above the microphone, change the language to Bangla (Bangladesh) or Bangla (India).', 'মাইক্রোফোনের উপরে ভাষা বদলে বাংলা (বাংলাদেশ) বা বাংলা (ভারত) করুন।'),
+    t('Click the microphone and speak. Click it again to stop.', 'মাইক্রোফোনে ক্লিক করে কথা বলুন। থামতে আবার ক্লিক করুন।'),
+  ])}
+<p>${t('It works only inside Google Docs and the speaker notes of Google Slides. To use the text in a chat or an email, you have to copy it over.', 'এটা শুধু Google Docs আর Google Slides-এর স্পিকার নোটে চলে। চ্যাট বা ইমেইলে লাগলে লেখাটা কপি করে নিতে হয়।')}</p>
+<h2>${t('2. In any text box in Chrome', '২. Chrome-এর যেকোনো টেক্সট বক্সে')}</h2>
+<p>${t('Kotha is a free Chrome extension that puts a mic on the text box you are using: WhatsApp Web, Messenger, Gmail, comments and forms.', 'Kotha একটা ফ্রি Chrome এক্সটেনশন। আপনি যে টেক্সট বক্সে লিখছেন, তার কোণায় একটা মাইক দেখায়: WhatsApp Web, Messenger, Gmail, কমেন্ট বা ফর্ম।')}</p>
+${list([
+    t(`<a class="link" href="${home}#install">Install Kotha</a>. It takes about two minutes, because it is not in the Chrome Web Store yet.`, `<a class="link" href="${home}#install">Kotha ইনস্টল করুন</a>। এখনো Chrome Web Store-এ নেই, তাই মিনিট দুয়েক লাগে।`),
+    t('Click a text box, then the mic on its corner. Pressing <kbd>Ctrl</kbd> twice does the same.', 'টেক্সট বক্সে ক্লিক করুন, তারপর কোণার মাইকে। <kbd>Ctrl</kbd> দুবার চাপলেও হবে।'),
+    t('Speak. Your words are typed there. Press <kbd>Esc</kbd> to finish.', 'কথা বলুন, লেখা ওখানেই হয়ে যাবে। শেষ হলে <kbd>Esc</kbd> চাপুন।'),
+  ])}
+<p>${t('English words inside a Bangla sentence, such as meeting or office, are typed in English. You can also get Bangla in English letters, the way many people chat.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে ইংরেজিতে meeting, office লেখা হয়। চাইলে পুরো কথাটা বাংলিশেও লেখা যায়, যেমন “Tumi kokhon asbe?”')}</p>
+<h2>${t('3. On an Android phone', '৩. Android মোবাইলে')}</h2>
+${list([
+    t('Install Gboard from Google Play if your phone does not have it, and make it your keyboard.', 'ফোনে Gboard না থাকলে Google Play থেকে নিন, আর সেটাকে কিবোর্ড হিসেবে বেছে নিন।'),
+    t('In the settings of Gboard, open <b>Languages</b> and add Bangla.', 'Gboard-এর সেটিংসে <b>Languages</b> খুলে বাংলা যোগ করুন।'),
+    t('Open any app, switch the keyboard to Bangla, tap the microphone and speak.', 'যেকোনো অ্যাপে কিবোর্ড বাংলায় নিন, মাইক্রোফোনে চাপ দিয়ে কথা বলুন।'),
+  ])}
+<h2>${t('If it does not work', 'কাজ না করলে')}</h2>
+<ul>
+<li>${t('<b>Nothing is typed:</b> check that the browser or app may use the microphone, and that no other program is using it.', '<b>কিছুই লেখা হচ্ছে না:</b> ব্রাউজার বা অ্যাপের মাইক্রোফোন ব্যবহারের অনুমতি আছে কি না দেখুন। অন্য কোনো প্রোগ্রাম মাইক্রোফোন ব্যবহার করছে কি না, তাও দেখুন।')}</li>
+<li>${t('<b>The words come out in English:</b> the language is still set to English. Change it to Bangla before you speak.', '<b>ইংরেজিতে লেখা হচ্ছে:</b> ভাষা এখনো ইংরেজিতে আছে। কথা বলার আগে বাংলা করে নিন।')}</li>
+<li>${t('<b>Many mistakes:</b> move closer to the microphone, turn off the fan or music, and speak in whole sentences.', '<b>অনেক ভুল হচ্ছে:</b> মাইক্রোফোনের কাছে আসুন, ফ্যান বা গান বন্ধ করুন, আর পুরো বাক্য বলুন।')}</li>
+<li>${t('<b>It stops halfway:</b> check your internet connection. Google Docs and Kotha both need it.', '<b>মাঝপথে থেমে যাচ্ছে:</b> ইন্টারনেট দেখুন। Google Docs আর Kotha, দুটোতেই ইন্টারনেট লাগে।')}</li>
+</ul>
+<p>${t('Always read the text once before you send it. Names and numbers are where mistakes happen most.', 'পাঠানোর আগে লেখাটা একবার পড়ে নিন। নাম আর সংখ্যায় ভুল বেশি হয়।')}</p>
+<div class="actions"><a class="btn" href="${home}#install">${t('Get Kotha for free', 'ফ্রিতে Kotha নিন')}</a></div>
 `,
   });
 }

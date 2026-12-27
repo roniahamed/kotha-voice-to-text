@@ -68,3 +68,6 @@ fieldset label:has(:focus-visible){outline:3px solid var(--green)}
  .does{grid-template-columns:minmax(0,1fr);gap:30px}
  .kit .typed p{font-size:22px}
 }
+.kit .text ul{margin:14px 0 26px;padding-left:22px;font-size:18px;line-height:1.65}
+.kit .text ul li{margin-bottom:8px}
+.kit .text ol{margin-top:22px}
