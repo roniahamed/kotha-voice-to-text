@@ -10,7 +10,7 @@ Upload `kotha.zip` (made by `npm run package`). The pictures are made by `npm ru
 | Icon | `extension/icons/128.png` |
 | Screenshots | `store/screenshot-1` to `screenshot-5` |
 | Small promo tile | `store/promo-440x280.png` |
-| Privacy policy | https://github.com/roniahamed/kotha-voice-to-text/blob/main/PRIVACY.md |
+| Privacy policy | https://kotha.softnove.com/privacy |
 
 ## Summary
 

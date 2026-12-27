@@ -36,8 +36,32 @@ kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--soft);border-
 #copy code{font:inherit}
 .kit #copy span{color:var(--green)}
 .ask details{max-width:900px}
-.kit #review h2{margin-top:0}
+.kit :is(#review,#contact) h2{margin-top:0}
 .kit .after{margin-top:26px}
+.kit #contact .split{align-items:start}
+.kit #contact .link{width:fit-content;min-height:44px}
+form{display:grid;gap:18px}
+form label{font-size:15px;font-weight:700}
+:is(input:not([type=radio],[type=checkbox]),textarea){display:block;width:100%;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:12px;margin-top:7px;padding:14px 16px;font:inherit;font-weight:500}
+form .btn{justify-self:start}
+.kit form p{margin-top:0;--error:var(--red)}
+.text{padding-block:64px 92px}
+.kit .text :is(p,form){max-width:680px}
+.kit .text h1{margin-top:0;font-size:clamp(38px,4.4vw,60px)}
+.kit .text h2{font-size:26px;margin:40px 0 10px}
+.text form{margin-top:36px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap}
+legend{font-size:15px;font-weight:700;padding:0;margin-bottom:4px}
+fieldset label{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;color:var(--sub);cursor:pointer}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+fieldset{margin-left:-8px}
+legend{margin-left:8px}
+.kit fieldset .ic{width:32px;height:32px}
+fieldset label:is(:has(:checked),:has(~label :checked)){color:var(--green)}
+fieldset label:is(:has(:checked),:has(~label :checked)) .ic{fill:currentColor}
+fieldset label:has(:focus-visible){outline:3px solid var(--green)}
+.allow{display:flex;align-items:center;gap:12px;min-height:44px}
+.allow input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--btn)}
 @media(max-width:760px){
  .hang{height:90px;gap:8px}.hang i{width:9px;max-height:78px}
  .kit .hero .split{padding:122px 0 52px}

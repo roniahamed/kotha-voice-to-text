@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test/writing.test.mjs && node test/e2e.mjs",
+    "test": "node test/writing.test.mjs && node test/site.test.mjs && node test/e2e.mjs",
     "package": "rm -f kotha.zip && cd extension && zip -qr -X ../kotha.zip . -x '.*'",
     "images": "node store/images.mjs"
   },

@@ -6,7 +6,7 @@
   <a href="https://kotha.softnove.com"><b>Website</b></a> &nbsp;&nbsp;
   <a href="https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/kotha.zip"><b>Download</b></a> &nbsp;&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;&nbsp;
-  <a href="PRIVACY.md"><b>Privacy</b></a> &nbsp;&nbsp;
+  <a href="https://kotha.softnove.com/privacy"><b>Privacy</b></a> &nbsp;&nbsp;
   <a href="https://github.com/roniahamed/kotha-voice-to-text/issues"><b>Report a problem</b></a>
 </p>
 
