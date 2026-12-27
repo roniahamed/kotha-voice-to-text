@@ -1,5 +1,9 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import '../extension/english-words.js';
 import '../extension/writing.js';
+import '../extension/local-language.js';
+import { EXAMPLES } from '../site/page.js';
 
 const { compose, preview, listenFor } = globalThis.kothaWriting;
 const write = (text, lang, rest) => compose({ text, lang, before: '', added: '', prose: true, ...rest }).text;
@@ -58,10 +62,78 @@ all('bn-Latn', {
   'কত টাকা লাগবে': 'Koto taka lagbe?',
   'সে যাচ্ছে না': 'Se jacche na.',
   'তুমি খেয়েছ': 'Tumi kheyecho.',
-  'রিপোর্ট পাঠাও': 'Riport pathao.',
-  'ব্যাংক অ্যাপ': 'Bank ap.',
+  'রিপোর্ট পাঠাও': 'Report pathao.',
+  'অফিসে মিটিংটা কখন': 'Office e meeting ta kokhon?',
+  'মোবাইলের ক্যামেরার দাম কত': 'Mobile er camerar dam koto?',
   'আমার বয়স ২৫': 'Amar boyos 25.',
 });
+
+all('bn-Mix', {
+  'কাল অফিসে মিটিং আছে': 'কাল office-এ meeting আছে।',
+  'মিটিংটা কখন শুরু হবে': 'Meeting-টা কখন শুরু হবে?',
+  'রিপোর্টগুলো ইমেইলে পাঠিয়ে দাও প্লিজ': 'Report-গুলো email-এ পাঠিয়ে দাও please।',
+  'ফেইসবুকে পোস্ট করেছি': 'Facebook-এ post করেছি।',
+  'আমাকে কল দিও': 'আমাকে call দিও।',
+  'থ্যাংক ইউ ভাই': 'Thank you ভাই।',
+  'বসকে বলো আমি আসছি': 'Boss-কে বলো আমি আসছি।',
+  // Bangla words that look like English ones stay Bangla.
+  'সে বসে আছে': 'সে বসে আছে।',
+  'কল থেকে পানি পড়ছে': 'কল থেকে পানি পড়ছে।',
+  'ওকে বল কাল আসতে': 'ওকে বল কাল আসতে।',
+  'আমি ভাত খেয়ে বাসায় ফিরে এসেছি': 'আমি ভাত খেয়ে বাসায় ফিরে এসেছি।',
+});
+all('bn-BD', { 'অফিসে মিটিং আছে': 'অফিসে মিটিং আছে।' });
+
+// First language by country. Every time zone must be one the platform knows, and every language must be in the menu.
+const menu = [...(await readFile(new URL('../extension/content.js', import.meta.url), 'utf8')).split('const LANGUAGES')[1].split('};')[0].matchAll(/'([a-z]{2,3}-\w+)':/g)].map((m) => m[1]);
+for (const [zone, code] of Object.entries({
+  'Asia/Dhaka': 'bn-Mix', 'Asia/Kolkata': 'hi-IN', 'Asia/Calcutta': 'hi-IN', 'Asia/Karachi': 'ur-PK', 'Asia/Shanghai': 'zh-CN',
+  'Asia/Tokyo': 'ja-JP', 'America/New_York': 'en-US', 'Europe/London': 'en-GB', 'Asia/Dubai': 'ar-SA', 'America/Mexico_City': 'es-MX',
+})) assert.equal(globalThis.kothaLocalLanguage(menu, zone, ['en-US']), code, zone);
+assert.equal(globalThis.kothaLocalLanguage(menu, 'Europe/Zurich', ['de-CH']), 'de-DE');
+assert.equal(globalThis.kothaLocalLanguage(menu, 'Antarctica/Troll', ['xx']), 'en-US');
+const source = await readFile(new URL('../extension/local-language.js', import.meta.url), 'utf8');
+for (const [, code] of source.matchAll(/'([a-z]{2,3}-\w+)': '/g)) assert.ok(menu.includes(code), code);
+const zones = source.match(/\b(?:Asia|Africa|America|Atlantic|Europe|Pacific)\/[\w/]+/g);
+zones.forEach((zone) => new Intl.DateTimeFormat('en', { timeZone: zone }));
+assert.equal(new Set(zones).size, zones.length);
+
+// More marks in Bangla.
+all('bn-BD', {
+  'আমি যাব কিন্তু একটু দেরি হবে': 'আমি যাব, কিন্তু একটু দেরি হবে।',
+  'আমি কিন্তু কাল আসব': 'আমি কিন্তু কাল আসব।',
+  'আচ্ছা আমি দেখছি': 'আচ্ছা, আমি দেখছি।',
+  'ঠিক আছে কিনা দেখো': 'ঠিক আছে কিনা দেখো।',
+  'বাহ দারুণ হয়েছে': 'বাহ দারুণ হয়েছে!',
+  'অসাধারণ একটা কাজ করেছে সে গতকাল': 'অসাধারণ একটা কাজ করেছে সে গতকাল।',
+  'সে বলল উদ্ধৃতি শুরু আমি আসব উদ্ধৃতি শেষ': 'সে বলল “আমি আসব”।',
+  'কাল বন্ধনী শুরু শুক্রবার বন্ধনী শেষ আসব': 'কাল (শুক্রবার) আসব।',
+  'আসা হাইফেন যাওয়া': 'আসা-যাওয়া।',
+  '৫০ পার্সেন্ট ছাড়': '৫০% ছাড়।',
+});
+all('en-US', { 'yes I will come': 'Yes, I will come.', 'I will come but I might be late': 'I will come, but I might be late.', 'nothing but trouble': 'Nothing but trouble.', 'happy birthday': 'Happy birthday!' });
+
+// Other countries: their own marks, added after a pause and said out loud.
+for (const [lang, cases] of Object.entries({
+  'hi-IN': { 'मैं कल आऊंगा लेकिन देर होगी': 'मैं कल आऊंगा, लेकिन देर होगी।', 'आप आएंगे प्रश्न चिह्न': 'आप आएंगे?', 'हाँ कॉमा ठीक है पूर्ण विराम': 'हाँ, ठीक है।' },
+  'ur-PK': { 'میں کل آؤں گا': 'میں کل آؤں گا۔', 'جی کوما ٹھیک ہے': 'جی، ٹھیک ہے۔', 'آپ آئیں گے سوالیہ نشان': 'آپ آئیں گے؟' },
+  'ar-SA': { 'متى تصل': 'متى تصل؟', 'نعم فاصلة شكرا': 'نعم، شكرا.' },
+  'ta-IN': { 'நீங்கள் எப்படி இருக்கிறீர்கள்': 'நீங்கள் எப்படி இருக்கிறீர்கள்?' },
+  'ne-NP': { 'तिमी कहाँ छौ': 'तिमी कहाँ छौ?', 'म आउँछु': 'म आउँछु।' },
+  'es-ES': { 'dónde estás': '¿Dónde estás?', 'feliz cumpleaños': '¡Feliz cumpleaños!', 'quiero ir pero no puedo': 'Quiero ir, pero no puedo.', 'vienes signo de interrogación': '¿Vienes?', 'está en coma': 'Está en coma.' },
+  'fr-FR': { 'oui virgule merci': 'Oui, merci.', "c'est un bon point": "C'est un bon point." },
+  'de-DE': { 'ich glaube dass er kommt': 'Ich glaube, dass er kommt.', 'kommst du Fragezeichen': 'Kommst du?' },
+  'ru-RU': { 'я хочу но не могу': 'Я хочу, но не могу.' },
+  'el-GR': { 'τι κάνεις': 'Τι κάνεις;' },
+  'he-IL': { 'מה שלומך': 'מה שלומך?' },
+  'ja-JP': { '明日行きます': '明日行きます。', 'はい読点行きます': 'はい、行きます。', 'おめでとう': 'おめでとう！' },
+  'zh-CN': { '你好吗': '你好吗？', '你好逗号我来了': '你好，我来了。', '生日快乐': '生日快乐！' },
+  'ko-KR': { '언제 오나요': '언제 오나요?', '네 쉼표 좋아요': '네, 좋아요.' },
+  'th-TH': { 'สวัสดี': 'สวัสดี' },
+})) all(lang, cases);
+
+// The examples on kotha.softnove.com show what the extension really types.
+for (const [lang, , said, typed] of EXAMPLES) all(lang, { [said]: typed });
 
 assert.deepEqual(failures, []);
 
@@ -86,5 +158,6 @@ assert.deepEqual(compose({ text: 'but not today', lang: 'en-US', before: '.', ad
 assert.equal(compose({ text: 'but not today', lang: 'en-US', before: '.', added: '', prose: true }).replace, false, 'a mark the user typed is never removed');
 
 assert.equal(listenFor('bn-Latn'), 'bn-BD');
+assert.equal(listenFor('bn-Mix'), 'bn-BD');
 assert.equal(preview('আমি আসছি', 'bn-Latn'), 'ami aschi');
 console.log('Writing checks passed');

@@ -8,7 +8,7 @@ Last updated: 27 December 2026
 
 **Websites.** Kotha runs on the pages you visit so it can show the mic and type into the text box you are using. To add a space where needed, it checks the character before the cursor. It does not collect page content or browsing history.
 
-**Storage.** Kotha saves the language you chose, on your computer. Removing the extension deletes it.
+**Storage.** Kotha saves the last two languages you chose, on your computer. Removing the extension deletes it. Until you choose one, Kotha picks the main language of your country from the computer's time zone. It does this on your computer and does not store or send it.
 
 **Sharing.** Kotha has no server, analytics or advertising. It does not sell or share data.
 

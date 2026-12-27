@@ -1,0 +1,45 @@
+/* Only for kotha.softnove.com. The shared look is in kit.css. */
+.kit .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0f7d5f,#003d36 70%)}
+.hang{position:absolute;inset:0 0 auto;display:flex;gap:11px;height:140px}
+.hang i{flex:none;width:13px;background:#92efc6;border-radius:0 0 7px 7px}
+.kit .hero .split{position:relative;min-height:0;padding-block:190px 84px;align-items:start}
+.kit .hero h1{margin-top:0}
+.kit .intro small{margin-top:20px;font-size:15px}
+.demo{display:grid}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.kit .pick button{min-height:44px;padding:8px 15px;border-radius:12px;font-size:15px;box-shadow:inset 0 0 0 1px #ffffff4a}
+.kit .pick button:hover{color:inherit;background:#ffffff1f}
+.kit .pick button[aria-pressed=true]{background:var(--btn);color:var(--label);box-shadow:none}
+.listen{display:flex;gap:20px;min-height:92px;padding:0 24px 16px;background:#092a24;border-top:5px solid #92efc6;border-radius:0 0 22px 22px;box-shadow:0 18px 40px #021a1666}
+.voice{display:flex;gap:5px;height:56px;flex:none}
+.voice i{width:6px;background:#92efc6;border-radius:0 0 4px 4px}
+.listen>div:last-child{padding-top:15px}
+.listen span{font-size:18px;font-weight:700}
+.kit .demo small{font-size:14px;margin:0}
+.typed{margin-top:22px;background:#fff;color:#0c3029;border-radius:20px;padding:18px 24px 26px;min-height:138px}
+.kit .typed small{color:#49635c}
+.kit .typed p{color:inherit;font-size:25px;font-weight:700;line-height:1.5;margin-top:6px}
+.typed p:after{content:"";display:inline-block;width:2px;height:1.1em;margin-inline-start:3px;background:#08674f;vertical-align:-.18em}
+.does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 7%}
+.kit .does h3,.kit :is(#features,#install,#questions) h2{margin-top:0}
+.kit #features h2{margin-bottom:46px}
+kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--soft);border-radius:6px;padding:1px 8px}
+.tongues{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--sub);font-size:17px;font-weight:600}
+.kit .tongues{margin-top:60px;padding-top:30px;border-top:1px solid var(--line)}
+.kit #install .split{align-items:start}
+.kit ol{margin:0;padding:0;list-style:none;counter-reset:step}
+.kit ol li{counter-increment:step;position:relative;padding:0 0 26px 58px;font-size:18px;line-height:1.65;min-height:66px}
+.kit ol li:before{content:counter(step);position:absolute;left:0;top:-4px;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--green);font-weight:800}
+.kit:lang(bn) ol li:before{content:counter(step,bengali)}
+.kit #copy{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:6px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+#copy code{font:inherit}
+.kit #copy span{color:var(--green)}
+.ask details{max-width:900px}
+.kit #review h2{margin-top:0}
+.kit .after{margin-top:26px}
+@media(max-width:760px){
+ .hang{height:90px;gap:8px}.hang i{width:9px;max-height:78px}
+ .kit .hero .split{padding:122px 0 52px}
+ .does{grid-template-columns:minmax(0,1fr);gap:30px}
+ .kit .typed p{font-size:22px}
+}

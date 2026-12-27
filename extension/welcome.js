@@ -34,10 +34,8 @@ $('allow').addEventListener('click', async () => {
 
 chrome.commands.getAll().then((commands) => {
   const shortcut = commands.find((command) => command.name === '_execute_action')?.shortcut;
-  if (!shortcut) return;
-  const key = document.createElement('kbd');
-  key.textContent = shortcut;
-  $('shortcut').replaceChildren(' Or press ', key, '.');
+  $('shortcut').hidden = !shortcut;
+  $('shortcut').querySelector('kbd').textContent = shortcut;
 });
 
 function toggle() {

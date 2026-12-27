@@ -1,0 +1,150 @@
+/* A copy of softnove-site/public/kit.css, the shared SoftNove look. Change it there first. */
+@font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"SoftNove Bangla";src:url(/fonts/noto-bengali-regular.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:"SoftNove Bangla";src:url(/fonts/noto-bengali-bold.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+.kit{--bg:#fff;--wash:#f3f8f5;--ink:#0c3029;--sub:#49635c;--green:#086b53;--line:#dae6e1;--soft:#def4e9;--btn:#08674f;--label:#fff;--red:#ad4627;--shadow:0 18px 60px #0a453d18,0 2px 8px #10322c0a;color:var(--ink);background:var(--bg);font:500 16px/1.55 Manrope,"SoftNove Bangla",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[data-theme=dark] .kit,.kit .forest,.kit .deep{--bg:#092a24;--wash:#0e352e;--ink:#f4fff9;--sub:#c0d9d1;--green:#92efc6;--line:#ffffff24;--soft:#1c5043;--btn:#9df6cc;--label:#073328;--red:#ffa88c;color:var(--ink);background:var(--bg)}
+.kit,.kit *{box-sizing:border-box}
+[data-theme=dark]{color-scheme:dark}
+body.kit{margin:0;-webkit-text-size-adjust:100%}
+.kit .wrap{width:min(1180px,88%);margin-inline:auto}
+.kit :where(a,button,summary){color:inherit;font:inherit;font-weight:700;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:background .15s,transform .15s,color .15s}
+.kit :where(a,button):hover{color:var(--green)}
+.kit :focus-visible{outline:3px solid #df951c;outline-offset:4px;border-radius:6px}
+.kit :where(h1,h2,h3,p,figure,ul){margin:0;padding:0;min-width:0;text-wrap:pretty}
+.kit :where(h1,h2,h3){color:inherit;font-weight:800;line-height:1.1;letter-spacing:-.05em}
+.kit h1{font-size:clamp(46px,5.2vw,78px);margin:22px 0;letter-spacing:-.055em;line-height:1.08}
+.kit h2{font-size:clamp(34px,3.7vw,54px);margin:14px 0 26px;line-height:1.12}
+.kit h3{font-size:24px;letter-spacing:-.035em;line-height:1.2;margin:18px 0 10px}
+.kit:lang(bn) :is(h1,h2,h3){letter-spacing:-.02em;line-height:1.28}
+.kit:lang(bn) h1{font-size:clamp(42px,4.6vw,68px)}
+.kit em{color:var(--green);font-style:normal}
+.kit p{color:var(--sub);line-height:1.7;font-size:17px;max-width:58ch;overflow-wrap:anywhere}
+.kit small{display:block;color:var(--sub);font-size:14px;line-height:1.6;font-weight:500}
+.kit .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.kit .symbol{width:39px;height:39px;flex:none;display:block}
+.kit .symbol.s{width:30px;height:30px}
+.kit :is(.name,.between,.actions,.link,.tick,.eyebrow,.controls,.durations){display:flex;align-items:center;gap:10px}
+.kit .name{font-weight:800;font-size:18px;letter-spacing:-.03em}
+.kit .between{justify-content:space-between}
+.kit :is(.between,.actions,.controls,.durations){flex-wrap:wrap}
+.kit .actions{margin-top:30px;gap:14px}
+.kit .eyebrow{font-weight:800;color:var(--green);font-size:15px}
+.kit .eyebrow:before{content:"";width:9px;height:9px;flex:none;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 13%,transparent);margin:0 4px}
+.kit .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--btn);color:var(--label);font-size:16px;font-weight:750;line-height:1.4;min-height:54px;padding:13px 22px;border-radius:14px;text-align:center;text-decoration:none}
+.kit .btn:hover{color:var(--label);transform:translateY(-2px);box-shadow:0 6px 22px #03483024;filter:brightness(1.07);text-decoration:none}
+.kit .btn.alt{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.kit .btn.alt:hover{background:var(--soft)}
+/* The SoftNove logo in a sign-in button. */
+.kit .btn .symbol{border-radius:9px;box-shadow:0 0 0 1.5px #ffffff73}
+.kit .btn.small{min-height:44px;font-size:14px;padding:10px 17px;border-radius:12px}
+.kit .link{color:var(--green);display:inline-flex;min-height:44px;gap:6px;overflow-wrap:anywhere}
+.kit .link:hover{text-decoration:underline;text-underline-offset:4px}
+.kit .link .ic{width:17px;height:17px}
+
+/* Header */
+.kit .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.kit .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px;position:relative}
+.kit .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-size:23px;font-weight:800;letter-spacing:-.05em}
+.kit .top nav{display:flex;flex:1;gap:clamp(15px,2.2vw,34px);font-size:15px}
+.kit .top nav>*,.kit .lang{display:flex;align-items:center;gap:7px;min-height:44px}
+.kit .tools{display:flex;align-items:center;gap:6px}
+.kit .round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.kit .round:hover{background:var(--soft)}
+.kit [hidden]{display:none!important}
+.kit .sun,[data-theme=dark] .kit .moon{display:none}
+[data-theme=dark] .kit .sun{display:block}
+.kit softnove-bar{display:inline-flex;align-items:center;min-height:44px}
+.kit :target,.kit section[id]{scroll-margin-top:78px}
+
+/* Sections */
+.kit .space{padding-block:92px}
+.kit .wash{background:var(--wash)}
+.kit .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:center}
+.kit .hero .split{min-height:clamp(560px,45vw,720px);padding-block:60px;gap:4%}
+.kit .intro p{font-size:clamp(18px,1.4vw,21px);max-width:44ch}
+.kit .cards{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.kit .cards article{padding:27px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
+.kit .cards p,.kit .trio p{font-size:16px}
+.kit .badge{width:48px;height:48px;display:grid;place-items:center;background:var(--soft);color:var(--green);border-radius:15px}
+.kit .tick{margin-top:16px;font-weight:700;align-items:flex-start}
+.kit .tick .ic{color:var(--green);margin-top:2px}
+.kit .curve{display:block;width:100%;height:74px;margin-top:10px;overflow:visible}
+.kit .mini-clock{display:grid;place-items:center;border-radius:50%;border:4px solid var(--green);border-right-color:#ffffff47;width:63px;height:63px;color:var(--green)}
+.kit details{border-bottom:1px solid var(--line);font-size:18px}
+.kit summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:44px;padding:20px 0;color:inherit}
+.kit summary::-webkit-details-marker{display:none}
+.kit summary:after{content:"+";margin-left:auto;font-size:26px;font-weight:500;line-height:1;color:var(--green)}
+.kit details[open]>summary{color:var(--green)}
+.kit details[open]>summary:after{content:"–"}
+.kit details p{font-size:16px;padding-bottom:22px}
+
+/* Two pictures: the river at dawn and the lake at night */
+.kit .dawn{background:linear-gradient(90deg,#fffbf0 1%,#fffbefed 27%,#fffbed9e 47%,transparent 72%),url(/img/dawn.webp) center 66%/cover}
+[data-theme=dark] .kit .dawn{background:linear-gradient(90deg,#042621 2%,#062b26ed 34%,#09272199 66%,#012b2544),url(/img/dawn.webp) center/cover}
+.kit .forest{background:linear-gradient(90deg,#041f1ce8,#05231f8a 46%,#06241c48),url(/img/lake.webp) center/cover}
+.kit .forest .btn.alt{background:#10392f99;box-shadow:inset 0 0 0 1px #ffffff4a}
+
+/* Focus dial */
+.kit .dial{width:320px;max-width:100%;aspect-ratio:1;margin:0 auto;background:repeating-conic-gradient(#b2f3daba 0 .6deg,transparent .65deg 6deg);padding:11px;border-radius:50%;outline:1px solid #c0ffe680;outline-offset:9px;box-shadow:0 0 0 30px #b4ffcb09,0 0 90px #7ceed73d}
+.kit .dial>div{height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 65% 25%,#216651,#07332a 80%);border:2px solid #95edc9;box-shadow:inset 0 0 30px #aaffcd1a;color:#fff}
+.kit .dial .ic{width:32px;height:32px;color:#9afbd1}
+.kit .dial strong{font-size:72px;line-height:1.35;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.kit .dial small{color:#aeecd2;font-weight:700}
+.kit .dial.tiny{width:204px;box-shadow:none;background:#8fecc6;padding:5px;outline:0}
+.kit .dial.tiny strong{font-size:48px}
+.kit .dial.tiny .ic{width:24px;height:24px}
+
+/* Footer */
+.kit .foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-block:58px}
+.kit .foot>:not(:first-child)>a{display:flex;width:fit-content;align-items:center;gap:6px;min-height:44px;font-size:15px}
+.kit .foot p{margin-top:12px}
+.kit .legal{border-top:1px solid var(--line);padding-block:18px;color:var(--sub);font-size:14px}
+.kit .legal a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+
+/* The links sit in the middle, the language at the end. */
+@media(min-width:931px){
+ .kit .burger{display:none}
+ .kit .top nav>:first-child,.kit .top nav>.lang{margin-left:auto}
+ .kit .top nav>:last-child:not(.lang){margin-right:auto}
+}
+@media(max-width:1080px){
+ .kit .wrap{width:91%}
+ .kit .top nav{gap:16px;font-size:14px}
+ .kit .split{gap:4%}
+ .kit .cards article{padding:21px}
+}
+@media(max-width:930px){
+ .kit .top nav{display:none;position:absolute;right:0;top:calc(100% - 4px);width:min(300px,100%);gap:0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);font-size:16px}
+ .kit .top nav>*{padding:6px 12px}
+ .kit .open nav{display:grid}
+ .kit .bar{min-height:68px;gap:12px}
+ .kit .dial:not(.tiny){width:256px}.kit .dial:not(.tiny) strong{font-size:58px}
+}
+@media(max-width:760px){
+ .kit .wrap{width:min(90%,550px)}
+ .kit .split,.kit .hero .split{grid-template-columns:minmax(0,1fr);gap:34px}
+ .kit .hero .split{min-height:0;padding:46px 0 38px}
+ .kit .space{padding-block:58px}
+ .kit h1{font-size:clamp(36px,10.4vw,55px);margin:18px 0}
+ .kit:lang(bn) h1{font-size:clamp(33px,9vw,48px)}
+ .kit .intro p{font-size:17px}
+ .kit .actions{margin-top:23px;gap:10px}
+ .kit .btn{font-size:15px;padding:12px 17px}
+ .kit .cards{gap:16px}
+ .kit .brand{font-size:20px;gap:8px}.kit .brand .symbol{width:33px;height:33px}
+ .kit .tools{gap:0}
+ .kit .dawn{background:linear-gradient(#fff9e8 0%,#fff9e8 43%,#fff9e800 72%),url(/img/dawn-small.webp) center bottom/auto 58% no-repeat,#fffae9}
+ [data-theme=dark] .kit .dawn{background:linear-gradient(#042621 0%,#042621 43%,#04262144 73%),url(/img/dawn-small.webp) center bottom/auto 58% no-repeat,#042621}
+ .kit .forest{background:linear-gradient(#021f1bee,#04251d8a 55%,#001a15cc),url(/img/lake-small.webp) center/cover}
+ .kit .foot{grid-template-columns:1fr 1fr;padding-block:40px}
+ .kit .foot>div:first-child{grid-column:1/-1}
+}
+@media(max-width:430px){
+ /* No room for every button: a phone without a choice follows its own light or dark setting. */
+ .kit #theme-toggle{display:none}
+ .kit .bar{gap:6px}
+}
+@media(max-width:350px){.kit .top .brand{font-size:0;gap:0}}
+@media(prefers-reduced-motion:no-preference){html:has(.kit){scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.kit *{transition:none!important}}

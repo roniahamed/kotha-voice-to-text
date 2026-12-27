@@ -10,7 +10,7 @@ Upload `kotha.zip` (made by `npm run package`).
 | Icon | `extension/icons/128.png` |
 | Screenshots | `store/screenshot-1` to `screenshot-5` |
 | Small promo tile | `store/promo-440x280.png` |
-| Privacy policy | Public link to `PRIVACY.md` |
+| Privacy policy | https://github.com/roniahamed/kotha-voice-to-text/blob/main/PRIVACY.md |
 
 ## Summary
 
@@ -22,10 +22,12 @@ Kotha puts a small mic on the text box you are using. Click it and speak. Your w
 
 Use it for chat messages, email, search, comments and forms.
 
-- One click to start. Esc to stop.
+- One click to start, or press Ctrl twice. Esc to stop.
 - See your words as you speak them.
 - Full stops and question marks are added when you pause, or say "comma" and "question mark".
 - Speak Bangla and get Banglish: Ami kal asbo.
+- Mix English words into Bangla and they are typed in English.
+- Starts in the main language of your country.
 - Switch between Bangla, English, Hindi, Arabic, Urdu, Spanish and more while dictating.
 - Allow the microphone once, and it works on every site.
 - Never appears on password fields.
@@ -39,10 +41,11 @@ Kotha uses your browser's own speech recognition, so it needs an internet connec
 
 মেসেজ, ইমেইল, সার্চ, কমেন্ট ও ফর্মে ব্যবহার করুন।
 
-- এক ক্লিকে শুরু, Esc চাপলে বন্ধ।
+- এক ক্লিকে বা Ctrl দুবার চেপে শুরু, Esc চাপলে বন্ধ।
 - বলার সাথে সাথেই লেখা দেখা যায়।
 - থামলে দাঁড়ি বা প্রশ্নচিহ্ন নিজে থেকে বসে। মুখে "কমা" বা "প্রশ্নবোধক চিহ্ন" বললেও বসে।
 - বাংলায় বলে বাংলিশে লেখা যায়: Ami kal asbo.
+- বাংলার মধ্যে বলা প্রচলিত ইংরেজি শব্দ ইংরেজিতেই লেখা হয়।
 - বাংলা, ইংরেজি, হিন্দি, আরবিসহ ৩৯টি ভাষা।
 - মাইক্রোফোনের অনুমতি একবার দিলেই সব সাইটে চলে।
 - পাসওয়ার্ডের ঘরে কখনো আসে না।
@@ -59,7 +62,7 @@ Kotha ব্রাউজারের নিজস্ব স্পিচ সা�
 | Host permission (all sites) | Show the mic and type the dictated words in text boxes on any site, including chat widgets embedded from other sites. |
 | `scripting` | Start dictation in tabs that were already open when the extension was installed, and find the frame the user is typing in. |
 | `offscreen` | Run speech recognition in one extension page, so the user grants the microphone once. |
-| `storage` | Remember the chosen language. |
+| `storage` | Remember the last two languages chosen. |
 
 **Remote code:** No.
 

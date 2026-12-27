@@ -2,16 +2,16 @@
   if (globalThis.kothaToggle) return;
 
   const LANGUAGES = {
-    'bn-BD': 'বাংলা (বাংলাদেশ)', 'bn-IN': 'বাংলা (ভারত)', 'bn-Latn': 'Banglish',
+    'bn-BD': 'বাংলা (বাংলাদেশ)', 'bn-Mix': 'বাংলা + English', 'bn-IN': 'বাংলা (ভারত)', 'bn-Latn': 'Banglish',
     'en-US': 'English (US)', 'en-GB': 'English (UK)', 'en-IN': 'English (India)',
     'hi-IN': 'हिन्दी', 'ur-PK': 'اردو', 'ar-SA': 'العربية', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు',
     'mr-IN': 'मराठी', 'gu-IN': 'ગુજરાતી', 'kn-IN': 'ಕನ್ನಡ', 'ml-IN': 'മലയാളം', 'ne-NP': 'नेपाली', 'si-LK': 'සිංහල',
     'fa-IR': 'فارسی', 'he-IL': 'עברית', 'tr-TR': 'Türkçe',
-    'es-ES': 'Español', 'fr-FR': 'Français', 'de-DE': 'Deutsch', 'pt-BR': 'Português (Brasil)',
+    'es-ES': 'Español', 'es-MX': 'Español (México)', 'fr-FR': 'Français', 'de-DE': 'Deutsch', 'pt-BR': 'Português (Brasil)', 'pt-PT': 'Português (Portugal)',
     'it-IT': 'Italiano', 'nl-NL': 'Nederlands', 'sv-SE': 'Svenska', 'pl-PL': 'Polski', 'cs-CZ': 'Čeština',
     'ro-RO': 'Română', 'hu-HU': 'Magyar', 'el-GR': 'Ελληνικά', 'ru-RU': 'Русский', 'uk-UA': 'Українська',
     'id-ID': 'Bahasa Indonesia', 'ms-MY': 'Bahasa Melayu', 'fil-PH': 'Filipino', 'vi-VN': 'Tiếng Việt',
-    'th-TH': 'ไทย', 'ja-JP': '日本語', 'ko-KR': '한국어', 'zh-CN': '中文 (普通话)', 'sw-KE': 'Kiswahili',
+    'th-TH': 'ไทย', 'ja-JP': '日本語', 'ko-KR': '한국어', 'zh-CN': '中文 (普通话)', 'zh-TW': '中文 (台灣)', 'sw-KE': 'Kiswahili',
   };
   const { compose, listenFor, preview } = globalThis.kothaWriting;
   const ERRORS = {
@@ -195,7 +195,7 @@
   function showMic(field) {
     hideMic();
     if (ui || field.getBoundingClientRect().width < 120) return;
-    const button = make('button', { type: 'button', className: 'mic', title: 'Dictate with Kotha', ariaLabel: 'Dictate with Kotha' }, make('i'));
+    const button = make('button', { type: 'button', className: 'mic', title: 'Dictate with Kotha (or press Ctrl twice)', ariaLabel: 'Dictate with Kotha' }, make('i'));
     button.addEventListener('click', start);
     const observer = new ResizeObserver(placeMic);
     mic = { field, button, observer, host: mount('kotha-mic', button) };
@@ -218,15 +218,15 @@
       return bar;
     });
     const text = make('div', { className: 'text', role: 'status', dir: 'auto' });
-    const select = make('select', { ariaLabel: 'Language you are speaking' },
+    const select = make('select', { ariaLabel: 'Language you are speaking', title: 'Alt+Shift+L switches between your last two languages' },
       ...Object.entries(LANGUAGES).map(([value, name]) => make('option', { value, textContent: name })));
     const extra = make('button', { type: 'button', hidden: true });
     const main = make('button', { type: 'button', className: 'main' });
     const bar = make('div', { className: 'bar', role: 'region', ariaLabel: 'Kotha dictation' },
       make('div', { className: 'voice', ariaHidden: 'true' }, ...bars), text, select, extra, main);
     select.addEventListener('change', () => {
+      chrome.storage.local.set({ lang: select.value, previous: lang });
       lang = select.value;
-      chrome.storage.local.set({ lang });
       port?.postMessage({ type: 'language', lang: listenFor(lang) });
       target?.focus();
     });
@@ -269,10 +269,34 @@
   }
 
   function onKeydown(event) {
-    if (event.key !== 'Escape') return;
+    const swap = event.code === 'KeyL' && event.altKey && event.shiftKey && !event.ctrlKey && !event.metaKey;
+    if (event.key !== 'Escape' && !swap) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    stop();
+    if (swap) swapLanguage(); else stop();
+  }
+
+  async function swapLanguage() {
+    const { previous } = await chrome.storage.local.get('previous');
+    if (!ui) return;
+    ui.select.value = previous ?? (lang.startsWith('en') ? 'bn-Mix' : 'en-US');
+    ui.select.dispatchEvent(new Event('change'));
+  }
+
+  // Ctrl pressed twice on its own starts and stops. Ctrl+C and the like do not count,
+  // and neither do key presses a page makes up: those must never open the microphone.
+  let ctrlAlone = false;
+  let ctrlAt = -Infinity;
+  function onCtrl(event) {
+    if (!event.isTrusted) return;
+    if (event.type !== 'keyup') {
+      ctrlAlone = event.key === 'Control' && !event.repeat && !event.altKey && !event.shiftKey && !event.metaKey;
+      if (!ctrlAlone) ctrlAt = -Infinity;
+    } else if (event.key === 'Control' && ctrlAlone) {
+      const twice = event.timeStamp - ctrlAt < 400;
+      ctrlAt = twice ? -Infinity : event.timeStamp;
+      if (twice && (ui || isEditable(activeElement()))) globalThis.kothaToggle();
+    }
   }
 
   function onHidden() {
@@ -337,10 +361,7 @@
     document.addEventListener('visibilitychange', onHidden);
 
     ({ lang } = await chrome.storage.local.get('lang'));
-    const codes = Object.keys(LANGUAGES);
-    lang ??= navigator.languages
-      .map((want) => codes.find((code) => code === want) ?? codes.find((code) => code.split('-')[0] === want.split('-')[0]))
-      .find(Boolean) ?? 'en-US';
+    lang ??= globalThis.kothaLocalLanguage(Object.keys(LANGUAGES));
     const ready = await chrome.runtime.sendMessage({ type: 'prepare' });
     if (ui !== opened) return; // Closed while starting.
     ui.select.value = lang;
@@ -363,6 +384,7 @@
   document.addEventListener('input', placeMic);
   document.addEventListener('scroll', placeMic, { capture: true, passive: true });
   window.addEventListener('resize', placeMic);
+  for (const type of ['keydown', 'keyup', 'pointerdown']) window.addEventListener(type, onCtrl, true);
   if (isEditable(activeElement())) onFocus();
 
   globalThis.kothaToggle = () => (ui ? stop() : start());

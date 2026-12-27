@@ -10,7 +10,7 @@
 <body>
   <header>
     <div class="voice" aria-hidden="true"></div>
-    <p class="name"><span lang="bn">কথা</span> Kotha</p>
+    <p class="name"><img src="icons/logo.svg" width="48" height="48" alt=""> Kotha <span>by SoftNove</span></p>
     <h1>Talk, and it lands in the text box</h1>
     <p class="lead">Messages, email, search, forms. Speak in Bangla, English or 37 more languages.</p>
   </header>
@@ -29,8 +29,7 @@
       </li>
       <li>
         <h2>Click the mic and speak</h2>
-        <p>It sits on the corner of the text box.<span id="shortcut"></span></p>
-        <p>Press <kbd>Esc</kbd> to stop.</p>
+        <p>It sits on the corner of the text box. Or press <kbd>Ctrl</kbd> twice.</p>
       </li>
     </ol>
     <section class="try">
@@ -39,28 +38,54 @@
       <button id="try" type="button">Start dictating</button>
     </section>
     <section class="marks">
-      <h2>Full stops, commas and question marks</h2>
-      <p>Pause at the end of a sentence and Kotha adds <b>।</b> or <b>?</b> for you. Say a mark's name to place it yourself.</p>
+      <h2>No mouse needed</h2>
+      <dl class="keys">
+        <div><dt><kbd>Ctrl</kbd> <kbd>Ctrl</kbd></dt><dd>Start or stop, in a text box</dd></div>
+        <div id="shortcut" hidden><dt><kbd></kbd></dt><dd>Start or stop, anywhere in Chrome</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Stop</dd></div>
+        <div><dt><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd></dt><dd>While dictating, switch between your last two languages</dd></div>
+      </dl>
+      <p>To change the Chrome-wide one, open <b>chrome://extensions/shortcuts</b>.</p>
+    </section>
+    <section class="marks">
+      <h2>Punctuation</h2>
+      <p>Pause at the end of a sentence and Kotha adds the mark your language uses, such as <b>।</b> <b>?</b> <b>!</b> <b>؟</b> <b>。</b> It adds some commas too. It guesses from the words, so check important messages. You can also say a mark's name:</p>
       <dl>
         <div><dt>।</dt><dd><span lang="bn">দাঁড়ি</span></dd></div>
         <div><dt>,</dt><dd><span lang="bn">কমা</span></dd></div>
         <div><dt>?</dt><dd><span lang="bn">প্রশ্নবোধক চিহ্ন</span></dd></div>
         <div><dt>!</dt><dd><span lang="bn">বিস্ময়বোধক চিহ্ন</span></dd></div>
+        <div><dt>“</dt><dd><span lang="bn">উদ্ধৃতি শুরু</span></dd></div>
+        <div><dt>”</dt><dd><span lang="bn">উদ্ধৃতি শেষ</span></dd></div>
+        <div><dt>(</dt><dd><span lang="bn">বন্ধনী শুরু</span></dd></div>
+        <div><dt>)</dt><dd><span lang="bn">বন্ধনী শেষ</span></dd></div>
+        <div><dt>-</dt><dd><span lang="bn">হাইফেন</span></dd></div>
+        <div><dt>–</dt><dd><span lang="bn">ড্যাশ</span></dd></div>
       </dl>
-      <p>In English, say full stop, comma, question mark or exclamation mark.</p>
+      <p>In other languages, use that language's own name for the mark: full stop, comma, question mark and exclamation mark in English.</p>
+    </section>
+    <section class="marks">
+      <h2>Bangla with English words</h2>
+      <p>Choose <span lang="bn">বাংলা + English</span> and everyday English words are typed in English: <span lang="bn">কাল office-এ meeting আছে।</span></p>
     </section>
     <section class="marks">
       <h2>Banglish</h2>
       <p>Choose Banglish in the language menu and speak Bangla. <span lang="bn">আমি কাল আসব</span> is typed as Ami kal asbo.</p>
     </section>
+    <section class="marks">
+      <h2>Kotha is free. Tell others if it helps you</h2>
+      <p><a href="https://github.com/roniahamed/kotha-voice-to-text">Give it a star on GitHub</a>, <a href="https://kotha.softnove.com/#review">write a review or share it</a>, or <a href="https://softnove.com/#contact">tell us what went wrong</a>.</p>
+    </section>
     <footer>
       <h2>Where your voice goes</h2>
-      <p>While you dictate, your browser sends the audio to its own speech service (Google for Chrome, Microsoft for Edge) to turn it into text. Kotha has no server and never keeps your audio or your words. It saves one thing on this computer: the language you chose.</p>
+      <p>While you dictate, your browser sends the audio to its own speech service (Google for Chrome, Microsoft for Edge) to turn it into text. Kotha has no server and never keeps your audio or your words. It saves one thing on this computer: your last two languages. Until you choose one, it uses the main language of your country, read from this computer's time zone.</p>
       <p>Kotha runs on every site so the mic can appear in any text box. It listens only after you click the mic, the icon or the shortcut. To limit it to sites you choose, right-click the Kotha icon and change its site access.</p>
       <p class="maker">Kotha is made by <a href="https://softnove.com">SoftNove</a>.</p>
     </footer>
   </main>
+  <script src="english-words.js"></script>
   <script src="writing.js"></script>
+  <script src="local-language.js"></script>
   <script src="content.js"></script>
   <script src="welcome.js"></script>
 </body>

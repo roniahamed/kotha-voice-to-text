@@ -2,22 +2,23 @@
   "manifest_version": 3,
   "name": "Kotha: Voice to Text",
   "short_name": "Kotha",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A mic in every text box. Speak, and Kotha types for you. Works in Bangla, Banglish, English and 37 more languages.",
+  "homepage_url": "https://kotha.softnove.com/",
   "minimum_chrome_version": "116",
   "permissions": ["scripting", "offscreen", "storage"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["writing.js", "content.js"],
+      "js": ["english-words.js", "writing.js", "local-language.js", "content.js"],
       "all_frames": true,
       "match_origin_as_fallback": true
     }
   ],
   "background": { "service_worker": "background.js" },
   "action": {
-    "default_title": "Start or stop dictation",
+    "default_title": "Kotha: start or stop dictation",
     "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
   },
   "commands": {

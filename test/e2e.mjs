@@ -175,6 +175,17 @@ try {
   await page.$eval('#area', (el) => { el.value = ''; el.focus(); });
   await hear('তুমি কখন আসবে');
   await until(async () => await area() === 'Tumi kokhon asbe?', 'Banglish typed');
+
+  // Bangla with the English words in English.
+  await page.evaluate(() => {
+    const select = document.querySelector('kotha-dictation').shadowRoot.querySelector('select');
+    select.value = 'bn-Mix';
+    select.dispatchEvent(new Event('change'));
+  });
+  await until(() => engine.evaluate(() => globalThis.engine.starts === 5 && globalThis.engine.lang === 'bn-BD'), 'mixed listens for Bangla');
+  await page.$eval('#area', (el) => { el.value = ''; el.focus(); });
+  await hear('কাল অফিসে মিটিং আছে');
+  await until(async () => await area() === 'কাল office-এ meeting আছে।', 'mixed typed');
   await page.focus('#secret');
 
   // Esc stops the microphone. Unsaved words stay until closed.
@@ -203,6 +214,7 @@ try {
   assert.equal(await hasMic(), false, 'mic makes way for the bar');
 
   // An embedded chat from another site works too, and takes over from the page around it.
+  await worker.evaluate(() => chrome.storage.local.set({ lang: 'en-US' }));
   const widget = page.frames().find((frame) => frame.url().includes('127.0.0.1'));
   await widget.focus('#area');
   await clickMic(widget);
@@ -242,6 +254,28 @@ try {
   await second.close();
   await until(() => engine.evaluate(() => globalThis.engine.running === false), 'closing the tab stops the microphone');
 
+  // Ctrl pressed twice starts and stops. Ctrl+C twice does not, and a page cannot fake it.
+  await page.bringToFront();
+  await page.focus('#area');
+  const ctrl = async () => { await page.keyboard.press('Control'); await page.keyboard.press('Control'); };
+  await page.evaluate(() => {
+    for (let i = 0; i < 2; i++) for (const type of ['keydown', 'keyup']) area.dispatchEvent(new KeyboardEvent(type, { key: 'Control', bubbles: true }));
+  });
+  for (let i = 0; i < 2; i++) { await page.keyboard.down('Control'); await page.keyboard.press('c'); await page.keyboard.up('Control'); }
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  assert.ok(!await bar(), 'nothing starts by accident');
+  await ctrl();
+  await barSays('Listening');
+  // Alt+Shift+L switches between the last two languages.
+  await worker.evaluate(() => chrome.storage.local.set({ previous: 'hi-IN' }));
+  const swap = async () => { await page.keyboard.down('Alt'); await page.keyboard.down('Shift'); await page.keyboard.press('KeyL'); await page.keyboard.up('Shift'); await page.keyboard.up('Alt'); };
+  await swap();
+  await until(() => engine.evaluate(() => globalThis.engine.lang === 'hi-IN'), 'swapped');
+  await swap();
+  await until(() => engine.evaluate(() => globalThis.engine.lang === 'en-US'), 'swapped back');
+  await ctrl();
+  await barGone();
+
   // A missing permission leads to the welcome page.
   await page.bringToFront();
   await begin();
@@ -264,6 +298,15 @@ try {
   await until(async () => await welcome.$eval('#pad', (el) => el.value) === 'আমি আসছি।', 'pad filled');
   await extension.triggerAction(welcome);
   await barGone(welcome);
+
+  // Before a choice, the language is the one of the country.
+  await worker.evaluate(() => chrome.storage.local.remove('lang'));
+  const abroad = await browser.newPage();
+  await abroad.emulateTimezone('Asia/Tokyo');
+  await abroad.goto(`chrome-extension://${extension.id}/welcome.html`);
+  await abroad.click('#try');
+  await barSays('Listening', abroad);
+  assert.equal(await engine.evaluate(() => globalThis.engine.lang), 'ja-JP');
 
   console.log('All checks passed');
 } finally {
