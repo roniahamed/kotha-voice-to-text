@@ -12,18 +12,39 @@
   const BE = "is|are|am|was|were|did|does|can|could|will|would|should|shall|isn't|aren't|wasn't|weren't|didn't|doesn't|can't|couldn't|won't|wouldn't|shouldn't|haven't|hasn't";
   const WHO = 'i|you|he|she|it|we|they|the|this|that|there|these|those|your|my|our|his|her|their|anyone|someone|everyone';
 
+  // Pieces of the Bangla rules.
+  const gap = (pattern) => new RegExp(nfc(pattern), 'gu');
+  const CALLED = '(?:ভাই|ভাইয়া|আপু|আপা|স্যার|ম্যাডাম|ম্যাম|দোস্ত|বন্ধু|আম্মু|আব্বু)';
+  const FINISHED = '(?:ব|বো|বে|বেন|বা|ছি|ছে|ছেন|ছো|ছিল|ছিলো|লাম|লেন|তাম|না|নি|নেই|নাই|হয়|যায়|[চযখপ]াই|[পক]রি|পারি|জানি|পারে|লাগে|থাকে|হলো|গেল|গেলো|করল|বলল|দাও|দেন|দিন|করো|যাও|আসো|দরকার|উচিত)(?<!(?:^| )(?:সব|এসব|খুব|তবে))';
+  // A question inside a request or a report is not a question: কোথায় আছে বলো, কেন হচ্ছে সেটা দেখো.
+  // Right after the question word (তুমি কী বলো), or with তুমি কি, it still is one.
+  const ASKING = 'কি|কী|কেন|কোথায়|কখন|কবে|কেমন|কত|কাকে|কোন|কথা';
+  const TOLD = `(?<!(?:তুমি|আপনি|আমি|আমরা|তোমরা|আপনারা|তুই|সে|উনি|তারা|ওরা) কি .*)(?<!(?:^| )(?:${ASKING}) )(?:` +
+    '(?:দেখো|দেখেন|দেখুন|দেখবেন|দেখাও|দেখান|দেখব|দেখবো|দেখছি|বলো|বলেন|বলুন|বলবেন|বলিও|বইলো|জানাও|জানান|জানাবেন|জানিও|জানাইও|জানাব|জানাবো|জানি|জানে না|ভাবছি|ভাবতেছি|বলছি|বলেছি|বলে দিয়েছি|লিখো|লিখুন)$|' +
+    '(?:ঠিক|চেক|বের|ফিক্স|যাচাই|নিশ্চিত) (?:করো|করেন|করুন|করবেন|কর)$|\\S*(?:রে|লে|য়ে|খে|ঝে) (?:দাও|দেন|দিন|দিও|দিয়েন|দিবেন|নাও|নিন|নিও)$|' +
+    '(?<=(?:ছে|বে|য়|ব|ছি|ল|বেন|ছেন|না|নি) )(?:সেটা|সেটাও|সেইটা|সেইটাও|সেগুলো|সেগুলোও|এটাও|এইটাও|তা|সে বিষয়ে)(?= (?!.*(?:জানো|জানেন|জানিস|কি|কী|কেন|কবে|কখন|কে|কত|নাকি)$)\\S))';
+
   const RULES = {
     bn: {
       end: '।',
-      asks: words('কি|কী|কেন|কোথায়|কখন|কবে|কিভাবে|কীভাবে|কেমন|কত|কতো|কতটা|কতটুকু|কতক্ষণ|কতদিন|কতজন|কয়টা|কয়টায়|কয়টি|কয়জন|কে|কারা|কার|কাকে|কাদের|কোন|কোনটা|কোনটি|নাকি|তাই না$'),
+      asks: words('কি|কী|কেন|কোথায়|কোথাকার|কোথা থেকে|কখন|কবে|কিভাবে|কীভাবে|কেমন|কেমনে|ক্যামনে|ক্যান|কত|কতো|কতটা|কতটুকু|কতক্ষণ|কতদিন|কতজন|কতবার|কতগুলো|কতগুলা|কতদূর|' +
+        'কয়টা|কয়টায়|কয়টি|কয়জন|কয়দিন|কয়বার|কে|কারা|কার|কাকে|কাদের|কোন|কোনটা|কোনটি|কোনগুলো|কোনদিকে|কিসের|কীসের|কিসে|কই(?! মাছ)|কিরে|নাকি|তাই না$|ঠিক না$|আছে তো$|আছেন তো$'),
       // "হচ্ছে কি" in mid-sentence and "আর কি" at the end are fillers, not questions.
-      states: words('জানি না|জানিনা|বুঝি না|বুঝতে পারছি না|মনে নেই|মনে নাই|কি না|কেমন যেন|কত সুন্দর|আর কি$|আর কী$|যে কোন|কোন .*(?:নেই|নাই|না)$|হচ্ছে কি(?= )(?!.* (?:কি|কী|কেন|কোথায়|কখন|কবে|কে|কত)$)'),
-      joins: opens('কিন্তু|কারণ|এবং|অথবা|যাতে|নাহলে'),
-      shouts: opens('বাহ|ওয়াও|সাবাশ|শাবাশ|দারুণ|চমৎকার|অসাধারণ|ইশ|আহা|অভিনন্দন|শুভ জন্মদিন|শুভ নববর্ষ|ঈদ মোবারক'),
-      // কিন্তু is also a filler (আমি কিন্তু যাব), so it takes a comma only after a finished verb.
+      states: words('জানি না|জানিনা|বুঝি না|বুঝতে (?:পারছি|পারি|পারতেছি|পারলাম) না|বুঝতেছি না|বুঝছি না|বলতে (?:পারছি|পারি|পারব|পারবো) না|মনে নেই|মনে নাই|জানা (?:নেই|নাই)|(?:জানতে|বুঝতে) চাই|' +
+        `কি না|কেন জানি|যদি .* তাহলে(?= (?!.*(?<!${LETTER})(?:${ASKING}|কে|কার|নাকি)(?!${LETTER})).)|কেমন যেন|(?:কে|কি|কী|কেন|কখন|কবে|কোথায়|কাকে|কোন) যেন|কত সুন্দর|আর কি$|আর কী$|যে কোন|কোন .*(?:নেই|নাই|না)$|হচ্ছে কি(?= )(?!.* (?:কি|কী|কেন|কোথায়|কখন|কবে|কে|কত)$)|${TOLD}`),
+      joins: opens('কিন্তু|কারণ|এবং|অথবা|যাতে|নাহলে|না হলে|নইলে|তাই(?! না)|তবে|যদিও|বরং|অথচ'),
+      shouts: opens('বাহ|আরে বাহ|ওয়াও|সাবাশ|শাবাশ|দারুণ|চমৎকার|অসাধারণ|ইশ|আহা|মাশাআল্লাহ|মাশাল্লাহ|সাবধান|খবরদার|হায় হায়|(?:কী|কি) (?:সুন্দর|দারুণ|চমৎকার|মজা)|অভিনন্দন|শুভ জন্মদিন|শুভ নববর্ষ|শুভ সকাল|(?:ঈদ|রমজান|জুমা) মোবারক'),
+      // "How are you" and then the news: two sentences.
+      questions: [gap(`(?<=কেমন আছ(?:েন|ো|িস)?(?: ${CALLED})?) (?=(?:আমি|আমরা|একটু|একটা|কি|কী|কোথায়|আজকে) \\S)`)],
       commas: [
-        /(?<=(?:ব|বে|বেন|ছি|ছে|ছেন|ছিল|লাম|লেন|তাম|না|নি|নেই|নাই|হয়|যায়)) (?=কিন্তু \S+ \S+)/gu,
-        /(?<=^(?:হ্যাঁ|আচ্ছা|ঠিক আছে|হ্যালো|আসসালামু আলাইকুম)) (?=\S)(?!কি|তো |ভাই|স্যার)/gu,
+        // কিন্তু is also a filler (আমি কিন্তু যাব), so these take a comma only after a finished verb.
+        gap(`(?<=${FINISHED}) (?=(?:কিন্তু|কারণ|তাই(?! না)|তবে|যদিও|নাহলে|না হলে|নইলে|অথচ|বরং|যাতে) \\S+ \\S)`),
+        gap('(?<=(?:^| )যদি \\S.*[^\\s,]) (?=(?:তাহলে|তবে) \\S)'),
+        gap('(?<=(?:^| )যখন \\S.*[^\\s,]) (?=তখন \\S)'),
+        gap('(?<=(?:^| )যেহেতু \\S.*[^\\s,]) (?=(?:সেহেতু|তাই) \\S)'),
+        gap(`(?<=^(?:হ্যাঁ|জি|জ্বি|আচ্ছা|ঠিক আছে|হ্যালো|আসসালামু আলাইকুম|ওয়ালাইকুম আসসালাম)(?: ${CALLED})?) (?=\\S)(?!কি|(?:তো|${CALLED})(?: |$))`),
+        gap(`(?<=^(?:না|${CALLED}|দুঃখিত|সরি|স্যরি|আলহামদুলিল্লাহ)) (?=(?:আমি|আমরা|তুমি|আপনি|আপনারা) \\S)`),
+        gap('(?<=^আলহামদুলিল্লাহ) (?=ভালো )'),
       ],
     },
     en: {
@@ -171,6 +192,7 @@
   function finish(text, speech) {
     const rule = RULES[speech];
     if (!rule || !text) return [text, ''];
+    text = (rule.questions ?? []).reduce((result, end) => result.replace(end, `${rule.ask ?? '?'} `), text);
     text = (rule.commas ?? []).reduce((result, gap) => result.replace(gap, `${rule.comma ?? ','} `), text);
     if (ENDS_WITH_MARK.test(text)) {
       // Spanish also opens a question, so a spoken mark needs its partner.
@@ -216,6 +238,15 @@
     কেনাকাটা: 'kenakata', কাটাকাটি: 'katakati', হাঁটাহাঁটি: 'hatahati', পরিপাটি: 'poripati', বাহ: 'bah', শাহ: 'shah', আহ: 'ah', ওহ: 'oh', উহ: 'uh',
     লাগল: 'laglo', থাকল: 'thaklo', চলল: 'chollo', পড়ল: 'porlo', বসল: 'boslo', উঠল: 'uthlo', শুনল: 'shunlo', পারল: 'parlo', আনল: 'anlo', জানল: 'janlo', রাখল: 'rakhlo', লিখল: 'likhlo',
     করত: 'korto', বলত: 'bolto', থাকত: 'thakto', দেখত: 'dekhto', যেত: 'jeto', হত: 'hoto', পারত: 'parto', আসত: 'asto', লাগত: 'lagto', জানত: 'janto',
+    রহমান: 'rahman', ইউসুফ: 'yusuf', আনোয়ার: 'anwar', মুফতি: 'mufti', হযরত: 'hazrat', বেগম: 'begum', আকবর: 'akbar', শায়খ: 'shaykh', আহমদ: 'ahmad', আখতার: 'akhtar', সালেহ: 'saleh', সুন্নাহ: 'sunnah',
+    চৌধুরী: 'chowdhury', চট্টগ্রাম: 'chattogram', চট্টগ্রামে: 'chattograme', সিলেট: 'sylhet', সিলেটে: 'sylhete', খুলনা: 'khulna', বরিশাল: 'barishal', রংপুর: 'rangpur', কুমিল্লা: 'cumilla', গাজীপুর: 'gazipur', ময়মনসিংহ: 'mymensingh',
+    নারায়ণগঞ্জ: 'narayanganj', যশোর: 'jessore', নোয়াখালী: 'noakhali', ধানমন্ডি: 'dhanmondi', উত্তরায়: 'uttaray', বনানী: 'banani',
+    কালজয়ী: 'kaljoyi', বিজয়ী: 'bijoyi', রচয়িতা: 'rochoyita', চিহ্ন: 'chinho', আরব: 'arob', মানব: 'manob', মানবিক: 'manobik', মানসিক: 'manoshik', নিয়মিত: 'niyomito', প্রয়োজনীয়: 'proyojoniyo', ভারতীয়: 'bharotiyo',
+    গোপনীয়তা: 'goponiyota', লক্ষ্য: 'lokkho', সূক্ষ্ম: 'shukkho', উৎস: 'utsho', মাংস: 'mangsho', স্বপ্ন: 'shopno', ব্যাপার: 'bepar', ব্যাপারে: 'bepare', ব্যাপারটা: 'bepar ta', মাথাব্যথা: 'mathabetha', মার্চ: 'march', জুন: 'june', জুলাই: 'july',
+    তিনটি: 'tinti', চারটি: 'charti', পাঁচটি: 'pachti', দুইটি: 'duiti', কোনটি: 'konti', আরেকটা: 'arekta', আরেকটি: 'arekti', তিনজন: 'tinjon', চারজন: 'charjon', পাঁচজন: 'pachjon', নব্বই: 'nobboi', একশ: 'eksho',
+    ততক্ষণ: 'totokkhon', এতক্ষণ: 'etokkhon', কতক্ষণ: 'kotokkhon', যতক্ষণ: 'jotokkhon', কখনোই: 'kokhonoi', ঠিকমতো: 'thikmoto', ঠিকমত: 'thikmoto', তাহলে: 'tahole', নাহলে: 'nahole', অথবা: 'othoba', তারপর: 'tarpor', তারপরও: 'tarporo', এরপর: 'erpor',
+    এজন্যই: 'ejonnoi', সম্ভবত: 'sombhoboto', আসলেই: 'asolei', অবশ্যই: 'obosshoi', নামাজ: 'namaz', রোজা: 'roza', ইফতার: 'iftar', কোরআন: 'quran', কুরআন: 'quran', দোয়া: 'doa', রমজান: 'ramadan', জাযাকাল্লাহ: 'jazakallah', শুভকামনা: 'shubhokamona',
+    ক্যামনে: 'kemne', ক্যান: 'ken', প্যারা: 'pera', প্যাঁচ: 'pech', দোস্ত: 'dost',
   }).map(([word, latin]) => [nfc(word), latin]));
   // Endings people type as a separate word: kaj ta, sundor bhabe. Short words keep them: eta, ekta, kibhabe.
   const APART = new RegExp(nfc('^((?:[^ঁ]ঁ?){3,}?)(?<!্)((?:টা|টি|গুলো|গুলা|গুলি|সমূহ)(?:র|য়|কে|তে|রে|ই|ও)?|ভাবেই?|(?<=ো)ও)$'), 'u');
@@ -242,7 +273,7 @@
       'গুলো গুলোই গুলোও গুলোর গুলোকে গুলোতে গুলা গুলার গুলাকে গুলি গুলির ভাবে ভাবেই').split(' ').map((ending) => [ending, ending])),
   }).map(([joined, apart]) => [fold(joined), nfc(apart)]));
   // An English word plus an ending can spell a Bangla word: বসে is "sitting", not "boss-এ".
-  const BANGLA_FIRST = new Set('বসে বসেই বসেও বসতে বসতেই বসেরও ফির ফিরা ফিতে ফিকে বাগে বিলে টিকে টিকেই টপকে টুকে অনে সরিয়ে সরিয়েই সরিয়েও শিউরে'.split(' ').map(fold));
+  const BANGLA_FIRST = new Set('বসে বসেই বসেও বসতে বসতেই বসেরও ফির ফিরা ফিতে ফিকে বাগে বিলে টিকে টিকেই টপকে টুকে অনে সরিয়ে সরিয়েই সরিয়েও শিউরে মিসর ওয়ালটার লগে পিলে টেপে কিউই ওনার'.split(' ').map(fold));
   let englishWords;
 
   function findEnglish(word) {
@@ -347,6 +378,7 @@
     const key = letters.join('');
     if (key === 'কষ') return first ? 'kh' : 'kkh';
     if (key === 'জঞ') return first ? 'gy' : 'gg';
+    if (key === 'ঙগ') return 'ng';
     let sound = '';
     letters.forEach((letter, i) => {
       const before = letters[i - 1];
