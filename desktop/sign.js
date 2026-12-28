@@ -18,6 +18,9 @@ export default function sign({ electronPlatformName, appOutDir, packager }) {
     security('unlock-keychain', '-p', password, keychain);
     security('import', file, '-k', keychain, '-P', password, '-T', '/usr/bin/codesign');
     security('set-key-partition-list', '-S', 'apple-tool:,apple:', '-s', '-k', password, keychain);
+    // codesign finds a key only in the keychains of the user's list. Deleting the keychain takes it off again.
+    const others = [...security('list-keychains', '-d', 'user').matchAll(/"(.+)"/g)].map(([, path]) => path);
+    security('list-keychains', '-d', 'user', '-s', keychain, ...others);
     const [, identity] = security('find-identity', '-p', 'codesigning', keychain).match(/\b([0-9A-F]{40})\b/);
     const app = join(appOutDir, `${packager.appInfo.productFilename}.app`);
     execFileSync('codesign', ['--force', '--deep', '--sign', identity, '--keychain', keychain, app], { stdio: 'inherit' });
