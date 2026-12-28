@@ -48,14 +48,16 @@ function askDesktop() {
   child.stdin.on('error', console.error);
   child.stdin.write(`${token}\n`);
   return new Promise((resolve) => {
+    let allowed = false;
     createInterface(child.stdout).once('line', (line) => {
+      allowed = true;
       writeFileSync(store, line.split(' ')[1] ?? '', { mode: 0o600 });
       helper = child;
       resolve(true);
     });
     child.on('close', () => {
       if (helper === child) helper = null;
-      else refused = true;
+      refused = !allowed;
       resolve(false);
     });
   });
