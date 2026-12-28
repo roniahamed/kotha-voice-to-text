@@ -4,15 +4,18 @@
 
 <p align="center">
   <a href="https://kotha.softnove.com"><b>Website</b></a> &nbsp;&nbsp;
-  <a href="https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/kotha.zip"><b>Download</b></a> &nbsp;&nbsp;
-  <a href="#install"><b>Install</b></a> &nbsp;&nbsp;
+  <a href="#install-the-chrome-extension"><b>Extension</b></a> &nbsp;&nbsp;
+  <a href="#the-desktop-app"><b>Desktop app</b></a> &nbsp;&nbsp;
   <a href="https://kotha.softnove.com/privacy"><b>Privacy</b></a> &nbsp;&nbsp;
   <a href="https://github.com/roniahamed/kotha-voice-to-text/issues"><b>Report a problem</b></a>
 </p>
 
 # Kotha: Voice to Text
 
-Kotha (কথা, “words”) is a free Chrome extension that puts a mic on every text box. Click it and speak, and your words are typed right there: in a chat, an email, a comment or a form.
+Kotha (কথা, “words”) types what you say. It is free and comes in two forms:
+
+- **A Chrome extension** that puts a mic on every text box: in a chat, an email, a comment or a form.
+- **A desktop app** for Mac, Windows and Linux that types in every program on your computer.
 
 It is built for the way people in Bangladesh really talk, with English words in the middle of a Bangla sentence, and it also writes in 37 other languages.
 
@@ -52,10 +55,11 @@ It is built for the way people in Bangladesh really talk, with English words in 
 </table>
 
 - **Starts in your language.** Hindi in India, Urdu in Pakistan, Japanese in Japan. Kotha reads the country from your computer’s time zone, so it asks for no location permission.
+- **Out of your way.** Drag the mic anywhere. Kotha remembers the place on each site.
 - **One permission for every site.** Allow the microphone once and it works everywhere.
 - **Private.** There is no account, server, advertising or tracking. Password fields never get a mic.
 
-## Install
+## Install the Chrome extension
 
 Kotha is not in the Chrome Web Store yet, so you add it by hand. It takes about two minutes.
 
@@ -105,10 +109,32 @@ Search boxes and single-line fields get no automatic marks. Thai has none, becau
 
 </details>
 
+## The desktop app
+
+<p align="center">
+  <img src="site/public/img/desktop.webp" alt="The Kotha bar floating over a letter while spoken Bangla is typed" width="860">
+</p>
+
+A small mic stays on your screen. Click where you write, press `Alt` `Shift` `K` (`⌥` `⇧` `K` on a Mac) and speak. Press the keys again to stop. Drag the mic wherever you like, and right-click it for the language.
+
+| System | Download | First start |
+| --- | --- | --- |
+| Windows 10 and 11 | [Kotha-windows.exe](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-windows.exe) | If a blue warning appears, choose **More info**, then **Run anyway** |
+| Mac, Apple chip | [Kotha-mac-arm64.dmg](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-mac-arm64.dmg) | Drag Kotha to Applications and open it. If it is stopped, choose **Open Anyway** in System Settings, Privacy & Security. Then allow the microphone and Accessibility |
+| Mac, Intel | [Kotha-mac-x64.dmg](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-mac-x64.dmg) | The same |
+| Ubuntu, Debian, Mint | [Kotha-linux.deb](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-linux.deb) | `sudo apt install ./Kotha-linux.deb` |
+
+- **It needs Google Chrome or Microsoft Edge on the computer.** Kotha listens through that browser, out of sight, because it knows Bangla and the speech services of Windows and macOS do not. Windows already has Edge.
+- **The warnings appear because Kotha has no paid certificate** from Apple or Microsoft yet. The installers are built from this repository by [GitHub Actions](.github/workflows/desktop.yml).
+- **On a Mac, allow Accessibility again after an update.** Remove Kotha from the list in System Settings, then add it.
+- **On Linux with Wayland,** programs may not type into each other. Kotha copies your words, and you press `Ctrl` `V`.
+- **It types wherever the cursor is,** and it cannot tell a password field from any other.
+- The microphone turns off after a minute without words. The app does not update itself.
+
 ## Good to know
 
 - Kotha needs an internet connection. The browser’s own speech service does the recognition.
-- It is made for Chrome on a computer. Edge has the same feature but is not tested yet. Firefox has no speech recognition, so Kotha cannot run there.
+- It is made for Chrome on a computer. Edge has the same feature but is not tested yet. Firefox has no speech recognition, so the extension cannot run there. The desktop app can type into it.
 - Google Docs draws its own text area, so words are offered for copying instead of typed.
 
 ## Help make it better
@@ -126,6 +152,13 @@ npm install
 npm test          # checks the writing rules, then runs the extension in Chrome with a fake speech engine
 npm run images    # draws the pictures in this file, on the website and for the store
 npm run package   # makes kotha.zip
+
+cd desktop
+npm install
+npm run helper    # Mac only: builds the small program that types
+npm start         # runs the app
+npm test          # runs it with a fake speech engine, typing into a real window
+npm run package   # makes the installer for this system
 ```
 
 | File | Job |
@@ -133,10 +166,13 @@ npm run package   # makes kotha.zip
 | `extension/content.js` | The mic, the dictation bar, and typing into the page |
 | `extension/writing.js` | Punctuation, capitals, English words and Banglish |
 | `extension/english-words.js` | The English words and their Bangla spellings |
-| `extension/local-language.js` | The first language for each country |
+| `extension/local-language.js` | The languages, and the first one for each country |
 | `extension/offscreen.js` | Speech recognition, in one place so one microphone permission covers every site |
 | `extension/background.js` | The toolbar icon and shortcut |
 | `extension/welcome.*` | Setup page |
+| `desktop/app.js` | The desktop app: the floating mic, the menu and the shortcut |
+| `desktop/speech.js` | Listens through the browser on the computer, using `extension/offscreen.js` |
+| `desktop/type.*` | Types into the program in front, on each system |
 | `site/` | [kotha.softnove.com](https://kotha.softnove.com) |
 | `store/` | Store text and pictures |
 | `test/` | The checks |

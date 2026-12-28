@@ -1,5 +1,6 @@
 const REPO = 'https://github.com/roniahamed/kotha-voice-to-text';
-const DOWNLOAD = `${REPO}/releases/latest/download/kotha.zip`;
+const LATEST = `${REPO}/releases/latest/download`;
+const DOWNLOAD = `${LATEST}/kotha.zip`;
 const SITE = 'https://kotha.softnove.com';
 const EMAIL = 'support@softnove.com';
 
@@ -49,7 +50,7 @@ function shell(lang, path, { title, description, main, head = '' }) {
   const url = SITE + t(path || '/', `/bn${path}`);
   const home = path && t('/', '/bn');
   const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
-  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
+  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${home}#desktop">${t('Desktop app', 'ডেস্কটপ অ্যাপ')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -110,12 +111,12 @@ export function page(lang) {
   const url = t(`${SITE}/`, `${SITE}/bn`);
   const title = t('Kotha: free voice typing in any text box', 'Kotha (কথা): বাংলা ভয়েস টাইপিং, যেকোনো টেক্সট বক্সে');
   const description = t(
-    'A free Chrome extension that types what you say into chats, emails and forms. Bangla, Banglish, English and 37 more languages.',
-    'ফ্রি Chrome এক্সটেনশন। মুখে বলুন, চ্যাট, ইমেইল আর ফর্মে লেখা হয়ে যাবে। বাংলা, বাংলিশ, ইংরেজিসহ ৩৯টি ভাষায় চলে।');
+    'Free voice typing for Chrome, Mac, Windows and Linux. Speak, and your words are typed. Bangla, Banglish, English and 37 more languages.',
+    'Chrome, Mac, Windows ও Linux-এ ফ্রি ভয়েস টাইপিং। মুখে বলুন, লেখা হয়ে যাবে। বাংলা, বাংলিশ, ইংরেজিসহ ৩৯টি ভাষায় চলে।');
   const download = `<a class="btn" href="${DOWNLOAD}">${I('download')}${t('Download for Chrome', 'Chrome-এর জন্য ডাউনলোড')}</a>`;
   const share = encodeURIComponent(t('Kotha types what you say, in any text box. Free: ', 'Kotha দিয়ে মুখে বললেই লেখা হয়ে যায়। একদম ফ্রি: ') + url);
   const head = `<script type="application/ld+json">
-${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Kotha', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@type': 'Organization', name: 'SoftNove', url: 'https://softnove.com/' } })}
+${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Kotha', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome, macOS, Windows, Linux', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@type': 'Organization', name: 'SoftNove', url: 'https://softnove.com/' } })}
 </script>
 `;
 
@@ -125,8 +126,8 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     <div class="intro">
       <h1>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</h1>
       <p>${t('Kotha puts a mic on the text box you are using. Click it and speak. Your words are typed right there, in chats, emails and forms.', 'যে টেক্সট বক্সে লিখছেন, Kotha তার কোণায় একটা মাইক দেখায়। ক্লিক করে কথা বলুন। চ্যাট, ইমেইল বা ফর্মে আপনার কথা সেখানেই লেখা হয়ে যাবে।')}</p>
-      <div class="actions">${download}<a class="btn alt" href="#install">${t('How to install', 'যেভাবে ইনস্টল করবেন')}</a></div>
-      <small>${t('Free for everyone. No account needed, no ads. For Chrome on a computer.', 'সবার জন্য ফ্রি। অ্যাকাউন্ট লাগে না, বিজ্ঞাপনও নেই। কম্পিউটারের Chrome-এ চলে।')}</small>
+      <div class="actions">${download}<a class="btn alt" href="#desktop">${t('Mac, Windows and Linux app', 'Mac, Windows ও Linux অ্যাপ')}</a></div>
+      <small>${t('Free for everyone. No account needed, no ads.', 'সবার জন্য ফ্রি। অ্যাকাউন্ট লাগে না, বিজ্ঞাপনও নেই।')}</small>
     </div>
     <div class="demo">
       <div class="pick" role="group" aria-label="${t('Example language', 'নমুনার ভাষা')}">${EXAMPLES.map(([code, name, said, typed], i) => `<button type="button" aria-pressed="${i === 0}" data-said="${said}" data-typed="${typed}" lang="${code}">${name}</button>`).join('')}</div>
@@ -144,7 +145,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     [t('English words stay English', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows about 1,600 of them.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন প্রায় ১,৬০০ শব্দ Kotha চেনে।')],
     [t('Adds your punctuation', 'বিরাম চিহ্ন নিজেই বসায়'), t('Pause, and it adds the mark your language uses: . ? ! or । or ؟ or 。 You can also say “comma” or “question mark”.', 'বাক্য শেষে একটু থামলে দাঁড়ি, প্রশ্নচিহ্ন বা বিস্ময়চিহ্ন বসে যায়। মুখে “কমা” বা “উদ্ধৃতি শুরু” বললেও বসে। অন্য ভাষায় সেই ভাষার চিহ্ন বসে, যেমন ؟ আর 。')],
     [t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়।')],
-    [t('No mouse needed', 'মাউস লাগে না'), t('Press <kbd>Ctrl</kbd> twice to start, and twice again to stop. <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> switches between your last two languages.', '<kbd>Ctrl</kbd> দুবার চাপলে চালু, আবার দুবার চাপলে বন্ধ। <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> চাপলে শেষ দুই ভাষার মধ্যে বদলে যায়।')],
+    [t('No mouse needed', 'মাউস লাগে না'), t('Press <kbd>Ctrl</kbd> twice to start, and twice again to stop. <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> switches between your last two languages. If the mic is in the way, drag it.', '<kbd>Ctrl</kbd> দুবার চাপলে চালু, আবার দুবার চাপলে বন্ধ। <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> চাপলে শেষ দুই ভাষার মধ্যে বদলে যায়। মাইকটা টেনে যেখানে খুশি রাখা যায়।')],
     [t('Banglish too', 'বাংলিশেও লেখে'), t('Speak Bangla and get it in English letters: “আজকের কাজটা শেষ” becomes “Ajker kaj ta shesh.”', 'বাংলায় বলুন, ইংরেজি অক্ষরে লেখা হবে: “আজকের কাজটা শেষ” হয়ে যাবে “Ajker kaj ta shesh.”')],
   ].map(([h, p]) => `<article><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
   <ul class="tongues" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map((name) => `<li dir="auto">${name}</li>`).join('')}</ul>
@@ -165,13 +166,26 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
   </ol>
 </div></section>
 
+<section class="wrap space" id="desktop">
+  <h2>${t('Type by voice in every program', 'কম্পিউটারের যেকোনো অ্যাপে মুখে বলে লিখুন')}</h2>
+  <p>${t('The Kotha app keeps a small mic on your screen. Drag it anywhere. Click where you write, press the shortcut and speak: in Word, Telegram, Notes or a browser.', 'Kotha অ্যাপ চালু করলে স্ক্রিনে একটা ছোট মাইক থাকে, টেনে যেখানে খুশি রাখুন। যেখানে লিখবেন সেখানে ক্লিক করুন, শর্টকাট চেপে কথা বলুন। Word, Telegram, Notes বা ব্রাউজার, সবখানেই লেখা হবে।')}</p>
+  <img class="clip" src="/img/desktop.webp" width="1440" height="821" loading="lazy" alt="${t('A letter in a writing program. The Kotha bar floats over it while spoken Bangla is typed.', 'একটা লেখার অ্যাপে চিঠি। উপরে Kotha-র বার ভাসছে, মুখে বলা বাংলা লেখা হচ্ছে।')}">
+  <div class="does">${[
+    ['Windows', t('Open the file. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It uses Chrome, or the Edge you already have.', 'ফাইলটা খুলুন। Windows নীল সতর্কবার্তা দেখালে <b>More info</b>, তারপর <b>Run anyway</b> চাপুন। এটা Chrome দিয়ে চলে, না থাকলে কম্পিউটারের Edge দিয়ে।'), [['Kotha-windows.exe', t('Download for Windows', 'Windows-এর জন্য ডাউনলোড')]]],
+    ['Mac', t('Drag Kotha to Applications and open it. If the Mac stops it, go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>. Then allow the microphone and <b>Accessibility</b>, which lets Kotha type. You need Chrome or Edge.', 'Kotha-কে Applications-এ টেনে এনে খুলুন। Mac আটকালে <b>System Settings</b>-এর <b>Privacy &amp; Security</b>-তে গিয়ে <b>Open Anyway</b> চাপুন। তারপর মাইক্রোফোন আর <b>Accessibility</b>-র অনুমতি দিন, এটা ছাড়া Kotha লিখতে পারে না। কম্পিউটারে Chrome বা Edge থাকতে হবে।'), [['Kotha-mac-arm64.dmg', t('For Apple chip (M1 and later)', 'Apple চিপ (M1 বা নতুন)')], ['Kotha-mac-x64.dmg', t('For Intel', 'Intel')]]],
+    ['Linux', t('For Ubuntu, Debian and Mint. You need Chrome or Edge. In a Wayland session, which newer Ubuntu uses, Kotha copies your words and you paste them with <kbd>Ctrl</kbd> <kbd>V</kbd>.', 'Ubuntu, Debian ও Mint-এর জন্য। Chrome বা Edge থাকতে হবে। নতুন Ubuntu-র Wayland সেশনে Kotha লেখাটা কপি করে দেয়, <kbd>Ctrl</kbd> <kbd>V</kbd> চেপে বসাতে হয়।'), [['Kotha-linux.deb', t('Download for Linux', 'Linux-এর জন্য ডাউনলোড')]]],
+    [t('How to use it', 'যেভাবে চালাবেন'), t('Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd> to start and stop (<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd> on a Mac), or click the mic. After a minute without words the microphone turns off by itself. Right-click the mic for the language and other choices.', 'চালু বা বন্ধ করতে <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd> চাপুন (Mac-এ <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>), অথবা মাইকে ক্লিক করুন। এক মিনিট কথা না বললে মাইক্রোফোন নিজেই বন্ধ হয়ে যায়। ভাষা বদলাতে মাইকে ডান ক্লিক করুন।'), []],
+  ].map(([h, p, files]) => `<article><h3>${h}</h3><p>${p}</p>${files.length ? `<div class="actions">${files.map(([name, label], i) => `<a class="btn${i ? ' alt' : ''}" href="${LATEST}/${name}">${I('download')}${label}</a>`).join('')}</div>` : ''}</article>`).join('')}</div>
+</section>
+
 <section class="wrap space ask" id="questions">
   <h2>${t('Questions', 'প্রশ্ন ও উত্তর')}</h2>
   ${[
     [t('Is it really free?', 'সত্যিই কি ফ্রি?'), t('Yes. There is no paid version, there are no ads, and you do not need an account.', 'হ্যাঁ। কোনো পেইড ভার্সন বা বিজ্ঞাপন নেই, অ্যাকাউন্টও লাগে না।')],
     [t('Where does my voice go?', 'আমার কণ্ঠ কোথায় যায়?'), t(`While you dictate, Chrome sends the audio to Google’s speech service to turn it into text. Kotha has no server and keeps neither your voice nor your words. <a class="link" href="/privacy">Privacy policy</a>`, `কথা বলার সময় Chrome অডিওটা Google-এর স্পিচ সার্ভিসে পাঠায়, সেখানে তা লেখা হয়। Kotha-র কোনো সার্ভার নেই। আপনার কণ্ঠ বা লেখা কিছুই জমা রাখে না। <a class="link" href="/bn/privacy">গোপনীয়তা নীতি</a>`)],
     [t('Why does Chrome say it can read data on all sites?', 'Chrome কেন বলে এটা সব সাইটের ডেটা পড়তে পারে?'), t('The mic has to appear in text boxes on every site. Kotha checks only the text box you are using, and listens only after you click the mic, the icon or the shortcut.', 'সব সাইটের টেক্সট বক্সে মাইক দেখাতে এই অনুমতি লাগে। Kotha শুধু আপনার ব্যবহার করা বক্সটা দেখে। মাইক, আইকন বা শর্টকাট চাপার আগে কিছু শোনে না।')],
-    [t('Does it work on a phone or in Firefox?', 'মোবাইলে বা Firefox-এ চলে?'), t('No. It is made for Chrome on a computer and needs the internet.', 'না। এটা কম্পিউটারের Chrome-এর জন্য, আর ইন্টারনেট লাগে।')],
+    [t('Does it work on a phone or in Firefox?', 'মোবাইলে বা Firefox-এ চলে?'), t('Not on a phone. The extension is for Chrome on a computer. To type in Firefox, use the desktop app. Both need the internet.', 'মোবাইলে চলে না। এক্সটেনশনটা কম্পিউটারের Chrome-এর জন্য। Firefox-এ লিখতে ডেস্কটপ অ্যাপটা নিন। দুটোতেই ইন্টারনেট লাগে।')],
+    [t('Why does my computer warn me about the desktop app?', 'ডেস্কটপ অ্যাপ খুলতে কম্পিউটার সতর্ক করে কেন?'), t(`Apple and Microsoft check only apps whose makers pay for a yearly certificate. Kotha is free and does not have one yet. <a class="link" href="${REPO}">Its code is public</a>, so anyone can check it.`, `Apple আর Microsoft যাচাই করে শুধু সেসব অ্যাপ, যাদের নির্মাতা প্রতি বছর টাকা দিয়ে সার্টিফিকেট নেয়। Kotha ফ্রি, এখনো সার্টিফিকেট নেই। <a class="link" href="${REPO}">এর কোড সবার জন্য খোলা</a>, যে কেউ দেখে নিতে পারে।`)],
   ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 </section>
 
@@ -204,13 +218,13 @@ export function privacy(lang) {
     title: t('Kotha privacy policy', 'Kotha-র গোপনীয়তা নীতি'),
     description: t('What Kotha does with your voice, your words and the messages you send us.', 'আপনার কণ্ঠ, লেখা আর আমাদের পাঠানো বার্তা নিয়ে Kotha কী করে।'),
     main: `<h1>${t('Privacy policy', 'গোপনীয়তা নীতি')}</h1>
-<p>${t('Last updated 27 December 2026. This covers the Kotha extension and this website. Kotha is made by SoftNove.', 'সর্বশেষ হালনাগাদ ২৭ ডিসেম্বর ২০২৬। Kotha এক্সটেনশন আর এই ওয়েবসাইট, দুটোর জন্যই এই নীতি। Kotha বানিয়েছে SoftNove।')}</p>
+<p>${t('Last updated 28 December 2026. This covers the Kotha extension, the desktop app and this website. Kotha is made by SoftNove.', 'সর্বশেষ হালনাগাদ ২৮ ডিসেম্বর ২০২৬। Kotha এক্সটেনশন, ডেস্কটপ অ্যাপ আর এই ওয়েবসাইট, সবগুলোর জন্য এই নীতি। Kotha বানিয়েছে SoftNove।')}</p>
 ${[
-    [t('In short', 'সংক্ষেপে'), t('Kotha never keeps your voice or your words. The extension has no server of ours behind it, no analytics and no ads, and we do not sell data.', 'Kotha আপনার কণ্ঠ বা লেখা কখনো জমা রাখে না। এক্সটেনশনের পেছনে আমাদের কোনো সার্ভার নেই, কোনো অ্যানালিটিক্স বা বিজ্ঞাপনও নেই। আমরা তথ্য বিক্রি করি না।')],
-    [t('Your voice', 'আপনার কণ্ঠ'), t('Kotha uses the microphone only after you start dictation, and stops when you press Stop or Esc, or leave the tab. Your browser sends the audio to its own speech service to turn it into text: Google for Chrome, Microsoft for Edge. Their privacy policies apply to that audio.', 'আপনি চালু করার পরেই Kotha মাইক্রোফোন ব্যবহার করে। Stop বা Esc চাপলে, কিংবা ট্যাব ছেড়ে গেলে থেমে যায়। অডিওটা লেখায় বদলাতে ব্রাউজার তার নিজের স্পিচ সার্ভিসে পাঠায়: Chrome হলে Google, Edge হলে Microsoft। ওই অডিওর বেলায় তাদের গোপনীয়তা নীতি চলে।')],
-    [t('Your words', 'আপনার লেখা'), t('The words go into the text box you chose, or to your clipboard if you press Copy. Kotha does not send them anywhere.', 'লেখাটা আপনার বেছে নেওয়া টেক্সট বক্সে যায়, আর Copy চাপলে ক্লিপবোর্ডে। Kotha তা আর কোথাও পাঠায় না।')],
+    [t('In short', 'সংক্ষেপে'), t('Kotha never keeps your voice or your words. Neither the extension nor the app has a server of ours behind it, no analytics and no ads, and we do not sell data.', 'Kotha আপনার কণ্ঠ বা লেখা কখনো জমা রাখে না। এক্সটেনশন বা অ্যাপের পেছনে আমাদের কোনো সার্ভার নেই, কোনো অ্যানালিটিক্স বা বিজ্ঞাপনও নেই। আমরা তথ্য বিক্রি করি না।')],
+    [t('Your voice', 'আপনার কণ্ঠ'), t('Kotha uses the microphone only after you start dictation, and stops when you press Stop or Esc, or leave the tab. The desktop app also stops after a minute without words, and it listens through the Chrome or Edge on your computer. Your browser sends the audio to its own speech service to turn it into text: Google for Chrome, Microsoft for Edge. Their privacy policies apply to that audio.', 'আপনি চালু করার পরেই Kotha মাইক্রোফোন ব্যবহার করে। Stop বা Esc চাপলে, কিংবা ট্যাব ছেড়ে গেলে থেমে যায়। ডেস্কটপ অ্যাপ এক মিনিট কথা না শুনলেও থামে, আর শোনে আপনার কম্পিউটারের Chrome বা Edge দিয়ে। অডিওটা লেখায় বদলাতে ব্রাউজার তার নিজের স্পিচ সার্ভিসে পাঠায়: Chrome হলে Google, Edge হলে Microsoft। ওই অডিওর বেলায় তাদের গোপনীয়তা নীতি চলে।')],
+    [t('Your words', 'আপনার লেখা'), t('The words go into the text box you chose, or to your clipboard if you press Copy. The desktop app types wherever your cursor is, so look at the cursor before you speak. On Linux, and when typing is not allowed, it uses the clipboard. Kotha does not send your words anywhere.', 'লেখাটা আপনার বেছে নেওয়া টেক্সট বক্সে যায়, আর Copy চাপলে ক্লিপবোর্ডে। ডেস্কটপ অ্যাপ লেখে যেখানে কার্সর আছে সেখানে, তাই বলার আগে কার্সরটা দেখে নিন। Linux-এ, আর লেখার অনুমতি না থাকলে, অ্যাপটা ক্লিপবোর্ড ব্যবহার করে। Kotha আপনার লেখা আর কোথাও পাঠায় না।')],
     [t('The sites you visit', 'আপনি যেসব সাইটে যান'), t('Kotha runs on the pages you visit so it can show the mic and type into the text box you are using. To add a space where needed, it checks the character before the cursor. It does not collect page content or browsing history.', 'মাইক দেখাতে আর আপনার ব্যবহার করা টেক্সট বক্সে লিখতে Kotha সব পাতায় চলে। দরকারে ফাঁকা জায়গা বসাতে কার্সরের আগের অক্ষরটা দেখে। পাতার লেখা বা ব্রাউজিংয়ের ইতিহাস সংগ্রহ করে না।')],
-    [t('What stays on your computer', 'আপনার কম্পিউটারে যা থাকে'), t('The last two languages you chose. Removing the extension deletes them. Until you choose one, Kotha picks the main language of your country from the computer’s time zone, without storing or sending it.', 'শুধু আপনার বেছে নেওয়া শেষ দুটো ভাষা। এক্সটেনশন সরালে তা মুছে যায়। আপনি ভাষা বাছার আগে Kotha কম্পিউটারের টাইম জোন দেখে দেশের প্রধান ভাষা বেছে নেয়। টাইম জোনটা জমা রাখে না, কোথাও পাঠায়ও না।')],
+    [t('What stays on your computer', 'আপনার কম্পিউটারে যা থাকে'), t('The languages you chose, and where you put the mic: on which site for the extension, on your screen for the app. Removing the extension deletes what it kept. Until you choose one, Kotha picks the main language of your country from the computer’s time zone, without storing or sending it.', 'আপনার বেছে নেওয়া ভাষা আর মাইকটা কোথায় রেখেছেন: এক্সটেনশনে কোন সাইটে, অ্যাপে স্ক্রিনের কোথায়। এক্সটেনশন সরালে তার রাখা তথ্য মুছে যায়। আপনি ভাষা বাছার আগে Kotha কম্পিউটারের টাইম জোন দেখে দেশের প্রধান ভাষা বেছে নেয়। টাইম জোনটা জমা রাখে না, কোথাও পাঠায়ও না।')],
     [t('This website', 'এই ওয়েবসাইট'), t('If you choose English or the dark look, your browser remembers it. The site guesses your first language from your country and browser. The menu at the top comes from accounts.softnove.com, the login our apps share. Kotha does not need it. Cloudflare runs the site.', 'আপনি ইংরেজি বা গাঢ় রং বেছে নিলে আপনার ব্রাউজার সেটা মনে রাখে। দেশ আর ব্রাউজার দেখে সাইটটা প্রথম ভাষা ঠিক করে। উপরের মেনুটা আসে accounts.softnove.com থেকে, যা আমাদের সব অ্যাপের লগইন। Kotha চালাতে লগইন লাগে না। সাইটটা চলে Cloudflare-এ।')],
     [t('Messages and reviews', 'বার্তা ও রিভিউ'), t('When you write to us or send a review here, we receive your name, email and text. They are kept in SoftNove’s support inbox and sent to our email, so we can read them and answer. We show a review on this site only if you allowed it, and never with your email. Write to us if you want yours deleted.', 'এখান থেকে বার্তা বা রিভিউ পাঠালে আপনার নাম, ইমেইল আর লেখাটা আমরা পাই। পড়তে ও উত্তর দিতে তা SoftNove-এর সাপোর্ট ইনবক্সে থাকে, আর আমাদের ইমেইলেও আসে। আপনি অনুমতি দিলে তবেই রিভিউ এই সাইটে দেখাব, ইমেইল কখনো দেখাব না। মুছে ফেলতে চাইলে আমাদের লিখুন।')],
     [t('Contact', 'যোগাযোগ'), `<a class="link" href="mailto:${EMAIL}">${I('mail')}${EMAIL}</a>`],

@@ -52,6 +52,15 @@ figure{position:absolute;left:90px;top:262px;width:1100px;height:640px;border-ra
 <div class="line"></div><div class="hang">${bars(16, 130)}</div><header><h1>${title}</h1><p>${text}</p></header>${picture}`;
 const windowOf = (png) => `<figure><div class="tabs"><b></b><b></b><b></b></div><img src="data:image/png;base64,${png}"></figure>`;
 
+// The desktop app's own bar, floating over a writing program.
+const LETTER = `<!doctype html><meta charset="utf-8"><style>${FONTS}
+*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font:500 21px/1.75 Manrope,Bangla;color:#0c3029;background:linear-gradient(118deg,#bfe6d3,#5fa88d)}
+.app{position:absolute;inset:44px 70px -30px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #06332a66}
+.top{display:flex;gap:9px;align-items:center;height:46px;padding:0 18px;background:#e6f0eb;font-size:15px;font-weight:700}.top b{width:12px;height:12px;border-radius:50%;background:#a9beb6}.top span{margin:auto;padding-right:60px}
+article{padding:44px 90px}h1{font-size:30px;margin-bottom:18px}p{margin-bottom:12px}i{display:inline-block;width:2px;height:1.1em;background:#08674f;vertical-align:-.2em;margin-left:3px}
+iframe{position:absolute;right:120px;bottom:56px;width:540px;height:78px;border:0}</style>
+<div class="app"><div class="top"><b></b><b></b><b></b><span>চিঠি</span></div><article><h1>প্রিয় নাদিয়া,</h1><p>অনেক দিন পর লিখছি। এখানে সবাই ভালো আছে।</p><p>আগামী মাসে office থেকে ছুটি পাব।<i></i></p></article></div><iframe src="/bar.html"></iframe>`;
+
 const { browser, url, close } = await launch(CHAT, { width: 1100, height: 494, deviceScaleFactor: 2 });
 const frames = await mkdtemp(join(tmpdir(), 'kotha-frames-'));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -126,6 +135,24 @@ try {
   await frame(2200);
   execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', '82', '-m', '6', ...clip.flat(), '-o', file('../site/public/img/demo.webp')], { stdio: 'ignore' });
 
+  const desktop = await browser.newPage();
+  await desktop.setViewport({ width: 960, height: 547, deviceScaleFactor: 1.5 });
+  await desktop.evaluateOnNewDocument(() => { globalThis.kotha = { send() {}, onState(show) { globalThis.show = show; } }; });
+  await desktop.setRequestInterception(true);
+  desktop.on('request', async (request) => {
+    const name = new URL(request.url()).pathname.slice(1);
+    request.respond(name.startsWith('bar.')
+      ? { contentType: name.endsWith('js') ? 'text/javascript' : 'text/html', body: await readFile(file(`../desktop/${name}`)) }
+      : { contentType: 'text/html', body: LETTER });
+  });
+  await desktop.goto('https://desktop.internal/');
+  await desktop.evaluate(() => document.fonts.ready);
+  const bar = desktop.frames().find((frame) => frame.url().endsWith('/bar.html'));
+  await bar.evaluate(() => globalThis.show({ text: 'তখন তোমাদের সাথে দেখা', speaking: true, lang: 'বাংলা + English', button: 'Stop' }));
+  await desktop.screenshot({ path: join(frames, 'desktop.png') });
+  execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, 'desktop.png'), '-o', file('../site/public/img/desktop.webp')]);
+  await desktop.close();
+
   const draw = async (name, width, height, scale, html) => {
     const canvas = await browser.newPage();
     await canvas.setViewport({ width, height, deviceScaleFactor: scale });
@@ -136,7 +163,7 @@ try {
   };
   const wide = { word: 350, line: 92, left: 84, gap: 17, bar: 19, size: 64, tagline: 'Say it, and it’s written.' };
   await draw('banner.png', 1280, 640, 2, poster({ ...wide, sub: 'Voice typing for every text box, in Bangla, Banglish, English and 37 more languages' }));
-  await draw('../site/public/img/og.png', 1200, 630, 1, poster({ ...wide, sub: 'Free voice typing for Chrome, by SoftNove' }));
+  await draw('../site/public/img/og.png', 1200, 630, 1, poster({ ...wide, sub: 'Free voice typing for Chrome, Mac, Windows and Linux' }));
   await draw('promo-440x280.png', 440, 280, 1, poster({ word: 136, line: 34, left: 32, gap: 7, bar: 8, size: 32, tagline: 'Say it, and<br>it’s written.' }));
   await draw('screenshot-1-mixed.png', 1280, 800, 1, framed('English words stay English', 'Speak Bangla the way you do every day.', windowOf(mixed)));
   await draw('screenshot-2-mic.png', 1280, 800, 1, framed('A mic on every text box', 'Chats, emails, comments and forms.', windowOf(mic)));
