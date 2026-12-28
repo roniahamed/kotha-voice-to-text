@@ -21,13 +21,13 @@ let refused = false; // The desktop cannot let Kotha type, or the user said no. 
 let queue = Promise.resolve();
 app.on('quit', () => helper?.kill());
 
-/** Gets ready to type. False if this computer does not let apps type into each other. prompt: let macOS ask the user. */
-export async function prepare(prompt = false) {
+/** Gets ready to type. False if this computer does not let apps type into each other. */
+export async function prepare() {
   if (WAYLAND) return helper ? true : askDesktop();
   if (process.platform === 'linux') {
     try { execFileSync('xdotool', ['version']); return true; } catch { return false; }
   }
-  if (process.platform === 'darwin' && !systemPreferences.isTrustedAccessibilityClient(prompt)) return false;
+  if (process.platform === 'darwin' && !systemPreferences.isTrustedAccessibilityClient(false)) return false;
   if (!helper) {
     helper = HELPERS[process.platform]();
     helper.on('error', console.error);

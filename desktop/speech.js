@@ -16,6 +16,8 @@ const BROWSERS = {
   linux: ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/usr/bin/microsoft-edge-stable'],
 };
 
+export const browserPath = () => BROWSERS[process.platform].find(existsSync);
+
 // Nothing is loaded from this address: the page below is served to it from here.
 const PAGE = 'https://kotha.internal/';
 // offscreen.js is the extension's own listener. It only needs something shaped like the extension's port.
@@ -33,7 +35,7 @@ export let page;
 let tell = () => {};
 
 async function open() {
-  const executablePath = BROWSERS[process.platform].find(existsSync);
+  const executablePath = browserPath();
   if (!executablePath) throw new Error('no-browser');
   const fake = globalThis.kothaTestEngine ?? '';
   if (process.platform === 'darwin' && !fake && !(await systemPreferences.askForMediaAccess('microphone'))) throw new Error('not-allowed');

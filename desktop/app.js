@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, shell, Tray } from 'electron';
+import { closeSetup, openSetup, settingUp } from './setup.js';
 import { ask, listen, page, quit, SHARED } from './speech.js';
 import { prepare, release, type, WAYLAND } from './type.js';
 import { watchForUpdates } from './updates.js';
@@ -12,8 +13,7 @@ const { compose, listenFor, preview } = globalThis.kothaWriting;
 const LANGUAGES = globalThis.kothaLanguages;
 
 const SHORTCUT = 'Alt+Shift+K';
-const KEYS = process.platform === 'darwin' ? '⌥⇧K' : SHORTCUT;
-const START = WAYLAND ? 'click me' : `press ${KEYS}`; // Wayland keeps the shortcut to itself while another app is in front.
+const KEYS = process.platform === 'darwin' ? ['⌥', '⇧', 'K'] : ['Alt', 'Shift', 'K'];
 const PASTE = process.platform === 'darwin' ? '⌘V' : 'Ctrl+V';
 const SMALL = { width: 60, height: 54 };
 const WIDE = { width: 540, height: 78 };
@@ -26,10 +26,6 @@ const ERRORS = {
   network: 'Could not reach the speech service. Check your internet connection.',
   'language-not-supported': 'That language is not available. Choose another.',
 };
-const FIXES = {
-  'no-browser': ['Get Chrome', 'https://www.google.com/chrome/'],
-  'not-allowed': process.platform === 'darwin' ? ['Open settings', 'x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone'] : null,
-};
 
 app.dock?.hide();
 
@@ -37,6 +33,7 @@ const store = join(app.getPath('userData'), 'settings.json');
 let settings = {};
 try { settings = JSON.parse(readFileSync(store, 'utf8')); } catch { /* First start. */ }
 if (!LANGUAGES[settings.lang]) settings.lang = globalThis.kothaLocalLanguage(Object.keys(LANGUAGES), undefined, app.getPreferredSystemLanguages());
+if (!settings.ready) delete settings.spot; // Up to version 1.5 this was the place of a mic that never left the screen.
 const save = (change) => writeFileSync(store, JSON.stringify(Object.assign(settings, change)));
 
 let state = { text: '', speaking: false, button: '' };
@@ -59,21 +56,28 @@ bar.setAlwaysOnTop(true, 'screen-saver');
 bar.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
 await bar.loadFile(fileURLToPath(new URL('bar.html', import.meta.url)));
 
-// The spot is where the user put the small mic. The wide bar moves aside only as far as the screen needs.
-const { workArea } = screen.getPrimaryDisplay();
-let spot = settings.spot ?? { x: workArea.x + workArea.width - 90, y: workArea.y + workArea.height - 170 };
+// The words show at the top of the screen in use, until the user drags them to a spot of their own.
+let spot = settings.spot;
+let area;
 function place() {
   const size = state.text ? WIDE : SMALL;
-  const { workArea: area } = screen.getDisplayNearestPoint(spot);
+  if (spot || !bar.isVisible()) area = screen.getDisplayNearestPoint(spot ?? screen.getCursorScreenPoint()).workArea;
+  const to = spot ?? (state.text ? { x: area.x + (area.width - size.width) / 2, y: area.y } : { x: area.x + area.width - 90, y: area.y + area.height - 170 });
   const within = (value, start, room) => Math.round(Math.max(start, Math.min(value, start + room)));
-  bar.setBounds({ x: within(spot.x, area.x, area.width - size.width), y: within(spot.y, area.y, area.height - size.height), ...size });
+  bar.setBounds({ x: within(to.x, area.x, area.width - size.width), y: within(to.y, area.y, area.height - size.height), ...size });
 }
+
+// Between dictations the mic is off the screen, unless the user wants it there or no shortcut can start Kotha.
+const micStays = () => settings.mic ?? !hasShortcut;
 
 function show(change) {
   state = { ...state, ...change };
+  const visible = state.text || micStays();
+  if (!visible) bar.hide();
   bar.webContents.send('state', { ...state, lang: LANGUAGES[settings.lang] });
+  if (!visible) return;
   place();
-  if (state.text || !settings.hidden) bar.showInactive(); else bar.hide();
+  bar.showInactive();
 }
 
 function hide() {
@@ -84,7 +88,7 @@ function hide() {
 
 // Installs a waiting update when nobody is dictating. On Linux it asks first, because a password is needed.
 function installUpdate() {
-  if (!update || dictating || state.text) return;
+  if (!update || dictating || state.text || settingUp()) return;
   const { version, install } = update;
   update = null;
   const go = async () => {
@@ -138,36 +142,28 @@ function finish(error) {
   release();
   dictating = false;
   if (error) {
-    const [button, address] = FIXES[error] ?? [];
-    message(ERRORS[error] ?? 'Dictation stopped unexpectedly. Start it again.', button, address && (() => { shell.openExternal(address); hide(); }));
+    const fix = ['no-browser', 'not-allowed'].includes(error);
+    message(ERRORS[error] ?? 'Dictation stopped unexpectedly. Start it again.', fix ? 'Set up' : undefined, fix ? () => { hide(); setUp(); } : undefined);
   } else if (copied) message(`Copied. Press ${PASTE} to paste.`);
   else hide();
 }
 
-// macOS lets an app type into others only after the user allows it. Asks once each time the app runs;
-// after that, dictation still works without the permission, and the words are copied.
 let asked = false;
-function askToType() {
+function setUp() {
   asked = true;
-  const settingsPage = () => shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility');
-  message('Turn on Kotha under Accessibility, so it can type for you.', 'Open settings', settingsPage);
-  const waiting = setInterval(async () => {
-    if (dictating) return clearInterval(waiting);
-    if (!await prepare()) return;
-    clearInterval(waiting);
-    message(`Ready. Click where you write, ${START} and speak.`, 'OK');
-  }, 1000);
+  openSetup({ keys: hasShortcut ? KEYS.join(' ') : null, first: !settings.ready });
 }
 
 async function start() {
-  const mayAsk = process.platform === 'darwin' && !asked && !globalThis.kothaTestEngine;
   dictating = true;
   stopping = false;
   message(WAYLAND ? 'If asked, turn on “Allow Remote Interaction” and choose Share.' : 'Starting…', 'Stop', stop);
-  const canType = await prepare(mayAsk);
-  if (!canType && mayAsk) {
+  const canType = await prepare();
+  // Asks once each time the app runs. After that the words are copied instead.
+  if (!canType && process.platform === 'darwin' && !asked) {
     dictating = false;
-    return askToType();
+    hide();
+    return setUp();
   }
   writer = createWriter(compose);
   copied = canType ? null : '';
@@ -194,11 +190,15 @@ function choose(lang) {
   show();
 }
 
+// Wayland keeps the shortcut to itself while another app is in front.
+const hasShortcut = globalShortcut.register(SHORTCUT, toggle) && !WAYLAND;
+
 const languages = () => Object.entries(LANGUAGES).map(([code, label]) => ({ label, type: 'radio', checked: code === settings.lang, click: () => choose(code) }));
 const menu = () => Menu.buildFromTemplate([
-  { label: `Start or stop (${KEYS})`, click: toggle },
+  { label: hasShortcut ? `Start or stop (${KEYS.join(process.platform === 'darwin' ? '' : '+')})` : 'Start or stop', click: toggle },
   { label: 'Language', submenu: languages() },
-  { label: 'Show the mic on screen', type: 'checkbox', checked: !settings.hidden, click: ({ checked }) => { save({ hidden: !checked }); show(); } },
+  { label: 'Keep the mic on screen', type: 'checkbox', checked: micStays(), click: ({ checked }) => { save({ mic: checked }); show(); } },
+  { label: 'Set up Kotha', click: setUp },
   { type: 'separator' },
   { label: 'Kotha website', click: () => shell.openExternal('https://kotha.softnove.com/') },
   { label: 'Quit Kotha', click: () => app.quit() },
@@ -208,6 +208,7 @@ const icon = nativeImage.createFromPath(fileURLToPath(new URL('icons/32.png', SH
 const tray = new Tray(process.platform === 'darwin' ? icon.resize({ width: 18, height: 18 }) : icon);
 tray.setToolTip('Kotha');
 tray.setContextMenu(menu());
+if (process.platform === 'win32') tray.on('click', () => tray.popUpContextMenu());
 
 ipcMain.on('mic', toggle);
 ipcMain.on('main', () => onButton());
@@ -215,13 +216,12 @@ ipcMain.on('languages', () => Menu.buildFromTemplate(languages()).popup({ window
 ipcMain.on('menu', () => menu().popup({ window: bar }));
 ipcMain.on('move', (_event, to) => { spot = to; place(); });
 ipcMain.on('moved', () => save({ spot }));
-globalShortcut.register(SHORTCUT, toggle);
+ipcMain.on('done', (_event, openAtLogin) => { save({ ready: true }); closeSetup(openAtLogin); });
 // "kotha-desktop --toggle" is for a keyboard shortcut set in the desktop's own settings, which Wayland needs.
 app.on('second-instance', (_event, argv) => {
-  if (argv.includes('--toggle')) return toggle();
-  save({ hidden: false });
-  show();
+  if (argv.includes('--toggle')) toggle(); else setUp();
 });
+app.on('activate', setUp); // Opened again on a Mac.
 app.on('window-all-closed', () => {});
 watchForUpdates((version, install) => { update = { version, install }; installUpdate(); });
 
@@ -232,5 +232,5 @@ app.on('before-quit', (event) => {
   quit().finally(() => app.exit());
 });
 
-if (settings.spot || settings.hidden) hide();
-else message(`Click where you write, then ${START} and speak. Drag me anywhere.`, 'OK', () => { save({ spot }); hide(); });
+hide();
+if (!settings.ready) setUp();

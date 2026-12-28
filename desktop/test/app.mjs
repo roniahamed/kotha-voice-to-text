@@ -1,11 +1,11 @@
 // Runs the real app with a fake speech engine, and lets it type into a window as it would into any other app.
 // The fake matters: the browser's own engine would listen to the real microphone.
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
-import { app, BrowserWindow, clipboard } from 'electron';
+import { app, BrowserWindow, clipboard, screen } from 'electron';
 import { FAKE_ENGINE } from '../../test/fake-engine.mjs';
 
 globalThis.kothaTestEngine = FAKE_ENGINE;
@@ -27,33 +27,33 @@ app.whenReady().then(async () => {
   await import('../app.js');
   const speech = await import('../speech.js');
   const { prepare } = await import('../type.js');
-  const [bar] = BrowserWindow.getAllWindows();
+  const windowOf = (page) => BrowserWindow.getAllWindows().find((window) => window.webContents.getURL().includes(page));
+  const bar = windowOf('bar.html');
   const inBar = (code) => bar.webContents.executeJavaScript(code);
   const text = () => inBar(`document.querySelector('#text').textContent`);
   const small = () => inBar(`document.querySelector('#bar').classList.contains('small')`);
   const click = (id) => inBar(`document.querySelector('#${id}').click()`);
   const hear = (said, final = true) => speech.page.evaluate((t, f) => globalThis.engine.hear(t, f), said, final);
-  const shot = async (name) => {
+  const shot = async (name, window = bar) => {
     if (!process.env.SHOTS) return;
-    await wait(250);
-    writeFileSync(join(process.env.SHOTS, `${name}.png`), (await bar.capturePage()).toPNG());
+    await wait(500);
+    writeFileSync(join(process.env.SHOTS, `${name}.png`), (await window.capturePage()).toPNG());
   };
 
-  await until(async () => (await text()).startsWith('Click where you write'), 'first-start hint');
-  await shot('hint');
-  await click('main');
-  await until(small, 'hint closes');
-  await shot('mic');
-
-  // Dragging moves it, does not start it, and the place is kept.
-  const { x, y } = bar.getBounds();
-  const mouse = (type, dx, dy) => bar.webContents.sendInputEvent({ type, x: 30 + dx, y: 27 + dy, globalX: x + 30 + dx, globalY: y + 27 + dy, button: 'left', clickCount: 1, modifiers: type === 'mouseMove' ? ['leftButtonDown'] : [] });
-  mouse('mouseDown', 0, 0);
-  mouse('mouseMove', -100, -60);
-  mouse('mouseUp', -100, -60);
-  await until(() => bar.getBounds().x !== x, 'the mic moves');
-  await wait(200);
-  assert.equal(await small(), true, 'a drag does not start dictation');
+  // The first start shows what Kotha needs, and nothing else.
+  await until(() => windowOf('setup.html')?.isVisible(), 'the setup window');
+  const setup = windowOf('setup.html');
+  const inSetup = (code) => setup.webContents.executeJavaScript(code);
+  await until(() => inSetup(`document.querySelector('#done').textContent !== ''`), 'the setup window is filled in');
+  const rows = await inSetup(`[...document.querySelectorAll('[data-need]')].filter((row) => !row.hidden).map((row) => row.dataset.need).join()`);
+  assert.equal(rows, { darwin: 'browser,microphone,typing', win32: 'browser,microphone' }[process.platform] ?? 'browser');
+  assert.equal(await inSetup(`document.querySelector('[data-need=browser]').className`), 'ok');
+  assert.equal(await inSetup(`document.documentElement.scrollHeight <= innerHeight && document.querySelector('main').scrollHeight <= innerHeight`), true, 'everything fits');
+  assert.equal(bar.isVisible(), false, 'no mic on screen');
+  await shot('setup', setup);
+  await inSetup(`document.querySelector('#done').click()`);
+  await until(() => !windowOf('setup.html'), 'setup closes');
+  assert.equal(JSON.parse(readFileSync(join(app.getPath('userData'), 'settings.json'), 'utf8')).ready, true);
 
   // Dictates into the window in front.
   const other = new BrowserWindow({ width: 500, height: 300, x: 60, y: 60 });
@@ -66,6 +66,18 @@ app.whenReady().then(async () => {
   await click('mic');
   await until(async () => (await text()).startsWith('Listening'), 'listening');
   assert.equal(await speech.page.evaluate(() => globalThis.engine.lang), 'bn-BD');
+  const { workArea } = screen.getDisplayMatching(bar.getBounds());
+  const { x, y, width } = bar.getBounds();
+  assert.ok(bar.isVisible() && Math.abs(y - workArea.y) < 3 && Math.abs(x + width / 2 - workArea.x - workArea.width / 2) < 3, `at the top, in the middle: ${JSON.stringify([bar.getBounds(), workArea])}`);
+
+  // Dragging moves it, does not stop it, and the place is kept.
+  const mouse = (type, dx, dy) => bar.webContents.sendInputEvent({ type, x: 38 + dx, y: 40 + dy, globalX: x + 38 + dx, globalY: y + 40 + dy, button: 'left', clickCount: 1, modifiers: type === 'mouseMove' ? ['leftButtonDown'] : [] });
+  mouse('mouseDown', 0, 0);
+  mouse('mouseMove', -80, 60);
+  mouse('mouseUp', -80, 60);
+  await until(() => bar.getBounds().x !== x, 'the bar moves');
+  await wait(200);
+  assert.ok((await text()).startsWith('Listening'), 'a drag does not stop dictation');
   await hear('কাল অফিসে', false);
   await until(async () => (await text()) === 'কাল office-এ', 'words so far');
   await shot('listening');
@@ -80,6 +92,7 @@ app.whenReady().then(async () => {
   await until(async () => (canType ? small() : (await text()).startsWith('Copied')), 'stops');
   assert.equal(await speech.page.evaluate(() => globalThis.engine.running), false, 'the microphone is off');
   if (!canType) await click('main');
+  await until(() => !bar.isVisible(), 'the bar leaves the screen');
 
   // Stop before the browser is ready still stops.
   await speech.quit();

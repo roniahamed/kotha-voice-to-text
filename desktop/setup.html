@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="content-security-policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src file:; font-src file:">
+<title>Kotha</title>
+<style>
+  /* SoftNove colours and typeface, matching the extension's welcome page. */
+  :root { --green: #086b53; --button: #08674f; --ink: #0c3029; --mint: #92efc6; --soft: #def4e9; --line: #dae6e1; --quiet: #49635c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 350px 1fr; font: 500 15px/1.5 Manrope, system-ui, "Kohinoor Bangla", "Nirmala UI", "Noto Sans Bengali", sans-serif; color: var(--ink); background: #fff; user-select: none; overflow: hidden; }
+  h1, h2, p, ul { margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+
+  aside { display: flex; flex-direction: column; background: linear-gradient(150deg, #0f7d5f, #003d36 75%); color: #f4fff9; padding: 64px 34px 34px; -webkit-app-region: drag; }
+  .name { display: flex; align-items: center; gap: 7px; font-size: 24px; font-weight: 800; letter-spacing: -.04em; }
+  .name img { width: 56px; height: 56px; margin: -7px 0 -7px -7px; } /* The picture has a clear edge. */
+  h1 { margin-top: 30px; font-size: 42px; line-height: 1.08; letter-spacing: -.045em; font-weight: 800; }
+  .lead { margin-top: 14px; font-size: 16px; color: #d5f3e5; }
+
+  /* A small picture of the screen: where Kotha waits, and where its words show. */
+  .screen { position: relative; margin-top: auto; height: 172px; border-radius: 14px; background: #f4fff9; overflow: hidden; }
+  .system { position: absolute; inset: 0 0 auto; height: 24px; display: flex; align-items: center; justify-content: flex-end; gap: 9px; padding: 0 12px; background: #cfe9dd; }
+  .system i { width: 13px; height: 5px; border-radius: 3px; background: #7da396; }
+  .system img { width: 24px; height: 24px; background: #fff; }
+  .win32 .system { inset: auto 0 0; }
+  .words { position: absolute; top: 34px; left: 50%; translate: -50%; display: flex; align-items: center; gap: 9px; padding: 9px 15px; white-space: nowrap; font-size: 13px; background: #092a24; border-top: 3px solid var(--mint); border-radius: 0 0 11px 11px; }
+  .win32 .words { top: 10px; }
+  .words b { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+  .page { position: absolute; left: 24px; right: 24px; top: 92px; display: grid; gap: 9px; }
+  .win32 .page { top: 68px; }
+  .page i { height: 7px; border-radius: 4px; background: #cfe0d8; }
+  .page i:last-child { width: 58%; border-right: 3px solid var(--green); border-radius: 4px 0 0 4px; }
+
+  main { display: flex; flex-direction: column; padding: 34px 40px 28px; min-width: 0; }
+  ul { list-style: none; }
+  li { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 16px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  li:first-child { padding-top: 0; }
+  h2 { font-size: 17px; line-height: 1.35; font-weight: 750; }
+  li p { color: var(--quiet); font-size: 14px; }
+  .mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 2px dashed #9db8ae; }
+  .mark svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+  .ok .mark { background: var(--button); border: 0; }
+  .ok .mark svg { visibility: visible; }
+  .state { font-weight: 700; color: var(--green); }
+  li.ok button, li:not(.ok) .state { display: none; }
+
+  .try { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 20px; }
+  .try p { margin-top: 3px; color: var(--quiet); }
+  kbd { font: inherit; font-weight: 700; color: var(--ink); background: var(--soft); border-radius: 6px; padding: 1px 8px; }
+  textarea { flex: 1; min-height: 60px; margin-top: 12px; width: 100%; font: inherit; font-size: 17px; color: inherit; background: #fff; border: 1px solid #9db8ae; border-radius: 12px; padding: 11px 14px; resize: none; user-select: text; }
+  textarea::placeholder { color: #5a736c; }
+
+  button { font: inherit; font-weight: 700; color: #fff; background: var(--button); border: 1px solid var(--button); border-radius: 12px; padding: 9px 18px; cursor: pointer; white-space: nowrap; }
+  button:hover { background: #0a7a5e; }
+  button.alt { color: var(--ink); background: #fff; border-color: #9db8ae; }
+  button.alt:hover { background: var(--soft); }
+  :is(button, textarea, input):focus-visible { outline: 3px solid #df951c; outline-offset: 2px; }
+  footer { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  footer label { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  footer input { width: 18px; height: 18px; accent-color: var(--button); }
+  #start { margin-left: auto; }
+  label:not([hidden]) + #start { margin-left: 0; }
+</style>
+<aside>
+  <p class="name"><img data-icon alt=""> Kotha</p>
+  <h1>Set it up once</h1>
+  <p class="lead" id="where"></p>
+  <div class="screen" aria-hidden="true">
+    <div class="system"><img data-icon alt=""><i></i><i></i></div>
+    <div class="page"><i></i><i></i><i></i></div>
+    <div class="words"><b></b> কাল office-এ meeting আছে</div>
+  </div>
+</aside>
+<main>
+  <ul id="needs">
+    <li data-need="browser">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+      <div><h2>Google Chrome</h2><p>Kotha listens through it, out of sight. Microsoft Edge works too.</p></div>
+      <button>Get Chrome</button><span class="state">Ready</span>
+    </li>
+    <li data-need="microphone">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+      <div><h2>Microphone</h2><p>So Kotha can hear you. It listens only after you start it.</p></div>
+      <button>Allow</button><span class="state">Allowed</span>
+    </li>
+    <li data-need="typing">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+      <div><h2>Typing in your apps</h2><p>So your words land at the cursor. Your Mac calls this Accessibility.</p><p id="again" hidden>Kotha is already on in that list? Remove it with the − button, then allow it again.</p></div>
+      <button>Allow</button><span class="state">Allowed</span>
+    </li>
+  </ul>
+  <section class="try">
+    <h2><label for="pad">Try it here</label></h2>
+    <p id="how"></p>
+    <textarea id="pad" placeholder="Your words will appear here" dir="auto"></textarea>
+  </section>
+  <footer>
+    <label id="login"><input type="checkbox"> <span>Open Kotha at startup</span></label>
+    <button id="start" class="alt">Start speaking</button>
+    <button id="done"></button>
+  </footer>
+</main>
+<script src="setup-page.js"></script>
+</html>

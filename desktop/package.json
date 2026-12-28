@@ -41,7 +41,8 @@
           "writing.js",
           "local-language.js",
           "offscreen.js",
-          "icons/*.png"
+          "icons/*.png",
+          "fonts/*"
         ]
       }
     ],
