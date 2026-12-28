@@ -11,10 +11,10 @@ import { FAKE_ENGINE } from '../../test/fake-engine.mjs';
 globalThis.kothaTestEngine = FAKE_ENGINE;
 app.setPath('userData', mkdtempSync(join(tmpdir(), 'kotha-desktop-')));
 writeFileSync(join(app.getPath('userData'), 'settings.json'), '{"lang":"bn-BD"}');
-setTimeout(() => { console.error('Timed out'); app.exit(1); }, 90_000);
+setTimeout(() => { console.error('Timed out'); app.exit(1); }, 150_000);
 
 const until = async (check, what) => {
-  for (let i = 0; i < 150; i++) {
+  for (let i = 0; i < 400; i++) { // The browser's first start on a new computer is slow.
     if (await check()) return;
     await wait(100);
   }
@@ -51,7 +51,7 @@ app.whenReady().then(async () => {
   assert.equal(await inSetup(`document.documentElement.scrollHeight <= innerHeight && document.querySelector('main').scrollHeight <= innerHeight`), true, 'everything fits');
   assert.equal(bar.isVisible(), false, 'no mic on screen');
   await shot('setup', setup);
-  await inSetup(`document.querySelector('#done').click()`);
+  inSetup(`document.querySelector('#done').click()`).catch(() => {}); // The window may close before it answers.
   await until(() => !windowOf('setup.html'), 'setup closes');
   assert.equal(JSON.parse(readFileSync(join(app.getPath('userData'), 'settings.json'), 'utf8')).ready, true);
 
