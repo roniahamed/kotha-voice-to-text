@@ -112,6 +112,10 @@ ${main}</main>
 
 const SPEAK = (t, mac) => t(`Click where you write, press ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} and speak. Press the keys again to stop.`, `যেখানে লিখবেন সেখানে ক্লিক করুন, ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} চেপে কথা বলুন। থামতে আবার চাপুন।`);
 
+const keys = (...names) => names.map((name) => `<kbd>${name}</kbd>`).join(' ');
+const TOGGLE = (t) => t('Start and stop', 'চালু ও বন্ধ');
+const MOUSE = (t) => [t('Right-click the mic', 'মাইকে ডান ক্লিক'), t('Language and settings', 'ভাষা ও সেটিংস')];
+
 /** The ways to install Kotha, one tab each. */
 const WAYS = (t) => [
   { id: 'windows', name: 'Windows', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Windows', 'Windows-এর জন্য Kotha'),
@@ -122,7 +126,8 @@ const WAYS = (t) => [
       t('Open the file you downloaded.', 'ডাউনলোড করা ফাইলটা খুলুন।'),
       t('If a blue warning appears, choose <b>More info</b>, then <b>Run anyway</b>.', 'নীল সতর্কবার্তা এলে <b>More info</b>, তারপর <b>Run anyway</b> চাপুন।'),
       SPEAK(t),
-    ] },
+    ],
+    shortcuts: [[keys('Alt', 'Shift', 'K'), TOGGLE(t)], MOUSE(t)] },
   { id: 'mac', name: 'Mac', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Mac', 'Mac-এর জন্য Kotha'),
     text: t('Types in every program on your Mac. New versions install themselves.', 'Mac-এর যেকোনো অ্যাপে লেখে। নতুন ভার্সন নিজে থেকেই বসে যায়।'),
     files: [['Kotha-mac-arm64.dmg', t('Apple chip (M1 or later)', 'Apple চিপ (M1 বা নতুন)')], ['Kotha-mac-x64.dmg', 'Intel']],
@@ -132,7 +137,8 @@ const WAYS = (t) => [
       t('If the Mac stops it, open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>.', 'Mac আটকালে <b>System Settings</b> থেকে <b>Privacy &amp; Security</b>-তে গিয়ে <b>Open Anyway</b> চাপুন।'),
       t('Allow the microphone, and turn on Kotha under <b>Accessibility</b>. That lets it type at your cursor.', 'মাইক্রোফোনের অনুমতি দিন, আর <b>Accessibility</b>-তে Kotha চালু করুন। এতে কার্সরের জায়গায় নিজে থেকেই লেখা ওঠে।'),
       SPEAK(t, true),
-    ] },
+    ],
+    shortcuts: [[keys('⌥', '⇧', 'K'), TOGGLE(t)], MOUSE(t)] },
   { id: 'linux', name: 'Linux', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Linux', 'Linux-এর জন্য Kotha'),
     text: t('For Ubuntu, Debian and Mint. It tells you when a new version is ready.', 'Ubuntu, Debian ও Mint-এর জন্য। নতুন ভার্সন এলে নিজেই জানায়।'),
     files: [['Kotha-linux.deb', t('Download for Linux', 'Linux-এর জন্য ডাউনলোড')]],
@@ -141,6 +147,11 @@ const WAYS = (t) => [
       t('Open the file and choose <b>Install</b>, or run <code>sudo apt install ./Kotha-linux.deb</code>.', 'ফাইলটা খুলে <b>Install</b> চাপুন, অথবা <code>sudo apt install ./Kotha-linux.deb</code> চালান।'),
       t('Click where you write, then click the Kotha mic and speak. Click <b>Stop</b> to finish.', 'যেখানে লিখবেন সেখানে ক্লিক করুন, তারপর Kotha-র মাইকে ক্লিক করে কথা বলুন। থামতে <b>Stop</b> চাপুন।'),
       t('The first time, newer systems ask for a permission. Turn on <b>Allow Remote Interaction</b> and choose <b>Share</b>. That lets Kotha type.', 'নতুন Linux প্রথমবার অনুমতি চায়। <b>Allow Remote Interaction</b> চালু করে <b>Share</b> চাপুন। এতেই Kotha লিখতে পারে।'),
+    ],
+    shortcuts: [
+      [keys('Alt', 'Shift', 'K'), TOGGLE(t)],
+      MOUSE(t),
+      [t('Shortcut does not respond?', 'শর্টকাট কাজ না করলে'), t('Newer systems block it. Add your own in the system’s keyboard settings, with the command <code>kotha-desktop --toggle</code>.', 'নতুন Linux এটা আটকে দেয়। সিস্টেমের কিবোর্ড সেটিংসে নিজের একটা শর্টকাট বানান, কমান্ড দিন <code>kotha-desktop --toggle</code>।')],
     ] },
   { id: 'chrome', name: 'Chrome', sub: t('Only in the browser', 'শুধু ব্রাউজারে'), title: t('Kotha for Chrome', 'Chrome-এর জন্য Kotha'),
     text: t('Puts a mic on every text box in Chrome, on any computer. It is not in the Chrome Web Store yet, so you add it by hand and download it again to update.', 'যেকোনো কম্পিউটারের Chrome-এ প্রতিটা টেক্সট বক্সে মাইক দেখায়। এখনো Chrome Web Store-এ নেই, তাই নিজে যোগ করতে হয়, আপডেটও নিজে নামাতে হয়।'),
@@ -152,6 +163,12 @@ const WAYS = (t) => [
       t('Turn on <b>Developer mode</b> at the top right.', 'উপরে ডান দিকে <b>Developer mode</b> চালু করুন।'),
       t('Choose <b>Load unpacked</b> and pick the unzipped folder.', '<b>Load unpacked</b>-এ ক্লিক করে আনজিপ করা ফোল্ডারটা দেখিয়ে দিন।'),
       t('On the page that opens, click <b>Allow microphone</b>.', 'যে পাতা খুলবে, সেখানে <b>Allow microphone</b> চাপুন।'),
+    ],
+    shortcuts: [
+      [keys('Ctrl', 'Ctrl'), t('Press twice to start and stop, in a text box', 'পরপর দুবার চাপলে টেক্সট বক্সে চালু ও বন্ধ')],
+      [`${keys('Alt', 'Shift', 'V')}<small>${t('On a Mac', 'Mac-এ')} ${keys('⌥', '⇧', 'V')}</small>`, t('Start and stop, anywhere in Chrome', 'Chrome-এর যেকোনো জায়গায় চালু ও বন্ধ')],
+      [`${keys('Alt', 'Shift', 'L')}<small>${t('On a Mac', 'Mac-এ')} ${keys('⌥', '⇧', 'L')}</small>`, t('Switch between your last two languages while speaking', 'কথা বলার সময় শেষ দুই ভাষার মধ্যে বদল')],
+      [keys('Esc'), t('Stop', 'বন্ধ')],
     ] },
 ];
 
@@ -211,11 +228,12 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
   <p>${t('Choose your computer, or only Chrome.', 'আপনার কম্পিউটার বেছে নিন, অথবা শুধু Chrome।')}</p>
   <p id="phone" hidden>${t('You are on a phone. Kotha runs on a computer, so open kotha.softnove.com there.', 'আপনি এখন ফোনে আছেন। Kotha কম্পিউটারে চলে, তাই কম্পিউটার থেকে kotha.softnove.com খুলুন।')}</p>
   <fieldset class="where" data-yours="${t('Your computer', 'আপনার কম্পিউটার')}"><legend>${t('Where to install Kotha', 'Kotha কোথায় ইনস্টল করবেন')}</legend>${WAYS(t).map(({ id, name, sub }, i) => `<label><input type="radio" name="where" value="${id}"${i ? '' : ' checked'}>${I(id)}<b>${name}</b><small>${sub}</small></label>`).join('')}</fieldset>
-  ${WAYS(t).map(({ id, title, text, files, need, steps }) => `<div class="way split ${id}">
+  ${WAYS(t).map(({ id, title, text, files, need, steps, shortcuts }) => `<div class="way split ${id}">
     <div><h3>${title}</h3><p>${text}</p>
       <div class="actions">${files.map(([file, label], i) => `<a class="btn${i ? ' alt' : ''}" href="${LATEST}/${file}">${I('download')}${label}</a>`).join('')}</div>
       <small>${need}</small></div>
     <ol>${steps.map((step) => `<li>${step}</li>`).join('')}</ol>
+    <div class="keys"><h4>${t('Shortcuts', 'শর্টকাট')}</h4><dl>${shortcuts.map(([press, does]) => `<div><dt>${press}</dt><dd>${does}</dd></div>`).join('')}</dl></div>
   </div>`).join('\n  ')}
 </div></section>
 
