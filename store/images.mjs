@@ -20,7 +20,7 @@ const CHAT = `<!doctype html><meta charset="utf-8"><style>${FONTS}
 aside{background:#fff;border-right:1px solid #dae6e1;padding:84px 0 0}aside div{padding:13px 24px}aside .on{background:#def4e9}aside b{display:block}aside span{color:#49635c;font-size:14px}
 main{display:flex;flex-direction:column;gap:10px;padding:84px 36px 28px}.m{align-self:flex-start;padding:11px 18px;border-radius:16px;background:#fff;border:1px solid #dae6e1}.me{align-self:flex-end;background:#def4e9;border-color:#def4e9}
 textarea{margin-top:auto;height:118px;font:inherit;font-size:21px;color:inherit;padding:15px 18px;border-radius:16px;border:2px solid #086b53;resize:none;outline:0;background:#fff}</style>
-<aside><div class="on"><b>Nadia</b><span>কয়টায় আসবে?</span></div><div><b>Design team</b><span>New drafts are up</span></div><div><b>মা</b><span>বাসায় কখন আসবে?</span></div></aside>
+<aside><div class="on"><b>Roni Ahamed</b><span>কয়টায় আসবে?</span></div><div><b>Design team</b><span>New drafts are up</span></div><div><b>মা</b><span>বাসায় কখন আসবে?</span></div></aside>
 <main><div class="m">Hi! কাল কি দেখা হচ্ছে?</div><div class="m me">হ্যাঁ, আগের মতোই আছে।</div><div class="m">কয়টায় আসবে?</div><textarea id="area"></textarea></main>`;
 
 // The logo's idea at full size: the headline of the Bangla letters runs on, and the voice hangs from it.
@@ -59,7 +59,7 @@ const LETTER = `<!doctype html><meta charset="utf-8"><style>${FONTS}
 .top{display:flex;gap:9px;align-items:center;height:46px;padding:0 18px;background:#e6f0eb;font-size:15px;font-weight:700}.top b{width:12px;height:12px;border-radius:50%;background:#a9beb6}.top span{margin:auto;padding-right:60px}
 article{padding:44px 90px}h1{font-size:30px;margin-bottom:18px}p{margin-bottom:12px}i{display:inline-block;width:2px;height:1.1em;background:#08674f;vertical-align:-.2em;margin-left:3px}
 iframe{position:absolute;right:120px;bottom:56px;width:540px;height:78px;border:0}</style>
-<div class="app"><div class="top"><b></b><b></b><b></b><span>চিঠি</span></div><article><h1>প্রিয় নাদিয়া,</h1><p>অনেক দিন পর লিখছি। এখানে সবাই ভালো আছে।</p><p>আগামী মাসে office থেকে ছুটি পাব।<i></i></p></article></div><iframe src="/bar.html"></iframe>`;
+<div class="app"><div class="top"><b></b><b></b><b></b><span>চিঠি</span></div><article><h1>প্রিয় Roni Ahamed,</h1><p>অনেক দিন পর লিখছি। এখানে সবাই ভালো আছে।</p><p>আগামী মাসে office থেকে ছুটি পাব।<i></i></p></article></div><iframe src="/bar.html"></iframe>`;
 
 const { browser, url, close } = await launch(CHAT, { width: 1100, height: 494, deviceScaleFactor: 2 });
 const frames = await mkdtemp(join(tmpdir(), 'kotha-frames-'));
