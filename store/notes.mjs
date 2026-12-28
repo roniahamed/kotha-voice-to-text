@@ -22,6 +22,6 @@ ${release.items.map(([name, text]) => `### ${name[0]}\n${text[0]}`).join('\n\n')
 | **Linux**: Ubuntu, Debian, Mint | [**Kotha-linux.deb**](${FILES}/Kotha-linux.deb) |
 | **Chrome** only, as an extension | [**kotha.zip**](${FILES}/kotha.zip) |
 
-[How to install it](${SITE}/#install) &nbsp;·&nbsp; [All versions](${SITE}/releases) &nbsp;·&nbsp; [Report a problem](https://github.com/roniahamed/kotha-voice-to-text/issues)
+[How to install it](${SITE}/#install) &nbsp;·&nbsp; [All versions](${SITE}/releases) &nbsp;·&nbsp; [Something not working?](${SITE}/help)
 
 <sub>The other files below are used by the app to update itself.</sub>`);

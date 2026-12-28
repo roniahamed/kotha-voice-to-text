@@ -90,11 +90,11 @@ app.whenReady().then(async () => {
   await until(() => bar.getBounds().x !== x, 'the bar moves');
   await wait(200);
   assert.ok((await text()).startsWith('Listening'), 'a drag does not stop dictation');
-  const moving = () => inBar(`getComputedStyle(document.querySelector('#voice i')).animationName`);
-  assert.equal(await moving(), 'none');
+  const moving = () => inBar(`document.querySelector('#bar').classList.contains('speaking')`); // The animation itself is off where the system's animations are.
+  assert.equal(await moving(), false);
   await hear('কাল অফিসে', false);
   await until(async () => (await text()) === 'কাল office-এ', 'words so far');
-  assert.equal(await moving(), 'speak', 'the bars move with the voice');
+  assert.equal(await moving(), true, 'the bars move with the voice');
   await shot('listening');
   await hear('কাল অফিসে মিটিং আছে');
   await hear('তুমি কখন আসবে');
@@ -103,7 +103,7 @@ app.whenReady().then(async () => {
   await until(async () => (written = canType ? await area() : await clipboard.readText()) === expected, 'the words arrive').catch((error) => { throw new Error(`${error.message}, got: ${written}`); });
   console.log(canType ? 'Typed into another window' : 'Copied, because this computer does not let the app type');
 
-  await until(async () => (await moving()) === 'none', 'the bars rest in a pause');
+  await until(async () => !(await moving()), 'the bars rest in a pause');
   pressEscape();
   await until(async () => (canType ? small() : (await text()).startsWith('Copied')), 'stops');
   assert.equal(await speech.page.evaluate(() => globalThis.engine.running), false, 'the microphone is off');

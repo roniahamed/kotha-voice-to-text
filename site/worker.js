@@ -1,6 +1,7 @@
+import { DEVICES, help, helpFor, report } from './help.js';
 import { guide, page, privacy, releases, review } from './page.js';
 
-const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/bangla-voice-typing': guide };
+const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/bangla-voice-typing': guide, '/help': help, '/report': report, ...Object.fromEntries(DEVICES.map(([id]) => [`/help/${id}`, helpFor(id)])) };
 
 const SITE = 'https://kotha.softnove.com';
 const HEADERS = {
@@ -15,10 +16,10 @@ const go = (path, more) => new Response(null, { status: 302, headers: { Location
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const found = /^(\/bn)?(\/privacy|\/review|\/releases|\/bangla-voice-typing)?\/?$/.exec(url.pathname);
-    if (found) {
-      const path = found[2] ?? '', render = PAGES[path];
-      if (found[1]) return send(render('bn'), 'text/html', { 'Content-Language': 'bn', 'Cache-Control': 'public, max-age=300' });
+    const [, inBangla, path] = /^(\/bn(?=\/|$))?(.*?)\/?$/.exec(url.pathname);
+    const render = PAGES[path];
+    if (render) {
+      if (inBangla) return send(render('bn'), 'text/html', { 'Content-Language': 'bn', 'Cache-Control': 'public, max-age=300' });
       if (url.searchParams.get('lang') === 'en') return go(path || '/', { 'Set-Cookie': 'lang=en; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax' });
       // The same choice as softnove.com: Bangla in Bangladesh or with a Bangla browser, unless the visitor chose English.
       const bangla = request.cf?.country === 'BD' || /\bbn\b/i.test(request.headers.get('Accept-Language') ?? '');

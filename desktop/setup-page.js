@@ -124,5 +124,7 @@ $('mic').onchange = ({ target }) => kotha.send('set', { mic: target.checked });
 $('login').onchange = ({ target }) => kotha.send('set', { login: target.checked });
 $('top').onclick = () => kotha.send('top');
 $('check').onclick = () => kotha.send(ready ? 'update' : 'check');
+$('fixes').onclick = () => kotha.send('open', `/help/${{ darwin: 'mac', win32: 'windows' }[os] ?? 'linux'}`);
+$('report').onclick = () => kotha.send('report');
 $('details').onclick = ({ target }) => { kotha.send('details'); target.textContent = 'Copied'; setTimeout(() => { target.textContent = 'Copy details'; }, 2000); };
 for (const button of document.querySelectorAll('[data-open]')) button.onclick = () => kotha.send('open', button.dataset.open);

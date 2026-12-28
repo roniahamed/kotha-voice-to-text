@@ -7,6 +7,7 @@ export const RELEASES = [
       [['The bar moves with your voice', 'কথার সাথে সাথে নড়ে'], ['The desktop app now has the moving bars of the Chrome extension. They move while Kotha hears you and rest when you pause.', 'এক্সটেনশনের সেই অ্যানিমেশন এখন ডেস্কটপ অ্যাপেও। আপনি কথা বললে দাগগুলো ওঠানামা করে, চুপ করলে থেমে যায়।']],
       [['Esc stops it', 'Esc চাপলেই বন্ধ'], ['Press Esc in any program and dictation ends, with your last words kept. The rest of the time Esc works as always. Newer Linux systems (Wayland) do not allow this.', 'যেকোনো অ্যাপে থাকুন, Esc চাপলেই লেখা বন্ধ হয়, শেষ কথাটুকুও থেকে যায়। বাকি সময় Esc আগের মতোই কাজ করে। নতুন Linux (Wayland) এটা করতে দেয় না।']],
       [['Your own shortcut', 'নিজের পছন্দের শর্টকাট'], ['Open Settings, choose Change next to the shortcut and press the keys you want, two or three together. If they do not respond, another program has them, so choose others.', 'Settings খুলে শর্টকাটের পাশে Change চাপুন, তারপর পছন্দের দুই বা তিনটা কী একসাথে চাপুন। কাজ না করলে বুঝবেন অন্য কোনো অ্যাপ ওগুলো নিয়ে রেখেছে, তখন অন্য কী বেছে নিন।']],
+      [['Help for your computer', 'আপনার কম্পিউটারের জন্য সমাধান'], ['The website now lists the problems of each device with their fixes, and has a page to report one. Both open from Help in the app.', 'ওয়েবসাইটে এখন প্রতিটা ডিভাইসের সমস্যা আর সমাধান আলাদা করে লেখা আছে, নতুন সমস্যা জানানোর পাতাও আছে। অ্যাপের Help থেকেই দুটো খোলা যায়।']],
     ],
   },
   {

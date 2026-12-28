@@ -17,13 +17,26 @@ if (document.querySelector('[name=stars]')) document.getElementById('contact-for
   formData.set('message', `Kotha review: ${formData.get('stars')} out of 5\nMay be shown on the site: ${formData.has('show') ? 'yes' : 'no'}\n\n${formData.get('message')}`);
 });
 
+// The same for a problem report. The app and the help pages name the device after the #, and the app adds its details.
+const device = document.querySelector('[name=device]');
+if (device) {
+  device.form.addEventListener('formdata', ({ formData }) => {
+    formData.set('message', `Kotha problem: ${formData.get('problem')}\nDevice: ${formData.get('device')}\n\n${formData.get('message')}\n\nDetails:\n${formData.get('details') || 'none'}`);
+  });
+  const [id, ...details] = decodeURIComponent(location.hash.slice(1)).split('\n');
+  if ([...device.options].some(({ value }) => value === id)) device.value = id;
+  device.form.elements.details.value = details.join('\n').slice(0, 600);
+}
+
 // Opens the tab for this computer, or the one named in the address, such as #mac.
 const where = document.querySelector('.where');
-if (where) {
+const { userAgent } = navigator;
+const phone = /Android|iPhone|iPad/.test(userAgent) || (/Mac/.test(userAgent) && navigator.maxTouchPoints > 1);
+const mine = phone ? null : /Windows/.test(userAgent) ? 'windows' : /Mac/.test(userAgent) ? 'mac' : /Linux/.test(userAgent) ? 'linux' : null;
+if (where?.localName === 'nav') {
+  if (mine) where.querySelector(`[data-device=${mine}]`).dataset.yours = where.dataset.yours;
+} else if (where) {
   const choose = (id) => { const tab = where.querySelector(`[value="${id}"]`); if (tab) tab.checked = true; return tab; };
-  const { userAgent } = navigator;
-  const phone = /Android|iPhone|iPad/.test(userAgent) || (/Mac/.test(userAgent) && navigator.maxTouchPoints > 1);
-  const mine = phone ? null : /Windows/.test(userAgent) ? 'windows' : /Mac/.test(userAgent) ? 'mac' : /Linux/.test(userAgent) ? 'linux' : null;
   document.getElementById('phone').hidden = !phone;
   if (mine) choose(mine).parentElement.dataset.yours = where.dataset.yours;
   const named = () => { if (location.hash && choose(location.hash.slice(1))) document.getElementById('install').scrollIntoView(); };

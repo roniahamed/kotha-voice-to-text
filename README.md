@@ -9,7 +9,7 @@
   <a href="https://kotha.softnove.com/privacy"><b>Privacy</b></a> &nbsp;&nbsp;
   <a href="https://kotha.softnove.com/releases"><b>What’s new</b></a> &nbsp;&nbsp;
   <a href="CONTRIBUTING.md"><b>Contribute</b></a> &nbsp;&nbsp;
-  <a href="https://github.com/roniahamed/kotha-voice-to-text/issues"><b>Report a problem</b></a>
+  <a href="https://kotha.softnove.com/report"><b>Report a problem</b></a>
 </p>
 
 # Kotha: Voice to Text
@@ -146,6 +146,10 @@ This is what you see the first time:
 - **On Linux with Wayland,** which is the standard on newer systems, the desktop asks once whether Kotha may type. Turn on **Allow Remote Interaction** and choose **Share**. The mic stays on the screen there: click it to start, and **Stop** to finish. For a keyboard shortcut, add one in your system settings that runs `kotha-desktop --toggle`. If your desktop cannot let programs type, Kotha copies your words and you press `Ctrl` `V`.
 - **It types wherever the cursor is,** and it cannot tell a password field from any other.
 - The microphone turns off after a minute without words.
+
+## Something not working?
+
+Find the fix for your device: [Mac](https://kotha.softnove.com/help/mac), [Windows](https://kotha.softnove.com/help/windows), [Linux](https://kotha.softnove.com/help/linux) or [Chrome](https://kotha.softnove.com/help/chrome). If it is not there, [report the problem](https://kotha.softnove.com/report).
 
 ## Good to know
 

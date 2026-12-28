@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, shell, Tray } from 'electron';
 import { closeSetup, look, openAtLogin, openSetup, settingUp } from './setup.js';
@@ -282,11 +282,15 @@ ipcMain.on('set', (_event, { lang, mic, login, keys }) => {
 ipcMain.on('top', () => { spot = undefined; save({ spot }); show(); });
 ipcMain.on('check', () => checkForUpdates());
 ipcMain.on('update', () => installUpdate(true));
-ipcMain.on('open', (_event, path) => shell.openExternal(new URL(path, 'https://kotha.softnove.com/').href));
-ipcMain.on('details', () => clipboard.writeText([
-  `Kotha ${app.getVersion()}`, `${process.platform} ${process.getSystemVersion()} ${process.arch}`, `Browser: ${browserPath() ?? 'none'}`,
+const SITE = 'https://kotha.softnove.com/';
+const details = () => [
+  `Kotha ${app.getVersion()}`, `${process.platform} ${process.getSystemVersion()} ${process.arch}`, `Browser: ${basename(browserPath() ?? 'none')}`,
   `Language: ${settings.lang}`, `Shortcut: ${hasShortcut ? shortcut : 'not available'}`, `Last problem: ${problem}`,
-].join('\n')));
+].join('\n');
+ipcMain.on('open', (_event, path) => shell.openExternal(new URL(path, SITE).href));
+ipcMain.on('details', () => clipboard.writeText(details()));
+// After the #, so the details stay in the browser until the user sends the form.
+ipcMain.on('report', () => shell.openExternal(`${SITE}report#${encodeURIComponent(`${{ darwin: 'mac', win32: 'windows' }[process.platform] ?? 'linux'}\n${details()}`)}`));
 // "kotha-desktop --toggle" is for a keyboard shortcut set in the desktop's own settings, which Wayland needs.
 app.on('second-instance', (_event, argv) => {
   if (argv.includes('--toggle')) toggle(); else openWindow();

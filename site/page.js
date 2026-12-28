@@ -3,7 +3,7 @@ import { RELEASES } from './releases.js';
 const REPO = 'https://github.com/roniahamed/kotha-voice-to-text';
 const LATEST = `${REPO}/releases/latest/download`;
 const SITE = 'https://kotha.softnove.com';
-const EMAIL = 'support@softnove.com';
+export const EMAIL = 'support@softnove.com';
 
 // Lucide icons, https://lucide.dev (ISC licence in public/fonts/LICENSES.txt)
 const ICONS = {
@@ -22,7 +22,7 @@ const ICONS = {
   star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
   languages: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
 };
-const I = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+export const I = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
 // What the speech service hears, and what Kotha types. Checked against the extension in test/writing.test.mjs.
 export const EXAMPLES = [
@@ -37,10 +37,10 @@ const LANGUAGES = 'বাংলা, Banglish, English, हिन्दी, ار�
 
 const bars = (count, height) => Array.from({ length: count }, (_, i) => `<i style="height:${Math.round(12 + height * Math.abs(Math.sin(i * 0.9) * Math.sin(i * 0.17 + 0.5)))}px"></i>`).join('');
 
-const words = (lang) => (en, bn) => (lang === 'bn' ? bn : en);
+export const words = (lang) => (en, bn) => (lang === 'bn' ? bn : en);
 
 // Sent by Sumtiko's contact.js to the support inbox that all SoftNove sites share.
-const form = (t, first = '', label = t('Message', 'বার্তা'), last = '', send = t('Send message', 'বার্তা পাঠান')) => `<form id="contact-form" method="post" action="https://sumtiko.softnove.com/api/contact">
+export const form = (t, first = '', label = t('Message', 'বার্তা'), last = '', send = t('Send message', 'বার্তা পাঠান')) => `<form id="contact-form" method="post" action="https://sumtiko.softnove.com/api/contact">
     <label hidden aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     ${first}<label>${t('Your name', 'আপনার নাম')}<input name="name" autocomplete="name" required maxlength="80"></label>
     <label>${t('Your email', 'আপনার ইমেইল')}<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
@@ -50,12 +50,12 @@ const form = (t, first = '', label = t('Message', 'বার্তা'), last = 
   </form>`;
 
 /** The header, footer and head of every page. path is '' for the home page. Every phrase is t(English, Bangla), so the two languages can only differ in words. */
-function shell(lang, path, { title, description, main, head = '' }) {
+export function shell(lang, path, { title, description, main, head = '' }) {
   const t = words(lang);
   const url = SITE + t(path || '/', `/bn${path}`);
   const home = path && t('/', '/bn');
   const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
-  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${t('', '/bn')}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
+  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${t('', '/bn')}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${t('', '/bn')}/help">${t('Help', 'সমাধান')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -100,7 +100,7 @@ ${main}</main>
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}<a href="${t('', '/bn')}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${t('', '/bn')}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}<a href="${t('', '/bn')}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${t('', '/bn')}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${t('', '/bn')}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
@@ -234,7 +234,8 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
   ${WAYS(t).map(({ id, title, text, files, need, steps, shortcuts }) => `<div class="way split ${id}">
     <div><h3>${title}</h3><p>${text}</p>
       <div class="actions">${files.map(([file, label], i) => `<a class="btn${i ? ' alt' : ''}" href="${LATEST}/${file}">${I('download')}${label}</a>`).join('')}</div>
-      <small>${need}</small></div>
+      <small>${need}</small>
+      <a class="link" href="${t('', '/bn')}/help/${id}">${t('Something not working?', 'কোনো সমস্যা হচ্ছে?')}</a></div>
     <ol>${steps.map((step) => `<li>${step}</li>`).join('')}</ol>
     <div class="keys"><h4>${t('Shortcuts', 'শর্টকাট')}</h4><dl>${shortcuts.map(([press, does]) => `<div><dt>${press}</dt><dd>${does}</dd></div>`).join('')}</dl></div>
   </div>`).join('\n  ')}
@@ -254,7 +255,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 
 <section class="deep" id="review"><div class="wrap space">
   <h2>${t('Does Kotha help you?', 'Kotha কাজে লাগছে?')}</h2>
-  <p>${t('It is free. If you like it, tell others. If something is wrong, tell us.', 'এটা ফ্রি। ভালো লাগলে অন্যদের জানান। কোনো সমস্যা হলে আমাদের জানান।')}</p>
+  <p>${t('It is free. If you like it, tell others. If something is wrong, <a class="link" href="/report">tell us</a>.', 'এটা ফ্রি। ভালো লাগলে অন্যদের জানান। কোনো সমস্যা হলে <a class="link" href="/bn/report">আমাদের জানান</a>।')}</p>
   <div class="actions">
     <a class="btn" href="${t('', '/bn')}/review">${t('Write a review', 'রিভিউ লিখুন')}</a>
     <a class="btn alt" href="${REPO}">${t('Star it on GitHub', 'GitHub-এ স্টার দিন')}</a>
@@ -290,7 +291,7 @@ ${[
     [t('What stays on your computer', 'আপনার কম্পিউটারে যা থাকে'), t('The languages you chose, where you put the mic on a site or the bar on your screen, and whether you finished setting up the app. Removing the extension deletes what it kept. Until you choose one, Kotha picks the main language of your country from the computer’s time zone, without storing or sending it.', 'আপনার বেছে নেওয়া ভাষা, কোন সাইটে মাইকটা আর স্ক্রিনে বারটা কোথায় রেখেছেন, আর অ্যাপ সেট করা শেষ কি না। এক্সটেনশন সরালে তার রাখা তথ্য মুছে যায়। আপনি ভাষা বাছার আগে Kotha কম্পিউটারের টাইম জোন দেখে দেশের প্রধান ভাষা বেছে নেয়। টাইম জোনটা জমা রাখে না, কোথাও পাঠায়ও না।')],
     [t('Updates', 'আপডেট'), t('The desktop app asks GitHub, where its versions are kept, whether there is a new one: when it starts and every six hours. As with any download, GitHub sees your internet address. Nothing about you or your words is sent.', 'নতুন ভার্সন এসেছে কি না জানতে ডেস্কটপ অ্যাপ চালু হওয়ার সময় আর প্রতি ছয় ঘণ্টায় GitHub-এ খোঁজ নেয়, ভার্সনগুলো সেখানেই থাকে। যেকোনো ডাউনলোডের মতোই GitHub আপনার ইন্টারনেট ঠিকানা দেখতে পায়। আপনার বা আপনার লেখার কোনো তথ্য পাঠানো হয় না।')],
     [t('This website', 'এই ওয়েবসাইট'), t('If you choose English or the dark look, your browser remembers it. The site guesses your first language from your country and browser. The menu at the top comes from accounts.softnove.com, the login our apps share. Kotha does not need it. Cloudflare runs the site.', 'আপনি ইংরেজি বা গাঢ় রং বেছে নিলে আপনার ব্রাউজার সেটা মনে রাখে। দেশ আর ব্রাউজার দেখে সাইটটা প্রথম ভাষা ঠিক করে। উপরের মেনুটা আসে accounts.softnove.com থেকে, যা আমাদের সব অ্যাপের লগইন। Kotha চালাতে লগইন লাগে না। সাইটটা চলে Cloudflare-এ।')],
-    [t('Messages and reviews', 'বার্তা ও রিভিউ'), t('When you write to us or send a review here, we receive your name, email and text. They are kept in SoftNove’s support inbox and sent to our email, so we can read them and answer. We show a review on this site only if you allowed it, and never with your email. Write to us if you want yours deleted.', 'এখান থেকে বার্তা বা রিভিউ পাঠালে আপনার নাম, ইমেইল আর লেখাটা আমরা পাই। পড়তে ও উত্তর দিতে তা SoftNove-এর সাপোর্ট ইনবক্সে থাকে, আর আমাদের ইমেইলেও আসে। আপনি অনুমতি দিলে তবেই রিভিউ এই সাইটে দেখাব, ইমেইল কখনো দেখাব না। মুছে ফেলতে চাইলে আমাদের লিখুন।')],
+    [t('Messages and reviews', 'বার্তা ও রিভিউ'), t('When you write to us or send a review here, we receive your name, email and text. A problem report also has the device and the details you put in the form. They are kept in SoftNove’s support inbox and sent to our email, so we can read them and answer. We show a review on this site only if you allowed it, and never with your email. Write to us if you want yours deleted.', 'এখান থেকে বার্তা বা রিভিউ পাঠালে আপনার নাম, ইমেইল আর লেখাটা আমরা পাই। সমস্যার রিপোর্টে ফর্মে দেওয়া ডিভাইসের নাম আর তথ্যও থাকে। পড়তে ও উত্তর দিতে তা SoftNove-এর সাপোর্ট ইনবক্সে থাকে, আর আমাদের ইমেইলেও আসে। আপনি অনুমতি দিলে তবেই রিভিউ এই সাইটে দেখাব, ইমেইল কখনো দেখাব না। মুছে ফেলতে চাইলে আমাদের লিখুন।')],
     [t('Contact', 'যোগাযোগ'), `<a class="link" href="mailto:${EMAIL}">${I('mail')}${EMAIL}</a>`],
   ].map(([h, p]) => `<h2>${h}</h2>\n<p>${p}</p>`).join('\n')}
 `,
@@ -377,6 +378,7 @@ ${list([
 <li>${t('<b>Many mistakes:</b> move closer to the microphone, turn off the fan or music, and speak in whole sentences.', '<b>অনেক ভুল হচ্ছে:</b> মাইক্রোফোনের কাছে আসুন, ফ্যান বা গান বন্ধ করুন, আর পুরো বাক্য বলুন।')}</li>
 <li>${t('<b>It stops halfway:</b> check your internet connection. Google Docs and Kotha both need it.', '<b>মাঝপথে থেমে যাচ্ছে:</b> ইন্টারনেট দেখুন। Google Docs আর Kotha, দুটোতেই ইন্টারনেট লাগে।')}</li>
 </ul>
+<p>${t('More fixes for Kotha: <a class="link" href="/help">choose your computer</a>.', 'Kotha-র আরও সমাধান: <a class="link" href="/bn/help">আপনার কম্পিউটার বেছে নিন</a>।')}</p>
 <p>${t('Always read the text once before you send it. Names and numbers are where mistakes happen most.', 'পাঠানোর আগে লেখাটা একবার পড়ে নিন। নাম আর সংখ্যায় ভুল বেশি হয়।')}</p>
 <div class="actions"><a class="btn" href="${home}#install">${t('Get Kotha for free', 'ফ্রিতে Kotha নিন')}</a></div>
 `,
