@@ -114,7 +114,7 @@ const SPEAK = (t, mac) => t(`Click where you write, press ${mac ? '<kbd>⌥</kbd
 
 const keys = (...names) => names.map((name) => `<kbd>${name}</kbd>`).join(' ');
 const TOGGLE = (t) => t('Start and stop', 'চালু ও বন্ধ');
-const MOUSE = (t) => [t('Right-click the mic', 'মাইকে ডান ক্লিক'), t('Language and settings', 'ভাষা ও সেটিংস')];
+const MOUSE = (t, where) => [t('Click the Kotha icon', 'Kotha-র আইকনে ক্লিক'), `${t('Language and settings', 'ভাষা ও সেটিংস')}${where}`];
 
 /** The ways to install Kotha, one tab each. */
 const WAYS = (t) => [
@@ -125,9 +125,10 @@ const WAYS = (t) => [
     steps: [
       t('Open the file you downloaded.', 'ডাউনলোড করা ফাইলটা খুলুন।'),
       t('If a blue warning appears, choose <b>More info</b>, then <b>Run anyway</b>.', 'নীল সতর্কবার্তা এলে <b>More info</b>, তারপর <b>Run anyway</b> চাপুন।'),
+      t('A window shows what Kotha needs. Try your voice there, then choose <b>Done</b>.', 'একটা জানালায় দেখাবে Kotha-র কী কী লাগবে। ওখানেই কথা বলে দেখুন, তারপর <b>Done</b> চাপুন।'),
       SPEAK(t),
     ],
-    shortcuts: [[keys('Alt', 'Shift', 'K'), TOGGLE(t)], MOUSE(t)] },
+    shortcuts: [[keys('Alt', 'Shift', 'K'), TOGGLE(t)], MOUSE(t, t('. The icon is beside the clock, sometimes behind the ^ arrow.', '। আইকনটা ঘড়ির পাশে, কখনো ^ তীরের ভেতরে।'))] },
   { id: 'mac', name: 'Mac', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Mac', 'Mac-এর জন্য Kotha'),
     text: t('Types in every program on your Mac. New versions install themselves.', 'Mac-এর যেকোনো অ্যাপে লেখে। নতুন ভার্সন নিজে থেকেই বসে যায়।'),
     files: [['Kotha-mac-arm64.dmg', t('Apple chip (M1 or later)', 'Apple চিপ (M1 বা নতুন)')], ['Kotha-mac-x64.dmg', 'Intel']],
@@ -135,22 +136,22 @@ const WAYS = (t) => [
     steps: [
       t('Open the file and drag Kotha to <b>Applications</b>. Then open it from there.', 'ফাইলটা খুলে Kotha-কে <b>Applications</b>-এ টেনে আনুন। তারপর সেখান থেকে খুলুন।'),
       t('If the Mac stops it, open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>.', 'Mac আটকালে <b>System Settings</b> থেকে <b>Privacy &amp; Security</b>-তে গিয়ে <b>Open Anyway</b> চাপুন।'),
-      t('Allow the microphone, and turn on Kotha under <b>Accessibility</b>. That lets it type at your cursor.', 'মাইক্রোফোনের অনুমতি দিন, আর <b>Accessibility</b>-তে Kotha চালু করুন। এতে কার্সরের জায়গায় নিজে থেকেই লেখা ওঠে।'),
+      t('A window asks for the microphone and for typing in your apps. Choose <b>Allow</b> for each, then <b>Done</b>.', 'একটা জানালায় মাইক্রোফোন আর অন্য অ্যাপে লেখার অনুমতি চাইবে। দুটোতেই <b>Allow</b>, তারপর <b>Done</b> চাপুন।'),
       SPEAK(t, true),
     ],
-    shortcuts: [[keys('⌥', '⇧', 'K'), TOGGLE(t)], MOUSE(t)] },
+    shortcuts: [[keys('⌥', '⇧', 'K'), TOGGLE(t)], MOUSE(t, t('. The icon is in the menu bar at the top.', '। আইকনটা উপরের মেনু বারে।'))] },
   { id: 'linux', name: 'Linux', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Linux', 'Linux-এর জন্য Kotha'),
     text: t('For Ubuntu, Debian and Mint. It tells you when a new version is ready.', 'Ubuntu, Debian ও Mint-এর জন্য। নতুন ভার্সন এলে নিজেই জানায়।'),
     files: [['Kotha-linux.deb', t('Download for Linux', 'Linux-এর জন্য ডাউনলোড')]],
     need: t('Needs Chrome or Edge, on a 64-bit Intel or AMD computer.', 'Chrome বা Edge থাকতে হবে, আর ৬৪-বিটের Intel বা AMD কম্পিউটার।'),
     steps: [
       t('Open the file and choose <b>Install</b>, or run <code>sudo apt install ./Kotha-linux.deb</code>.', 'ফাইলটা খুলে <b>Install</b> চাপুন, অথবা <code>sudo apt install ./Kotha-linux.deb</code> চালান।'),
-      t('Click where you write, then click the Kotha mic and speak. Click <b>Stop</b> to finish.', 'যেখানে লিখবেন সেখানে ক্লিক করুন, তারপর Kotha-র মাইকে ক্লিক করে কথা বলুন। থামতে <b>Stop</b> চাপুন।'),
+      t('Click where you write, then press the shortcut, or click the Kotha mic if it is on your screen. Speak, then click <b>Stop</b>.', 'যেখানে লিখবেন সেখানে ক্লিক করুন। শর্টকাট চাপুন, অথবা স্ক্রিনে Kotha-র মাইক থাকলে তাতে ক্লিক করে কথা বলুন। থামতে <b>Stop</b> চাপুন।'),
       t('The first time, newer systems ask for a permission. Turn on <b>Allow Remote Interaction</b> and choose <b>Share</b>. That lets Kotha type.', 'নতুন Linux প্রথমবার অনুমতি চায়। <b>Allow Remote Interaction</b> চালু করে <b>Share</b> চাপুন। এতেই Kotha লিখতে পারে।'),
     ],
     shortcuts: [
       [keys('Alt', 'Shift', 'K'), TOGGLE(t)],
-      MOUSE(t),
+      MOUSE(t, t('. Right-clicking the mic does the same.', '। মাইকে ডান ক্লিক করলেও আসে।')),
       [t('Shortcut does not respond?', 'শর্টকাট কাজ না করলে'), t('Newer systems block it. Add your own in the system’s keyboard settings, with the command <code>kotha-desktop --toggle</code>.', 'নতুন Linux এটা আটকে দেয়। সিস্টেমের কিবোর্ড সেটিংসে নিজের একটা শর্টকাট বানান, কমান্ড দিন <code>kotha-desktop --toggle</code>।')],
     ] },
   { id: 'chrome', name: 'Chrome', sub: t('Only in the browser', 'শুধু ব্রাউজারে'), title: t('Kotha for Chrome', 'Chrome-এর জন্য Kotha'),
@@ -219,8 +220,8 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 
 <section class="wrap space" id="desktop">
   <h2>${t('Type by voice in every program', 'কম্পিউটারের যেকোনো অ্যাপে মুখে বলে লিখুন')}</h2>
-  <p>${t('The Kotha app keeps a small mic on your screen. Drag it anywhere. Click where you write and speak: in Word, Telegram, Notes or a browser. The words appear at the cursor.', 'Kotha অ্যাপ চালু করলে স্ক্রিনে একটা ছোট মাইক থাকে, টেনে যেখানে খুশি রাখুন। যেখানে লিখবেন সেখানে ক্লিক করে কথা বলুন। Word, Telegram, Notes বা ব্রাউজার, কার্সর যেখানে সেখানেই লেখা উঠবে।')}</p>
-  <img class="clip" src="/img/desktop.webp" width="1440" height="821" loading="lazy" alt="${t('A letter in a writing program. The Kotha bar floats over it while spoken Bangla is typed.', 'একটা লেখার অ্যাপে চিঠি। উপরে Kotha-র বার ভাসছে, মুখে বলা বাংলা লেখা হচ্ছে।')}">
+  <p>${t('The Kotha app waits in your menu bar, or beside the clock on Windows. Click where you write, press the shortcut and speak: in Word, Telegram, Notes or a browser. A bar at the top shows what it hears, and the words land at the cursor.', 'Kotha অ্যাপ থাকে উপরের মেনু বারে, Windows-এ ঘড়ির পাশে। যেখানে লিখবেন সেখানে ক্লিক করে শর্টকাট চাপুন, তারপর কথা বলুন। Word, Telegram, Notes বা ব্রাউজার, কার্সর যেখানে সেখানেই লেখা উঠবে। কী শুনছে, তা স্ক্রিনের উপরে একটা বারে দেখা যায়।')}</p>
+  <img class="clip" src="/img/desktop.webp" width="1440" height="821" loading="lazy" alt="${t('A letter in a writing program. The Kotha bar shows at the top of the screen while spoken Bangla is typed.', 'একটা লেখার অ্যাপে চিঠি। স্ক্রিনের উপরে Kotha-র বার ভাসছে, মুখে বলা বাংলা লেখা হচ্ছে।')}">
 </section>
 
 <section class="wash" id="install"><div class="wrap space">
@@ -284,7 +285,7 @@ ${[
     [t('Your voice', 'আপনার কণ্ঠ'), t('Kotha uses the microphone only after you start dictation, and stops when you press Stop or Esc, or leave the tab. The desktop app also stops after a minute without words, and it listens through the Chrome or Edge on your computer. Your browser sends the audio to its own speech service to turn it into text: Google for Chrome, Microsoft for Edge. Their privacy policies apply to that audio.', 'আপনি চালু করার পরেই Kotha মাইক্রোফোন ব্যবহার করে। Stop বা Esc চাপলে, কিংবা ট্যাব ছেড়ে গেলে থেমে যায়। ডেস্কটপ অ্যাপ এক মিনিট কথা না শুনলেও থামে, আর শোনে আপনার কম্পিউটারের Chrome বা Edge দিয়ে। অডিওটা লেখায় বদলাতে ব্রাউজার তার নিজের স্পিচ সার্ভিসে পাঠায়: Chrome হলে Google, Edge হলে Microsoft। ওই অডিওর বেলায় তাদের গোপনীয়তা নীতি চলে।')],
     [t('Your words', 'আপনার লেখা'), t('The words go into the text box you chose, or to your clipboard if you press Copy. The desktop app types wherever your cursor is, so look at the cursor before you speak. On Linux, and when typing is not allowed, it uses the clipboard. Kotha does not send your words anywhere.', 'লেখাটা আপনার বেছে নেওয়া টেক্সট বক্সে যায়, আর Copy চাপলে ক্লিপবোর্ডে। ডেস্কটপ অ্যাপ লেখে যেখানে কার্সর আছে সেখানে, তাই বলার আগে কার্সরটা দেখে নিন। Linux-এ, আর লেখার অনুমতি না থাকলে, অ্যাপটা ক্লিপবোর্ড ব্যবহার করে। Kotha আপনার লেখা আর কোথাও পাঠায় না।')],
     [t('The sites you visit', 'আপনি যেসব সাইটে যান'), t('Kotha runs on the pages you visit so it can show the mic and type into the text box you are using. To add a space where needed, it checks the character before the cursor. It does not collect page content or browsing history.', 'মাইক দেখাতে আর আপনার ব্যবহার করা টেক্সট বক্সে লিখতে Kotha সব পাতায় চলে। দরকারে ফাঁকা জায়গা বসাতে কার্সরের আগের অক্ষরটা দেখে। পাতার লেখা বা ব্রাউজিংয়ের ইতিহাস সংগ্রহ করে না।')],
-    [t('What stays on your computer', 'আপনার কম্পিউটারে যা থাকে'), t('The languages you chose, and where you put the mic: on which site for the extension, on your screen for the app. Removing the extension deletes what it kept. Until you choose one, Kotha picks the main language of your country from the computer’s time zone, without storing or sending it.', 'আপনার বেছে নেওয়া ভাষা আর মাইকটা কোথায় রেখেছেন: এক্সটেনশনে কোন সাইটে, অ্যাপে স্ক্রিনের কোথায়। এক্সটেনশন সরালে তার রাখা তথ্য মুছে যায়। আপনি ভাষা বাছার আগে Kotha কম্পিউটারের টাইম জোন দেখে দেশের প্রধান ভাষা বেছে নেয়। টাইম জোনটা জমা রাখে না, কোথাও পাঠায়ও না।')],
+    [t('What stays on your computer', 'আপনার কম্পিউটারে যা থাকে'), t('The languages you chose, where you put the mic on a site or the bar on your screen, and whether you finished setting up the app. Removing the extension deletes what it kept. Until you choose one, Kotha picks the main language of your country from the computer’s time zone, without storing or sending it.', 'আপনার বেছে নেওয়া ভাষা, কোন সাইটে মাইকটা আর স্ক্রিনে বারটা কোথায় রেখেছেন, আর অ্যাপ সেট করা শেষ কি না। এক্সটেনশন সরালে তার রাখা তথ্য মুছে যায়। আপনি ভাষা বাছার আগে Kotha কম্পিউটারের টাইম জোন দেখে দেশের প্রধান ভাষা বেছে নেয়। টাইম জোনটা জমা রাখে না, কোথাও পাঠায়ও না।')],
     [t('Updates', 'আপডেট'), t('The desktop app asks GitHub, where its versions are kept, whether there is a new one: when it starts and every six hours. As with any download, GitHub sees your internet address. Nothing about you or your words is sent.', 'নতুন ভার্সন এসেছে কি না জানতে ডেস্কটপ অ্যাপ চালু হওয়ার সময় আর প্রতি ছয় ঘণ্টায় GitHub-এ খোঁজ নেয়, ভার্সনগুলো সেখানেই থাকে। যেকোনো ডাউনলোডের মতোই GitHub আপনার ইন্টারনেট ঠিকানা দেখতে পায়। আপনার বা আপনার লেখার কোনো তথ্য পাঠানো হয় না।')],
     [t('This website', 'এই ওয়েবসাইট'), t('If you choose English or the dark look, your browser remembers it. The site guesses your first language from your country and browser. The menu at the top comes from accounts.softnove.com, the login our apps share. Kotha does not need it. Cloudflare runs the site.', 'আপনি ইংরেজি বা গাঢ় রং বেছে নিলে আপনার ব্রাউজার সেটা মনে রাখে। দেশ আর ব্রাউজার দেখে সাইটটা প্রথম ভাষা ঠিক করে। উপরের মেনুটা আসে accounts.softnove.com থেকে, যা আমাদের সব অ্যাপের লগইন। Kotha চালাতে লগইন লাগে না। সাইটটা চলে Cloudflare-এ।')],
     [t('Messages and reviews', 'বার্তা ও রিভিউ'), t('When you write to us or send a review here, we receive your name, email and text. They are kept in SoftNove’s support inbox and sent to our email, so we can read them and answer. We show a review on this site only if you allowed it, and never with your email. Write to us if you want yours deleted.', 'এখান থেকে বার্তা বা রিভিউ পাঠালে আপনার নাম, ইমেইল আর লেখাটা আমরা পাই। পড়তে ও উত্তর দিতে তা SoftNove-এর সাপোর্ট ইনবক্সে থাকে, আর আমাদের ইমেইলেও আসে। আপনি অনুমতি দিলে তবেই রিভিউ এই সাইটে দেখাব, ইমেইল কখনো দেখাব না। মুছে ফেলতে চাইলে আমাদের লিখুন।')],
@@ -305,7 +306,7 @@ export function releases(lang) {
 <p>${t('Every version of Kotha, newest first.', 'Kotha-র সব ভার্সন, নতুনটা সবার আগে।')}</p>
 ${RELEASES.map(({ version, date, title, picture, items }, i) => `<article class="release" id="v${version}">
   <header><b>${version}</b><time datetime="${date}">${day(date)}</time>${i ? '' : `<a class="btn small" href="${t('/', '/bn')}#install">${I('download')}${t('Download', 'ডাউনলোড')}</a>`}</header>
-  <div><h2>${t(...title)}</h2>${picture ? `<img class="clip" src="/img/${picture}" width="1440" height="${picture === 'desktop.webp' ? 821 : 741}" loading="lazy" alt="">` : ''}
+  <div><h2>${t(...title)}</h2>${picture ? `<img class="clip" src="/img/${picture}" width="1440" height="${picture === 'demo-still.webp' ? 741 : 821}" loading="lazy" alt="">` : ''}
     <dl>${items.map(([name, text]) => `<div><dt>${t(...name)}</dt><dd>${t(...text)}</dd></div>`).join('')}</dl></div>
 </article>`).join('\n')}
 `,

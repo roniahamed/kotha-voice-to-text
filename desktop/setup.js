@@ -12,7 +12,7 @@ const mic = () => systemPreferences.getMediaAccessStatus('microphone');
 const NEEDS = {
   browser: { ok: () => Boolean(browserPath()), page: 'https://www.google.com/chrome/' },
   ...((MAC || WINDOWS) && { microphone: {
-    ok: () => mic() === 'granted',
+    ok: () => (MAC ? mic() === 'granted' : !['denied', 'restricted'].includes(mic())), // Windows never asks; it only has a switch that blocks.
     ask() {
       if (!MAC || mic() !== 'not-determined') return false;
       systemPreferences.askForMediaAccess('microphone');

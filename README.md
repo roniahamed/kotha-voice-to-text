@@ -114,15 +114,21 @@ Search boxes and single-line fields get no automatic marks. Thai has none, becau
 ## The desktop app
 
 <p align="center">
-  <img src="site/public/img/desktop.webp" alt="The Kotha bar floating over a letter while spoken Bangla is typed" width="860">
+  <img src="site/public/img/desktop.webp" alt="The Kotha bar at the top of the screen while spoken Bangla is typed into a letter" width="860">
 </p>
 
-A small mic stays on your screen. Click where you write, press `Alt` `Shift` `K` (`⌥` `⇧` `K` on a Mac) and speak. Press the keys again to stop. Drag the mic wherever you like, and right-click it for the language.
+The first time you open it, a window shows what Kotha needs and asks for each permission. After that it waits in the menu bar on a Mac, or beside the clock on Windows. Click where you write, press `Alt` `Shift` `K` (`⌥` `⇧` `K` on a Mac) and speak. A bar at the top of the screen shows what it hears. Press the keys again to stop.
+
+Click the Kotha icon to change the language or to keep a mic on the screen. Open the app again to see the permissions.
+
+<p align="center">
+  <img src="site/public/img/setup.webp" alt="The setup window: Chrome and the microphone are ready, typing in your apps is still to be allowed" width="860">
+</p>
 
 | System | Download | First start |
 | --- | --- | --- |
 | Windows 10 and 11 | [Kotha-windows.exe](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-windows.exe) | If a blue warning appears, choose **More info**, then **Run anyway** |
-| Mac, Apple chip | [Kotha-mac-arm64.dmg](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-mac-arm64.dmg) | Drag Kotha to Applications and open it. If it is stopped, choose **Open Anyway** in System Settings, Privacy & Security. Then allow the microphone and Accessibility |
+| Mac, Apple chip | [Kotha-mac-arm64.dmg](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-mac-arm64.dmg) | Drag Kotha to Applications and open it. If it is stopped, choose **Open Anyway** in System Settings, Privacy & Security. Then allow the microphone and typing in the window that opens |
 | Mac, Intel | [Kotha-mac-x64.dmg](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-mac-x64.dmg) | The same |
 | Ubuntu, Debian, Mint | [Kotha-linux.deb](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-linux.deb) | `sudo apt install ./Kotha-linux.deb` |
 
@@ -130,7 +136,7 @@ A small mic stays on your screen. Click where you write, press `Alt` `Shift` `K`
 - **The warnings appear because Kotha has no paid certificate** from Apple or Microsoft yet. The installers are built from this repository by [GitHub Actions](.github/workflows/desktop.yml).
 - **It keeps itself up to date.** On Windows and Mac a new version installs by itself while you are not dictating. On Linux it offers the update and asks for your password.
 - **Coming from version 1.4.0?** Install the new version by hand once. On a Mac, also remove Kotha from the Accessibility list in System Settings and add it again.
-- **On Linux with Wayland,** which is the standard on newer systems, the desktop asks once whether Kotha may type. Turn on **Allow Remote Interaction** and choose **Share**. Start with a click on the mic. For a keyboard shortcut, add one in your system settings that runs `kotha-desktop --toggle`. If your desktop cannot let programs type, Kotha copies your words and you press `Ctrl` `V`.
+- **On Linux with Wayland,** which is the standard on newer systems, the desktop asks once whether Kotha may type. Turn on **Allow Remote Interaction** and choose **Share**. The mic stays on the screen there: click it to start. For a keyboard shortcut, add one in your system settings that runs `kotha-desktop --toggle`. If your desktop cannot let programs type, Kotha copies your words and you press `Ctrl` `V`.
 - **It types wherever the cursor is,** and it cannot tell a password field from any other.
 - The microphone turns off after a minute without words.
 
@@ -175,7 +181,8 @@ npm run package   # makes the installer for this system
 | `extension/offscreen.js` | Speech recognition, in one place so one microphone permission covers every site |
 | `extension/background.js` | The toolbar icon and shortcut |
 | `extension/welcome.*` | Setup page |
-| `desktop/app.js` | The desktop app: the floating mic, the menu and the shortcut |
+| `desktop/app.js` | The desktop app: the bar, the menu and the shortcut |
+| `desktop/setup.*` | The window that asks for the permissions |
 | `desktop/speech.js` | Listens through the browser on the computer, using `extension/offscreen.js` |
 | `desktop/type.*` | Types into the program in front, on each system |
 | `desktop/updates.js` | Fetches new versions from the releases of this repository |

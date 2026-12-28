@@ -2,6 +2,15 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.6.0', date: '2026-12-28', title: ['Set up once, then out of your way', 'একবার সেট করুন, তারপর আর চোখে পড়বে না'], picture: 'setup.webp',
+    items: [
+      [['One window for the permissions', 'সব অনুমতি এক জানালায়'], ['The first time you open the desktop app, a window shows what it needs, with a button for each. You can try your voice right there.', 'ডেস্কটপ অ্যাপ প্রথমবার খুললে একটা বড় জানালা আসে। কী কী অনুমতি লাগবে সেখানেই দেখায়, পাশে বোতাম। কথা বলে পরীক্ষাও করা যায় ওখানেই।']],
+      [['No mic floating on your screen', 'স্ক্রিনে আর মাইক ভাসে না'], ['Kotha waits in the menu bar on a Mac and beside the clock on Windows. Want the mic back? Choose “Keep the mic on screen” in its menu.', 'Mac-এ Kotha থাকে উপরের মেনু বারে, Windows-এ ঘড়ির পাশে। মাইকটা আগের মতো চাইলে মেনু থেকে “Keep the mic on screen” বেছে নিন।']],
+      [['Your words show at the top', 'লেখা উপরে ভাসে'], ['Press the shortcut and a bar at the top of the screen shows what Kotha hears. It leaves when you stop.', 'শর্টকাট চাপলে স্ক্রিনের উপরে একটা বারে দেখা যায় কী লেখা হচ্ছে। থামলে বারটা চলে যায়।']],
+      [['Ready when your computer is', 'কম্পিউটার চালু হলেই তৈরি'], ['Kotha can open by itself at startup on Windows and Mac. You choose this in the same window.', 'Windows ও Mac-এ কম্পিউটার চালু হলে Kotha নিজেই চালু হতে পারে। একই জানালায় এটা ঠিক করা যায়।']],
+    ],
+  },
+  {
     version: '1.5.0', date: '2026-12-28', title: ['It keeps itself up to date', 'এখন নিজে থেকেই আপডেট হয়'],
     items: [
       [['The desktop app updates itself', 'ডেস্কটপ অ্যাপ নিজে আপডেট হয়'], ['On Windows and Mac a new version installs by itself when you are not dictating. Linux asks for your password first.', 'Windows ও Mac-এ নতুন ভার্সন নিজে থেকেই বসে যায়, আপনি কথা বলার মাঝখানে নয়। Linux আগে আপনার পাসওয়ার্ড চায়।']],

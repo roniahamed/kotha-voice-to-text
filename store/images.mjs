@@ -52,14 +52,20 @@ figure{position:absolute;left:90px;top:262px;width:1100px;height:640px;border-ra
 <div class="line"></div><div class="hang">${bars(16, 130)}</div><header><h1>${title}</h1><p>${text}</p></header>${picture}`;
 const windowOf = (png) => `<figure><div class="tabs"><b></b><b></b><b></b></div><img src="data:image/png;base64,${png}"></figure>`;
 
-// The desktop app's own bar, floating over a writing program.
+// The desktop app's own bar at the top of the screen, over a writing program.
 const LETTER = `<!doctype html><meta charset="utf-8"><style>${FONTS}
 *{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font:500 21px/1.75 Manrope,Bangla;color:#0c3029;background:linear-gradient(118deg,#bfe6d3,#5fa88d)}
-.app{position:absolute;inset:44px 70px -30px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #06332a66}
+.menu{display:flex;align-items:center;justify-content:flex-end;gap:14px;height:30px;padding:0 18px;background:#ffffffb8;font-size:13px;font-weight:700}.menu img{width:26px;height:26px}
+.app{position:absolute;inset:124px 70px -30px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #06332a66}
 .top{display:flex;gap:9px;align-items:center;height:46px;padding:0 18px;background:#e6f0eb;font-size:15px;font-weight:700}.top b{width:12px;height:12px;border-radius:50%;background:#a9beb6}.top span{margin:auto;padding-right:60px}
-article{padding:44px 90px}h1{font-size:30px;margin-bottom:18px}p{margin-bottom:12px}i{display:inline-block;width:2px;height:1.1em;background:#08674f;vertical-align:-.2em;margin-left:3px}
-iframe{position:absolute;right:120px;bottom:56px;width:540px;height:78px;border:0}</style>
+article{padding:38px 90px}h1{font-size:30px;margin-bottom:18px}p{margin-bottom:12px}i{display:inline-block;width:2px;height:1.1em;background:#08674f;vertical-align:-.2em;margin-left:3px}
+iframe{position:absolute;left:210px;top:30px;width:540px;height:78px;border:0}</style>
+<div class="menu"><img src="/shared/icons/128.png"><span>বাং</span><span>10:24</span></div>
 <div class="app"><div class="top"><b></b><b></b><b></b><span>চিঠি</span></div><article><h1>প্রিয় Roni Ahamed,</h1><p>অনেক দিন পর লিখছি। এখানে সবাই ভালো আছে।</p><p>আগামী মাসে office থেকে ছুটি পাব।<i></i></p></article></div><iframe src="/bar.html"></iframe>`;
+
+// The window that asks for the permissions.
+const SETUP = `<!doctype html><style>body{margin:0;height:100vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(118deg,#bfe6d3,#5fa88d)}
+iframe{width:980px;height:690px;border:0;border-radius:14px;zoom:.72;box-shadow:0 24px 70px #06332a66}</style><iframe src="/setup.html?shared=/shared/&os=darwin&keys=⌥+⇧+K&login=true"></iframe>`;
 
 const { browser, url, close } = await launch(CHAT, { width: 1100, height: 494, deviceScaleFactor: 2 });
 const frames = await mkdtemp(join(tmpdir(), 'kotha-frames-'));
@@ -141,9 +147,10 @@ try {
   await desktop.setRequestInterception(true);
   desktop.on('request', async (request) => {
     const name = new URL(request.url()).pathname.slice(1);
-    request.respond(name.startsWith('bar.')
-      ? { contentType: name.endsWith('js') ? 'text/javascript' : 'text/html', body: await readFile(file(`../desktop/${name}`)) }
-      : { contentType: 'text/html', body: LETTER });
+    if (name.startsWith('shared/')) return request.respond({ body: await readFile(file(`../extension/${name.slice(7)}`)) });
+    if (!/^(bar|setup)/.test(name)) return request.respond({ contentType: 'text/html', body: name ? SETUP : LETTER });
+    const body = await readFile(file(`../desktop/${name}`), 'utf8');
+    request.respond({ contentType: name.endsWith('js') ? 'text/javascript' : 'text/html', body: body.replace(/<meta http-equiv.*/, '') });
   });
   await desktop.goto('https://desktop.internal/');
   await desktop.evaluate(() => document.fonts.ready);
@@ -151,6 +158,12 @@ try {
   await bar.evaluate(() => globalThis.show({ text: 'তখন তোমাদের সাথে দেখা', speaking: true, lang: 'বাংলা + English', button: 'Stop' }));
   await desktop.screenshot({ path: join(frames, 'desktop.png') });
   execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, 'desktop.png'), '-o', file('../site/public/img/desktop.webp')]);
+  await desktop.goto('https://desktop.internal/window');
+  const setup = desktop.frames().find((frame) => frame.url().includes('/setup.html'));
+  await setup.evaluate(() => globalThis.show({ needs: { browser: true, microphone: true, typing: false }, asked: [] }));
+  await wait(500);
+  await desktop.screenshot({ path: join(frames, 'setup.png') });
+  execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, 'setup.png'), '-o', file('../site/public/img/setup.webp')]);
   await desktop.close();
 
   const draw = async (name, width, height, scale, html) => {
