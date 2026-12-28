@@ -1,6 +1,6 @@
-import { guide, page, privacy, review } from './page.js';
+import { guide, page, privacy, releases, review } from './page.js';
 
-const PAGES = { '': page, '/privacy': privacy, '/review': review, '/bangla-voice-typing': guide };
+const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/bangla-voice-typing': guide };
 
 const SITE = 'https://kotha.softnove.com';
 const HEADERS = {
@@ -15,7 +15,7 @@ const go = (path, more) => new Response(null, { status: 302, headers: { Location
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const found = /^(\/bn)?(\/privacy|\/review|\/bangla-voice-typing)?\/?$/.exec(url.pathname);
+    const found = /^(\/bn)?(\/privacy|\/review|\/releases|\/bangla-voice-typing)?\/?$/.exec(url.pathname);
     if (found) {
       const path = found[2] ?? '', render = PAGES[path];
       if (found[1]) return send(render('bn'), 'text/html', { 'Content-Language': 'bn', 'Cache-Control': 'public, max-age=300' });

@@ -1,5 +1,8 @@
 // Types text into the app in front.
 import { execFile, execFileSync, spawn } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createInterface } from 'node:readline';
 import { promisify } from 'node:util';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -12,18 +15,19 @@ const HELPERS = {
   darwin: () => spawn(file('bin/kotha-type'), { stdio: ['pipe', 'ignore', 'inherit'] }),
   win32: () => spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', file('type.ps1')], { stdio: ['pipe', 'ignore', 'inherit'], windowsHide: true }),
 };
+export const WAYLAND = process.platform === 'linux' && process.env.XDG_SESSION_TYPE === 'wayland';
 let helper;
+let refused = false; // The desktop cannot let Kotha type, or the user said no. Asked again when the app next starts.
 let queue = Promise.resolve();
 app.on('quit', () => helper?.kill());
 
-/** Gets ready to type. False if this computer does not let apps type into each other. */
-export function prepare() {
+/** Gets ready to type. False if this computer does not let apps type into each other. prompt: let macOS ask the user. */
+export async function prepare(prompt = false) {
+  if (WAYLAND) return helper ? true : askDesktop();
   if (process.platform === 'linux') {
-    // Wayland keeps apps apart, so there the words go to the clipboard.
-    if (process.env.XDG_SESSION_TYPE === 'wayland') return false;
     try { execFileSync('xdotool', ['version']); return true; } catch { return false; }
   }
-  if (process.platform === 'darwin' && !systemPreferences.isTrustedAccessibilityClient(!globalThis.kothaTestEngine)) return false;
+  if (process.platform === 'darwin' && !systemPreferences.isTrustedAccessibilityClient(prompt)) return false;
   if (!helper) {
     helper = HELPERS[process.platform]();
     helper.on('error', console.error);
@@ -31,6 +35,35 @@ export function prepare() {
     helper.stdin.on('error', console.error);
   }
   return true;
+}
+
+// Wayland keeps apps apart: only the desktop can let one type into another. It gives a token, so that it asks the user once.
+function askDesktop() {
+  if (refused) return false;
+  const store = join(app.getPath('userData'), 'typing-token');
+  let token = '';
+  try { token = readFileSync(store, 'utf8'); } catch { /* Not asked yet. */ }
+  const child = spawn('python3', [file('type-wayland.py')], { stdio: ['pipe', 'pipe', 'inherit'] });
+  child.on('error', console.error);
+  child.stdin.on('error', console.error);
+  child.stdin.write(`${token}\n`);
+  return new Promise((resolve) => {
+    createInterface(child.stdout).once('line', (line) => {
+      writeFileSync(store, line.split(' ')[1] ?? '', { mode: 0o600 });
+      helper = child;
+      resolve(true);
+    });
+    child.on('close', () => {
+      if (helper === child) helper = null;
+      else refused = true;
+      resolve(false);
+    });
+  });
+}
+
+/** Gives the permission to type back when dictation ends, so the desktop stops showing that it is in use. */
+export function release() {
+  if (WAYLAND) queue = queue.then(() => { helper?.stdin.end(); helper = null; });
 }
 
 export function type(text) {
@@ -43,7 +76,10 @@ export function type(text) {
 async function paste(text) {
   const previous = await clipboard.readText();
   await clipboard.writeText(text);
-  await run('xdotool', ['key', '--clearmodifiers', 'ctrl+v']);
+  if (WAYLAND) {
+    await clipboard.writeText(text, 'selection'); // Terminals paste this one.
+    helper?.stdin.write('paste\n');
+  } else await run('xdotool', ['key', '--clearmodifiers', 'ctrl+v']);
   await wait(300); // The app in front reads the clipboard a moment later.
   if (await clipboard.readText() === text) await clipboard.writeText(previous);
 }

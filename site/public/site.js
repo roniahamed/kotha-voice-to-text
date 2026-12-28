@@ -16,3 +16,17 @@ document.getElementById('copy')?.addEventListener('click', async ({ currentTarge
 if (document.querySelector('[name=stars]')) document.getElementById('contact-form').addEventListener('formdata', ({ formData }) => {
   formData.set('message', `Kotha review: ${formData.get('stars')} out of 5\nMay be shown on the site: ${formData.has('show') ? 'yes' : 'no'}\n\n${formData.get('message')}`);
 });
+
+// Opens the tab for this computer, or the one named in the address, such as #mac.
+const where = document.querySelector('.where');
+if (where) {
+  const choose = (id) => { const tab = where.querySelector(`[value="${id}"]`); if (tab) tab.checked = true; return tab; };
+  const { userAgent } = navigator;
+  const phone = /Android|iPhone|iPad/.test(userAgent) || (/Mac/.test(userAgent) && navigator.maxTouchPoints > 1);
+  const mine = phone ? null : /Windows/.test(userAgent) ? 'windows' : /Mac/.test(userAgent) ? 'mac' : /Linux/.test(userAgent) ? 'linux' : null;
+  document.getElementById('phone').hidden = !phone;
+  if (mine) choose(mine).parentElement.dataset.yours = where.dataset.yours;
+  const named = () => { if (location.hash && choose(location.hash.slice(1))) document.getElementById('install').scrollIntoView(); };
+  addEventListener('hashchange', named);
+  named();
+}

@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, shell, Tray } from 'electron';
 import { ask, listen, page, quit, SHARED } from './speech.js';
-import { prepare, type } from './type.js';
+import { prepare, release, type, WAYLAND } from './type.js';
+import { watchForUpdates } from './updates.js';
 import { createWriter } from './writer.js';
 
 for (const name of ['english-words', 'writing', 'local-language']) await import(new URL(`${name}.js`, SHARED));
@@ -12,6 +13,7 @@ const LANGUAGES = globalThis.kothaLanguages;
 
 const SHORTCUT = 'Alt+Shift+K';
 const KEYS = process.platform === 'darwin' ? '⌥⇧K' : SHORTCUT;
+const START = WAYLAND ? 'click me' : `press ${KEYS}`; // Wayland keeps the shortcut to itself while another app is in front.
 const PASTE = process.platform === 'darwin' ? '⌘V' : 'Ctrl+V';
 const SMALL = { width: 60, height: 54 };
 const WIDE = { width: 540, height: 78 };
@@ -45,6 +47,7 @@ let writer;
 let copied = null; // Words kept on the clipboard, when they cannot be typed.
 let quietTimer;
 let pauseTimer;
+let update = null; // A newer version, waiting to be installed.
 
 const bar = new BrowserWindow({
   ...SMALL, show: false, frame: false, transparent: true, resizable: false, hasShadow: false, skipTaskbar: true,
@@ -74,7 +77,26 @@ function show(change) {
 }
 
 function hide() {
+  onButton = hide;
   show({ text: '', speaking: false });
+  installUpdate();
+}
+
+// Installs a waiting update when nobody is dictating. On Linux it asks first, because a password is needed.
+function installUpdate() {
+  if (!update || dictating || state.text) return;
+  const { version, install } = update;
+  update = null;
+  const go = async () => {
+    hide();
+    save({ tried: version }); // A version that fails to install must not restart the app again and again.
+    await quit();
+    install();
+  };
+  if (process.platform === 'linux') {
+    message(`Kotha ${version} is ready. It needs your password.`, 'Update', go);
+    setTimeout(() => { if (onButton === go) hide(); }, 30_000); // Offered again at the next check.
+  } else if (settings.tried !== version) go();
 }
 
 function message(text, button = 'Close', action = hide) {
@@ -113,6 +135,7 @@ function finish(error) {
   clearTimeout(quietTimer);
   clearTimeout(pauseTimer);
   put(writer.rest());
+  release();
   dictating = false;
   if (error) {
     const [button, address] = FIXES[error] ?? [];
@@ -121,12 +144,33 @@ function finish(error) {
   else hide();
 }
 
+// macOS lets an app type into others only after the user allows it. Asks once each time the app runs;
+// after that, dictation still works without the permission, and the words are copied.
+let asked = false;
+function askToType() {
+  asked = true;
+  const settingsPage = () => shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility');
+  message('Turn on Kotha under Accessibility, so it can type for you.', 'Open settings', settingsPage);
+  const waiting = setInterval(async () => {
+    if (dictating) return clearInterval(waiting);
+    if (!await prepare()) return;
+    clearInterval(waiting);
+    message(`Ready. Click where you write, ${START} and speak.`, 'OK');
+  }, 1000);
+}
+
 async function start() {
+  const mayAsk = process.platform === 'darwin' && !asked && !globalThis.kothaTestEngine;
   dictating = true;
   stopping = false;
+  message(WAYLAND ? 'If asked, turn on “Allow Remote Interaction” and choose Share.' : 'Starting…', 'Stop', stop);
+  const canType = await prepare(mayAsk);
+  if (!canType && mayAsk) {
+    dictating = false;
+    return askToType();
+  }
   writer = createWriter(compose);
-  copied = prepare() ? null : '';
-  message('Starting…', 'Stop', stop);
+  copied = canType ? null : '';
   heard();
   try {
     await listen(listenFor(settings.lang), onSpeech);
@@ -172,8 +216,14 @@ ipcMain.on('menu', () => menu().popup({ window: bar }));
 ipcMain.on('move', (_event, to) => { spot = to; place(); });
 ipcMain.on('moved', () => save({ spot }));
 globalShortcut.register(SHORTCUT, toggle);
-app.on('second-instance', () => { save({ hidden: false }); show(); });
+// "kotha-desktop --toggle" is for a keyboard shortcut set in the desktop's own settings, which Wayland needs.
+app.on('second-instance', (_event, argv) => {
+  if (argv.includes('--toggle')) return toggle();
+  save({ hidden: false });
+  show();
+});
 app.on('window-all-closed', () => {});
+watchForUpdates((version, install) => { update = { version, install }; installUpdate(); });
 
 // Closes the hidden browser first, so it can clear away its files.
 app.on('before-quit', (event) => {
@@ -183,4 +233,4 @@ app.on('before-quit', (event) => {
 });
 
 if (settings.spot || settings.hidden) hide();
-else message(`Click where you write, then press ${KEYS} and speak. Drag me anywhere.`, 'OK', () => { save({ spot }); hide(); });
+else message(`Click where you write, then ${START} and speak. Drag me anywhere.`, 'OK', () => { save({ spot }); hide(); });

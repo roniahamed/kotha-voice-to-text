@@ -1,11 +1,16 @@
+import { RELEASES } from './releases.js';
+
 const REPO = 'https://github.com/roniahamed/kotha-voice-to-text';
 const LATEST = `${REPO}/releases/latest/download`;
-const DOWNLOAD = `${LATEST}/kotha.zip`;
 const SITE = 'https://kotha.softnove.com';
 const EMAIL = 'support@softnove.com';
 
 // Lucide icons, https://lucide.dev (ISC licence in public/fonts/LICENSES.txt)
 const ICONS = {
+  windows: '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  mac: '<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>',
+  linux: '<path d="M12 19h8"/><path d="m4 17 6-6-6-6"/>',
+  chrome: '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
   up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
   out: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
   download: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
@@ -50,7 +55,7 @@ function shell(lang, path, { title, description, main, head = '' }) {
   const url = SITE + t(path || '/', `/bn${path}`);
   const home = path && t('/', '/bn');
   const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
-  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${home}#desktop">${t('Desktop app', 'ডেস্কটপ অ্যাপ')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
+  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${t('', '/bn')}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -105,6 +110,51 @@ ${main}</main>
 </html>`;
 }
 
+const SPEAK = (t, mac) => t(`Click where you write, press ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} and speak. Press the keys again to stop.`, `যেখানে লিখবেন সেখানে ক্লিক করুন, ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} চেপে কথা বলুন। থামতে আবার চাপুন।`);
+
+/** The ways to install Kotha, one tab each. */
+const WAYS = (t) => [
+  { id: 'windows', name: 'Windows', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Windows', 'Windows-এর জন্য Kotha'),
+    text: t('Types in every program on your computer. New versions install themselves.', 'কম্পিউটারের যেকোনো অ্যাপে লেখে। নতুন ভার্সন নিজে থেকেই বসে যায়।'),
+    files: [['Kotha-windows.exe', t('Download for Windows', 'Windows-এর জন্য ডাউনলোড')]],
+    need: t('Windows 10 or 11. Uses Chrome, or the Edge you already have.', 'Windows 10 বা 11। Chrome দিয়ে চলে, না থাকলে কম্পিউটারের Edge দিয়ে।'),
+    steps: [
+      t('Open the file you downloaded.', 'ডাউনলোড করা ফাইলটা খুলুন।'),
+      t('If a blue warning appears, choose <b>More info</b>, then <b>Run anyway</b>.', 'নীল সতর্কবার্তা এলে <b>More info</b>, তারপর <b>Run anyway</b> চাপুন।'),
+      SPEAK(t),
+    ] },
+  { id: 'mac', name: 'Mac', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Mac', 'Mac-এর জন্য Kotha'),
+    text: t('Types in every program on your Mac. New versions install themselves.', 'Mac-এর যেকোনো অ্যাপে লেখে। নতুন ভার্সন নিজে থেকেই বসে যায়।'),
+    files: [['Kotha-mac-arm64.dmg', t('Apple chip (M1 or later)', 'Apple চিপ (M1 বা নতুন)')], ['Kotha-mac-x64.dmg', 'Intel']],
+    need: t('Needs Chrome or Edge. Not sure of your chip? Open the Apple menu and choose <b>About This Mac</b>.', 'Chrome বা Edge থাকতে হবে। কোন চিপ জানা না থাকলে Apple মেনু থেকে <b>About This Mac</b> খুলে দেখুন।'),
+    steps: [
+      t('Open the file and drag Kotha to <b>Applications</b>. Then open it from there.', 'ফাইলটা খুলে Kotha-কে <b>Applications</b>-এ টেনে আনুন। তারপর সেখান থেকে খুলুন।'),
+      t('If the Mac stops it, open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>.', 'Mac আটকালে <b>System Settings</b> থেকে <b>Privacy &amp; Security</b>-তে গিয়ে <b>Open Anyway</b> চাপুন।'),
+      t('Allow the microphone, and turn on Kotha under <b>Accessibility</b>. That lets it type at your cursor.', 'মাইক্রোফোনের অনুমতি দিন, আর <b>Accessibility</b>-তে Kotha চালু করুন। এতে কার্সরের জায়গায় নিজে থেকেই লেখা ওঠে।'),
+      SPEAK(t, true),
+    ] },
+  { id: 'linux', name: 'Linux', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Linux', 'Linux-এর জন্য Kotha'),
+    text: t('For Ubuntu, Debian and Mint. It tells you when a new version is ready.', 'Ubuntu, Debian ও Mint-এর জন্য। নতুন ভার্সন এলে নিজেই জানায়।'),
+    files: [['Kotha-linux.deb', t('Download for Linux', 'Linux-এর জন্য ডাউনলোড')]],
+    need: t('Needs Chrome or Edge, on a 64-bit Intel or AMD computer.', 'Chrome বা Edge থাকতে হবে, আর ৬৪-বিটের Intel বা AMD কম্পিউটার।'),
+    steps: [
+      t('Open the file and choose <b>Install</b>, or run <code>sudo apt install ./Kotha-linux.deb</code>.', 'ফাইলটা খুলে <b>Install</b> চাপুন, অথবা <code>sudo apt install ./Kotha-linux.deb</code> চালান।'),
+      t('Click where you write, then click the Kotha mic and speak. Click <b>Stop</b> to finish.', 'যেখানে লিখবেন সেখানে ক্লিক করুন, তারপর Kotha-র মাইকে ক্লিক করে কথা বলুন। থামতে <b>Stop</b> চাপুন।'),
+      t('The first time, newer systems ask for a permission. Turn on <b>Allow Remote Interaction</b> and choose <b>Share</b>. That lets Kotha type.', 'নতুন Linux প্রথমবার অনুমতি চায়। <b>Allow Remote Interaction</b> চালু করে <b>Share</b> চাপুন। এতেই Kotha লিখতে পারে।'),
+    ] },
+  { id: 'chrome', name: 'Chrome', sub: t('Only in the browser', 'শুধু ব্রাউজারে'), title: t('Kotha for Chrome', 'Chrome-এর জন্য Kotha'),
+    text: t('Puts a mic on every text box in Chrome, on any computer. It is not in the Chrome Web Store yet, so you add it by hand and download it again to update.', 'যেকোনো কম্পিউটারের Chrome-এ প্রতিটা টেক্সট বক্সে মাইক দেখায়। এখনো Chrome Web Store-এ নেই, তাই নিজে যোগ করতে হয়, আপডেটও নিজে নামাতে হয়।'),
+    files: [['kotha.zip', t('Download for Chrome', 'Chrome-এর জন্য ডাউনলোড')]],
+    need: t('Chrome 116 or later.', 'Chrome 116 বা তার পরের ভার্সন।'),
+    steps: [
+      t('Unzip the file. Keep the folder: Chrome runs Kotha from there.', 'ফাইলটা আনজিপ করুন। ফোল্ডারটা মুছবেন না, Chrome ওখান থেকেই Kotha চালায়।'),
+      `${t('Open this address in Chrome:', 'Chrome-এ এই ঠিকানা খুলুন:')} <button id="copy" type="button" data-done="${t('Copied', 'কপি হয়েছে')}"><code>chrome://extensions</code> <span role="status">${t('Copy', 'কপি')}</span></button>`,
+      t('Turn on <b>Developer mode</b> at the top right.', 'উপরে ডান দিকে <b>Developer mode</b> চালু করুন।'),
+      t('Choose <b>Load unpacked</b> and pick the unzipped folder.', '<b>Load unpacked</b>-এ ক্লিক করে আনজিপ করা ফোল্ডারটা দেখিয়ে দিন।'),
+      t('On the page that opens, click <b>Allow microphone</b>.', 'যে পাতা খুলবে, সেখানে <b>Allow microphone</b> চাপুন।'),
+    ] },
+];
+
 /** The home page. */
 export function page(lang) {
   const t = words(lang);
@@ -113,7 +163,6 @@ export function page(lang) {
   const description = t(
     'Free voice typing for Chrome, Mac, Windows and Linux. Speak, and your words are typed. Bangla, Banglish, English and 37 more languages.',
     'Chrome, Mac, Windows ও Linux-এ ফ্রি ভয়েস টাইপিং। মুখে বলুন, লেখা হয়ে যাবে। বাংলা, বাংলিশ, ইংরেজিসহ ৩৯টি ভাষায় চলে।');
-  const download = `<a class="btn" href="${DOWNLOAD}">${I('download')}${t('Download for Chrome', 'Chrome-এর জন্য ডাউনলোড')}</a>`;
   const share = encodeURIComponent(t('Kotha types what you say, in any text box. Free: ', 'Kotha দিয়ে মুখে বললেই লেখা হয়ে যায়। একদম ফ্রি: ') + url);
   const head = `<script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Kotha', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome, macOS, Windows, Linux', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@type': 'Organization', name: 'SoftNove', url: 'https://softnove.com/' } })}
@@ -126,8 +175,8 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     <div class="intro">
       <h1>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</h1>
       <p>${t('Kotha puts a mic on the text box you are using. Click it and speak. Your words are typed right there, in chats, emails and forms.', 'যে টেক্সট বক্সে লিখছেন, Kotha তার কোণায় একটা মাইক দেখায়। ক্লিক করে কথা বলুন। চ্যাট, ইমেইল বা ফর্মে আপনার কথা সেখানেই লেখা হয়ে যাবে।')}</p>
-      <div class="actions">${download}<a class="btn alt" href="#desktop">${t('Mac, Windows and Linux app', 'Mac, Windows ও Linux অ্যাপ')}</a></div>
-      <small>${t('Free for everyone. No account needed, no ads.', 'সবার জন্য ফ্রি। অ্যাকাউন্ট লাগে না, বিজ্ঞাপনও নেই।')}</small>
+      <div class="actions"><a class="btn" href="#install">${I('download')}${t('Download Kotha', 'Kotha ডাউনলোড করুন')}</a></div>
+      <small>${t('For Windows, Mac, Linux and Chrome. Free, with no account and no ads.', 'Windows, Mac, Linux ও Chrome-এ চলে। একদম ফ্রি, অ্যাকাউন্ট বা বিজ্ঞাপন নেই।')}</small>
     </div>
     <div class="demo">
       <div class="pick" role="group" aria-label="${t('Example language', 'নমুনার ভাষা')}">${EXAMPLES.map(([code, name, said, typed], i) => `<button type="button" aria-pressed="${i === 0}" data-said="${said}" data-typed="${typed}" lang="${code}">${name}</button>`).join('')}</div>
@@ -151,32 +200,24 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
   <ul class="tongues" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map((name) => `<li dir="auto">${name}</li>`).join('')}</ul>
 </section>
 
-<section class="wash" id="install"><div class="wrap space split">
-  <div>
-    <h2>${t('Install it in two minutes', 'দুই মিনিটে ইনস্টল')}</h2>
-    <p>${t('Kotha is not in the Chrome Web Store yet, so you add it by hand. New versions do not arrive on their own: download again to update.', 'Kotha এখনো Chrome Web Store-এ নেই, তাই নিজে যোগ করতে হবে। নতুন ভার্সন নিজে থেকে আসবে না, আবার ডাউনলোড করে নিতে হবে।')}</p>
-    <div class="actions">${download}</div>
-  </div>
-  <ol>
-    <li>${t('Download the file and unzip it. Keep the folder: Chrome runs Kotha from there.', 'ফাইলটা ডাউনলোড করে আনজিপ করুন। ফোল্ডারটা মুছবেন না, Chrome ওখান থেকেই Kotha চালায়।')}</li>
-    <li>${t('Open this address in Chrome:', 'Chrome-এ এই ঠিকানা খুলুন:')} <button id="copy" type="button" data-done="${t('Copied', 'কপি হয়েছে')}"><code>chrome://extensions</code> <span role="status">${t('Copy', 'কপি')}</span></button></li>
-    <li>${t('Turn on <b>Developer mode</b> at the top right.', 'উপরে ডান দিকে <b>Developer mode</b> চালু করুন।')}</li>
-    <li>${t('Choose <b>Load unpacked</b> and pick the unzipped folder.', '<b>Load unpacked</b>-এ ক্লিক করে আনজিপ করা ফোল্ডারটা দেখিয়ে দিন।')}</li>
-    <li>${t('On the page that opens, click <b>Allow microphone</b>. That’s it.', 'যে পাতা খুলবে, সেখানে <b>Allow microphone</b> চাপুন। ব্যস।')}</li>
-  </ol>
-</div></section>
-
 <section class="wrap space" id="desktop">
   <h2>${t('Type by voice in every program', 'কম্পিউটারের যেকোনো অ্যাপে মুখে বলে লিখুন')}</h2>
-  <p>${t('The Kotha app keeps a small mic on your screen. Drag it anywhere. Click where you write, press the shortcut and speak: in Word, Telegram, Notes or a browser.', 'Kotha অ্যাপ চালু করলে স্ক্রিনে একটা ছোট মাইক থাকে, টেনে যেখানে খুশি রাখুন। যেখানে লিখবেন সেখানে ক্লিক করুন, শর্টকাট চেপে কথা বলুন। Word, Telegram, Notes বা ব্রাউজার, সবখানেই লেখা হবে।')}</p>
+  <p>${t('The Kotha app keeps a small mic on your screen. Drag it anywhere. Click where you write and speak: in Word, Telegram, Notes or a browser. The words appear at the cursor.', 'Kotha অ্যাপ চালু করলে স্ক্রিনে একটা ছোট মাইক থাকে, টেনে যেখানে খুশি রাখুন। যেখানে লিখবেন সেখানে ক্লিক করে কথা বলুন। Word, Telegram, Notes বা ব্রাউজার, কার্সর যেখানে সেখানেই লেখা উঠবে।')}</p>
   <img class="clip" src="/img/desktop.webp" width="1440" height="821" loading="lazy" alt="${t('A letter in a writing program. The Kotha bar floats over it while spoken Bangla is typed.', 'একটা লেখার অ্যাপে চিঠি। উপরে Kotha-র বার ভাসছে, মুখে বলা বাংলা লেখা হচ্ছে।')}">
-  <div class="does">${[
-    ['Windows', t('Open the file. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It uses Chrome, or the Edge you already have.', 'ফাইলটা খুলুন। Windows নীল সতর্কবার্তা দেখালে <b>More info</b>, তারপর <b>Run anyway</b> চাপুন। এটা Chrome দিয়ে চলে, না থাকলে কম্পিউটারের Edge দিয়ে।'), [['Kotha-windows.exe', t('Download for Windows', 'Windows-এর জন্য ডাউনলোড')]]],
-    ['Mac', t('Drag Kotha to Applications and open it. If the Mac stops it, go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>. Then allow the microphone and <b>Accessibility</b>, which lets Kotha type. You need Chrome or Edge.', 'Kotha-কে Applications-এ টেনে এনে খুলুন। Mac আটকালে <b>System Settings</b>-এর <b>Privacy &amp; Security</b>-তে গিয়ে <b>Open Anyway</b> চাপুন। তারপর মাইক্রোফোন আর <b>Accessibility</b>-র অনুমতি দিন, এটা ছাড়া Kotha লিখতে পারে না। কম্পিউটারে Chrome বা Edge থাকতে হবে।'), [['Kotha-mac-arm64.dmg', t('For Apple chip (M1 and later)', 'Apple চিপ (M1 বা নতুন)')], ['Kotha-mac-x64.dmg', t('For Intel', 'Intel')]]],
-    ['Linux', t('For Ubuntu, Debian and Mint. You need Chrome or Edge. In a Wayland session, which newer Ubuntu uses, Kotha copies your words and you paste them with <kbd>Ctrl</kbd> <kbd>V</kbd>.', 'Ubuntu, Debian ও Mint-এর জন্য। Chrome বা Edge থাকতে হবে। নতুন Ubuntu-র Wayland সেশনে Kotha লেখাটা কপি করে দেয়, <kbd>Ctrl</kbd> <kbd>V</kbd> চেপে বসাতে হয়।'), [['Kotha-linux.deb', t('Download for Linux', 'Linux-এর জন্য ডাউনলোড')]]],
-    [t('How to use it', 'যেভাবে চালাবেন'), t('Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd> to start and stop (<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd> on a Mac), or click the mic. After a minute without words the microphone turns off by itself. Right-click the mic for the language and other choices.', 'চালু বা বন্ধ করতে <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd> চাপুন (Mac-এ <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>), অথবা মাইকে ক্লিক করুন। এক মিনিট কথা না বললে মাইক্রোফোন নিজেই বন্ধ হয়ে যায়। ভাষা বদলাতে মাইকে ডান ক্লিক করুন।'), []],
-  ].map(([h, p, files]) => `<article><h3>${h}</h3><p>${p}</p>${files.length ? `<div class="actions">${files.map(([name, label], i) => `<a class="btn${i ? ' alt' : ''}" href="${LATEST}/${name}">${I('download')}${label}</a>`).join('')}</div>` : ''}</article>`).join('')}</div>
 </section>
+
+<section class="wash" id="install"><div class="wrap space">
+  <h2>${t('Where do you want to type?', 'কোথায় লিখতে চান?')}</h2>
+  <p>${t('Choose your computer, or only Chrome.', 'আপনার কম্পিউটার বেছে নিন, অথবা শুধু Chrome।')}</p>
+  <p id="phone" hidden>${t('You are on a phone. Kotha runs on a computer, so open kotha.softnove.com there.', 'আপনি এখন ফোনে আছেন। Kotha কম্পিউটারে চলে, তাই কম্পিউটার থেকে kotha.softnove.com খুলুন।')}</p>
+  <fieldset class="where" data-yours="${t('Your computer', 'আপনার কম্পিউটার')}"><legend>${t('Where to install Kotha', 'Kotha কোথায় ইনস্টল করবেন')}</legend>${WAYS(t).map(({ id, name, sub }, i) => `<label><input type="radio" name="where" value="${id}"${i ? '' : ' checked'}>${I(id)}<b>${name}</b><small>${sub}</small></label>`).join('')}</fieldset>
+  ${WAYS(t).map(({ id, title, text, files, need, steps }) => `<div class="way split ${id}">
+    <div><h3>${title}</h3><p>${text}</p>
+      <div class="actions">${files.map(([file, label], i) => `<a class="btn${i ? ' alt' : ''}" href="${LATEST}/${file}">${I('download')}${label}</a>`).join('')}</div>
+      <small>${need}</small></div>
+    <ol>${steps.map((step) => `<li>${step}</li>`).join('')}</ol>
+  </div>`).join('\n  ')}
+</div></section>
 
 <section class="wrap space ask" id="questions">
   <h2>${t('Questions', 'প্রশ্ন ও উত্তর')}</h2>
@@ -185,7 +226,8 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     [t('Where does my voice go?', 'আমার কণ্ঠ কোথায় যায়?'), t(`While you dictate, Chrome sends the audio to Google’s speech service to turn it into text. Kotha has no server and keeps neither your voice nor your words. <a class="link" href="/privacy">Privacy policy</a>`, `কথা বলার সময় Chrome অডিওটা Google-এর স্পিচ সার্ভিসে পাঠায়, সেখানে তা লেখা হয়। Kotha-র কোনো সার্ভার নেই। আপনার কণ্ঠ বা লেখা কিছুই জমা রাখে না। <a class="link" href="/bn/privacy">গোপনীয়তা নীতি</a>`)],
     [t('Why does Chrome say it can read data on all sites?', 'Chrome কেন বলে এটা সব সাইটের ডেটা পড়তে পারে?'), t('The mic has to appear in text boxes on every site. Kotha checks only the text box you are using, and listens only after you click the mic, the icon or the shortcut.', 'সব সাইটের টেক্সট বক্সে মাইক দেখাতে এই অনুমতি লাগে। Kotha শুধু আপনার ব্যবহার করা বক্সটা দেখে। মাইক, আইকন বা শর্টকাট চাপার আগে কিছু শোনে না।')],
     [t('Does it work on a phone or in Firefox?', 'মোবাইলে বা Firefox-এ চলে?'), t('Not on a phone. The extension is for Chrome on a computer. To type in Firefox, use the desktop app. Both need the internet.', 'মোবাইলে চলে না। এক্সটেনশনটা কম্পিউটারের Chrome-এর জন্য। Firefox-এ লিখতে ডেস্কটপ অ্যাপটা নিন। দুটোতেই ইন্টারনেট লাগে।')],
-    [t('Why does my computer warn me about the desktop app?', 'ডেস্কটপ অ্যাপ খুলতে কম্পিউটার সতর্ক করে কেন?'), t(`Apple and Microsoft check only apps whose makers pay for a yearly certificate. Kotha is free and does not have one yet. <a class="link" href="${REPO}">Its code is public</a>, so anyone can check it.`, `Apple আর Microsoft যাচাই করে শুধু সেসব অ্যাপ, যাদের নির্মাতা প্রতি বছর টাকা দিয়ে সার্টিফিকেট নেয়। Kotha ফ্রি, এখনো সার্টিফিকেট নেই। <a class="link" href="${REPO}">এর কোড সবার জন্য খোলা</a>, যে কেউ দেখে নিতে পারে।`)],
+    [t('Why does my computer warn me about the desktop app?', 'ডেস্কটপ অ্যাপ খুলতে কম্পিউটার সতর্ক করে কেন?'), t(`Apple and Microsoft check only apps whose makers pay for a yearly certificate. Kotha is free and does not have one yet. Its code is public, so anyone can check it.`, `Apple আর Microsoft যাচাই করে শুধু সেসব অ্যাপ, যাদের নির্মাতা প্রতি বছর টাকা দিয়ে সার্টিফিকেট নেয়। Kotha ফ্রি, এখনো সার্টিফিকেট নেই। এর কোড সবার জন্য খোলা, যে কেউ দেখে নিতে পারে।`)],
+    [t('Can I help improve Kotha?', 'Kotha-র উন্নতিতে আমি কি সাহায্য করতে পারি?'), t(`Yes. Kotha is open source under the MIT licence. Add missing words, fix a mark in your language, or change the code, and send it to us on GitHub. We check it, and it reaches everyone in the next version. <a class="link" href="${REPO}/blob/main/CONTRIBUTING.md">How to contribute</a>`, `হ্যাঁ। Kotha ওপেন সোর্স, MIT লাইসেন্সে। বাদ পড়া শব্দ যোগ করুন, আপনার ভাষার বিরাম চিহ্ন ঠিক করুন বা কোড বদলে GitHub-এ আমাদের পাঠান। আমরা দেখে নিলে পরের ভার্সনে সবার কাছে পৌঁছে যায়। <a class="link" href="${REPO}/blob/main/CONTRIBUTING.md">কীভাবে সাহায্য করবেন</a>`)],
   ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 </section>
 
@@ -225,10 +267,29 @@ ${[
     [t('Your words', 'আপনার লেখা'), t('The words go into the text box you chose, or to your clipboard if you press Copy. The desktop app types wherever your cursor is, so look at the cursor before you speak. On Linux, and when typing is not allowed, it uses the clipboard. Kotha does not send your words anywhere.', 'লেখাটা আপনার বেছে নেওয়া টেক্সট বক্সে যায়, আর Copy চাপলে ক্লিপবোর্ডে। ডেস্কটপ অ্যাপ লেখে যেখানে কার্সর আছে সেখানে, তাই বলার আগে কার্সরটা দেখে নিন। Linux-এ, আর লেখার অনুমতি না থাকলে, অ্যাপটা ক্লিপবোর্ড ব্যবহার করে। Kotha আপনার লেখা আর কোথাও পাঠায় না।')],
     [t('The sites you visit', 'আপনি যেসব সাইটে যান'), t('Kotha runs on the pages you visit so it can show the mic and type into the text box you are using. To add a space where needed, it checks the character before the cursor. It does not collect page content or browsing history.', 'মাইক দেখাতে আর আপনার ব্যবহার করা টেক্সট বক্সে লিখতে Kotha সব পাতায় চলে। দরকারে ফাঁকা জায়গা বসাতে কার্সরের আগের অক্ষরটা দেখে। পাতার লেখা বা ব্রাউজিংয়ের ইতিহাস সংগ্রহ করে না।')],
     [t('What stays on your computer', 'আপনার কম্পিউটারে যা থাকে'), t('The languages you chose, and where you put the mic: on which site for the extension, on your screen for the app. Removing the extension deletes what it kept. Until you choose one, Kotha picks the main language of your country from the computer’s time zone, without storing or sending it.', 'আপনার বেছে নেওয়া ভাষা আর মাইকটা কোথায় রেখেছেন: এক্সটেনশনে কোন সাইটে, অ্যাপে স্ক্রিনের কোথায়। এক্সটেনশন সরালে তার রাখা তথ্য মুছে যায়। আপনি ভাষা বাছার আগে Kotha কম্পিউটারের টাইম জোন দেখে দেশের প্রধান ভাষা বেছে নেয়। টাইম জোনটা জমা রাখে না, কোথাও পাঠায়ও না।')],
+    [t('Updates', 'আপডেট'), t('The desktop app asks GitHub, where its versions are kept, whether there is a new one: when it starts and every six hours. As with any download, GitHub sees your internet address. Nothing about you or your words is sent.', 'নতুন ভার্সন এসেছে কি না জানতে ডেস্কটপ অ্যাপ চালু হওয়ার সময় আর প্রতি ছয় ঘণ্টায় GitHub-এ খোঁজ নেয়, ভার্সনগুলো সেখানেই থাকে। যেকোনো ডাউনলোডের মতোই GitHub আপনার ইন্টারনেট ঠিকানা দেখতে পায়। আপনার বা আপনার লেখার কোনো তথ্য পাঠানো হয় না।')],
     [t('This website', 'এই ওয়েবসাইট'), t('If you choose English or the dark look, your browser remembers it. The site guesses your first language from your country and browser. The menu at the top comes from accounts.softnove.com, the login our apps share. Kotha does not need it. Cloudflare runs the site.', 'আপনি ইংরেজি বা গাঢ় রং বেছে নিলে আপনার ব্রাউজার সেটা মনে রাখে। দেশ আর ব্রাউজার দেখে সাইটটা প্রথম ভাষা ঠিক করে। উপরের মেনুটা আসে accounts.softnove.com থেকে, যা আমাদের সব অ্যাপের লগইন। Kotha চালাতে লগইন লাগে না। সাইটটা চলে Cloudflare-এ।')],
     [t('Messages and reviews', 'বার্তা ও রিভিউ'), t('When you write to us or send a review here, we receive your name, email and text. They are kept in SoftNove’s support inbox and sent to our email, so we can read them and answer. We show a review on this site only if you allowed it, and never with your email. Write to us if you want yours deleted.', 'এখান থেকে বার্তা বা রিভিউ পাঠালে আপনার নাম, ইমেইল আর লেখাটা আমরা পাই। পড়তে ও উত্তর দিতে তা SoftNove-এর সাপোর্ট ইনবক্সে থাকে, আর আমাদের ইমেইলেও আসে। আপনি অনুমতি দিলে তবেই রিভিউ এই সাইটে দেখাব, ইমেইল কখনো দেখাব না। মুছে ফেলতে চাইলে আমাদের লিখুন।')],
     [t('Contact', 'যোগাযোগ'), `<a class="link" href="mailto:${EMAIL}">${I('mail')}${EMAIL}</a>`],
   ].map(([h, p]) => `<h2>${h}</h2>\n<p>${p}</p>`).join('\n')}
+`,
+  });
+}
+
+/** What is new in each version. */
+export function releases(lang) {
+  const t = words(lang);
+  const day = (date) => new Intl.DateTimeFormat(t('en-GB', 'bn-BD'), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+  return shell(lang, '/releases', {
+    title: t('What’s new in Kotha', 'Kotha-য় নতুন কী এলো'),
+    description: t('Every version of Kotha and what changed in it.', 'Kotha-র প্রতিটা ভার্সন, আর তাতে কী কী বদলেছে।'),
+    main: `<h1>${t('What’s new', 'নতুন কী এলো')}</h1>
+<p>${t('Every version of Kotha, newest first.', 'Kotha-র সব ভার্সন, নতুনটা সবার আগে।')}</p>
+${RELEASES.map(({ version, date, title, picture, items }, i) => `<article class="release" id="v${version}">
+  <header><b>${version}</b><time datetime="${date}">${day(date)}</time>${i ? '' : `<a class="btn small" href="${t('/', '/bn')}#install">${I('download')}${t('Download', 'ডাউনলোড')}</a>`}</header>
+  <div><h2>${t(...title)}</h2>${picture ? `<img class="clip" src="/img/${picture}" width="1440" height="${picture === 'desktop.webp' ? 821 : 741}" loading="lazy" alt="">` : ''}
+    <dl>${items.map(([name, text]) => `<div><dt>${t(...name)}</dt><dd>${t(...text)}</dd></div>`).join('')}</dl></div>
+</article>`).join('\n')}
 `,
   });
 }

@@ -1,11 +1,12 @@
 # Tests the desktop app on each system, letting it type into a real window, and builds the installers.
-# A tag such as v1.4.0 also makes the release, with the extension in it.
+# A tag such as v1.5.0 also makes the release, with the extension in it. Installed apps update from there.
 name: Desktop app
 on:
   push:
     tags: ['v*']
     branches: ['**']
     paths: [desktop/**, extension/**, test/fake-engine.mjs, .github/workflows/desktop.yml]
+  pull_request: # Contributions are tested without access to the signing certificate.
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - run: node test/writing.test.mjs && node test/site.test.mjs
+        working-directory: .
       - run: npm ci
       - if: runner.os == 'macOS'
         run: mkdir bin && npm run helper
@@ -37,6 +40,9 @@ jobs:
         timeout-minutes: 5
         run: npm test
       - run: npm run package
+        env:
+          KOTHA_CERTIFICATE: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.KOTHA_CERTIFICATE || '' }}
+          KOTHA_CERTIFICATE_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.KOTHA_CERTIFICATE_PASSWORD || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}
@@ -44,6 +50,9 @@ jobs:
             desktop/dist/*.dmg
             desktop/dist/*.exe
             desktop/dist/*.deb
+            desktop/dist/*.zip
+            desktop/dist/*.blockmap
+            desktop/dist/latest*.yml
           if-no-files-found: error
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -58,6 +67,7 @@ jobs:
           path: installers
           merge-multiple: true
       - run: npm run package
-      - run: gh release create "$GITHUB_REF_NAME" kotha.zip installers/* --title "Kotha ${GITHUB_REF_NAME#v}" --generate-notes
+      - run: node store/notes.mjs "${GITHUB_REF_NAME#v}" > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" kotha.zip installers/* --title "Kotha ${GITHUB_REF_NAME#v}" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

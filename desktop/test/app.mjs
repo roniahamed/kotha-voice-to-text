@@ -59,7 +59,7 @@ app.whenReady().then(async () => {
   const other = new BrowserWindow({ width: 500, height: 300, x: 60, y: 60 });
   await other.loadURL('data:text/html,<textarea autofocus style="width:90%;height:200px"></textarea>');
   const area = () => other.webContents.executeJavaScript(`document.querySelector('textarea').value`);
-  const canType = prepare();
+  const canType = await prepare();
   other.focus();
   other.webContents.focus();
   await other.webContents.executeJavaScript(`document.querySelector('textarea').focus()`);

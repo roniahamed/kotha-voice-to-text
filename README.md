@@ -7,6 +7,8 @@
   <a href="#install-the-chrome-extension"><b>Extension</b></a> &nbsp;&nbsp;
   <a href="#the-desktop-app"><b>Desktop app</b></a> &nbsp;&nbsp;
   <a href="https://kotha.softnove.com/privacy"><b>Privacy</b></a> &nbsp;&nbsp;
+  <a href="https://kotha.softnove.com/releases"><b>What’s new</b></a> &nbsp;&nbsp;
+  <a href="CONTRIBUTING.md"><b>Contribute</b></a> &nbsp;&nbsp;
   <a href="https://github.com/roniahamed/kotha-voice-to-text/issues"><b>Report a problem</b></a>
 </p>
 
@@ -126,10 +128,11 @@ A small mic stays on your screen. Click where you write, press `Alt` `Shift` `K`
 
 - **It needs Google Chrome or Microsoft Edge on the computer.** Kotha listens through that browser, out of sight, because it knows Bangla and the speech services of Windows and macOS do not. Windows already has Edge.
 - **The warnings appear because Kotha has no paid certificate** from Apple or Microsoft yet. The installers are built from this repository by [GitHub Actions](.github/workflows/desktop.yml).
-- **On a Mac, allow Accessibility again after an update.** Remove Kotha from the list in System Settings, then add it.
-- **On Linux with Wayland,** programs may not type into each other. Kotha copies your words, and you press `Ctrl` `V`.
+- **It keeps itself up to date.** On Windows and Mac a new version installs by itself while you are not dictating. On Linux it offers the update and asks for your password.
+- **Coming from version 1.4.0?** Install the new version by hand once. On a Mac, also remove Kotha from the Accessibility list in System Settings and add it again.
+- **On Linux with Wayland,** which is the standard on newer systems, the desktop asks once whether Kotha may type. Turn on **Allow Remote Interaction** and choose **Share**. Start with a click on the mic. For a keyboard shortcut, add one in your system settings that runs `kotha-desktop --toggle`. If your desktop cannot let programs type, Kotha copies your words and you press `Ctrl` `V`.
 - **It types wherever the cursor is,** and it cannot tell a password field from any other.
-- The microphone turns off after a minute without words. The app does not update itself.
+- The microphone turns off after a minute without words.
 
 ## Good to know
 
@@ -138,6 +141,8 @@ A small mic stays on your screen. Click where you write, press `Alt` `Shift` `K`
 - Google Docs draws its own text area, so words are offered for copying instead of typed.
 
 ## Help make it better
+
+Kotha is open source, and everyone is welcome to improve it. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to send a change.
 
 - **An English word came out in Bangla letters?** Add it to [`extension/english-words.js`](extension/english-words.js), or [open an issue](https://github.com/roniahamed/kotha-voice-to-text/issues) with the word.
 - **The marks are wrong in your language?** The rules are in [`extension/writing.js`](extension/writing.js). Corrections from native speakers are very welcome.
@@ -173,9 +178,14 @@ npm run package   # makes the installer for this system
 | `desktop/app.js` | The desktop app: the floating mic, the menu and the shortcut |
 | `desktop/speech.js` | Listens through the browser on the computer, using `extension/offscreen.js` |
 | `desktop/type.*` | Types into the program in front, on each system |
-| `site/` | [kotha.softnove.com](https://kotha.softnove.com) |
+| `desktop/updates.js` | Fetches new versions from the releases of this repository |
+| `site/` | [kotha.softnove.com](https://kotha.softnove.com). What is new in each version is in `site/releases.js` |
 | `store/` | Store text and pictures |
 | `test/` | The checks |
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, also in your own products.
 
 <p align="center">
   <br>
