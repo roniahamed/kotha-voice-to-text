@@ -1,6 +1,20 @@
 // The language to start with, before the user has chosen one: the main language where they are.
 // The country comes from the computer's time zone, so it needs no location permission and no request.
 (() => {
+  /** Every language on offer. The desktop app uses this list too. */
+  globalThis.kothaLanguages = {
+    'bn-BD': 'বাংলা + English', 'bn-Latn': 'Banglish', 'bn-IN': 'বাংলা (ভারত)', 'bn-Only': 'শুধু বাংলা অক্ষর',
+    'en-US': 'English (US)', 'en-GB': 'English (UK)', 'en-IN': 'English (India)',
+    'hi-IN': 'हिन्दी', 'ur-PK': 'اردو', 'ar-SA': 'العربية', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు',
+    'mr-IN': 'मराठी', 'gu-IN': 'ગુજરાતી', 'kn-IN': 'ಕನ್ನಡ', 'ml-IN': 'മലയാളം', 'ne-NP': 'नेपाली', 'si-LK': 'සිංහල',
+    'fa-IR': 'فارسی', 'he-IL': 'עברית', 'tr-TR': 'Türkçe',
+    'es-ES': 'Español', 'es-MX': 'Español (México)', 'fr-FR': 'Français', 'de-DE': 'Deutsch', 'pt-BR': 'Português (Brasil)', 'pt-PT': 'Português (Portugal)',
+    'it-IT': 'Italiano', 'nl-NL': 'Nederlands', 'sv-SE': 'Svenska', 'pl-PL': 'Polski', 'cs-CZ': 'Čeština',
+    'ro-RO': 'Română', 'hu-HU': 'Magyar', 'el-GR': 'Ελληνικά', 'ru-RU': 'Русский', 'uk-UA': 'Українська',
+    'id-ID': 'Bahasa Indonesia', 'ms-MY': 'Bahasa Melayu', 'fil-PH': 'Filipino', 'vi-VN': 'Tiếng Việt',
+    'th-TH': 'ไทย', 'ja-JP': '日本語', 'ko-KR': '한국어', 'zh-CN': '中文 (普通话)', 'zh-TW': '中文 (台灣)', 'sw-KE': 'Kiswahili',
+  };
+
   const ZONES = {
     'bn-BD': 'Asia/Dhaka Asia/Dacca',
     'hi-IN': 'Asia/Kolkata Asia/Calcutta',

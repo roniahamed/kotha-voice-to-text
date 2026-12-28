@@ -1,0 +1,43 @@
+# Tests the desktop app on each system, letting it type into a real window, and builds the installers.
+name: Desktop app
+on:
+  push:
+    paths: [desktop/**, extension/**, test/fake-engine.mjs, .github/workflows/desktop.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - if: runner.os == 'macOS'
+        run: mkdir bin && npm run helper
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb openbox xdotool
+      - if: runner.os == 'Linux'
+        # The sandbox needs a setting that only the installed app has.
+        run: xvfb-run -a bash -c 'openbox & sleep 2; node test/writer.test.mjs && npx electron --no-sandbox --ozone-platform=x11 test/app.mjs'
+      - if: runner.os != 'Linux'
+        run: npm test
+      - run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.exe
+            desktop/dist/*.deb
+          if-no-files-found: error

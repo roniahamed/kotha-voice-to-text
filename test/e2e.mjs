@@ -174,6 +174,28 @@ try {
   await barSays('Listening');
   assert.equal(await hasMic(), false, 'mic makes way for the bar');
 
+  // Dragging the mic moves it without starting, and the place is remembered on this site.
+  await extension.triggerAction(page);
+  await barGone();
+  const micAt = () => page.evaluate(() => {
+    const { x, y } = document.querySelector('kotha-mic').shadowRoot.querySelector('button').getBoundingClientRect();
+    return [Math.round(x), Math.round(y)];
+  });
+  const [x, y] = await micAt();
+  await page.mouse.move(x + 10, y + 10);
+  await page.mouse.down();
+  await page.mouse.move(x - 110, y + 50, { steps: 4 });
+  await page.mouse.up();
+  assert.deepEqual(await micAt(), [x - 120, y + 40]);
+  assert.equal(await page.evaluate(() => !!document.querySelector('kotha-dictation')), false, 'a drag does not start dictation');
+  await page.focus('#secret');
+  await page.focus('#rich');
+  assert.deepEqual(await micAt(), [x - 120, y + 40], 'the mic stays where it was put');
+  const spots = await worker.evaluate(() => chrome.storage.local.get());
+  assert.deepEqual(spots[`mic ${new URL(url).host}`], [-120, 40]);
+  await page.mouse.click(x - 110, y + 50);
+  await barSays('Listening');
+
   // An embedded chat from another site works too, and takes over from the page around it.
   await worker.evaluate(() => chrome.storage.local.set({ lang: 'en-US' }));
   const widget = page.frames().find((frame) => frame.url().includes('127.0.0.1'));

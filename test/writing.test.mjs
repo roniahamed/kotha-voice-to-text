@@ -109,7 +109,7 @@ const spellings = globalThis.kothaEnglishWords.trim().split(/\s+/).flatMap((entr
 assert.equal(new Set(spellings).size, spellings.length);
 
 // First language by country. Every time zone must be one the platform knows, and every language must be in the menu.
-const menu = [...(await readFile(new URL('../extension/content.js', import.meta.url), 'utf8')).split('const LANGUAGES')[1].split('};')[0].matchAll(/'([a-z]{2,3}-\w+)':/g)].map((m) => m[1]);
+const menu = Object.keys(globalThis.kothaLanguages);
 for (const [zone, code] of Object.entries({
   'Asia/Dhaka': 'bn-BD', 'Asia/Kolkata': 'hi-IN', 'Asia/Calcutta': 'hi-IN', 'Asia/Karachi': 'ur-PK', 'Asia/Shanghai': 'zh-CN',
   'Asia/Tokyo': 'ja-JP', 'America/New_York': 'en-US', 'Europe/London': 'en-GB', 'Asia/Dubai': 'ar-SA', 'America/Mexico_City': 'es-MX',

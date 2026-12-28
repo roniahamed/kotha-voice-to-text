@@ -1,18 +1,7 @@
 (() => {
   if (globalThis.kothaToggle) return;
 
-  const LANGUAGES = {
-    'bn-BD': 'বাংলা + English', 'bn-Latn': 'Banglish', 'bn-IN': 'বাংলা (ভারত)', 'bn-Only': 'শুধু বাংলা অক্ষর',
-    'en-US': 'English (US)', 'en-GB': 'English (UK)', 'en-IN': 'English (India)',
-    'hi-IN': 'हिन्दी', 'ur-PK': 'اردو', 'ar-SA': 'العربية', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు',
-    'mr-IN': 'मराठी', 'gu-IN': 'ગુજરાતી', 'kn-IN': 'ಕನ್ನಡ', 'ml-IN': 'മലയാളം', 'ne-NP': 'नेपाली', 'si-LK': 'සිංහල',
-    'fa-IR': 'فارسی', 'he-IL': 'עברית', 'tr-TR': 'Türkçe',
-    'es-ES': 'Español', 'es-MX': 'Español (México)', 'fr-FR': 'Français', 'de-DE': 'Deutsch', 'pt-BR': 'Português (Brasil)', 'pt-PT': 'Português (Portugal)',
-    'it-IT': 'Italiano', 'nl-NL': 'Nederlands', 'sv-SE': 'Svenska', 'pl-PL': 'Polski', 'cs-CZ': 'Čeština',
-    'ro-RO': 'Română', 'hu-HU': 'Magyar', 'el-GR': 'Ελληνικά', 'ru-RU': 'Русский', 'uk-UA': 'Українська',
-    'id-ID': 'Bahasa Indonesia', 'ms-MY': 'Bahasa Melayu', 'fil-PH': 'Filipino', 'vi-VN': 'Tiếng Việt',
-    'th-TH': 'ไทย', 'ja-JP': '日本語', 'ko-KR': '한국어', 'zh-CN': '中文 (普通话)', 'zh-TW': '中文 (台灣)', 'sw-KE': 'Kiswahili',
-  };
+  const LANGUAGES = globalThis.kothaLanguages;
   const { compose, listenFor, preview } = globalThis.kothaWriting;
   const ERRORS = {
     'not-allowed': 'Kotha needs your microphone.',
@@ -59,7 +48,7 @@
       position: fixed; z-index: 2147483647; width: 36px; height: 26px; padding: 0;
       display: grid; place-items: center;
       background: #08674f; border: 0; border-top: 3px solid #92efc6; border-radius: 0 0 9px 9px;
-      box-shadow: 0 2px 8px rgb(3 28 23 / .35);
+      box-shadow: 0 2px 8px rgb(3 28 23 / .35); touch-action: none;
     }
     .mic i {
       width: 16px; height: 16px; background: #fff;
@@ -78,6 +67,9 @@
   let target = null;
   let mic = null;
   let focusedAt = 0;
+  const SPOT = `mic ${location.host}`;
+  let moved = [0, 0]; // How far the user has dragged the mic from its corner, on this site.
+  chrome.storage.local.get(SPOT).then((saved) => { moved = saved[SPOT] ?? moved; placeMic(); });
   let added = ''; // The sentence mark Kotha typed last. It may be corrected if the user carries on.
   let pending = ''; // Speech that had no text box to go into; kept so the user can copy it.
 
@@ -176,14 +168,18 @@
     return host;
   }
 
-  // The small button on the corner of the text box in use.
+  const clamp = (value, max) => Math.max(0, Math.min(value, max));
+
+  // The small button on the corner of the text box in use, or where the user dragged it.
   function placeMic() {
     if (!mic) return;
     const box = mic.field.getBoundingClientRect();
     if (!box.width) return hideMic();
     // Sits on top of the box, so it never covers what is being typed.
-    mic.button.style.left = `${Math.min(box.right, innerWidth) - 44}px`;
-    mic.button.style.top = `${box.top >= 26 ? box.top - 26 : box.bottom}px`;
+    const top = (box.top >= 26 ? box.top - 26 : box.bottom) + moved[1];
+    const inView = box.bottom > 0 && box.top < innerHeight; // Otherwise it scrolls away with the box.
+    mic.button.style.left = `${clamp(Math.min(box.right, innerWidth) - 44 + moved[0], innerWidth - 36)}px`;
+    mic.button.style.top = `${inView ? clamp(top, innerHeight - 26) : top}px`;
   }
 
   function hideMic() {
@@ -195,8 +191,26 @@
   function showMic(field) {
     hideMic();
     if (ui || field.getBoundingClientRect().width < 120) return;
-    const button = make('button', { type: 'button', className: 'mic', title: 'Dictate with Kotha (or press Ctrl twice)', ariaLabel: 'Dictate with Kotha' }, make('i'));
-    button.addEventListener('click', start);
+    const button = make('button', { type: 'button', className: 'mic', title: 'Dictate with Kotha (or press Ctrl twice). Drag to move.', ariaLabel: 'Dictate with Kotha' }, make('i'));
+    let dragged = false;
+    button.addEventListener('pointerdown', (down) => {
+      if (down.button) return;
+      dragged = false;
+      const from = [down.clientX - moved[0], down.clientY - moved[1]];
+      button.setPointerCapture(down.pointerId);
+      button.onpointermove = ({ clientX, clientY }) => {
+        dragged ||= Math.hypot(clientX - down.clientX, clientY - down.clientY) > 4;
+        if (!dragged) return;
+        moved = [clamp(clientX, innerWidth) - from[0], clamp(clientY, innerHeight) - from[1]];
+        placeMic();
+      };
+    });
+    button.addEventListener('lostpointercapture', () => {
+      button.onpointermove = null;
+      if (dragged) chrome.storage.local.set({ [SPOT]: moved });
+    });
+    // Letting go after a drag also counts as a click.
+    button.addEventListener('click', () => { if (dragged) dragged = false; else start(); });
     const observer = new ResizeObserver(placeMic);
     mic = { field, button, observer, host: mount('kotha-mic', button) };
     observer.observe(field);
