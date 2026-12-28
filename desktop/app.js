@@ -2,10 +2,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, shell, Tray } from 'electron';
-import { closeSetup, openSetup, settingUp } from './setup.js';
-import { ask, listen, page, quit, SHARED } from './speech.js';
+import { closeSetup, openAtLogin, openSetup, settingUp } from './setup.js';
+import { ask, browserPath, cutOff, listen, page, quit, SHARED } from './speech.js';
 import { prepare, release, type, WAYLAND } from './type.js';
-import { watchForUpdates } from './updates.js';
+import { checkForUpdates, updates, watchForUpdates } from './updates.js';
 import { createWriter } from './writer.js';
 
 for (const name of ['english-words', 'writing', 'local-language']) await import(new URL(`${name}.js`, SHARED));
@@ -25,6 +25,9 @@ const ERRORS = {
   'audio-capture': 'No microphone found. Connect one and try again.',
   network: 'Could not reach the speech service. Check your internet connection.',
   'language-not-supported': 'That language is not available. Choose another.',
+  'service-not-allowed': 'Chrome’s speech service is turned off or blocked on this computer.',
+  aborted: 'Another program keeps taking the microphone. Close it and try again.',
+  closed: 'Chrome closes as soon as Kotha opens it. Restart your computer and try again.',
 };
 
 app.dock?.hide();
@@ -45,6 +48,7 @@ let copied = null; // Words kept on the clipboard, when they cannot be typed.
 let quietTimer;
 let pauseTimer;
 let update = null; // A newer version, waiting to be installed.
+let problem = 'none'; // The last failure, for the details people send with a question.
 
 const bar = new BrowserWindow({
   ...SMALL, show: false, frame: false, transparent: true, resizable: false, hasShadow: false, skipTaskbar: true,
@@ -87,8 +91,9 @@ function hide() {
 }
 
 // Installs a waiting update when nobody is dictating. On Linux it asks first, because a password is needed.
-function installUpdate() {
-  if (!update || dictating || state.text || settingUp()) return;
+// now: the user asked for it.
+function installUpdate(now = false) {
+  if (!update || dictating || (!now && (state.text || settingUp()))) return;
   const { version, install } = update;
   update = null;
   const go = async () => {
@@ -97,7 +102,8 @@ function installUpdate() {
     await quit();
     install();
   };
-  if (process.platform === 'linux') {
+  if (now) go();
+  else if (process.platform === 'linux') {
     message(`Kotha ${version} is ready. It needs your password.`, 'Update', go);
     setTimeout(() => { if (onButton === go) hide(); }, 30_000); // Offered again at the next check.
   } else if (settings.tried !== version) go();
@@ -142,16 +148,28 @@ function finish(error) {
   release();
   dictating = false;
   if (error) {
+    console.error(error);
+    problem = error;
     const fix = ['no-browser', 'not-allowed'].includes(error);
     message(ERRORS[error] ?? 'Dictation stopped unexpectedly. Start it again.', fix ? 'Set up' : undefined, fix ? () => { hide(); setUp(); } : undefined);
   } else if (copied) message(`Copied. Press ${PASTE} to paste.`);
-  else hide();
+  else if (cutOff() && !toldCutOff) {
+    toldCutOff = true;
+    problem = 'macOS closed the hidden Chrome';
+    message('Your Mac keeps closing Chrome while Kotha listens, so some words get lost.', 'Fix this', () => { hide(); openWindow('permissions'); });
+  } else hide();
 }
+
+let toldCutOff = false;
+const openWindow = (tab) => openSetup({
+  keys: hasShortcut ? KEYS.join(' ') : null, first: !settings.ready, tab,
+  settings: () => ({ languages: LANGUAGES, lang: settings.lang, mic: micStays(), moved: Boolean(spot), update: updates }),
+});
 
 let asked = false;
 function setUp() {
   asked = true;
-  openSetup({ keys: hasShortcut ? KEYS.join(' ') : null, first: !settings.ready });
+  openWindow('permissions');
 }
 
 async function start() {
@@ -197,10 +215,11 @@ const languages = () => Object.entries(LANGUAGES).map(([code, label]) => ({ labe
 const menu = () => Menu.buildFromTemplate([
   { label: hasShortcut ? `Start or stop (${KEYS.join(process.platform === 'darwin' ? '' : '+')})` : 'Start or stop', click: toggle },
   { label: 'Language', submenu: languages() },
-  { label: 'Keep the mic on screen', type: 'checkbox', checked: micStays(), click: ({ checked }) => { save({ mic: checked }); show(); } },
-  { label: 'Set up Kotha', click: setUp },
   { type: 'separator' },
-  { label: 'Kotha website', click: () => shell.openExternal('https://kotha.softnove.com/') },
+  { label: 'Settings…', click: () => openWindow('settings') },
+  { label: 'Help', click: () => openWindow('help') },
+  { label: `About Kotha ${app.getVersion()}`, click: () => openWindow('about') },
+  { type: 'separator' },
   { label: 'Quit Kotha', click: () => app.quit() },
 ]);
 
@@ -216,12 +235,25 @@ ipcMain.on('languages', () => Menu.buildFromTemplate(languages()).popup({ window
 ipcMain.on('menu', () => menu().popup({ window: bar }));
 ipcMain.on('move', (_event, to) => { spot = to; place(); });
 ipcMain.on('moved', () => save({ spot }));
-ipcMain.on('done', (_event, openAtLogin) => { save({ ready: true }); closeSetup(openAtLogin); });
+ipcMain.on('done', (_event, login) => { save({ ready: true }); openAtLogin(login); closeSetup(); });
+ipcMain.on('set', (_event, { lang, mic, login }) => {
+  if (lang in LANGUAGES) choose(lang);
+  if (mic !== undefined) { save({ mic }); show(); }
+  if (login !== undefined) openAtLogin(login);
+});
+ipcMain.on('top', () => { spot = undefined; save({ spot }); show(); });
+ipcMain.on('check', () => checkForUpdates());
+ipcMain.on('update', () => installUpdate(true));
+ipcMain.on('open', (_event, path) => shell.openExternal(new URL(path, 'https://kotha.softnove.com/').href));
+ipcMain.on('details', () => clipboard.writeText([
+  `Kotha ${app.getVersion()}`, `${process.platform} ${process.getSystemVersion()} ${process.arch}`, `Browser: ${browserPath() ?? 'none'}`,
+  `Language: ${settings.lang}`, `Shortcut: ${hasShortcut ? SHORTCUT : 'not available'}`, `Last problem: ${problem}`,
+].join('\n')));
 // "kotha-desktop --toggle" is for a keyboard shortcut set in the desktop's own settings, which Wayland needs.
 app.on('second-instance', (_event, argv) => {
-  if (argv.includes('--toggle')) toggle(); else setUp();
+  if (argv.includes('--toggle')) toggle(); else openWindow();
 });
-app.on('activate', setUp); // Opened again on a Mac.
+app.on('activate', () => openWindow()); // Opened again on a Mac.
 app.on('window-all-closed', () => {});
 watchForUpdates((version, install) => { update = { version, install }; installUpdate(); });
 

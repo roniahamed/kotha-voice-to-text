@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="content-security-policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src file:; font-src file:">
+<meta http-equiv="content-security-policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src file: data:; font-src file:">
 <title>Kotha</title>
 <style>
   /* SoftNove colours and typeface, matching the extension's welcome page. */
@@ -54,24 +54,99 @@
   button:hover { background: #0a7a5e; }
   button.alt { color: var(--ink); background: #fff; border-color: #9db8ae; }
   button.alt:hover { background: var(--soft); }
-  :is(button, textarea, input):focus-visible { outline: 3px solid #df951c; outline-offset: 2px; }
+  :is(button, textarea, input, select):focus-visible { outline: 3px solid #df951c; outline-offset: 2px; }
+  /* After the first start: tabs on the left, one page at a time on the right. */
+  .app { grid-template-columns: 236px 1fr; }
+  .app aside { padding: 58px 16px 22px; }
+  .app .name { padding: 0 8px; }
+  nav { display: grid; gap: 4px; margin-top: 30px; -webkit-app-region: no-drag; }
+  nav button { display: flex; align-items: center; gap: 12px; padding: 11px 14px; font-size: 16px; color: #d5f3e5; background: none; border-color: transparent; text-align: left; }
+  nav button:hover { background: #ffffff1a; }
+  nav button[aria-selected=true] { color: var(--ink); background: var(--mint); }
+  nav button:focus-visible { outline-color: #ffc765; }
+  nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .version { margin-top: auto; padding: 0 14px; font-size: 14px; color: #d5f3e5; }
+  .app main { padding: 0; }
+  .app .panel { padding: 40px 44px 32px; }
+  .panel { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+  .panel > h1 { margin: 0 0 22px; font-size: 32px; letter-spacing: -.035em; }
+  .first .panel > h1 { display: none; }
+
+  .row { display: flex; align-items: center; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .row:first-of-type { padding-top: 0; }
+  .row > div:first-child { flex: 1; min-width: 0; }
+  .row p { color: var(--quiet); font-size: 14px; }
+  select { font: inherit; font-weight: 650; color: inherit; background: #fff; border: 1px solid #9db8ae; border-radius: 12px; padding: 9px 36px 9px 14px; width: 250px; appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c3029' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px #fff; }
+  .switch { appearance: none; flex: none; width: 46px; height: 28px; margin: 0; border-radius: 14px; background: #7f9a90; position: relative; cursor: pointer; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: translate .15s; }
+  .switch:checked { background: var(--button); }
+  .switch:checked::after { translate: 18px; }
+  @media (prefers-reduced-motion: reduce) { .switch::after { transition: none; } }
+
+  .help { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
+  .help p { margin-top: 5px; color: var(--quiet); font-size: 14.5px; }
+  .help .wide { grid-column: 1 / -1; }
+  .marks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 11px; }
+  .marks span { display: flex; align-items: center; gap: 8px; }
+  .marks b { min-width: 28px; padding: 1px 8px; text-align: center; border-radius: 7px; background: var(--soft); font-size: 17px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .release { display: flex; align-items: center; gap: 22px; padding: 24px; border-radius: 16px; background: var(--soft); }
+  .release img { width: 84px; height: 84px; }
+  .release > div { flex: 1; }
+  .release strong { display: block; font-size: 26px; line-height: 1.25; letter-spacing: -.03em; font-weight: 800; }
+  .release p { color: var(--quiet); }
+  #about .actions { margin-top: 24px; }
+  .made { margin-top: 24px; color: var(--quiet); }
   footer { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
   footer label { display: flex; align-items: center; gap: 10px; margin-right: auto; }
   footer input { width: 18px; height: 18px; accent-color: var(--button); }
+  .app .intro, .app footer label, .app #done, .first nav, .first .version { display: none; }
   #start { margin-left: auto; }
   label:not([hidden]) + #start { margin-left: 0; }
 </style>
 <aside>
   <p class="name"><img data-icon alt=""> Kotha</p>
-  <h1>Set it up once</h1>
-  <p class="lead" id="where"></p>
-  <div class="screen" aria-hidden="true">
+  <nav role="tablist" aria-label="Kotha" aria-orientation="vertical">
+    <button role="tab" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Settings</button>
+    <button role="tab" data-tab="permissions"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Permissions</button>
+    <button role="tab" data-tab="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.5 2.5 0 1 1 3.5 2.300c-.7.3-1 .8-1 1.700M12 17v.01"/></svg>Help</button>
+    <button role="tab" data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></svg>About</button>
+  </nav>
+  <p class="version" id="version"></p>
+  <h1 class="intro">Set it up once</h1>
+  <p class="lead intro" id="where"></p>
+  <div class="screen intro" aria-hidden="true">
     <div class="system"><img data-icon alt=""><i></i><i></i></div>
     <div class="page"><i></i><i></i><i></i></div>
     <div class="words"><b></b> কাল office-এ meeting আছে</div>
   </div>
 </aside>
 <main>
+  <section class="panel" id="settings" role="tabpanel" hidden>
+    <h1>Settings</h1>
+    <div class="row">
+      <div><h2><label for="lang">Language</label></h2><p>What you speak, and how Kotha writes it.</p></div>
+      <select id="lang"></select>
+    </div>
+    <div class="row">
+      <div><h2>Shortcut</h2><p id="shortcut"></p></div>
+      <div id="keys"></div>
+    </div>
+    <div class="row">
+      <div><h2><label for="mic">Keep the mic on screen</label></h2><p>A small mic to click, even when you are not dictating.</p></div>
+      <input class="switch" type="checkbox" id="mic">
+    </div>
+    <div class="row" id="startup">
+      <div><h2><label for="login">Open Kotha at startup</label></h2><p>So the shortcut works as soon as you turn the computer on.</p></div>
+      <input class="switch" type="checkbox" id="login">
+    </div>
+    <div class="row">
+      <div><h2>Where your words show</h2><p id="place"></p></div>
+      <button class="alt" id="top">Move back to the top</button>
+    </div>
+  </section>
+  <section class="panel" id="permissions" role="tabpanel">
+  <h1>Permissions</h1>
   <ul id="needs">
     <li data-need="browser">
       <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
@@ -88,17 +163,44 @@
       <div><h2>Typing in your apps</h2><p>So your words land at the cursor. Your Mac calls this Accessibility.</p><p id="again" hidden>Kotha is already on in that list? Remove it with the − button, then allow it again.</p></div>
       <button>Allow</button><span class="state">Allowed</span>
     </li>
+    <li data-need="background">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+      <div><h2>Chrome in the background</h2><p>Your Mac closes the hidden Chrome every half minute, and words get lost. Open the settings, find Google Chrome under App Background Activity and turn it on. This line goes away after your next long dictation.</p></div>
+      <button>Open settings</button><span class="state">Allowed</span>
+    </li>
   </ul>
-  <section class="try">
+  <div class="try">
     <h2><label for="pad">Try it here</label></h2>
     <p id="how"></p>
     <textarea id="pad" placeholder="Your words will appear here" dir="auto"></textarea>
-  </section>
+  </div>
   <footer>
-    <label id="login"><input type="checkbox"> <span>Open Kotha at startup</span></label>
+    <label id="first-login"><input type="checkbox" checked> <span>Open Kotha at startup</span></label>
     <button id="start" class="alt">Start speaking</button>
     <button id="done"></button>
   </footer>
+  </section>
+  <section class="panel" id="help" role="tabpanel" hidden>
+    <h1>Help</h1>
+    <div class="help">
+      <div><h2>Start and stop</h2><p id="help-start"></p></div>
+      <div><h2>Where your words go</h2><p>To your cursor, in any app. Click where you want to write first. If Kotha cannot type there, it copies the words for you to paste.</p></div>
+      <div class="wide"><h2>Marks</h2><p>Kotha adds them when you pause. You can also say them:</p>
+        <div class="marks"><span><b>।</b> দাঁড়ি</span><span><b>,</b> কমা</span><span><b>?</b> প্রশ্নবোধক চিহ্ন</span><span><b>!</b> বিস্ময়বোধক চিহ্ন</span><span><b>:</b> কোলন</span><span><b>.</b> full stop</span><span><b>?</b> question mark</span></div>
+      </div>
+      <div><h2>No words appear</h2><p>Check that everything under Permissions has a green tick, then try it there. Kotha also needs the internet to hear you.</p></div>
+      <div><h2>Wrong words</h2><p>Check the language under Settings, speak a full sentence at a time, and keep the microphone close.</p></div>
+      <div class="wide"><h2>Still stuck?</h2><p>Write to us. Copy the details first and paste them into your message, so we can see your version and the last problem.</p>
+        <div class="actions"><button data-open="/#contact">Contact us</button><button class="alt" data-open="https://wa.me/8801616092707">WhatsApp</button><button class="alt" id="details">Copy details</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="about" role="tabpanel" hidden>
+    <h1>About</h1>
+    <div class="release"><img data-icon alt=""><div><strong id="release"></strong><p id="update" role="status"></p></div><button id="check"></button></div>
+    <div class="actions"><button class="alt" data-open="/releases">What’s new</button><button class="alt" data-open="/">Website</button><button class="alt" data-open="/review">Write a review</button><button class="alt" data-open="/privacy">Privacy policy</button><button class="alt" data-open="https://github.com/roniahamed/kotha-voice-to-text">Source code</button></div>
+    <p class="made">Kotha is free and open source, made by SoftNove.</p>
+  </section>
 </main>
 <script src="setup-page.js"></script>
 </html>

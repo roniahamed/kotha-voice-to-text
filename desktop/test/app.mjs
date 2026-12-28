@@ -104,9 +104,52 @@ app.whenReady().then(async () => {
   // A failure explains itself.
   await click('mic');
   await until(async () => (await text()).startsWith('Listening'), 'listening again');
-  await speech.page.evaluate(() => globalThis.engine.finish('network'));
+  const running = () => speech.page.evaluate(() => globalThis.engine.running);
+  await speech.page.evaluate(() => globalThis.engine.finish('aborted'));
+  await until(running, 'a short failure passes');
+  assert.ok((await text()).startsWith('Listening'), 'and nobody sees it');
+
+  // macOS or the user closes the hidden browser: the unfinished words are kept and dictation goes on.
+  await wait(5000);
+  await hear('সেফটি আগে', false);
+  await until(async () => (await text()) === 'safety আগে', 'words before the browser closes');
+  const first = speech.page;
+  first.browser().process().kill('SIGTERM');
+  await until(() => speech.page && speech.page !== first, 'a new browser');
+  await until(async () => (await text()).startsWith('Listening'), 'listening in the new browser');
+  await hear('আমি আসছি');
+  const after = 'Safety আগে। আমি আসছি।'.normalize('NFC');
+  await until(async () => (written = canType ? await area() : await clipboard.readText()).endsWith(after), 'the words from both').catch((error) => { throw new Error(`${error.message}, got: ${written}`); });
+
+  // A failure that stays explains itself.
+  for (let i = 0; i < 4; i++) {
+    await until(running, 'tries again');
+    await speech.page.evaluate(() => globalThis.engine.finish('network'));
+  }
   await until(async () => (await text()).startsWith('Could not reach'), 'error shown');
   await shot('error');
+  await click('main');
+
+  // Opened again, the window has tabs.
+  app.emit('activate');
+  await until(() => windowOf('setup.html')?.isVisible(), 'the window');
+  const own = windowOf('setup.html');
+  const inWindow = (code) => own.webContents.executeJavaScript(code);
+  await until(() => inWindow(`document.querySelector('#lang').value === 'bn-BD'`), 'the settings are filled in');
+  assert.match(await inWindow(`document.querySelector('#version').textContent`), /^Version \d+\.\d+/);
+  for (const tab of ['settings', 'permissions', 'help', 'about']) {
+    await inWindow(`document.querySelector('[data-tab=${tab}]').click()`);
+    assert.equal(await inWindow(`[...document.querySelectorAll('.panel')].filter((panel) => !panel.hidden).map((panel) => panel.id).join()`), tab);
+    assert.equal(await inWindow(`(({ scrollHeight, clientHeight, scrollWidth, clientWidth }) => scrollHeight <= clientHeight && scrollWidth <= clientWidth)(document.querySelector('#${tab}'))`), true, `${tab} fits`);
+    await shot(`tab-${tab}`, own);
+  }
+  assert.equal(await inWindow(`(() => { const row = document.querySelector('[data-need=background]'), panel = document.querySelector('#permissions'); document.querySelector('[data-tab=permissions]').click(); row.hidden = false; return panel.scrollHeight <= panel.clientHeight; })()`), true, 'the permissions fit with every row');
+  const saved = () => JSON.parse(readFileSync(join(app.getPath('userData'), 'settings.json'), 'utf8'));
+  await inWindow(`document.querySelector('#lang').value = 'bn-Latn'; document.querySelector('#lang').onchange({ target: document.querySelector('#lang') }); document.querySelector('#mic').click(); document.querySelector('#top').click()`);
+  await until(() => saved().lang === 'bn-Latn' && saved().mic === true && !saved().spot, 'the settings are saved');
+  await until(() => bar.isVisible(), 'the mic stays on screen');
+  await inWindow(`document.querySelector('#details').click()`);
+  await until(async () => /^Kotha \d.*[\s\S]*Last problem: network$/.test(await clipboard.readText()), 'the details are copied');
   // Quitting closes the hidden browser too.
   const browser = speech.page.browser().process();
   app.on('quit', () => {

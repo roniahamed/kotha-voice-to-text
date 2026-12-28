@@ -1,7 +1,7 @@
-// The window that asks for what Kotha needs: on the first start, and whenever Kotha is opened again.
+// Kotha's own window. The first start asks for what Kotha needs; after that it has the settings, the help and the version.
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, ipcMain, shell, systemPreferences } from 'electron';
-import { browserPath, SHARED } from './speech.js';
+import { browserPath, cutOff, SHARED } from './speech.js';
 
 const MAC = process.platform === 'darwin';
 const WINDOWS = process.platform === 'win32';
@@ -29,15 +29,24 @@ const NEEDS = {
     },
     page: `${PANE}Accessibility`,
   } }),
+  // Only asked for once it has gone wrong. There is no way to look it up.
+  ...(MAC && { background: { ok: () => !cutOff(), page: 'x-apple.systempreferences:com.apple.LoginItems-Settings.extension' } }),
 };
 const asked = new Set();
 let window = null;
 
 export const settingUp = () => Boolean(window);
+const canOpenAtLogin = MAC || WINDOWS;
 
-/** keys: the shortcut, or null where only the mic starts Kotha. first: not set up yet. */
-export async function openSetup({ keys, first }) {
-  if (window) return window.show();
+/**
+ * keys: the shortcut, or null where only the mic starts Kotha. first: not set up yet.
+ * tab: settings, permissions, help or about. settings: what the page shows of them, asked for every second.
+ */
+export async function openSetup({ keys, first, tab, settings }) {
+  if (window) {
+    if (tab) window.webContents.send('tab', tab);
+    return window.show();
+  }
   window = new BrowserWindow({
     width: 980, height: 690, resizable: false, maximizable: false, fullscreenable: false, show: false, title: 'Kotha',
     titleBarStyle: MAC ? 'hiddenInset' : 'default', autoHideMenuBar: true, backgroundColor: '#ffffff',
@@ -47,7 +56,7 @@ export async function openSetup({ keys, first }) {
   let before;
   const look = () => {
     const needs = Object.fromEntries(Object.entries(NEEDS).map(([name, { ok }]) => [name, ok()]));
-    window.webContents.send('state', { needs, asked: [...asked] });
+    window.webContents.send('state', { needs, asked: [...asked], login: canOpenAtLogin && app.getLoginItemSettings().openAtLogin, ...settings() });
     // The user is in the system's settings when this happens, so bring them back.
     if (before && Object.keys(needs).some((name) => needs[name] && !before[name])) front();
     before = needs;
@@ -55,8 +64,8 @@ export async function openSetup({ keys, first }) {
   const front = () => { window.show(); if (MAC) app.focus({ steal: true }); };
   let timer; // The system does not tell when something is allowed.
   window.on('closed', () => { clearInterval(timer); window = null; });
-  const login = MAC || WINDOWS ? first || app.getLoginItemSettings().openAtLogin : '';
-  await window.loadFile(fileURLToPath(new URL('setup.html', import.meta.url)), { query: { shared: SHARED.href, os: process.platform, keys: keys ?? '', login: String(login) } });
+  const about = { shared: SHARED.href, os: process.platform, keys: keys ?? '', login: String(canOpenAtLogin), first: String(first), tab: tab ?? 'settings', version: app.getVersion() };
+  await window.loadFile(fileURLToPath(new URL('setup.html', import.meta.url)), { query: about });
   if (!window) return;
   look();
   timer = setInterval(look, 1000);
@@ -69,7 +78,8 @@ ipcMain.on('allow', (_event, name) => {
   asked.add(name);
 });
 
-export function closeSetup(openAtLogin) {
-  if (app.isPackaged && (MAC || WINDOWS)) app.setLoginItemSettings({ openAtLogin });
-  window?.close();
+export function openAtLogin(on) {
+  if (app.isPackaged && canOpenAtLogin) app.setLoginItemSettings({ openAtLogin: on });
 }
+
+export const closeSetup = () => window?.close();
