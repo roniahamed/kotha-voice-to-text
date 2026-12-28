@@ -5,7 +5,8 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
-import { app, BrowserWindow, clipboard, screen } from 'electron';
+import { execFileSync } from 'node:child_process';
+import { app, BrowserWindow, clipboard, globalShortcut, screen } from 'electron';
 import { FAKE_ENGINE } from '../../test/fake-engine.mjs';
 
 globalThis.kothaTestEngine = FAKE_ENGINE;
@@ -19,6 +20,17 @@ const until = async (check, what) => {
     await wait(100);
   }
   throw new Error(`Waited too long: ${what}`);
+};
+
+// Presses Esc as a person would. A Mac does not let the test do that, so there it calls what Esc is set to.
+const { register } = globalShortcut;
+let onEscape;
+globalShortcut.register = (keys, action) => { if (keys === 'Escape') onEscape = action; return register.call(globalShortcut, keys, action); };
+const pressEscape = () => {
+  assert.ok(globalShortcut.isRegistered('Escape'), 'Esc is Kotha’s while the bar shows');
+  if (process.platform === 'darwin') onEscape();
+  else if (process.platform === 'win32') execFileSync('powershell.exe', ['-NoProfile', '-Command', "(New-Object -ComObject WScript.Shell).SendKeys('{ESC}')"]);
+  else execFileSync('xdotool', ['key', 'Escape']);
 };
 
 process.on('unhandledRejection', (error) => { console.error(error); app.exit(1); });
@@ -78,8 +90,11 @@ app.whenReady().then(async () => {
   await until(() => bar.getBounds().x !== x, 'the bar moves');
   await wait(200);
   assert.ok((await text()).startsWith('Listening'), 'a drag does not stop dictation');
+  const moving = () => inBar(`getComputedStyle(document.querySelector('#voice i')).animationName`);
+  assert.equal(await moving(), 'none');
   await hear('কাল অফিসে', false);
   await until(async () => (await text()) === 'কাল office-এ', 'words so far');
+  assert.equal(await moving(), 'speak', 'the bars move with the voice');
   await shot('listening');
   await hear('কাল অফিসে মিটিং আছে');
   await hear('তুমি কখন আসবে');
@@ -88,11 +103,13 @@ app.whenReady().then(async () => {
   await until(async () => (written = canType ? await area() : await clipboard.readText()) === expected, 'the words arrive').catch((error) => { throw new Error(`${error.message}, got: ${written}`); });
   console.log(canType ? 'Typed into another window' : 'Copied, because this computer does not let the app type');
 
-  await click('main');
+  await until(async () => (await moving()) === 'none', 'the bars rest in a pause');
+  pressEscape();
   await until(async () => (canType ? small() : (await text()).startsWith('Copied')), 'stops');
   assert.equal(await speech.page.evaluate(() => globalThis.engine.running), false, 'the microphone is off');
-  if (!canType) await click('main');
+  if (!canType) pressEscape();
   await until(() => !bar.isVisible(), 'the bar leaves the screen');
+  assert.equal(globalShortcut.isRegistered('Escape'), false, 'other apps have Esc back');
 
   // Stop before the browser is ready still stops.
   await speech.quit();
@@ -148,6 +165,21 @@ app.whenReady().then(async () => {
   await inWindow(`document.querySelector('#lang').value = 'bn-Latn'; document.querySelector('#lang').onchange({ target: document.querySelector('#lang') }); document.querySelector('#mic').click(); document.querySelector('#top').click()`);
   await until(() => saved().lang === 'bn-Latn' && saved().mic === true && !saved().spot, 'the settings are saved');
   await until(() => bar.isVisible(), 'the mic stays on screen');
+  // Other keys for the shortcut.
+  const press = (keyCode, ...held) => inWindow(`document.querySelector('#change').dispatchEvent(new KeyboardEvent('keydown', { keyCode: ${keyCode}, cancelable: true, ${held.map((name) => `${name}: true`).join()} }))`);
+  const said = () => inWindow(`document.querySelector('#shortcut').textContent`);
+  await inWindow(`document.querySelector('[data-tab=settings]').click(); document.querySelector('#change').focus(); document.querySelector('#change').click()`);
+  await until(() => !globalShortcut.isRegistered('Alt+Shift+K'), 'the old keys rest');
+  await shot('keys', own);
+  await press(67, 'ctrlKey');
+  assert.match(await said(), /^Other programs use that/);
+  await press(68, 'ctrlKey', 'altKey');
+  await until(() => globalShortcut.isRegistered('Control+Alt+D') && saved().shortcut === 'Control+Alt+D', 'the new keys work');
+  assert.equal(globalShortcut.isRegistered('Alt+Shift+K'), false);
+  await until(() => inWindow(`document.querySelectorAll('#keys kbd').length === 3 && document.querySelector('#change').textContent === 'Change'`), 'the new keys show');
+  await shot('new-keys', own);
+  await inWindow(`document.querySelector('#change').click(); document.querySelector('#change').click()`);
+  await until(() => globalShortcut.isRegistered('Control+Alt+D'), 'cancel keeps the keys');
   await inWindow(`document.querySelector('#details').click()`);
   await until(async () => /^Kotha \d.*[\s\S]*Last problem: network$/.test(await clipboard.readText()), 'the details are copied');
   // Quitting closes the hidden browser too.

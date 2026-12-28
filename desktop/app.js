@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, shell, Tray } from 'electron';
-import { closeSetup, openAtLogin, openSetup, settingUp } from './setup.js';
+import { closeSetup, look, openAtLogin, openSetup, settingUp } from './setup.js';
 import { ask, browserPath, cutOff, listen, page, quit, SHARED } from './speech.js';
 import { prepare, release, type, WAYLAND } from './type.js';
 import { checkForUpdates, updates, watchForUpdates } from './updates.js';
@@ -12,11 +12,14 @@ for (const name of ['english-words', 'writing', 'local-language']) await import(
 const { compose, listenFor, preview } = globalThis.kothaWriting;
 const LANGUAGES = globalThis.kothaLanguages;
 
-const SHORTCUT = 'Alt+Shift+K';
-const KEYS = process.platform === 'darwin' ? ['⌥', '⇧', 'K'] : ['Alt', 'Shift', 'K'];
+const KEY_NAMES = {
+  darwin: { Control: '⌃', Alt: '⌥', Shift: '⇧', Meta: '⌘' },
+  win32: { Control: 'Ctrl', Meta: 'Win' },
+}[process.platform] ?? { Control: 'Ctrl', Meta: 'Super' };
+const keysOf = (keys) => keys.split('+').map((key) => KEY_NAMES[key] ?? key);
 const PASTE = process.platform === 'darwin' ? '⌘V' : 'Ctrl+V';
 const SMALL = { width: 60, height: 54 };
-const WIDE = { width: 540, height: 78 };
+const WIDE = { width: 616, height: 78 };
 const QUIET = 60_000; // The microphone closes by itself after a minute without words.
 const PAUSE = 1500;
 const ERRORS = {
@@ -77,11 +80,19 @@ const micStays = () => settings.mic ?? !hasShortcut;
 function show(change) {
   state = { ...state, ...change };
   const visible = state.text || micStays();
+  takeEscape(Boolean(state.text));
   if (!visible) bar.hide();
   bar.webContents.send('state', { ...state, lang: LANGUAGES[settings.lang] });
   if (!visible) return;
   place();
   bar.showInactive();
+}
+
+// Esc puts away whatever the bar shows. Without the bar, Esc belongs to the other apps.
+function takeEscape(on) {
+  if (WAYLAND || on === globalShortcut.isRegistered('Escape')) return;
+  if (on) globalShortcut.register('Escape', () => (dictating ? stop() : hide()));
+  else globalShortcut.unregister('Escape');
 }
 
 function hide() {
@@ -126,18 +137,18 @@ function heard() {
 }
 
 function onSpeech({ type: kind, text, on, error }) {
-  if (kind === 'listening') show({ text: copied === null ? 'Listening…' : `Listening… Then press ${PASTE} to paste.` });
+  if (kind === 'listening' && !stopping) show({ speaking: false, text: copied === null ? 'Listening…' : `Listening… Then press ${PASTE} to paste.` });
   else if (kind === 'speech') show({ speaking: on });
   else if (kind === 'interim' && text) {
     clearTimeout(pauseTimer); // Still talking, so the sentence may go on.
     heard();
-    show({ text: preview(text, settings.lang) });
+    show({ text: preview(text, settings.lang), speaking: true });
   } else if (kind === 'final' && text.trim()) {
     heard();
     put(writer.phrase(text, settings.lang));
     show({ text: preview(text, settings.lang) });
     clearTimeout(pauseTimer);
-    pauseTimer = setTimeout(() => put(writer.rest()), PAUSE);
+    pauseTimer = setTimeout(() => { put(writer.rest()); show({ speaking: false }); }, PAUSE);
   } else if (kind === 'ended') finish(error);
 }
 
@@ -162,8 +173,11 @@ function finish(error) {
 
 let toldCutOff = false;
 const openWindow = (tab) => openSetup({
-  keys: hasShortcut ? KEYS.join(' ') : null, first: !settings.ready, tab,
-  settings: () => ({ languages: LANGUAGES, lang: settings.lang, mic: micStays(), moved: Boolean(spot), update: updates }),
+  first: !settings.ready, tab,
+  settings: () => ({
+    keys: hasShortcut ? keysOf(shortcut) : null, refused: refused && keysOf(refused), wayland: WAYLAND,
+    languages: LANGUAGES, lang: settings.lang, mic: micStays(), moved: Boolean(spot), update: updates,
+  }),
 });
 
 let asked = false;
@@ -196,6 +210,7 @@ async function start() {
 
 function stop() {
   stopping = true;
+  if (dictating) show({ text: 'Finishing…', speaking: false });
   ask({ type: 'stop' });
 }
 
@@ -208,12 +223,22 @@ function choose(lang) {
   show();
 }
 
-// Wayland keeps the shortcut to itself while another app is in front.
-const hasShortcut = globalShortcut.register(SHORTCUT, toggle) && !WAYLAND;
+let shortcut = settings.shortcut ?? 'Alt+Shift+K';
+let refused = ''; // The keys tried last, if another program has them.
+let hasShortcut;
+function useShortcut(keys) {
+  const register = (wanted) => { try { return globalShortcut.register(wanted, toggle); } catch { return false; } };
+  globalShortcut.unregister(shortcut);
+  refused = register(keys) ? '' : keys;
+  if (!refused) shortcut = keys;
+  // Wayland keeps the shortcut to itself while another app is in front.
+  hasShortcut = (!refused || register(shortcut)) && !WAYLAND;
+}
+useShortcut(shortcut);
 
 const languages = () => Object.entries(LANGUAGES).map(([code, label]) => ({ label, type: 'radio', checked: code === settings.lang, click: () => choose(code) }));
 const menu = () => Menu.buildFromTemplate([
-  { label: hasShortcut ? `Start or stop (${KEYS.join(process.platform === 'darwin' ? '' : '+')})` : 'Start or stop', click: toggle },
+  { label: hasShortcut ? `Start or stop (${keysOf(shortcut).join(process.platform === 'darwin' ? '' : '+')})` : 'Start or stop', click: toggle },
   { label: 'Language', submenu: languages() },
   { type: 'separator' },
   { label: 'Settings…', click: () => openWindow('settings') },
@@ -236,10 +261,23 @@ ipcMain.on('menu', () => menu().popup({ window: bar }));
 ipcMain.on('move', (_event, to) => { spot = to; place(); });
 ipcMain.on('moved', () => save({ spot }));
 ipcMain.on('done', (_event, login) => { save({ ready: true }); openAtLogin(login); closeSetup(); });
-ipcMain.on('set', (_event, { lang, mic, login }) => {
+// While the user presses new keys, the old ones must not start Kotha.
+ipcMain.on('record', ({ sender }, on) => {
+  if (!on) return useShortcut(shortcut);
+  globalShortcut.unregister(shortcut);
+  sender.once('destroyed', () => useShortcut(shortcut)); // The window was closed halfway.
+});
+ipcMain.on('set', (_event, { lang, mic, login, keys }) => {
   if (lang in LANGUAGES) choose(lang);
   if (mic !== undefined) { save({ mic }); show(); }
   if (login !== undefined) openAtLogin(login);
+  if (keys) {
+    useShortcut(keys);
+    if (!refused) save({ shortcut });
+    tray.setContextMenu(menu());
+    show();
+    look();
+  }
 });
 ipcMain.on('top', () => { spot = undefined; save({ spot }); show(); });
 ipcMain.on('check', () => checkForUpdates());
@@ -247,7 +285,7 @@ ipcMain.on('update', () => installUpdate(true));
 ipcMain.on('open', (_event, path) => shell.openExternal(new URL(path, 'https://kotha.softnove.com/').href));
 ipcMain.on('details', () => clipboard.writeText([
   `Kotha ${app.getVersion()}`, `${process.platform} ${process.getSystemVersion()} ${process.arch}`, `Browser: ${browserPath() ?? 'none'}`,
-  `Language: ${settings.lang}`, `Shortcut: ${hasShortcut ? SHORTCUT : 'not available'}`, `Last problem: ${problem}`,
+  `Language: ${settings.lang}`, `Shortcut: ${hasShortcut ? shortcut : 'not available'}`, `Last problem: ${problem}`,
 ].join('\n')));
 // "kotha-desktop --toggle" is for a keyboard shortcut set in the desktop's own settings, which Wayland needs.
 app.on('second-instance', (_event, argv) => {

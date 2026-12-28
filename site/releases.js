@@ -2,6 +2,14 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.0', date: '2026-12-28', title: ['See your voice, and choose your keys', 'কণ্ঠের সাথে নড়ে, শর্টকাট নিজের মতো'], picture: 'desktop-live.webp', still: 'desktop.webp',
+    items: [
+      [['The bar moves with your voice', 'কথার সাথে সাথে নড়ে'], ['The desktop app now has the moving bars of the Chrome extension. They move while Kotha hears you and rest when you pause.', 'এক্সটেনশনের সেই অ্যানিমেশন এখন ডেস্কটপ অ্যাপেও। আপনি কথা বললে দাগগুলো ওঠানামা করে, চুপ করলে থেমে যায়।']],
+      [['Esc stops it', 'Esc চাপলেই বন্ধ'], ['Press Esc in any program and dictation ends, with your last words kept. The rest of the time Esc works as always. Newer Linux systems (Wayland) do not allow this.', 'যেকোনো অ্যাপে থাকুন, Esc চাপলেই লেখা বন্ধ হয়, শেষ কথাটুকুও থেকে যায়। বাকি সময় Esc আগের মতোই কাজ করে। নতুন Linux (Wayland) এটা করতে দেয় না।']],
+      [['Your own shortcut', 'নিজের পছন্দের শর্টকাট'], ['Open Settings, choose Change next to the shortcut and press the keys you want, two or three together. If they do not respond, another program has them, so choose others.', 'Settings খুলে শর্টকাটের পাশে Change চাপুন, তারপর পছন্দের দুই বা তিনটা কী একসাথে চাপুন। কাজ না করলে বুঝবেন অন্য কোনো অ্যাপ ওগুলো নিয়ে রেখেছে, তখন অন্য কী বেছে নিন।']],
+    ],
+  },
+  {
     version: '1.7.0', date: '2026-12-28', title: ['It keeps listening, and knows more words', 'মাঝপথে থামে না, শব্দও চেনে বেশি'], picture: 'settings.webp',
     items: [
       [['No more stopping halfway', 'মাঝপথে আর থেমে যায় না'], ['Some Macs close the hidden Chrome that Kotha listens through after about 30 seconds. Kotha now opens it again within about a second, keeps what you said, and shows how to stop the Mac doing it. A short break in the internet no longer ends your dictation either.', 'Kotha আড়ালে যে Chrome দিয়ে শোনে, কিছু Mac সেটা ৩০ সেকেন্ড পর বন্ধ করে দেয়। এখন Kotha প্রায় এক সেকেন্ডে আবার চালু হয়, আগের কথা থেকে যায়, আর কীভাবে এটা পুরোপুরি বন্ধ করবেন তা দেখিয়ে দেয়। ইন্টারনেট একটু গেলেও লেখা আর থামে না।']],

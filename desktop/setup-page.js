@@ -1,17 +1,61 @@
 const $ = (id) => document.getElementById(id);
-const { shared, os, keys, login, first, tab, version } = Object.fromEntries(new URLSearchParams(location.search));
+const { shared, os, login, first, tab, version } = Object.fromEntries(new URLSearchParams(location.search));
 
 new FontFace('Manrope', `url("${shared}fonts/manrope.woff2")`, { weight: '200 800' }).load().then((font) => document.fonts.add(font), console.error);
 for (const image of document.querySelectorAll('[data-icon]')) image.src = `${shared}icons/128.png`;
 document.body.classList.add(os, first === 'true' ? 'first' : 'app');
 
-const pressed = keys.split(' ').map((key) => `<kbd>${key}</kbd>`).join(' ');
 const place = { darwin: 'in the menu bar at the top', win32: 'beside the clock, sometimes behind the ^ arrow' }[os] ?? 'in the system tray';
-$('where').textContent = `After this, Kotha waits ${place}. ${keys ? 'Press the shortcut' : 'Click the mic'} and speak: your words show at the top of the screen and land at your cursor.`;
-$('how').innerHTML = `Click the box, ${keys ? `press ${pressed}` : 'then the mic on your screen,'} and speak. Do the same to stop.`;
-$('help-start').innerHTML = `${keys ? `Press ${pressed}` : 'Click the mic on your screen'}, or click the Kotha icon ${place} and choose Start or stop. Kotha also stops by itself after a minute without words.`;
-$('shortcut').textContent = keys ? 'Starts and stops Kotha in any app.' : 'Your desktop does not let Kotha set one. Add a shortcut in its keyboard settings that runs: kotha-desktop --toggle';
-$('keys').innerHTML = keys && pressed;
+const kbd = (keys) => keys.map((key) => `<kbd>${key}</kbd>`).join(' ');
+
+// Everything that names the shortcut. The user can change it while the window is open.
+let recording = false;
+let hint = ''; // Why the keys just pressed will not do.
+let shown;
+function showShortcut({ keys, refused, wayland }) {
+  shown = { keys, refused, wayland };
+  const pressed = keys && kbd(keys);
+  const html = {
+    where: `After this, Kotha waits ${place}. ${keys ? 'Press the shortcut' : 'Click the mic'} and speak: your words show at the top of the screen and land at your cursor.`,
+    how: `Click the box, ${keys ? `press ${pressed}` : 'then the mic on your screen,'} and speak. ${wayland ? 'Do the same' : 'Press <kbd>Esc</kbd>'} to stop.`,
+    'help-start': `${keys ? `Press ${pressed}` : 'Click the mic on your screen'}, or click the Kotha icon ${place} and choose Start or stop. ${wayland ? '' : '<kbd>Esc</kbd> stops it too. '}Kotha also stops by itself after a minute without words.`,
+    shortcut: 'Starts and stops Kotha in any app.',
+    keys: pressed ?? '',
+    change: recording ? 'Cancel' : 'Change',
+  };
+  if (wayland) html.shortcut = 'Your desktop does not let Kotha set one. Add a shortcut in its keyboard settings that runs: kotha-desktop --toggle';
+  else if (recording) Object.assign(html, { shortcut: hint || `Hold two or three keys together, such as ${kbd(os === 'darwin' ? ['⌃', '⌥', 'D'] : ['Ctrl', 'Alt', 'D'])}`, keys: 'Press your keys…' });
+  else if (refused) html.shortcut = `${kbd(refused)} is taken by another program. Choose other keys.`;
+  for (const [id, text] of Object.entries(html)) if ($(id).dataset.html !== text) $(id).innerHTML = $(id).dataset.html = text;
+  $('change').hidden = wayland;
+}
+
+function record(on) {
+  if (on === recording) return;
+  recording = on;
+  hint = '';
+  kotha.send('record', on);
+  showShortcut(shown);
+}
+$('change').onclick = () => record(!recording);
+$('change').onblur = () => record(false);
+$('change').onkeydown = (event) => {
+  if (!recording) return;
+  event.preventDefault();
+  if (event.key === 'Escape') return record(false);
+  // keyCode names the key itself: with ⌥ held, event.key is another letter.
+  const { keyCode: code } = event;
+  const works = code >= 112 && code <= 135;
+  const key = works ? `F${code - 111}` : code === 32 ? 'Space' : /[A-Z0-9]/.test(String.fromCharCode(code)) && code < 91 && String.fromCharCode(code);
+  if (!key) return; // Only ⌥, ⇧ and the like so far.
+  const held = ['Control', 'Alt', 'Shift', 'Meta'].filter((name) => event.getModifierState(name));
+  if (!works && !held.includes('Alt') && held.length < 2) {
+    hint = `Other programs use that. Add ${kbd([os === 'darwin' ? '⌥' : 'Alt'])} to it.`;
+    return showShortcut(shown);
+  }
+  recording = false;
+  kotha.send('set', { keys: [...held, key].join('+') });
+};
 $('version').textContent = `Version ${version}`;
 $('release').textContent = `Kotha ${version}`;
 $('startup').hidden = $('first-login').hidden = login !== 'true';
@@ -45,7 +89,8 @@ const UPDATES = {
 };
 let ready = false;
 
-kotha.onState(({ needs, asked, languages, lang, mic, moved, login: atLogin, update }) => {
+kotha.onState(({ keys, refused, wayland, needs, asked, languages, lang, mic, moved, login: atLogin, update }) => {
+  showShortcut({ keys, refused, wayland });
   for (const row of document.querySelectorAll('[data-need]')) {
     const { need } = row.dataset;
     row.hidden = !(need in needs) || (need === 'background' && needs[need]); // Only there when it is a problem.

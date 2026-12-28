@@ -59,13 +59,13 @@ const LETTER = `<!doctype html><meta charset="utf-8"><style>${FONTS}
 .app{position:absolute;inset:124px 70px -30px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #06332a66}
 .top{display:flex;gap:9px;align-items:center;height:46px;padding:0 18px;background:#e6f0eb;font-size:15px;font-weight:700}.top b{width:12px;height:12px;border-radius:50%;background:#a9beb6}.top span{margin:auto;padding-right:60px}
 article{padding:38px 90px}h1{font-size:30px;margin-bottom:18px}p{margin-bottom:12px}i{display:inline-block;width:2px;height:1.1em;background:#08674f;vertical-align:-.2em;margin-left:3px}
-iframe{position:absolute;left:210px;top:30px;width:540px;height:78px;border:0}</style>
+iframe{position:absolute;left:172px;top:30px;width:616px;height:78px;border:0}</style>
 <div class="menu"><img src="/shared/icons/128.png"><span>বাং</span><span>10:24</span></div>
 <div class="app"><div class="top"><b></b><b></b><b></b><span>চিঠি</span></div><article><h1>প্রিয় Roni Ahamed,</h1><p>অনেক দিন পর লিখছি। এখানে সবাই ভালো আছে।</p><p>আগামী মাসে office থেকে ছুটি পাব।<i></i></p></article></div><iframe src="/bar.html"></iframe>`;
 
 // The app's window: the first time, when it asks for the permissions, and its settings later.
 const windowPage = (query) => `<!doctype html><style>body{margin:0;height:100vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(118deg,#bfe6d3,#5fa88d)}
-iframe{width:980px;height:690px;border:0;border-radius:14px;zoom:.72;box-shadow:0 24px 70px #06332a66}</style><iframe src="/setup.html?shared=/shared/&os=darwin&keys=⌥+⇧+K&login=true&${query}"></iframe>`;
+iframe{width:980px;height:690px;border:0;border-radius:14px;zoom:.72;box-shadow:0 24px 70px #06332a66}</style><iframe src="/setup.html?shared=/shared/&os=darwin&login=true&${query}"></iframe>`;
 
 const { browser, url, close } = await launch(CHAT, { width: 1100, height: 494, deviceScaleFactor: 2 });
 const frames = await mkdtemp(join(tmpdir(), 'kotha-frames-'));
@@ -155,14 +155,24 @@ try {
   await desktop.goto('https://desktop.internal/');
   await desktop.evaluate(() => document.fonts.ready);
   const bar = desktop.frames().find((frame) => frame.url().endsWith('/bar.html'));
-  await bar.evaluate(() => globalThis.show({ text: 'তখন তোমাদের সাথে দেখা', speaking: true, lang: 'বাংলা + English', button: 'Stop' }));
-  await desktop.screenshot({ path: join(frames, 'desktop.png') });
-  execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, 'desktop.png'), '-o', file('../site/public/img/desktop.webp')]);
+  // Four turns of the moving bars, with a word more in each.
+  const turns = [];
+  for (let i = 0; i < 64; i++) {
+    await bar.evaluate((text, time) => {
+      globalThis.show({ text, speaking: true, lang: 'বাংলা + English', button: 'Stop' });
+      for (const animation of document.getAnimations()) { animation.pause(); animation.currentTime = animation.animationName === 'speak' ? time : 1000; }
+    }, 'তখন তোমাদের সাথে দেখা'.split(' ').slice(0, Math.floor(i / 16) + 1).join(' '), i * 62.5);
+    const path = join(frames, `bar-${i}.png`);
+    await desktop.screenshot({ path });
+    turns.push('-d', i % 2 ? '62' : '63', path);
+  }
+  execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', '82', '-m', '6', ...turns, '-o', file('../site/public/img/desktop-live.webp')], { stdio: 'ignore' });
+  execFileSync('cwebp', ['-quiet', '-q', '88', turns.at(-1), '-o', file('../site/public/img/desktop.webp')]);
   const { version } = JSON.parse(await readFile(file('../desktop/package.json'), 'utf8'));
   for (const [name, query] of [['setup', 'first=true'], ['settings', `tab=settings&version=${version}`]]) {
     await desktop.goto(`https://desktop.internal/${query}`);
     const page = desktop.frames().find((frame) => frame.url().includes('/setup.html'));
-    await page.evaluate((allowed) => globalThis.show({ needs: { browser: true, microphone: true, typing: allowed }, asked: [], languages: { 'bn-BD': 'বাংলা + English' }, lang: 'bn-BD', mic: false, moved: false, login: true, update: { state: 'latest' } }), name === 'settings');
+    await page.evaluate((allowed) => globalThis.show({ keys: ['⌥', '⇧', 'K'], refused: '', wayland: false, needs: { browser: true, microphone: true, typing: allowed }, asked: [], languages: { 'bn-BD': 'বাংলা + English' }, lang: 'bn-BD', mic: false, moved: false, login: true, update: { state: 'latest' } }), name === 'settings');
     await wait(500);
     await desktop.screenshot({ path: join(frames, `${name}.png`) });
     execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, `${name}.png`), '-o', file(`../site/public/img/${name}.webp`)]);

@@ -114,12 +114,12 @@ Search boxes and single-line fields get no automatic marks. Thai has none, becau
 ## The desktop app
 
 <p align="center">
-  <img src="site/public/img/desktop.webp" alt="The Kotha bar at the top of the screen while spoken Bangla is typed into a letter" width="860">
+  <img src="site/public/img/desktop-live.webp" alt="The Kotha bar at the top of the screen while spoken Bangla is typed into a letter" width="860">
 </p>
 
-The first time you open it, a window shows what Kotha needs and asks for each permission. After that it waits in the menu bar on a Mac, or beside the clock on Windows. Click where you write, press `Alt` `Shift` `K` (`⌥` `⇧` `K` on a Mac) and speak. A bar at the top of the screen shows what it hears. Press the keys again to stop.
+The first time you open it, a window shows what Kotha needs and asks for each permission. After that it waits in the menu bar on a Mac, or beside the clock on Windows. Click where you write, press `Alt` `Shift` `K` (`⌥` `⇧` `K` on a Mac) and speak. A bar at the top of the screen moves with your voice and shows what it hears. Press `Esc`, or the same keys again, to stop.
 
-Click the Kotha icon and choose **Settings** to change the language, keep a mic on the screen or open Kotha at startup. The same window has the permissions, help with common problems, and the version you have.
+Click the Kotha icon and choose **Settings** to change the language, pick your own shortcut, keep a mic on the screen or open Kotha at startup. The same window has the permissions, help with common problems, and the version you have.
 
 <p align="center">
   <img src="site/public/img/settings.webp" alt="The Kotha window with the tabs Settings, Permissions, Help and About" width="860">
@@ -143,7 +143,7 @@ This is what you see the first time:
 - **It keeps itself up to date.** On Windows and Mac a new version installs by itself while you are not dictating. On Linux it offers the update and asks for your password.
 - **Coming from version 1.4.0?** Install the new version by hand once. On a Mac, also remove Kotha from the Accessibility list in System Settings and add it again.
 - **Words get lost on your Mac?** macOS may be closing the Chrome that Kotha listens through. Open System Settings, General, Login Items & Extensions, and turn on Google Chrome under **App Background Activity**.
-- **On Linux with Wayland,** which is the standard on newer systems, the desktop asks once whether Kotha may type. Turn on **Allow Remote Interaction** and choose **Share**. The mic stays on the screen there: click it to start. For a keyboard shortcut, add one in your system settings that runs `kotha-desktop --toggle`. If your desktop cannot let programs type, Kotha copies your words and you press `Ctrl` `V`.
+- **On Linux with Wayland,** which is the standard on newer systems, the desktop asks once whether Kotha may type. Turn on **Allow Remote Interaction** and choose **Share**. The mic stays on the screen there: click it to start, and **Stop** to finish. For a keyboard shortcut, add one in your system settings that runs `kotha-desktop --toggle`. If your desktop cannot let programs type, Kotha copies your words and you press `Ctrl` `V`.
 - **It types wherever the cursor is,** and it cannot tell a password field from any other.
 - The microphone turns off after a minute without words.
 

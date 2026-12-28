@@ -34,15 +34,17 @@ const NEEDS = {
 };
 const asked = new Set();
 let window = null;
+let before; // What was allowed at the last look.
+let current;
 
 export const settingUp = () => Boolean(window);
 const canOpenAtLogin = MAC || WINDOWS;
 
 /**
- * keys: the shortcut, or null where only the mic starts Kotha. first: not set up yet.
- * tab: settings, permissions, help or about. settings: what the page shows of them, asked for every second.
+ * first: not set up yet. tab: settings, permissions, help or about.
+ * settings: what the page shows of them, asked for every second.
  */
-export async function openSetup({ keys, first, tab, settings }) {
+export async function openSetup({ first, tab, settings }) {
   if (window) {
     if (tab) window.webContents.send('tab', tab);
     return window.show();
@@ -53,23 +55,31 @@ export async function openSetup({ keys, first, tab, settings }) {
     icon: fileURLToPath(new URL('icons/128.png', SHARED)),
     webPreferences: { preload: fileURLToPath(new URL('preload.cjs', import.meta.url)) },
   });
-  let before;
-  const look = () => {
-    const needs = Object.fromEntries(Object.entries(NEEDS).map(([name, { ok }]) => [name, ok()]));
-    window.webContents.send('state', { needs, asked: [...asked], login: canOpenAtLogin && app.getLoginItemSettings().openAtLogin, ...settings() });
-    // The user is in the system's settings when this happens, so bring them back.
-    if (before && Object.keys(needs).some((name) => needs[name] && !before[name])) front();
-    before = needs;
-  };
-  const front = () => { window.show(); if (MAC) app.focus({ steal: true }); };
+  before = null;
+  current = settings;
   let timer; // The system does not tell when something is allowed.
   window.on('closed', () => { clearInterval(timer); window = null; });
-  const about = { shared: SHARED.href, os: process.platform, keys: keys ?? '', login: String(canOpenAtLogin), first: String(first), tab: tab ?? 'settings', version: app.getVersion() };
+  const about = { shared: SHARED.href, os: process.platform, login: String(canOpenAtLogin), first: String(first), tab: tab ?? 'settings', version: app.getVersion() };
   await window.loadFile(fileURLToPath(new URL('setup.html', import.meta.url)), { query: about });
   if (!window) return;
   look();
   timer = setInterval(look, 1000);
   front();
+}
+
+function front() {
+  window.show();
+  if (MAC) app.focus({ steal: true });
+}
+
+/** Shows the page how things are now. */
+export function look() {
+  if (!window) return;
+  const needs = Object.fromEntries(Object.entries(NEEDS).map(([name, { ok }]) => [name, ok()]));
+  window.webContents.send('state', { needs, asked: [...asked], login: canOpenAtLogin && app.getLoginItemSettings().openAtLogin, ...current() });
+  // The user is in the system's settings when this happens, so bring them back.
+  if (before && Object.keys(needs).some((name) => needs[name] && !before[name])) front();
+  before = needs;
 }
 
 ipcMain.on('allow', (_event, name) => {

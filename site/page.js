@@ -110,11 +110,12 @@ ${main}</main>
 </html>`;
 }
 
-const SPEAK = (t, mac) => t(`Click where you write, press ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} and speak. Press the keys again to stop.`, `যেখানে লিখবেন সেখানে ক্লিক করুন, ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} চেপে কথা বলুন। থামতে আবার চাপুন।`);
+const SPEAK = (t, mac) => t(`Click where you write, press ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} and speak. Press <kbd>Esc</kbd> to stop.`, `যেখানে লিখবেন সেখানে ক্লিক করুন, ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} চেপে কথা বলুন। থামতে <kbd>Esc</kbd> চাপুন।`);
 
 const keys = (...names) => names.map((name) => `<kbd>${name}</kbd>`).join(' ');
 const TOGGLE = (t) => t('Start and stop', 'চালু ও বন্ধ');
-const MOUSE = (t, where) => [t('Click the Kotha icon', 'Kotha-র আইকনে ক্লিক'), `${t('Language and settings', 'ভাষা ও সেটিংস')}${where}`];
+const ESC = (t) => [keys('Esc'), t('Stop', 'বন্ধ')];
+const MOUSE = (t, where) => [t('Click the Kotha icon', 'Kotha-র আইকনে ক্লিক'), `${t('Language, settings and your own shortcut', 'ভাষা, সেটিংস আর নিজের পছন্দের শর্টকাট')}${where}`];
 
 /** The ways to install Kotha, one tab each. */
 const WAYS = (t) => [
@@ -128,7 +129,7 @@ const WAYS = (t) => [
       t('A window shows what Kotha needs. Try your voice there, then choose <b>Done</b>.', 'একটা জানালায় দেখাবে Kotha-র কী কী লাগবে। ওখানেই কথা বলে দেখুন, তারপর <b>Done</b> চাপুন।'),
       SPEAK(t),
     ],
-    shortcuts: [[keys('Alt', 'Shift', 'K'), TOGGLE(t)], MOUSE(t, t('. The icon is beside the clock, sometimes behind the ^ arrow.', '। আইকনটা ঘড়ির পাশে, কখনো ^ তীরের ভেতরে।'))] },
+    shortcuts: [[keys('Alt', 'Shift', 'K'), TOGGLE(t)], ESC(t), MOUSE(t, t('. The icon is beside the clock, sometimes behind the ^ arrow.', '। আইকনটা ঘড়ির পাশে, কখনো ^ তীরের ভেতরে।'))] },
   { id: 'mac', name: 'Mac', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Mac', 'Mac-এর জন্য Kotha'),
     text: t('Types in every program on your Mac. New versions install themselves.', 'Mac-এর যেকোনো অ্যাপে লেখে। নতুন ভার্সন নিজে থেকেই বসে যায়।'),
     files: [['Kotha-mac-arm64.dmg', t('Apple chip (M1 or later)', 'Apple চিপ (M1 বা নতুন)')], ['Kotha-mac-x64.dmg', 'Intel']],
@@ -139,7 +140,7 @@ const WAYS = (t) => [
       t('A window asks for the microphone and for typing in your apps. Choose <b>Allow</b> for each, then <b>Done</b>.', 'একটা জানালায় মাইক্রোফোন আর অন্য অ্যাপে লেখার অনুমতি চাইবে। দুটোতেই <b>Allow</b>, তারপর <b>Done</b> চাপুন।'),
       SPEAK(t, true),
     ],
-    shortcuts: [[keys('⌥', '⇧', 'K'), TOGGLE(t)], MOUSE(t, t('. The icon is in the menu bar at the top.', '। আইকনটা উপরের মেনু বারে।'))] },
+    shortcuts: [[keys('⌥', '⇧', 'K'), TOGGLE(t)], ESC(t), MOUSE(t, t('. The icon is in the menu bar at the top.', '। আইকনটা উপরের মেনু বারে।'))] },
   { id: 'linux', name: 'Linux', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Linux', 'Linux-এর জন্য Kotha'),
     text: t('For Ubuntu, Debian and Mint. It tells you when a new version is ready.', 'Ubuntu, Debian ও Mint-এর জন্য। নতুন ভার্সন এলে নিজেই জানায়।'),
     files: [['Kotha-linux.deb', t('Download for Linux', 'Linux-এর জন্য ডাউনলোড')]],
@@ -151,8 +152,9 @@ const WAYS = (t) => [
     ],
     shortcuts: [
       [keys('Alt', 'Shift', 'K'), TOGGLE(t)],
+      ESC(t),
       MOUSE(t, t('. Right-clicking the mic does the same.', '। মাইকে ডান ক্লিক করলেও আসে।')),
-      [t('Shortcut does not respond?', 'শর্টকাট কাজ না করলে'), t('Newer systems block it. Add your own in the system’s keyboard settings, with the command <code>kotha-desktop --toggle</code>.', 'নতুন Linux এটা আটকে দেয়। সিস্টেমের কিবোর্ড সেটিংসে নিজের একটা শর্টকাট বানান, কমান্ড দিন <code>kotha-desktop --toggle</code>।')],
+      [t('Shortcut does not respond?', 'শর্টকাট কাজ না করলে'), t('Newer systems block both. Add your own in the system’s keyboard settings, with the command <code>kotha-desktop --toggle</code>.', 'নতুন Linux দুটোই আটকে দেয়। সিস্টেমের কিবোর্ড সেটিংসে নিজের একটা শর্টকাট বানান, কমান্ড দিন <code>kotha-desktop --toggle</code>।')],
     ] },
   { id: 'chrome', name: 'Chrome', sub: t('Only in the browser', 'শুধু ব্রাউজারে'), title: t('Kotha for Chrome', 'Chrome-এর জন্য Kotha'),
     text: t('Puts a mic on every text box in Chrome, on any computer. It is not in the Chrome Web Store yet, so you add it by hand and download it again to update.', 'যেকোনো কম্পিউটারের Chrome-এ প্রতিটা টেক্সট বক্সে মাইক দেখায়। এখনো Chrome Web Store-এ নেই, তাই নিজে যোগ করতে হয়, আপডেটও নিজে নামাতে হয়।'),
@@ -169,7 +171,7 @@ const WAYS = (t) => [
       [keys('Ctrl', 'Ctrl'), t('Press twice to start and stop, in a text box', 'পরপর দুবার চাপলে টেক্সট বক্সে চালু ও বন্ধ')],
       [`${keys('Alt', 'Shift', 'V')}<small>${t('On a Mac', 'Mac-এ')} ${keys('⌥', '⇧', 'V')}</small>`, t('Start and stop, anywhere in Chrome', 'Chrome-এর যেকোনো জায়গায় চালু ও বন্ধ')],
       [`${keys('Alt', 'Shift', 'L')}<small>${t('On a Mac', 'Mac-এ')} ${keys('⌥', '⇧', 'L')}</small>`, t('Switch between your last two languages while speaking', 'কথা বলার সময় শেষ দুই ভাষার মধ্যে বদল')],
-      [keys('Esc'), t('Stop', 'বন্ধ')],
+      ESC(t),
     ] },
 ];
 
@@ -304,9 +306,9 @@ export function releases(lang) {
     description: t('Every version of Kotha and what changed in it.', 'Kotha-র প্রতিটা ভার্সন, আর তাতে কী কী বদলেছে।'),
     main: `<h1>${t('What’s new', 'নতুন কী এলো')}</h1>
 <p>${t('Every version of Kotha, newest first.', 'Kotha-র সব ভার্সন, নতুনটা সবার আগে।')}</p>
-${RELEASES.map(({ version, date, title, picture, items }, i) => `<article class="release" id="v${version}">
+${RELEASES.map(({ version, date, title, picture, still, items }, i) => `<article class="release" id="v${version}">
   <header><b>${version}</b><time datetime="${date}">${day(date)}</time>${i ? '' : `<a class="btn small" href="${t('/', '/bn')}#install">${I('download')}${t('Download', 'ডাউনলোড')}</a>`}</header>
-  <div><h2>${t(...title)}</h2>${picture ? `<img class="clip" src="/img/${picture}" width="1440" height="${picture === 'demo-still.webp' ? 741 : 821}" loading="lazy" alt="">` : ''}
+  <div><h2>${t(...title)}</h2>${picture ? `<picture>${still ? `<source media="(prefers-reduced-motion:reduce)" srcset="/img/${still}">` : ''}<img class="clip" src="/img/${picture}" width="1440" height="${picture === 'demo-still.webp' ? 741 : 821}" loading="lazy" alt=""></picture>` : ''}
     <dl>${items.map(([name, text]) => `<div><dt>${t(...name)}</dt><dd>${t(...text)}</dd></div>`).join('')}</dl></div>
 </article>`).join('\n')}
 `,

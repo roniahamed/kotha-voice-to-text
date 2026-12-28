@@ -1,5 +1,12 @@
 const $ = (id) => document.getElementById(id);
 
+$('voice').append(...[18, 30, 24, 38, 27, 34, 20].map((height, i) => {
+  const line = document.createElement('i');
+  line.style.setProperty('--h', `${height}px`);
+  line.style.setProperty('--d', `${-i * 0.13}s`);
+  return line;
+}));
+
 kotha.onState(({ text, speaking, lang, button }) => {
   $('bar').className = `${text ? '' : 'small'} ${speaking ? 'speaking' : ''}`;
   $('text').textContent = text;
