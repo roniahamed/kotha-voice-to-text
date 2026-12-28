@@ -10,6 +10,7 @@ import { FAKE_ENGINE } from '../../test/fake-engine.mjs';
 
 globalThis.kothaTestEngine = FAKE_ENGINE;
 app.setPath('userData', mkdtempSync(join(tmpdir(), 'kotha-desktop-')));
+writeFileSync(join(app.getPath('userData'), 'settings.json'), '{"lang":"bn-BD"}');
 setTimeout(() => { console.error('Timed out'); app.exit(1); }, 90_000);
 
 const until = async (check, what) => {

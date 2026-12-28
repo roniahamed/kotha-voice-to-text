@@ -3,7 +3,7 @@ import { execFile, execFileSync, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { clipboard, systemPreferences } from 'electron';
+import { app, clipboard, systemPreferences } from 'electron';
 
 const run = promisify(execFile);
 // Programs cannot be started from inside the app's archive.
@@ -14,6 +14,7 @@ const HELPERS = {
 };
 let helper;
 let queue = Promise.resolve();
+app.on('quit', () => helper?.kill());
 
 /** Gets ready to type. False if this computer does not let apps type into each other. */
 export function prepare() {

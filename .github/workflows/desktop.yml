@@ -31,6 +31,7 @@ jobs:
         # The sandbox needs a setting that only the installed app has.
         run: xvfb-run -a bash -c 'openbox & sleep 2; node test/writer.test.mjs && npx electron --no-sandbox --ozone-platform=x11 test/app.mjs'
       - if: runner.os != 'Linux'
+        timeout-minutes: 5
         run: npm test
       - run: npm run package
       - uses: actions/upload-artifact@v4
