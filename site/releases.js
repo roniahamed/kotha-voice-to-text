@@ -2,6 +2,15 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.7.0', date: '2026-12-28', title: ['It keeps listening, and knows more words', 'মাঝপথে থামে না, শব্দও চেনে বেশি'], picture: 'settings.webp',
+    items: [
+      [['No more stopping halfway', 'মাঝপথে আর থেমে যায় না'], ['Some Macs close the hidden Chrome that Kotha listens through after about 30 seconds. Kotha now opens it again within about a second, keeps what you said, and shows how to stop the Mac doing it. A short break in the internet no longer ends your dictation either.', 'Kotha আড়ালে যে Chrome দিয়ে শোনে, কিছু Mac সেটা ৩০ সেকেন্ড পর বন্ধ করে দেয়। এখন Kotha প্রায় এক সেকেন্ডে আবার চালু হয়, আগের কথা থেকে যায়, আর কীভাবে এটা পুরোপুরি বন্ধ করবেন তা দেখিয়ে দেয়। ইন্টারনেট একটু গেলেও লেখা আর থামে না।']],
+      [['Settings, Help and About', 'সেটিংস, হেল্প আর ভার্সন'], ['The desktop app has a window for all of it: language, startup, permissions, answers to common problems, and which version you have. Click the Kotha icon to open it.', 'ডেস্কটপ অ্যাপে এখন সবকিছুর একটা জানালা আছে: ভাষা, কম্পিউটারের সাথে চালু হওয়া, অনুমতি, সাধারণ সমস্যার সমাধান, আর কোন ভার্সন চলছে। Kotha আইকনে ক্লিক করলেই পাবেন।']],
+      [['4,000 English words', '৪,০০০ ইংরেজি শব্দ'], ['Kotha knew about 1,600 English words used in Bangla. Now it knows about 4,000. Everyday Banglish is spelled better too: tarpor, bepar, namaz.', 'বাংলার মধ্যে বলা ইংরেজি শব্দ আগে চিনত প্রায় ১,৬০০টা, এখন প্রায় ৪,০০০। রোজকার বাংলিশ বানানও আরও স্বাভাবিক: tarpor, bepar, namaz.']],
+      [['The right mark in Bangla', 'ঠিক জায়গায় ঠিক চিহ্ন'], ['A request such as “tell me where it is” now ends with a full stop, not a question mark. Commas come before “so”, “because” and “then”.', '“কোথায় আছে বলো” বললে এখন প্রশ্নচিহ্ন নয়, দাঁড়ি বসে। “তাই”, “কারণ” আর “তাহলে”-র আগে কমা বসে।']],
+    ],
+  },
+  {
     version: '1.6.0', date: '2026-12-28', title: ['Set up once, then out of your way', 'একবার সেট করুন, তারপর আর চোখে পড়বে না'], picture: 'setup.webp',
     items: [
       [['One window for the permissions', 'সব অনুমতি এক জানালায়'], ['The first time you open the desktop app, a window shows what it needs, with a button for each. You can try your voice right there.', 'ডেস্কটপ অ্যাপ প্রথমবার খুললে একটা বড় জানালা আসে। কী কী অনুমতি লাগবে সেখানেই দেখায়, পাশে বোতাম। কথা বলে পরীক্ষাও করা যায় ওখানেই।']],

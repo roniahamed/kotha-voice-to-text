@@ -63,9 +63,9 @@ iframe{position:absolute;left:210px;top:30px;width:540px;height:78px;border:0}</
 <div class="menu"><img src="/shared/icons/128.png"><span>বাং</span><span>10:24</span></div>
 <div class="app"><div class="top"><b></b><b></b><b></b><span>চিঠি</span></div><article><h1>প্রিয় Roni Ahamed,</h1><p>অনেক দিন পর লিখছি। এখানে সবাই ভালো আছে।</p><p>আগামী মাসে office থেকে ছুটি পাব।<i></i></p></article></div><iframe src="/bar.html"></iframe>`;
 
-// The window that asks for the permissions.
-const SETUP = `<!doctype html><style>body{margin:0;height:100vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(118deg,#bfe6d3,#5fa88d)}
-iframe{width:980px;height:690px;border:0;border-radius:14px;zoom:.72;box-shadow:0 24px 70px #06332a66}</style><iframe src="/setup.html?shared=/shared/&os=darwin&keys=⌥+⇧+K&login=true"></iframe>`;
+// The app's window: the first time, when it asks for the permissions, and its settings later.
+const windowPage = (query) => `<!doctype html><style>body{margin:0;height:100vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(118deg,#bfe6d3,#5fa88d)}
+iframe{width:980px;height:690px;border:0;border-radius:14px;zoom:.72;box-shadow:0 24px 70px #06332a66}</style><iframe src="/setup.html?shared=/shared/&os=darwin&keys=⌥+⇧+K&login=true&${query}"></iframe>`;
 
 const { browser, url, close } = await launch(CHAT, { width: 1100, height: 494, deviceScaleFactor: 2 });
 const frames = await mkdtemp(join(tmpdir(), 'kotha-frames-'));
@@ -143,12 +143,12 @@ try {
 
   const desktop = await browser.newPage();
   await desktop.setViewport({ width: 960, height: 547, deviceScaleFactor: 1.5 });
-  await desktop.evaluateOnNewDocument(() => { globalThis.kotha = { send() {}, onState(show) { globalThis.show = show; } }; });
+  await desktop.evaluateOnNewDocument(() => { globalThis.kotha = { send() {}, onState(show) { globalThis.show = show; }, onTab() {} }; });
   await desktop.setRequestInterception(true);
   desktop.on('request', async (request) => {
     const name = new URL(request.url()).pathname.slice(1);
     if (name.startsWith('shared/')) return request.respond({ body: await readFile(file(`../extension/${name.slice(7)}`)) });
-    if (!/^(bar|setup)/.test(name)) return request.respond({ contentType: 'text/html', body: name ? SETUP : LETTER });
+    if (!/^(bar|setup)/.test(name)) return request.respond({ contentType: 'text/html', body: name ? windowPage(name) : LETTER });
     const body = await readFile(file(`../desktop/${name}`), 'utf8');
     request.respond({ contentType: name.endsWith('js') ? 'text/javascript' : 'text/html', body: body.replace(/<meta http-equiv.*/, '') });
   });
@@ -158,12 +158,15 @@ try {
   await bar.evaluate(() => globalThis.show({ text: 'তখন তোমাদের সাথে দেখা', speaking: true, lang: 'বাংলা + English', button: 'Stop' }));
   await desktop.screenshot({ path: join(frames, 'desktop.png') });
   execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, 'desktop.png'), '-o', file('../site/public/img/desktop.webp')]);
-  await desktop.goto('https://desktop.internal/window');
-  const setup = desktop.frames().find((frame) => frame.url().includes('/setup.html'));
-  await setup.evaluate(() => globalThis.show({ needs: { browser: true, microphone: true, typing: false }, asked: [] }));
-  await wait(500);
-  await desktop.screenshot({ path: join(frames, 'setup.png') });
-  execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, 'setup.png'), '-o', file('../site/public/img/setup.webp')]);
+  const { version } = JSON.parse(await readFile(file('../desktop/package.json'), 'utf8'));
+  for (const [name, query] of [['setup', 'first=true'], ['settings', `tab=settings&version=${version}`]]) {
+    await desktop.goto(`https://desktop.internal/${query}`);
+    const page = desktop.frames().find((frame) => frame.url().includes('/setup.html'));
+    await page.evaluate((allowed) => globalThis.show({ needs: { browser: true, microphone: true, typing: allowed }, asked: [], languages: { 'bn-BD': 'বাংলা + English' }, lang: 'bn-BD', mic: false, moved: false, login: true, update: { state: 'latest' } }), name === 'settings');
+    await wait(500);
+    await desktop.screenshot({ path: join(frames, `${name}.png`) });
+    execFileSync('cwebp', ['-quiet', '-q', '88', join(frames, `${name}.png`), '-o', file(`../site/public/img/${name}.webp`)]);
+  }
   await desktop.close();
 
   const draw = async (name, width, height, scale, html) => {

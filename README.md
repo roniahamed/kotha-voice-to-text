@@ -43,7 +43,7 @@ It is built for the way people in Bangladesh really talk, with English words in 
     <td width="50%"><img src="store/screenshot-3-banglish.png" alt="A Bangla sentence typed in Banglish"></td>
   </tr>
   <tr>
-    <td valign="top"><b>English words stay English.</b> Kotha knows about 1,600 English words that people use in Bangla, and types them in English.</td>
+    <td valign="top"><b>English words stay English.</b> Kotha knows about 4,000 English words that people use in Bangla, and types them in English.</td>
     <td valign="top"><b>Natural Banglish.</b> Speak Bangla and get it in English letters, spelled the way people write in chats.</td>
   </tr>
   <tr>
@@ -119,7 +119,13 @@ Search boxes and single-line fields get no automatic marks. Thai has none, becau
 
 The first time you open it, a window shows what Kotha needs and asks for each permission. After that it waits in the menu bar on a Mac, or beside the clock on Windows. Click where you write, press `Alt` `Shift` `K` (`⌥` `⇧` `K` on a Mac) and speak. A bar at the top of the screen shows what it hears. Press the keys again to stop.
 
-Click the Kotha icon to change the language or to keep a mic on the screen. Open the app again to see the permissions.
+Click the Kotha icon and choose **Settings** to change the language, keep a mic on the screen or open Kotha at startup. The same window has the permissions, help with common problems, and the version you have.
+
+<p align="center">
+  <img src="site/public/img/settings.webp" alt="The Kotha window with the tabs Settings, Permissions, Help and About" width="860">
+</p>
+
+This is what you see the first time:
 
 <p align="center">
   <img src="site/public/img/setup.webp" alt="The setup window: Chrome and the microphone are ready, typing in your apps is still to be allowed" width="860">
@@ -136,6 +142,7 @@ Click the Kotha icon to change the language or to keep a mic on the screen. Open
 - **The warnings appear because Kotha has no paid certificate** from Apple or Microsoft yet. The installers are built from this repository by [GitHub Actions](.github/workflows/desktop.yml).
 - **It keeps itself up to date.** On Windows and Mac a new version installs by itself while you are not dictating. On Linux it offers the update and asks for your password.
 - **Coming from version 1.4.0?** Install the new version by hand once. On a Mac, also remove Kotha from the Accessibility list in System Settings and add it again.
+- **Words get lost on your Mac?** macOS may be closing the Chrome that Kotha listens through. Open System Settings, General, Login Items & Extensions, and turn on Google Chrome under **App Background Activity**.
 - **On Linux with Wayland,** which is the standard on newer systems, the desktop asks once whether Kotha may type. Turn on **Allow Remote Interaction** and choose **Share**. The mic stays on the screen there: click it to start. For a keyboard shortcut, add one in your system settings that runs `kotha-desktop --toggle`. If your desktop cannot let programs type, Kotha copies your words and you press `Ctrl` `V`.
 - **It types wherever the cursor is,** and it cannot tell a password field from any other.
 - The microphone turns off after a minute without words.
@@ -182,7 +189,7 @@ npm run package   # makes the installer for this system
 | `extension/background.js` | The toolbar icon and shortcut |
 | `extension/welcome.*` | Setup page |
 | `desktop/app.js` | The desktop app: the bar, the menu and the shortcut |
-| `desktop/setup.*` | The window that asks for the permissions |
+| `desktop/setup.*` | The window with the settings, permissions, help and version |
 | `desktop/speech.js` | Listens through the browser on the computer, using `extension/offscreen.js` |
 | `desktop/type.*` | Types into the program in front, on each system |
 | `desktop/updates.js` | Fetches new versions from the releases of this repository |
