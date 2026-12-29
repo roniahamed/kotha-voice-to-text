@@ -69,7 +69,7 @@ It writes in **39 languages**, starts in the main language of your country, and 
 
 Kotha is not in the Chrome Web Store yet, so you add it by hand. It takes about two minutes.
 
-1. [Download kotha.zip](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/kotha.zip) and unzip it. Keep the folder, because Chrome runs Kotha from there.
+1. [Download kotha.zip](https://accounts.softnove.com/download/kotha.zip) and unzip it. Keep the folder, because Chrome runs Kotha from there.
 2. Open `chrome://extensions` and turn on **Developer mode** at the top right.
 3. Choose **Load unpacked** and select the unzipped folder.
 4. On the page that opens, click **Allow microphone**.
@@ -137,10 +137,10 @@ This is what you see the first time:
 
 | System | Download | First start |
 | --- | --- | --- |
-| Windows 10 and 11 | [Kotha-windows.exe](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-windows.exe) | If a blue warning appears, choose **More info**, then **Run anyway** |
-| Mac, Apple chip | [Kotha-mac-arm64.dmg](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-mac-arm64.dmg) | Drag Kotha to Applications and open it. If it is stopped, choose **Open Anyway** in System Settings, Privacy & Security. Then allow the microphone and typing in the window that opens |
-| Mac, Intel | [Kotha-mac-x64.dmg](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-mac-x64.dmg) | The same |
-| Ubuntu, Debian, Mint | [Kotha-linux.deb](https://github.com/roniahamed/kotha-voice-to-text/releases/latest/download/Kotha-linux.deb) | `sudo apt install ./Kotha-linux.deb` |
+| Windows 10 and 11 | [Kotha-windows.exe](https://accounts.softnove.com/download/Kotha-windows.exe) | If a blue warning appears, choose **More info**, then **Run anyway** |
+| Mac, Apple chip | [Kotha-mac-arm64.dmg](https://accounts.softnove.com/download/Kotha-mac-arm64.dmg) | Drag Kotha to Applications and open it. If it is stopped, choose **Open Anyway** in System Settings, Privacy & Security. Then allow the microphone and typing in the window that opens |
+| Mac, Intel | [Kotha-mac-x64.dmg](https://accounts.softnove.com/download/Kotha-mac-x64.dmg) | The same |
+| Ubuntu, Debian, Mint | [Kotha-linux.deb](https://accounts.softnove.com/download/Kotha-linux.deb) | `sudo apt install ./Kotha-linux.deb` |
 
 - **It needs Google Chrome or Microsoft Edge on the computer.** Kotha listens through that browser, out of sight, because it knows Bangla and the speech services of Windows and macOS do not. Windows already has Edge.
 - **The warnings appear because Kotha has no paid certificate** from Apple or Microsoft yet. The installers are built from this repository by [GitHub Actions](.github/workflows/desktop.yml).
