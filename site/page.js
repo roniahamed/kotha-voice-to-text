@@ -1,4 +1,5 @@
 import { ENGLISH, LOCAL } from './languages.js';
+import { more } from './local-texts.js';
 import { RELEASES } from './releases.js';
 
 const REPO = 'https://github.com/roniahamed/kotha-voice-to-text';
@@ -52,12 +53,22 @@ export const form = (t, first = '', label = t('Message', 'বার্তা'), 
     <p id="contact-status" role="status" aria-live="polite"></p>
   </form>`;
 
+const FORM_SAYS = {
+  sending: 'Sending…',
+  received: 'Message received. Thank you!',
+  failed: 'Could not send it. Check your email address and try again in a little while.',
+  unsure: 'Could not tell whether it arrived. Check your internet, or write to us by email.',
+};
+
 /** The header, footer and head of every page. path is '' for the home page. Every phrase is t(English, Bangla), so the two languages can only differ in words. */
 export function shell(lang, path, { title, description, main, head = '' }) {
   const t = words(lang);
   const address = (code) => SITE + (code === 'en' ? path || '/' : `/${code}${path}`);
-  const guide = path === '/bangla-voice-typing'; // The only page that is not in every language.
-  const codes = guide ? ['en', 'bn'] : LANGUAGES.map(([code]) => code);
+  const guide = path === '/bangla-voice-typing';
+  const two = guide || path === '/privacy'; // Only in English and Bangla. The guide of the other languages is /voice-typing, about their own.
+  const codes = two ? ['en', 'bn'] : path === '/voice-typing' ? Object.keys(LOCAL) : LANGUAGES.map(([code]) => code);
+  // What site.js puts in place of the English messages of Sumtiko's contact.js.
+  const says = LOCAL[lang] ? Object.entries(FORM_SAYS).map(([name, english]) => ` data-${name}="${more(lang, english)}"`).join('') : '';
   const base = lang === 'en' ? '' : `/${lang}`;
   const url = address(lang);
   const home = path && (base || '/');
@@ -74,7 +85,7 @@ export function shell(lang, path, { title, description, main, head = '' }) {
 <meta name="theme-color" content="#0f3d32">
 <link rel="canonical" href="${url}">
 ${codes.map((code) => `<link rel="alternate" hreflang="${{ zh: 'zh-Hans', 'zh-tw': 'zh-Hant' }[code] ?? code}" href="${address(code)}">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${SITE}${path || '/'}">
+${path === '/voice-typing' ? '' : `<link rel="alternate" hreflang="x-default" href="${SITE}${path || '/'}">`}
 <link rel="icon" type="image/svg+xml" href="/brand/Kotha.svg">
 <link rel="apple-touch-icon" href="/icon-128.png">
 <meta property="og:type" content="website">
@@ -90,10 +101,10 @@ ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff
 <script src="/kit.js"></script>
 <script defer src="/site.js"></script>
 </head>
-<body class="kit" id="top">
+<body class="kit" id="top"${says}>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="${home || '#top'}" aria-label="${t('Kotha home', 'Kotha-র প্রথম পাতা')}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a>
-  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}${guide ? `<a class="lang" href="${t(`/bn${path}`, `${path}?lang=en`)}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a>` : `<a class="lang" href="#languages">${I('languages')} ${t('Languages', 'ভাষা')}</a>`}</nav>
+  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}${two ? `<a class="lang" href="${t(`/bn${path}`, `${path}?lang=en`)}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a>` : `<a class="lang" href="#languages">${I('languages')} ${t('Languages', 'ভাষা')}</a>`}</nav>
   <div class="tools">
     <button class="round" id="theme-toggle" type="button" aria-label="${t('Dark mode', 'গাঢ় রং')}">${I('moon', 'moon')}${I('sun', 'sun')}</button>
     <softnove-bar><a class="btn small" href="https://accounts.softnove.com/account?ui_locales=${lang}">${lang === 'bn' ? 'লগইন' : 'Log in'}</a></softnove-bar>
@@ -101,12 +112,12 @@ ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff
   </div>
 </div></header>
 <main${path && ' class="wrap text"'}>
-${main}${path && !guide ? tongues(t, path) : ''}</main>
+${main}${path && path !== '/privacy' ? tongues(t, path === '/voice-typing' ? '/bangla-voice-typing' : path) : ''}</main>
 <footer><div class="wrap">
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? '' : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? `<a href="${base}/voice-typing">${more(lang, 'How to type by voice')}</a>` : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${LOCAL[lang] ? '' : base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
@@ -296,7 +307,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 }
 
 // *Buttons* and {keys} in languages.js.
-export const rich = (text) => text.replace(/&/g, '&amp;').replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/~(.+?)~/g, '<code>$1</code>').replace(/\{(Ctrl|Alt|Shift|Esc|K|V)\}/g, '<kbd>$1</kbd>');
+export const rich = (text) => text.replace(/&/g, '&amp;').replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/~(.+?)~/g, '<code>$1</code>').replace(/\{(Ctrl|Alt|Shift|Esc|K|S|V)\}/g, '<kbd>$1</kbd>');
 
 /** The home page in every other language: the same parts, without what is only about Bangla. */
 export function local(lang) {

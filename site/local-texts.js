@@ -1,6 +1,7 @@
-// Help, report, review, privacy and releases in every language besides English and Bangla, whose fuller texts are in page.js and help.js.
+// Help, report, review, releases, the voice typing guide and the messages of the form in every language besides English and Bangla,
+// whose fuller texts are in page.js and help.js.
 // Each block starts with the language's address, then has one line for each line of the first block, in the same order.
-// *Words* are buttons as the computer shows them, {keys} are keys and ~this~ is code: keep them as they are. {D}, {N} and {DATE} are filled in.
+// *Words* are buttons as the computer shows them, {keys} are keys and ~this~ is code: keep them as they are. {D} and {N} are filled in.
 const TEXTS = `en
 Choose where you use Kotha, then the problem you see.
 The app
@@ -90,24 +91,28 @@ How is Kotha for you?
 You may show my name and review on this site.
 Your review
 Send review
-Last updated: {DATE}
-In short
-Kotha never keeps your voice or your words. There is no server of ours behind the extension or the app, no analytics and no ads, and we do not sell data.
-Your voice
-Kotha uses the microphone only after you start it, and stops when you press Stop or Esc, or leave the tab. The desktop app listens through the Chrome or Edge on your computer and also stops after a minute without words. Your browser sends the audio to its own speech service: Google for Chrome, Microsoft for Edge. Their privacy policies apply to it.
-Your words
-The words go into the text box you chose, where your cursor is, or to your clipboard. Kotha does not send them anywhere.
-The sites you visit
-Kotha runs on the pages you visit to show the mic and type into your text box. To add a space, it checks the character before the cursor. It does not collect page content or browsing history.
-What stays on your computer
-The languages you chose, the place of the mic and the bar, and whether you finished setting up. Removing the extension deletes what it kept. The first language comes from the computer’s time zone, which is not stored or sent.
-Updates
-The desktop app asks GitHub for a new version when it starts and every six hours. GitHub sees your internet address, as with any download. Nothing about you or your words is sent.
-This website
-Your browser remembers the language and the dark look you choose. The site guesses your first language from your country and browser. The menu at the top comes from accounts.softnove.com, the login our apps share. Kotha does not need it. Cloudflare runs the site.
-Messages and reviews
-When you write to us, we receive your name, email and text, and in a problem report also the device and details you give. They are kept in SoftNove’s support inbox and sent to our email, so we can answer. We show a review only if you allowed it, and never with your email. Write to us if you want yours deleted.
-This is a translation. If something differs, the English version applies.
+How to type by voice
+Three free ways to type by speaking: in Google Docs, in any program with Kotha, and on an Android phone.
+In Google Docs
+Open a document at docs.google.com in Chrome.
+Choose *Tools*, then *Voice typing*, or press {Ctrl} {Shift} {S}.
+Choose your language above the microphone, click the microphone and speak.
+This works only in Google Docs. To use the text in a chat or an email, copy it over.
+In any text box or program
+Kotha is free. Its Chrome extension puts a mic on the text box you are using, and its app types in every program on your computer.
+On an Android phone
+Install Gboard from Google Play if your phone does not have it, and make it your keyboard.
+In the settings of Gboard, open *Languages* and add your language.
+Open any app, choose that language on the keyboard, tap the microphone and speak.
+If it does not work
+Check that the browser or app may use the microphone and that no other program is using it.
+Check that the chosen language is the one you speak.
+Speak whole sentences close to the microphone, and check your internet.
+Read the text once before you send it. Names and numbers go wrong most often.
+Sending…
+Message received. Thank you!
+Could not send it. Check your email address and try again in a little while.
+Could not tell whether it arrived. Check your internet, or write to us by email.
 Every version of Kotha, newest first.
 The bar moves with your voice, Esc stops dictation, and you choose your own shortcut. The website has help for each device.
 Kotha no longer stops halfway when the Mac closes Chrome or the internet breaks for a moment. The app has a window for settings, help and your version.
@@ -207,24 +212,28 @@ Cuéntanos qué funciona y qué no. No necesitas cuenta y nunca mostramos tu cor
 Podéis mostrar mi nombre y mi reseña en este sitio.
 Tu reseña
 Enviar reseña
-Última actualización: {DATE}
-En resumen
-Kotha nunca guarda tu voz ni tus palabras. No hay ningún servidor nuestro detrás de la extensión ni de la aplicación, ni analíticas ni anuncios, y no vendemos datos.
-Tu voz
-Kotha usa el micrófono solo después de que lo inicias, y se detiene cuando pulsas Stop o Esc o sales de la pestaña. La aplicación de escritorio escucha a través del Chrome o Edge de tu ordenador y también se detiene tras un minuto sin palabras. Tu navegador envía el audio a su propio servicio de voz: Google en Chrome, Microsoft en Edge. A ese audio se le aplican sus políticas de privacidad.
-Tus palabras
-Las palabras van al cuadro de texto que elegiste, donde está tu cursor, o a tu portapapeles. Kotha no las envía a ningún sitio.
-Los sitios que visitas
-Kotha funciona en las páginas que visitas para mostrar el micrófono y escribir en tu cuadro de texto. Para añadir un espacio, mira el carácter anterior al cursor. No recopila el contenido de las páginas ni tu historial.
-Lo que se queda en tu ordenador
-Los idiomas que elegiste, el lugar del micrófono y de la barra, y si terminaste la configuración. Al quitar la extensión se borra lo que guardó. El primer idioma se deduce de la zona horaria del ordenador, que no se guarda ni se envía.
-Actualizaciones
-La aplicación de escritorio pregunta a GitHub si hay una versión nueva al iniciarse y cada seis horas. GitHub ve tu dirección de internet, como en cualquier descarga. No se envía nada sobre ti ni tus palabras.
-Este sitio web
-Tu navegador recuerda el idioma y el aspecto oscuro que elijas. El sitio deduce tu primer idioma de tu país y tu navegador. El menú de arriba viene de accounts.softnove.com, el acceso que comparten nuestras aplicaciones. Kotha no lo necesita. Cloudflare aloja el sitio.
-Mensajes y reseñas
-Cuando nos escribes, recibimos tu nombre, tu correo y el texto, y en un aviso de problema también el dispositivo y los datos que des. Se guardan en el buzón de soporte de SoftNove y se envían a nuestro correo para poder responder. Mostramos una reseña solo si lo permitiste, y nunca con tu correo. Escríbenos si quieres que borremos la tuya.
-Esto es una traducción. Si algo difiere, vale la versión en inglés.
+Cómo escribir con la voz
+Tres formas gratis de escribir hablando: en Google Docs, en cualquier programa con Kotha y en un teléfono Android.
+En Google Docs
+Abre un documento en docs.google.com con Chrome.
+Elige *Tools* y luego *Voice typing*, o pulsa {Ctrl} {Shift} {S}.
+Elige tu idioma encima del micrófono, haz clic en el micrófono y habla.
+Solo funciona en Google Docs. Para usar el texto en un chat o un correo, cópialo.
+En cualquier cuadro de texto o programa
+Kotha es gratis. Su extensión de Chrome pone un micrófono en el cuadro de texto que usas, y su aplicación escribe en cualquier programa del ordenador.
+En un teléfono Android
+Instala Gboard desde Google Play si tu teléfono no lo tiene y elígelo como teclado.
+En los ajustes de Gboard, abre *Languages* y añade tu idioma.
+Abre cualquier aplicación, elige ese idioma en el teclado, toca el micrófono y habla.
+Si no funciona
+Comprueba que el navegador o la aplicación puede usar el micrófono y que ningún otro programa lo está usando.
+Comprueba que el idioma elegido es el que hablas.
+Di frases completas cerca del micrófono y comprueba tu conexión a internet.
+Lee el texto una vez antes de enviarlo. Los nombres y los números son lo que más falla.
+Enviando…
+Mensaje recibido. ¡Gracias!
+No se pudo enviar. Revisa tu correo electrónico e inténtalo de nuevo en un rato.
+No sabemos si ha llegado. Revisa tu conexión a internet o escríbenos por correo.
 Todas las versiones de Kotha, la más nueva primero.
 La barra se mueve con tu voz, Esc detiene el dictado y eliges tu propio atajo. La web tiene ayuda para cada dispositivo.
 Kotha ya no se para a medias cuando el Mac cierra Chrome o internet falla un momento. La aplicación tiene una ventana con ajustes, ayuda y tu versión.
@@ -324,24 +333,28 @@ Que pensez-vous de Kotha ?
 Vous pouvez afficher mon nom et mon avis sur ce site.
 Votre avis
 Envoyer l’avis
-Dernière mise à jour : {DATE}
-En bref
-Kotha ne garde jamais votre voix ni vos mots. Aucun serveur à nous derrière l’extension ou l’application, pas de mesure d’audience, pas de publicité, et nous ne vendons pas de données.
-Votre voix
-Kotha n’utilise le micro qu’après votre démarrage et s’arrête quand vous appuyez sur Stop ou Esc, ou quittez l’onglet. L’application de bureau écoute avec le Chrome ou l’Edge de votre ordinateur et s’arrête aussi après une minute sans paroles. Votre navigateur envoie le son à son propre service vocal : Google pour Chrome, Microsoft pour Edge. Leurs règles de confidentialité s’appliquent à ce son.
-Vos mots
-Les mots vont dans la zone de texte choisie, là où se trouve votre curseur, ou dans votre presse-papiers. Kotha ne les envoie nulle part.
-Les sites que vous visitez
-Kotha fonctionne sur les pages que vous visitez pour afficher le micro et écrire dans votre zone de texte. Pour ajouter une espace, il regarde le caractère avant le curseur. Il ne recueille ni le contenu des pages ni votre historique.
-Ce qui reste sur votre ordinateur
-Les langues choisies, la place du micro et de la barre, et si vous avez fini la configuration. Retirer l’extension efface ce qu’elle a gardé. La première langue vient du fuseau horaire de l’ordinateur, qui n’est ni enregistré ni envoyé.
-Mises à jour
-L’application de bureau demande à GitHub s’il existe une nouvelle version au démarrage et toutes les six heures. GitHub voit votre adresse internet, comme pour tout téléchargement. Rien sur vous ni vos mots n’est envoyé.
-Ce site web
-Votre navigateur retient la langue et l’apparence sombre choisies. Le site devine votre première langue d’après votre pays et votre navigateur. Le menu du haut vient de accounts.softnove.com, la connexion commune à nos applications. Kotha n’en a pas besoin. Cloudflare héberge le site.
-Messages et avis
-Quand vous nous écrivez, nous recevons votre nom, votre e-mail et le texte, et pour un problème signalé aussi l’appareil et les détails donnés. Ils sont gardés dans la boîte d’assistance de SoftNove et envoyés à notre e-mail pour que nous puissions répondre. Nous n’affichons un avis que si vous l’avez permis, et jamais avec votre e-mail. Écrivez-nous pour faire supprimer le vôtre.
-Ceci est une traduction. En cas de différence, la version anglaise fait foi.
+Comment écrire à la voix
+Trois façons gratuites d’écrire en parlant : dans Google Docs, dans tous les programmes avec Kotha et sur un téléphone Android.
+Dans Google Docs
+Ouvrez un document sur docs.google.com dans Chrome.
+Choisissez *Tools*, puis *Voice typing*, ou appuyez sur {Ctrl} {Shift} {S}.
+Choisissez votre langue au-dessus du micro, cliquez sur le micro et parlez.
+Cela ne marche que dans Google Docs. Pour utiliser le texte dans une discussion ou un e-mail, copiez-le.
+Dans tous les champs de texte et programmes
+Kotha est gratuit. Son extension Chrome place un micro sur le champ de texte que vous utilisez, et son application écrit dans tous les programmes de l’ordinateur.
+Sur un téléphone Android
+Installez Gboard depuis Google Play si votre téléphone ne l’a pas, et choisissez-le comme clavier.
+Dans les réglages de Gboard, ouvrez *Languages* et ajoutez votre langue.
+Ouvrez une application, choisissez cette langue sur le clavier, touchez le micro et parlez.
+Si cela ne marche pas
+Vérifiez que le navigateur ou l’application peut utiliser le micro et qu’aucun autre programme ne l’utilise.
+Vérifiez que la langue choisie est celle que vous parlez.
+Dites des phrases entières près du micro et vérifiez votre connexion internet.
+Relisez le texte avant de l’envoyer. Les noms et les nombres sont les erreurs les plus fréquentes.
+Envoi…
+Message reçu. Merci !
+L’envoi a échoué. Vérifiez votre adresse e-mail et réessayez dans un moment.
+Impossible de savoir si le message est arrivé. Vérifiez votre connexion internet ou écrivez-nous par e-mail.
 Toutes les versions de Kotha, la plus récente en premier.
 La barre bouge avec votre voix, Esc arrête la dictée et vous choisissez votre raccourci. Le site propose une aide pour chaque appareil.
 Kotha ne s’arrête plus en route quand le Mac ferme Chrome ou qu’internet se coupe un instant. L’application a une fenêtre pour les réglages, l’aide et votre version.
@@ -441,24 +454,28 @@ Wie finden Sie Kotha?
 Mein Name und meine Bewertung dürfen auf dieser Seite gezeigt werden.
 Ihre Bewertung
 Bewertung senden
-Zuletzt aktualisiert: {DATE}
-Kurz gesagt
-Kotha behält weder Ihre Stimme noch Ihre Worte. Hinter Erweiterung und App steht kein Server von uns, es gibt keine Analyse und keine Werbung, und wir verkaufen keine Daten.
-Ihre Stimme
-Kotha nutzt das Mikrofon erst, wenn Sie es starten, und hört auf, wenn Sie Stop oder Esc drücken oder den Tab verlassen. Die Desktop-App hört über Chrome oder Edge auf Ihrem Computer zu und stoppt auch nach einer Minute ohne Worte. Ihr Browser sendet den Ton an seinen eigenen Sprachdienst: Google bei Chrome, Microsoft bei Edge. Dafür gelten deren Datenschutzregeln.
-Ihre Worte
-Die Worte gehen in das gewählte Textfeld, dorthin, wo Ihr Cursor steht, oder in Ihre Zwischenablage. Kotha sendet sie nirgendwohin.
-Die Websites, die Sie besuchen
-Kotha läuft auf den besuchten Seiten, um das Mikrofon zu zeigen und in Ihr Textfeld zu schreiben. Für ein Leerzeichen prüft es das Zeichen vor dem Cursor. Es sammelt keine Seiteninhalte und keinen Verlauf.
-Was auf Ihrem Computer bleibt
-Die gewählten Sprachen, der Platz von Mikrofon und Leiste und ob die Einrichtung fertig ist. Beim Entfernen der Erweiterung wird das Gespeicherte gelöscht. Die erste Sprache ergibt sich aus der Zeitzone des Computers, die weder gespeichert noch gesendet wird.
-Updates
-Die Desktop-App fragt GitHub beim Start und alle sechs Stunden nach einer neuen Version. GitHub sieht dabei Ihre Internetadresse, wie bei jedem Download. Über Sie oder Ihre Worte wird nichts gesendet.
-Diese Website
-Ihr Browser merkt sich die gewählte Sprache und das dunkle Aussehen. Die Seite errät Ihre erste Sprache aus Land und Browser. Das Menü oben kommt von accounts.softnove.com, der gemeinsamen Anmeldung unserer Apps. Kotha braucht sie nicht. Cloudflare betreibt die Seite.
-Nachrichten und Bewertungen
-Wenn Sie uns schreiben, erhalten wir Name, E-Mail und Text, bei einer Problemmeldung auch das Gerät und Ihre Angaben. Sie liegen im Support-Postfach von SoftNove und gehen an unsere E-Mail, damit wir antworten können. Eine Bewertung zeigen wir nur mit Ihrer Erlaubnis und nie mit Ihrer E-Mail. Schreiben Sie uns, wenn Ihre gelöscht werden soll.
-Dies ist eine Übersetzung. Bei Abweichungen gilt die englische Fassung.
+So schreibt man mit der Stimme
+Drei kostenlose Wege, durch Sprechen zu schreiben: in Google Docs, in jedem Programm mit Kotha und auf einem Android-Handy.
+In Google Docs
+Öffne in Chrome ein Dokument auf docs.google.com.
+Wähle *Tools*, dann *Voice typing*, oder drücke {Ctrl} {Shift} {S}.
+Wähle über dem Mikrofon deine Sprache, klicke auf das Mikrofon und sprich.
+Das geht nur in Google Docs. Für einen Chat oder eine E-Mail musst du den Text kopieren.
+In jedem Textfeld und Programm
+Kotha ist kostenlos. Die Chrome-Erweiterung zeigt ein Mikrofon an deinem Textfeld, und die App schreibt in jedem Programm auf dem Computer.
+Auf einem Android-Handy
+Installiere Gboard aus Google Play, falls es fehlt, und wähle es als Tastatur.
+Öffne in den Einstellungen von Gboard *Languages* und füge deine Sprache hinzu.
+Öffne eine App, wähle diese Sprache auf der Tastatur, tippe auf das Mikrofon und sprich.
+Wenn es nicht funktioniert
+Prüfe, ob der Browser oder die App das Mikrofon benutzen darf und ob kein anderes Programm es benutzt.
+Prüfe, ob die gewählte Sprache die ist, die du sprichst.
+Sprich ganze Sätze nah am Mikrofon und prüfe dein Internet.
+Lies den Text einmal, bevor du ihn abschickst. Namen und Zahlen sind am häufigsten falsch.
+Wird gesendet…
+Nachricht erhalten. Danke!
+Senden nicht möglich. Prüfe deine E-Mail-Adresse und versuche es gleich noch einmal.
+Unklar, ob die Nachricht angekommen ist. Prüfe dein Internet oder schreib uns eine E-Mail.
 Alle Versionen von Kotha, die neueste zuerst.
 Die Leiste bewegt sich mit Ihrer Stimme, Esc beendet das Diktat, und Sie wählen Ihr eigenes Tastenkürzel. Die Website hat Hilfe für jedes Gerät.
 Kotha bricht nicht mehr ab, wenn der Mac Chrome schließt oder das Internet kurz ausfällt. Die App hat ein Fenster für Einstellungen, Hilfe und Ihre Version.
@@ -558,24 +575,28 @@ O que você acha do Kotha?
 Vocês podem mostrar meu nome e minha avaliação neste site.
 Sua avaliação
 Enviar avaliação
-Última atualização: {DATE}
-Em resumo
-O Kotha nunca guarda sua voz nem suas palavras. Não há servidor nosso por trás da extensão ou do aplicativo, nem análise de uso, nem anúncios, e não vendemos dados.
-Sua voz
-O Kotha só usa o microfone depois que você inicia e para quando você aperta Stop ou Esc, ou sai da aba. O aplicativo de computador ouve pelo Chrome ou Edge do seu computador e também para depois de um minuto sem palavras. Seu navegador envia o áudio ao próprio serviço de voz: Google no Chrome, Microsoft no Edge. As políticas de privacidade deles valem para esse áudio.
-Suas palavras
-As palavras vão para a caixa de texto que você escolheu, onde está o cursor, ou para a área de transferência. O Kotha não as envia a lugar nenhum.
-Os sites que você visita
-O Kotha funciona nas páginas que você visita para mostrar o microfone e digitar na sua caixa de texto. Para pôr um espaço, ele olha o caractere antes do cursor. Não coleta o conteúdo das páginas nem seu histórico.
-O que fica no seu computador
-Os idiomas que você escolheu, o lugar do microfone e da barra e se você terminou a configuração. Remover a extensão apaga o que ela guardou. O primeiro idioma vem do fuso horário do computador, que não é guardado nem enviado.
-Atualizações
-O aplicativo de computador pergunta ao GitHub se há versão nova ao abrir e a cada seis horas. O GitHub vê seu endereço de internet, como em qualquer download. Nada sobre você ou suas palavras é enviado.
-Este site
-Seu navegador lembra o idioma e o visual escuro que você escolher. O site deduz seu primeiro idioma pelo país e pelo navegador. O menu do alto vem de accounts.softnove.com, o login comum dos nossos aplicativos. O Kotha não precisa dele. A Cloudflare hospeda o site.
-Mensagens e avaliações
-Quando você nos escreve, recebemos seu nome, e-mail e texto e, em um relato de problema, também o dispositivo e os detalhes informados. Ficam na caixa de suporte da SoftNove e vão para o nosso e-mail, para podermos responder. Só mostramos uma avaliação se você permitiu, e nunca com seu e-mail. Escreva se quiser apagar a sua.
-Esta é uma tradução. Se algo for diferente, vale a versão em inglês.
+Como escrever com a voz
+Três formas gratuitas de escrever falando: no Google Docs, em qualquer programa com o Kotha e num telefone Android.
+No Google Docs
+Abra um documento em docs.google.com no Chrome.
+Escolha *Tools* e depois *Voice typing*, ou pressione {Ctrl} {Shift} {S}.
+Escolha o seu idioma acima do microfone, clique no microfone e fale.
+Só funciona no Google Docs. Para usar o texto numa conversa ou num e-mail, copie-o.
+Em qualquer caixa de texto ou programa
+O Kotha é gratuito. A extensão do Chrome põe um microfone na caixa de texto que você usa, e o aplicativo escreve em qualquer programa do computador.
+Num telefone Android
+Instale o Gboard pelo Google Play se o telefone não o tiver e escolha-o como teclado.
+Nas configurações do Gboard, abra *Languages* e adicione o seu idioma.
+Abra qualquer aplicativo, escolha esse idioma no teclado, toque no microfone e fale.
+Se não funcionar
+Verifique se o navegador ou o aplicativo pode usar o microfone e se nenhum outro programa o está usando.
+Verifique se o idioma escolhido é o que você fala.
+Diga frases completas perto do microfone e verifique a sua internet.
+Leia o texto uma vez antes de enviar. Nomes e números são os erros mais comuns.
+Enviando…
+Mensagem recebida. Obrigado!
+Não foi possível enviar. Verifique o seu e-mail e tente de novo daqui a pouco.
+Não sabemos se chegou. Verifique a sua internet ou escreva-nos por e-mail.
 Todas as versões do Kotha, a mais nova primeiro.
 A barra se move com sua voz, Esc encerra o ditado e você escolhe seu atalho. O site tem ajuda para cada dispositivo.
 O Kotha não para mais no meio quando o Mac fecha o Chrome ou a internet falha por um instante. O aplicativo tem uma janela com configurações, ajuda e sua versão.
@@ -675,24 +696,28 @@ Come ti trovi con Kotha?
 Potete mostrare il mio nome e la mia recensione su questo sito.
 La tua recensione
 Invia recensione
-Ultimo aggiornamento: {DATE}
-In breve
-Kotha non conserva mai la tua voce né le tue parole. Dietro l’estensione e l’app non c’è un nostro server, non ci sono statistiche né pubblicità, e non vendiamo dati.
-La tua voce
-Kotha usa il microfono solo dopo che lo avvii e si ferma quando premi Stop o Esc, o lasci la scheda. L’app desktop ascolta tramite Chrome o Edge sul tuo computer e si ferma anche dopo un minuto senza parole. Il browser invia l’audio al proprio servizio vocale: Google per Chrome, Microsoft per Edge. A quell’audio si applicano le loro norme sulla privacy.
-Le tue parole
-Le parole vanno nella casella di testo scelta, dove si trova il cursore, o negli appunti. Kotha non le invia da nessuna parte.
-I siti che visiti
-Kotha funziona sulle pagine che visiti per mostrare il microfono e scrivere nella casella di testo. Per aggiungere uno spazio guarda il carattere prima del cursore. Non raccoglie il contenuto delle pagine né la cronologia.
-Cosa resta sul tuo computer
-Le lingue scelte, la posizione del microfono e della barra, e se hai finito la configurazione. Rimuovendo l’estensione si cancella ciò che ha salvato. La prima lingua viene dal fuso orario del computer, che non viene salvato né inviato.
-Aggiornamenti
-L’app desktop chiede a GitHub se c’è una nuova versione all’avvio e ogni sei ore. GitHub vede il tuo indirizzo internet, come in ogni download. Non viene inviato nulla su di te o sulle tue parole.
-Questo sito
-Il browser ricorda la lingua e l’aspetto scuro che scegli. Il sito indovina la prima lingua dal tuo Paese e dal browser. Il menu in alto viene da accounts.softnove.com, l’accesso comune delle nostre app. Kotha non ne ha bisogno. Il sito è ospitato da Cloudflare.
-Messaggi e recensioni
-Quando ci scrivi riceviamo nome, email e testo e, per un problema, anche il dispositivo e i dettagli che dai. Restano nella casella di assistenza di SoftNove e arrivano alla nostra email, così possiamo rispondere. Mostriamo una recensione solo se l’hai permesso, e mai con la tua email. Scrivici se vuoi far cancellare la tua.
-Questa è una traduzione. In caso di differenze vale la versione inglese.
+Come scrivere con la voce
+Tre modi gratuiti per scrivere parlando: in Google Docs, in ogni programma con Kotha e su un telefono Android.
+In Google Docs
+Apri un documento su docs.google.com in Chrome.
+Scegli *Tools*, poi *Voice typing*, oppure premi {Ctrl} {Shift} {S}.
+Scegli la tua lingua sopra il microfono, clicca sul microfono e parla.
+Funziona solo in Google Docs. Per usare il testo in una chat o in un’email, copialo.
+In ogni casella di testo o programma
+Kotha è gratuito. L’estensione per Chrome mette un microfono sulla casella di testo che usi, e l’app scrive in ogni programma del computer.
+Su un telefono Android
+Installa Gboard da Google Play se il telefono non ce l’ha e sceglilo come tastiera.
+Nelle impostazioni di Gboard apri *Languages* e aggiungi la tua lingua.
+Apri un’app, scegli quella lingua sulla tastiera, tocca il microfono e parla.
+Se non funziona
+Controlla che il browser o l’app possa usare il microfono e che nessun altro programma lo stia usando.
+Controlla che la lingua scelta sia quella che parli.
+Pronuncia frasi intere vicino al microfono e controlla la connessione a internet.
+Rileggi il testo prima di inviarlo. Nomi e numeri sono gli errori più frequenti.
+Invio in corso…
+Messaggio ricevuto. Grazie!
+Invio non riuscito. Controlla il tuo indirizzo email e riprova tra poco.
+Non sappiamo se è arrivato. Controlla la connessione a internet o scrivici un’email.
 Tutte le versioni di Kotha, dalla più recente.
 La barra si muove con la tua voce, Esc ferma la dettatura e scegli tu la scorciatoia. Il sito ha un aiuto per ogni dispositivo.
 Kotha non si ferma più a metà quando il Mac chiude Chrome o internet cade per un attimo. L’app ha una finestra con impostazioni, aiuto e versione.
@@ -792,24 +817,28 @@ Hoe vind je Kotha?
 Jullie mogen mijn naam en review op deze site tonen.
 Je review
 Review versturen
-Laatst bijgewerkt: {DATE}
-In het kort
-Kotha bewaart nooit je stem of je woorden. Achter de extensie en de app zit geen server van ons, er zijn geen statistieken en geen advertenties, en we verkopen geen gegevens.
-Je stem
-Kotha gebruikt de microfoon pas nadat je start, en stopt als je op Stop of Esc drukt of het tabblad verlaat. De desktop-app luistert via Chrome of Edge op je computer en stopt ook na een minuut zonder woorden. Je browser stuurt het geluid naar zijn eigen spraakdienst: Google voor Chrome, Microsoft voor Edge. Hun privacybeleid geldt voor dat geluid.
-Je woorden
-De woorden gaan naar het gekozen tekstvak, waar je cursor staat, of naar je klembord. Kotha stuurt ze nergens heen.
-De sites die je bezoekt
-Kotha draait op de pagina’s die je bezoekt om de microfoon te tonen en in je tekstvak te typen. Voor een spatie kijkt het naar het teken vóór de cursor. Het verzamelt geen pagina-inhoud of browsegeschiedenis.
-Wat op je computer blijft
-De gekozen talen, de plek van de microfoon en de balk, en of je klaar bent met instellen. Verwijder je de extensie, dan is wat die bewaarde weg. De eerste taal volgt uit de tijdzone van de computer, die niet wordt bewaard of verstuurd.
-Updates
-De desktop-app vraagt GitHub bij het starten en elke zes uur of er een nieuwe versie is. GitHub ziet je internetadres, zoals bij elke download. Er wordt niets over jou of je woorden verstuurd.
-Deze website
-Je browser onthoudt de taal en het donkere uiterlijk dat je kiest. De site raadt je eerste taal uit je land en browser. Het menu bovenaan komt van accounts.softnove.com, de gedeelde login van onze apps. Kotha heeft die niet nodig. Cloudflare host de site.
-Berichten en reviews
-Als je ons schrijft, krijgen we je naam, e-mail en tekst, en bij een probleem ook het apparaat en de gegevens die je geeft. Ze staan in de supportinbox van SoftNove en gaan naar onze e-mail, zodat we kunnen antwoorden. Een review tonen we alleen als je dat goedvond, en nooit met je e-mail. Schrijf ons als je die van jou wilt laten verwijderen.
-Dit is een vertaling. Wijkt iets af, dan geldt de Engelse versie.
+Typen met je stem
+Drie gratis manieren om te typen door te praten: in Google Docs, in elk programma met Kotha en op een Android-telefoon.
+In Google Docs
+Open in Chrome een document op docs.google.com.
+Kies *Tools* en dan *Voice typing*, of druk op {Ctrl} {Shift} {S}.
+Kies boven de microfoon je taal, klik op de microfoon en praat.
+Dit werkt alleen in Google Docs. Voor een chat of e-mail moet je de tekst kopiëren.
+In elk tekstvak en programma
+Kotha is gratis. De Chrome-extensie zet een microfoon bij het tekstvak dat je gebruikt, en de app typt in elk programma op je computer.
+Op een Android-telefoon
+Installeer Gboard uit Google Play als je telefoon het niet heeft en kies het als toetsenbord.
+Open in de instellingen van Gboard *Languages* en voeg je taal toe.
+Open een app, kies die taal op het toetsenbord, tik op de microfoon en praat.
+Als het niet werkt
+Controleer of de browser of app de microfoon mag gebruiken en of geen ander programma hem gebruikt.
+Controleer of de gekozen taal de taal is die je spreekt.
+Spreek hele zinnen dicht bij de microfoon en controleer je internet.
+Lees de tekst een keer voordat je hem verstuurt. Namen en getallen gaan het vaakst fout.
+Verzenden…
+Bericht ontvangen. Bedankt!
+Verzenden lukt niet. Controleer je e-mailadres en probeer het zo nog eens.
+Niet duidelijk of het is aangekomen. Controleer je internet of stuur ons een e-mail.
 Alle versies van Kotha, de nieuwste eerst.
 De balk beweegt met je stem, Esc stopt het dicteren en je kiest je eigen sneltoets. De website heeft hulp voor elk apparaat.
 Kotha stopt niet meer halverwege als de Mac Chrome sluit of het internet even wegvalt. De app heeft een venster voor instellingen, hulp en je versie.
@@ -909,24 +938,28 @@ Vad tycker du om Kotha?
 Ni får visa mitt namn och omdöme på den här webbplatsen.
 Ditt omdöme
 Skicka omdöme
-Senast uppdaterad: {DATE}
-I korthet
-Kotha sparar aldrig din röst eller dina ord. Vi har ingen server bakom tillägget eller appen, ingen statistik och ingen reklam, och vi säljer inga uppgifter.
-Din röst
-Kotha använder mikrofonen först när du startar och slutar när du trycker på Stop eller Esc, eller lämnar fliken. Skrivbordsappen lyssnar genom Chrome eller Edge på din dator och slutar också efter en minut utan ord. Webbläsaren skickar ljudet till sin egen taltjänst: Google för Chrome, Microsoft för Edge. Deras integritetspolicyer gäller för ljudet.
-Dina ord
-Orden hamnar i textrutan du valt, där markören står, eller i urklipp. Kotha skickar dem ingenstans.
-Webbplatserna du besöker
-Kotha körs på sidorna du besöker för att visa mikrofonen och skriva i din textruta. För att lägga till ett mellanslag tittar det på tecknet före markören. Det samlar inte in sidinnehåll eller webbhistorik.
-Det som stannar på din dator
-Språken du valt, mikrofonens och radens plats och om du är klar med inställningen. Tar du bort tillägget raderas det som sparats. Det första språket kommer från datorns tidszon, som varken sparas eller skickas.
-Uppdateringar
-Skrivbordsappen frågar GitHub efter en ny version vid start och var sjätte timme. GitHub ser din internetadress, som vid all nedladdning. Inget om dig eller dina ord skickas.
-Den här webbplatsen
-Webbläsaren minns språket och det mörka utseendet du väljer. Webbplatsen gissar ditt första språk från land och webbläsare. Menyn högst upp kommer från accounts.softnove.com, våra appars gemensamma inloggning. Kotha behöver den inte. Cloudflare driver webbplatsen.
-Meddelanden och omdömen
-När du skriver till oss får vi ditt namn, din e-post och texten, och i en felrapport även enheten och uppgifterna du anger. De finns i SoftNoves supportinkorg och skickas till vår e-post så att vi kan svara. Vi visar ett omdöme bara om du tillåtit det, och aldrig med din e-post. Skriv till oss om du vill få ditt borttaget.
-Detta är en översättning. Om något skiljer sig gäller den engelska versionen.
+Så skriver du med rösten
+Tre gratis sätt att skriva genom att tala: i Google Docs, i alla program med Kotha och på en Android-telefon.
+I Google Docs
+Öppna ett dokument på docs.google.com i Chrome.
+Välj *Tools* och sedan *Voice typing*, eller tryck på {Ctrl} {Shift} {S}.
+Välj ditt språk ovanför mikrofonen, klicka på mikrofonen och tala.
+Det fungerar bara i Google Docs. Till en chatt eller ett mejl får du kopiera texten.
+I alla textrutor och program
+Kotha är gratis. Chrome-tillägget sätter en mikrofon på textrutan du använder, och appen skriver i alla program på datorn.
+På en Android-telefon
+Installera Gboard från Google Play om telefonen saknar det och välj det som tangentbord.
+Öppna *Languages* i inställningarna för Gboard och lägg till ditt språk.
+Öppna en app, välj språket på tangentbordet, tryck på mikrofonen och tala.
+Om det inte fungerar
+Kontrollera att webbläsaren eller appen får använda mikrofonen och att inget annat program använder den.
+Kontrollera att det valda språket är det du talar.
+Tala i hela meningar nära mikrofonen och kontrollera ditt internet.
+Läs texten en gång innan du skickar den. Namn och siffror blir oftast fel.
+Skickar…
+Meddelandet har kommit fram. Tack!
+Det gick inte att skicka. Kontrollera din e-postadress och försök igen om en stund.
+Det är oklart om det kom fram. Kontrollera ditt internet eller mejla oss.
 Alla versioner av Kotha, den nyaste först.
 Raden rör sig med din röst, Esc stoppar dikteringen och du väljer ditt eget kortkommando. Webbplatsen har hjälp för varje enhet.
 Kotha stannar inte längre halvvägs när Mac stänger Chrome eller internet bryts en stund. Appen har ett fönster för inställningar, hjälp och din version.
@@ -1026,24 +1059,28 @@ Jak oceniasz Kotha?
 Możecie pokazać moje imię i opinię na tej stronie.
 Twoja opinia
 Wyślij opinię
-Ostatnia aktualizacja: {DATE}
-W skrócie
-Kotha nigdy nie zapisuje twojego głosu ani słów. Za rozszerzeniem i aplikacją nie stoi żaden nasz serwer, nie ma statystyk ani reklam i nie sprzedajemy danych.
-Twój głos
-Kotha używa mikrofonu dopiero po uruchomieniu i kończy, gdy naciśniesz Stop lub Esc albo opuścisz kartę. Aplikacja na komputer słucha przez Chrome lub Edge na twoim komputerze i kończy też po minucie bez słów. Przeglądarka wysyła dźwięk do własnej usługi mowy: Google w Chrome, Microsoft w Edge. Do tego dźwięku stosują się ich zasady prywatności.
-Twoje słowa
-Słowa trafiają do wybranego pola tekstowego, tam gdzie jest kursor, lub do schowka. Kotha nigdzie ich nie wysyła.
-Strony, które odwiedzasz
-Kotha działa na odwiedzanych stronach, by pokazać mikrofon i pisać w polu tekstowym. Aby dodać spację, sprawdza znak przed kursorem. Nie zbiera treści stron ani historii przeglądania.
-Co zostaje na twoim komputerze
-Wybrane języki, miejsce mikrofonu i paska oraz to, czy zakończono konfigurację. Usunięcie rozszerzenia kasuje to, co zapisało. Pierwszy język wynika ze strefy czasowej komputera, która nie jest zapisywana ani wysyłana.
-Aktualizacje
-Aplikacja na komputer pyta GitHub o nową wersję przy starcie i co sześć godzin. GitHub widzi twój adres internetowy, jak przy każdym pobieraniu. Nic o tobie ani twoich słowach nie jest wysyłane.
-Ta strona
-Przeglądarka pamięta wybrany język i ciemny wygląd. Strona zgaduje pierwszy język po kraju i przeglądarce. Menu u góry pochodzi z accounts.softnove.com, wspólnego logowania naszych aplikacji. Kotha go nie potrzebuje. Stronę obsługuje Cloudflare.
-Wiadomości i opinie
-Gdy do nas piszesz, otrzymujemy imię, e-mail i tekst, a w zgłoszeniu problemu także urządzenie i podane dane. Są w skrzynce wsparcia SoftNove i trafiają na nasz e-mail, byśmy mogli odpowiedzieć. Opinię pokazujemy tylko za twoją zgodą i nigdy z adresem e-mail. Napisz, jeśli chcesz usunąć swoją.
-To jest tłumaczenie. W razie różnic obowiązuje wersja angielska.
+Jak pisać głosem
+Trzy darmowe sposoby pisania mową: w Google Docs, w każdym programie z Kotha i na telefonie z Androidem.
+W Google Docs
+Otwórz w Chrome dokument na docs.google.com.
+Wybierz *Tools*, potem *Voice typing*, albo naciśnij {Ctrl} {Shift} {S}.
+Wybierz język nad mikrofonem, kliknij mikrofon i mów.
+To działa tylko w Google Docs. Aby użyć tekstu w czacie lub e-mailu, skopiuj go.
+W każdym polu tekstowym i programie
+Kotha jest darmowa. Rozszerzenie Chrome pokazuje mikrofon przy polu tekstowym, a aplikacja pisze w każdym programie na komputerze.
+Na telefonie z Androidem
+Zainstaluj Gboard z Google Play, jeśli telefon go nie ma, i ustaw jako klawiaturę.
+W ustawieniach Gboard otwórz *Languages* i dodaj swój język.
+Otwórz dowolną aplikację, wybierz ten język na klawiaturze, dotknij mikrofonu i mów.
+Jeśli nie działa
+Sprawdź, czy przeglądarka lub aplikacja może używać mikrofonu i czy nie używa go inny program.
+Sprawdź, czy wybrany język to ten, którym mówisz.
+Mów pełnymi zdaniami blisko mikrofonu i sprawdź internet.
+Przeczytaj tekst, zanim go wyślesz. Najczęściej błędne są nazwiska i liczby.
+Wysyłanie…
+Wiadomość dotarła. Dziękujemy!
+Nie udało się wysłać. Sprawdź adres e-mail i spróbuj ponownie za chwilę.
+Nie wiadomo, czy dotarła. Sprawdź internet albo napisz do nas e-mail.
 Wszystkie wersje Kotha, od najnowszej.
 Pasek porusza się z twoim głosem, Esc kończy dyktowanie, a skrót wybierasz sam. Strona ma pomoc dla każdego urządzenia.
 Kotha nie przerywa już w połowie, gdy Mac zamyka Chrome lub internet na chwilę zniknie. Aplikacja ma okno z ustawieniami, pomocą i numerem wersji.
@@ -1143,24 +1180,28 @@ Jak jste s Kotha spokojeni?
 Moje jméno a recenzi můžete na tomto webu zobrazit.
 Vaše recenze
 Odeslat recenzi
-Naposledy aktualizováno: {DATE}
-Stručně
-Kotha nikdy neukládá váš hlas ani slova. Za rozšířením ani aplikací není žádný náš server, žádná analytika ani reklamy a data neprodáváme.
-Váš hlas
-Kotha používá mikrofon až po spuštění a přestane, když stisknete Stop nebo Esc, nebo opustíte kartu. Aplikace pro počítač poslouchá přes Chrome nebo Edge ve vašem počítači a přestane i po minutě bez slov. Prohlížeč posílá zvuk své hlasové službě: Google u Chromu, Microsoft u Edge. Pro tento zvuk platí jejich zásady soukromí.
-Vaše slova
-Slova jdou do zvoleného textového pole, kde máte kurzor, nebo do schránky. Kotha je nikam neposílá.
-Weby, které navštěvujete
-Kotha běží na navštívených stránkách, aby ukázala mikrofon a psala do textového pole. Kvůli mezeře zkontroluje znak před kurzorem. Obsah stránek ani historii neshromažďuje.
-Co zůstává ve vašem počítači
-Zvolené jazyky, umístění mikrofonu a lišty a to, zda jste dokončili nastavení. Odebráním rozšíření se uložené údaje smažou. První jazyk vychází z časového pásma počítače, které se neukládá ani neposílá.
-Aktualizace
-Aplikace pro počítač se GitHubu ptá na novou verzi při spuštění a každých šest hodin. GitHub vidí vaši internetovou adresu jako při každém stahování. Nic o vás ani vašich slovech se neposílá.
-Tento web
-Prohlížeč si pamatuje zvolený jazyk a tmavý vzhled. Web odhaduje první jazyk podle země a prohlížeče. Horní nabídka pochází z accounts.softnove.com, společného přihlášení našich aplikací. Kotha ho nepotřebuje. Web provozuje Cloudflare.
-Zprávy a recenze
-Když nám napíšete, dostaneme jméno, e-mail a text, u hlášení problému i zařízení a uvedené údaje. Jsou ve schránce podpory SoftNove a chodí na náš e-mail, abychom mohli odpovědět. Recenzi zobrazíme jen s vaším svolením a nikdy s e-mailem. Napište nám, pokud chcete svou smazat.
-Toto je překlad. Pokud se něco liší, platí anglická verze.
+Jak psát hlasem
+Tři bezplatné způsoby, jak psát mluvením: v Google Docs, v každém programu s Kotha a na telefonu s Androidem.
+V Google Docs
+Otevřete v Chrome dokument na docs.google.com.
+Zvolte *Tools*, pak *Voice typing*, nebo stiskněte {Ctrl} {Shift} {S}.
+Nad mikrofonem zvolte svůj jazyk, klikněte na mikrofon a mluvte.
+Funguje to jen v Google Docs. Do chatu nebo e-mailu musíte text zkopírovat.
+V každém textovém poli a programu
+Kotha je zdarma. Rozšíření pro Chrome přidá mikrofon k textovému poli a aplikace píše v každém programu v počítači.
+Na telefonu s Androidem
+Nainstalujte Gboard z Google Play, pokud ho telefon nemá, a nastavte ho jako klávesnici.
+V nastavení Gboard otevřete *Languages* a přidejte svůj jazyk.
+Otevřete libovolnou aplikaci, zvolte na klávesnici tento jazyk, klepněte na mikrofon a mluvte.
+Když to nefunguje
+Zkontrolujte, že prohlížeč nebo aplikace smí používat mikrofon a že ho nepoužívá jiný program.
+Zkontrolujte, že zvolený jazyk je ten, kterým mluvíte.
+Mluvte v celých větách blízko mikrofonu a zkontrolujte internet.
+Než text odešlete, jednou si ho přečtěte. Nejčastěji bývají špatně jména a čísla.
+Odesílání…
+Zpráva dorazila. Děkujeme!
+Nepodařilo se odeslat. Zkontrolujte e-mailovou adresu a zkuste to za chvíli znovu.
+Není jisté, zda zpráva dorazila. Zkontrolujte internet nebo nám napište e-mail.
 Všechny verze Kotha, nejnovější první.
 Lišta se hýbe s vaším hlasem, Esc ukončí diktování a zkratku si zvolíte sami. Web má nápovědu pro každé zařízení.
 Kotha se už nezastaví v půlce, když Mac zavře Chrome nebo na chvíli vypadne internet. Aplikace má okno s nastavením, nápovědou a verzí.
@@ -1260,24 +1301,28 @@ Cum ți se pare Kotha?
 Puteți afișa numele și recenzia mea pe acest site.
 Recenzia ta
 Trimite recenzia
-Ultima actualizare: {DATE}
-Pe scurt
-Kotha nu-ți păstrează niciodată vocea sau cuvintele. În spatele extensiei și al aplicației nu e niciun server al nostru, nu avem statistici sau reclame și nu vindem date.
-Vocea ta
-Kotha folosește microfonul doar după ce îl pornești și se oprește când apeși Stop sau Esc ori părăsești fila. Aplicația ascultă prin Chrome sau Edge de pe calculatorul tău și se oprește și după un minut fără cuvinte. Browserul trimite sunetul la propriul serviciu de voce: Google pentru Chrome, Microsoft pentru Edge. Pentru acel sunet se aplică politicile lor de confidențialitate.
-Cuvintele tale
-Cuvintele merg în caseta de text aleasă, unde e cursorul, sau în clipboard. Kotha nu le trimite nicăieri.
-Site-urile pe care le vizitezi
-Kotha rulează pe paginile vizitate ca să arate microfonul și să scrie în caseta ta. Ca să adauge un spațiu, verifică semnul dinaintea cursorului. Nu adună conținutul paginilor sau istoricul.
-Ce rămâne pe calculatorul tău
-Limbile alese, locul microfonului și al barei și dacă ai terminat configurarea. Când scoți extensia, se șterge ce a păstrat. Prima limbă vine din fusul orar al calculatorului, care nu e păstrat sau trimis.
-Actualizări
-Aplicația întreabă GitHub de o versiune nouă la pornire și la fiecare șase ore. GitHub îți vede adresa de internet, ca la orice descărcare. Nu se trimite nimic despre tine sau cuvintele tale.
-Acest site
-Browserul ține minte limba și aspectul întunecat alese. Site-ul ghicește prima limbă după țară și browser. Meniul de sus vine de la accounts.softnove.com, autentificarea comună a aplicațiilor noastre. Kotha nu are nevoie de ea. Site-ul rulează pe Cloudflare.
-Mesaje și recenzii
-Când ne scrii, primim numele, e-mailul și textul, iar la o problemă și dispozitivul și detaliile date. Se păstrează în căsuța de asistență SoftNove și ajung în e-mailul nostru, ca să putem răspunde. Arătăm o recenzie doar dacă ai permis și niciodată cu e-mailul tău. Scrie-ne dacă vrei s-o ștergem pe a ta.
-Aceasta este o traducere. Dacă ceva diferă, contează versiunea în engleză.
+Cum scrii cu vocea
+Trei moduri gratuite de a scrie vorbind: în Google Docs, în orice program cu Kotha și pe un telefon Android.
+În Google Docs
+Deschide în Chrome un document pe docs.google.com.
+Alege *Tools*, apoi *Voice typing*, sau apasă {Ctrl} {Shift} {S}.
+Alege limba deasupra microfonului, dă clic pe microfon și vorbește.
+Merge doar în Google Docs. Pentru un chat sau un e-mail, copiază textul.
+În orice casetă de text sau program
+Kotha este gratuit. Extensia Chrome pune un microfon pe caseta de text folosită, iar aplicația scrie în orice program de pe computer.
+Pe un telefon Android
+Instalează Gboard din Google Play dacă telefonul nu îl are și alege-l ca tastatură.
+În setările Gboard, deschide *Languages* și adaugă limba ta.
+Deschide orice aplicație, alege limba pe tastatură, atinge microfonul și vorbește.
+Dacă nu funcționează
+Verifică dacă browserul sau aplicația poate folosi microfonul și dacă niciun alt program nu îl folosește.
+Verifică dacă limba aleasă este cea pe care o vorbești.
+Spune propoziții întregi aproape de microfon și verifică internetul.
+Citește textul o dată înainte să îl trimiți. Numele și numerele ies cel mai des greșit.
+Se trimite…
+Mesaj primit. Mulțumim!
+Nu s-a putut trimite. Verifică adresa de e-mail și încearcă din nou puțin mai târziu.
+Nu știm dacă a ajuns. Verifică internetul sau scrie-ne pe e-mail.
 Toate versiunile Kotha, cea mai nouă prima.
 Bara se mișcă odată cu vocea ta, Esc oprește dictarea și îți alegi propria scurtătură. Site-ul are ajutor pentru fiecare dispozitiv.
 Kotha nu se mai oprește la jumătate când Mac-ul închide Chrome sau internetul cade o clipă. Aplicația are o fereastră cu setări, ajutor și versiune.
@@ -1377,24 +1422,28 @@ Hogy tetszik a Kotha?
 Megjelenhet a nevem és a véleményem ezen az oldalon.
 Az Ön véleménye
 Vélemény küldése
-Utoljára frissítve: {DATE}
-Röviden
-A Kotha soha nem őrzi meg a hangját vagy a szavait. A bővítmény és az alkalmazás mögött nincs saját szerverünk, nincs elemzés és reklám, és nem adunk el adatokat.
-Az Ön hangja
-A Kotha csak indítás után használja a mikrofont, és leáll, ha megnyomja a Stop vagy az Esc gombot, vagy elhagyja a lapot. Az asztali alkalmazás a gépén lévő Chrome-on vagy Edge-en át hallgat, és egy perc szó nélkül is leáll. A böngésző a saját beszédszolgáltatásának küldi a hangot: Chrome esetén a Google, Edge esetén a Microsoft. Erre az ő adatvédelmi szabályaik érvényesek.
-Az Ön szavai
-A szavak a választott szövegmezőbe kerülnek, a kurzorhoz, vagy a vágólapra. A Kotha sehová nem küldi el őket.
-A felkeresett oldalak
-A Kotha a felkeresett oldalakon fut, hogy megmutassa a mikrofont, és a szövegmezőbe írjon. Szóköz miatt megnézi a kurzor előtti karaktert. Oldaltartalmat és böngészési előzményt nem gyűjt.
-Ami a gépén marad
-A választott nyelvek, a mikrofon és a sáv helye, és hogy befejezte-e a beállítást. A bővítmény eltávolítása törli, amit megőrzött. Az első nyelv a gép időzónájából adódik, amelyet nem tárolunk és nem küldünk el.
-Frissítések
-Az asztali alkalmazás indításkor és hatóránként megkérdezi a GitHubot, van-e új verzió. A GitHub látja az internetcímét, mint bármely letöltésnél. Önről és a szavairól semmi nem kerül elküldésre.
-Ez a weboldal
-A böngésző megjegyzi a választott nyelvet és a sötét megjelenést. Az oldal az országból és a böngészőből találja ki az első nyelvet. A felső menü az accounts.softnove.com címről jön, ez az alkalmazásaink közös bejelentkezése. A Kothának nem kell. Az oldalt a Cloudflare futtatja.
-Üzenetek és vélemények
-Ha ír nekünk, megkapjuk a nevét, e-mail-címét és a szöveget, hibajelentésnél az eszközt és a megadott adatokat is. Ezek a SoftNove ügyfélszolgálati postaládájában vannak, és az e-mailünkre is megérkeznek, hogy válaszolhassunk. Véleményt csak az engedélyével mutatunk, e-mail-címmel soha. Írjon, ha törölni szeretné a sajátját.
-Ez egy fordítás. Eltérés esetén az angol változat érvényes.
+Írás hanggal
+Három ingyenes mód, hogy beszéddel írj: a Google Docsban, a Kothával bármely programban, és Android telefonon.
+A Google Docsban
+Nyiss meg a Chrome-ban egy dokumentumot a docs.google.com oldalon.
+Válaszd a *Tools*, majd a *Voice typing* menüt, vagy nyomd meg: {Ctrl} {Shift} {S}.
+Válaszd ki a nyelvet a mikrofon fölött, kattints a mikrofonra, és beszélj.
+Ez csak a Google Docsban működik. Csevegéshez vagy e-mailhez át kell másolnod a szöveget.
+Bármely szövegmezőben és programban
+A Kotha ingyenes. A Chrome-bővítmény mikrofont tesz a használt szövegmezőre, az alkalmazás pedig a számítógép minden programjában ír.
+Android telefonon
+Telepítsd a Gboardot a Google Playről, ha nincs a telefonodon, és állítsd be billentyűzetnek.
+A Gboard beállításaiban nyisd meg a *Languages* részt, és add hozzá a nyelvedet.
+Nyiss meg egy alkalmazást, válaszd ki a nyelvet a billentyűzeten, koppints a mikrofonra, és beszélj.
+Ha nem működik
+Ellenőrizd, hogy a böngésző vagy az alkalmazás használhatja-e a mikrofont, és más program nem használja-e.
+Ellenőrizd, hogy a kiválasztott nyelven beszélsz-e.
+Mondj egész mondatokat a mikrofonhoz közel, és ellenőrizd az internetet.
+Küldés előtt olvasd át a szöveget. A nevek és a számok a leggyakoribb hibák.
+Küldés…
+Az üzenet megérkezett. Köszönjük!
+Nem sikerült elküldeni. Ellenőrizd az e-mail-címedet, és próbáld újra kicsit később.
+Nem tudni, megérkezett-e. Ellenőrizd az internetet, vagy írj nekünk e-mailt.
 A Kotha összes verziója, a legújabb elöl.
 A sáv együtt mozog a hangjával, az Esc leállítja a diktálást, és saját gyorsbillentyűt választhat. A weboldalon minden eszközhöz van segítség.
 A Kotha már nem áll le félúton, ha a Mac bezárja a Chrome-ot, vagy egy pillanatra megszakad az internet. Az alkalmazásnak van ablaka a beállításokhoz, a súgóhoz és a verzióhoz.
@@ -1494,24 +1543,28 @@ Kotha’yı nasıl buluyorsunuz?
 Adımı ve yorumumu bu sitede gösterebilirsiniz.
 Yorumunuz
 Yorumu gönder
-Son güncelleme: {DATE}
-Kısaca
-Kotha sesinizi ve sözlerinizi asla saklamaz. Uzantının ve uygulamanın arkasında bizim bir sunucumuz yok, analiz ve reklam yok, veri satmayız.
-Sesiniz
-Kotha mikrofonu yalnızca siz başlatınca kullanır; Stop veya Esc’ye basınca ya da sekmeden çıkınca durur. Masaüstü uygulaması bilgisayarınızdaki Chrome veya Edge üzerinden dinler ve bir dakika söz olmayınca da durur. Tarayıcınız sesi kendi konuşma hizmetine gönderir: Chrome için Google, Edge için Microsoft. O ses için onların gizlilik politikaları geçerlidir.
-Sözleriniz
-Sözler seçtiğiniz metin kutusuna, imlecin olduğu yere veya panonuza gider. Kotha onları hiçbir yere göndermez.
-Ziyaret ettiğiniz siteler
-Kotha, mikrofonu göstermek ve metin kutunuza yazmak için ziyaret ettiğiniz sayfalarda çalışır. Boşluk eklemek için imleçten önceki karaktere bakar. Sayfa içeriği veya gezinme geçmişi toplamaz.
-Bilgisayarınızda kalanlar
-Seçtiğiniz diller, mikrofonun ve çubuğun yeri, kurulumu bitirip bitirmediğiniz. Uzantıyı kaldırınca sakladıkları silinir. İlk dil bilgisayarın saat diliminden gelir; bu saklanmaz ve gönderilmez.
-Güncellemeler
-Masaüstü uygulaması açılışta ve altı saatte bir GitHub’a yeni sürüm sorar. GitHub, her indirmede olduğu gibi internet adresinizi görür. Sizinle veya sözlerinizle ilgili hiçbir şey gönderilmez.
-Bu web sitesi
-Tarayıcınız seçtiğiniz dili ve koyu görünümü hatırlar. Site ilk dilinizi ülkenizden ve tarayıcınızdan tahmin eder. Üstteki menü, uygulamalarımızın ortak girişi olan accounts.softnove.com adresinden gelir. Kotha’nın buna ihtiyacı yoktur. Siteyi Cloudflare çalıştırır.
-Mesajlar ve yorumlar
-Bize yazdığınızda adınızı, e-postanızı ve metni, sorun bildiriminde ayrıca cihazı ve verdiğiniz ayrıntıları alırız. Bunlar SoftNove destek kutusunda tutulur ve yanıtlayabilmemiz için e-postamıza gelir. Yorumu yalnızca izin verdiyseniz ve asla e-postanızla göstermeyiz. Sizinkinin silinmesini isterseniz yazın.
-Bu bir çeviridir. Fark varsa İngilizce sürüm geçerlidir.
+Sesle nasıl yazılır
+Konuşarak yazmanın üç ücretsiz yolu: Google Docs’ta, Kotha ile her programda ve Android telefonda.
+Google Docs’ta
+Chrome’da docs.google.com adresinde bir belge açın.
+*Tools*, ardından *Voice typing* seçin ya da {Ctrl} {Shift} {S} tuşlarına basın.
+Mikrofonun üstünden dilinizi seçin, mikrofona tıklayın ve konuşun.
+Bu yalnızca Google Docs’ta çalışır. Metni sohbette ya da e-postada kullanmak için kopyalayın.
+Her metin kutusunda ve programda
+Kotha ücretsizdir. Chrome uzantısı kullandığınız metin kutusuna mikrofon koyar, uygulaması ise bilgisayardaki her programda yazar.
+Android telefonda
+Telefonunuzda yoksa Google Play’den Gboard’u yükleyin ve klavyeniz yapın.
+Gboard ayarlarında *Languages* bölümünü açıp dilinizi ekleyin.
+Bir uygulama açın, klavyede o dili seçin, mikrofona dokunun ve konuşun.
+Çalışmazsa
+Tarayıcının ya da uygulamanın mikrofonu kullanabildiğini ve başka bir programın kullanmadığını kontrol edin.
+Seçili dilin konuştuğunuz dil olduğunu kontrol edin.
+Mikrofona yakın, tam cümlelerle konuşun ve internetinizi kontrol edin.
+Göndermeden önce metni bir kez okuyun. En çok adlar ve sayılar yanlış çıkar.
+Gönderiliyor…
+Mesajınız ulaştı. Teşekkürler!
+Gönderilemedi. E-posta adresinizi kontrol edip biraz sonra yeniden deneyin.
+Ulaşıp ulaşmadığı anlaşılamadı. İnternetinizi kontrol edin ya da bize e-posta yazın.
 Kotha’nın bütün sürümleri, en yenisi önce.
 Çubuk sesinizle hareket eder, Esc dikteyi durdurur ve kısayolunuzu siz seçersiniz. Sitede her cihaz için yardım var.
 Mac Chrome’u kapatınca veya internet bir an kesilince Kotha artık yarıda durmaz. Uygulamada ayarlar, yardım ve sürüm için bir pencere var.
@@ -1611,24 +1664,28 @@ el
 Μπορείτε να δείξετε το όνομα και την κριτική μου σε αυτόν τον ιστότοπο.
 Η κριτική σας
 Αποστολή κριτικής
-Τελευταία ενημέρωση: {DATE}
-Με λίγα λόγια
-Το Kotha δεν κρατά ποτέ τη φωνή ή τα λόγια σας. Πίσω από την επέκταση και την εφαρμογή δεν υπάρχει δικός μας διακομιστής, ούτε στατιστικά ούτε διαφημίσεις, και δεν πουλάμε δεδομένα.
-Η φωνή σας
-Το Kotha χρησιμοποιεί το μικρόφωνο μόνο αφού το ξεκινήσετε και σταματά όταν πατήσετε Stop ή Esc ή φύγετε από την καρτέλα. Η εφαρμογή υπολογιστή ακούει μέσω του Chrome ή του Edge του υπολογιστή σας και σταματά επίσης μετά από ένα λεπτό χωρίς λόγια. Το πρόγραμμα περιήγησης στέλνει τον ήχο στη δική του υπηρεσία ομιλίας: Google για το Chrome, Microsoft για το Edge. Για τον ήχο αυτό ισχύουν οι δικές τους πολιτικές απορρήτου.
-Τα λόγια σας
-Οι λέξεις πηγαίνουν στο πλαίσιο κειμένου που επιλέξατε, εκεί που είναι ο δρομέας, ή στο πρόχειρο. Το Kotha δεν τις στέλνει πουθενά.
-Οι ιστότοποι που επισκέπτεστε
-Το Kotha λειτουργεί στις σελίδες που επισκέπτεστε για να δείχνει το μικρόφωνο και να γράφει στο πλαίσιο κειμένου. Για να βάλει κενό, ελέγχει τον χαρακτήρα πριν από τον δρομέα. Δεν συλλέγει περιεχόμενο σελίδων ούτε ιστορικό.
-Τι μένει στον υπολογιστή σας
-Οι γλώσσες που επιλέξατε, η θέση του μικροφώνου και της γραμμής και αν ολοκληρώσατε τη ρύθμιση. Αν αφαιρέσετε την επέκταση, διαγράφονται όσα κράτησε. Η πρώτη γλώσσα προκύπτει από τη ζώνη ώρας του υπολογιστή, που δεν αποθηκεύεται ούτε στέλνεται.
-Ενημερώσεις
-Η εφαρμογή υπολογιστή ρωτά το GitHub για νέα έκδοση όταν ξεκινά και κάθε έξι ώρες. Το GitHub βλέπει τη διεύθυνση internet σας, όπως σε κάθε λήψη. Δεν στέλνεται τίποτα για εσάς ή τα λόγια σας.
-Αυτός ο ιστότοπος
-Το πρόγραμμα περιήγησης θυμάται τη γλώσσα και τη σκούρα εμφάνιση που επιλέγετε. Ο ιστότοπος μαντεύει την πρώτη γλώσσα από τη χώρα και το πρόγραμμα περιήγησης. Το επάνω μενού έρχεται από το accounts.softnove.com, την κοινή σύνδεση των εφαρμογών μας. Το Kotha δεν τη χρειάζεται. Τον ιστότοπο φιλοξενεί η Cloudflare.
-Μηνύματα και κριτικές
-Όταν μας γράφετε, λαμβάνουμε το όνομα, το email και το κείμενο, και σε αναφορά προβλήματος και τη συσκευή και τα στοιχεία που δίνετε. Φυλάσσονται στα εισερχόμενα υποστήριξης της SoftNove και στέλνονται στο email μας για να απαντήσουμε. Δείχνουμε κριτική μόνο αν το επιτρέψατε και ποτέ με το email σας. Γράψτε μας αν θέλετε να διαγραφεί η δική σας.
-Αυτή είναι μετάφραση. Αν κάτι διαφέρει, ισχύει η αγγλική έκδοση.
+Πώς να γράφετε με τη φωνή
+Τρεις δωρεάν τρόποι να γράφετε μιλώντας: στο Google Docs, σε κάθε πρόγραμμα με το Kotha και σε τηλέφωνο Android.
+Στο Google Docs
+Ανοίξτε ένα έγγραφο στο docs.google.com με το Chrome.
+Επιλέξτε *Tools* και μετά *Voice typing*, ή πατήστε {Ctrl} {Shift} {S}.
+Επιλέξτε τη γλώσσα σας πάνω από το μικρόφωνο, κάντε κλικ στο μικρόφωνο και μιλήστε.
+Λειτουργεί μόνο στο Google Docs. Για συνομιλία ή email, αντιγράψτε το κείμενο.
+Σε κάθε πλαίσιο κειμένου και πρόγραμμα
+Το Kotha είναι δωρεάν. Η επέκταση Chrome βάζει μικρόφωνο στο πλαίσιο κειμένου που χρησιμοποιείτε και η εφαρμογή γράφει σε κάθε πρόγραμμα του υπολογιστή.
+Σε τηλέφωνο Android
+Εγκαταστήστε το Gboard από το Google Play αν δεν υπάρχει στο τηλέφωνο και ορίστε το ως πληκτρολόγιο.
+Στις ρυθμίσεις του Gboard ανοίξτε *Languages* και προσθέστε τη γλώσσα σας.
+Ανοίξτε μια εφαρμογή, επιλέξτε αυτή τη γλώσσα στο πληκτρολόγιο, πατήστε το μικρόφωνο και μιλήστε.
+Αν δεν λειτουργεί
+Ελέγξτε ότι το πρόγραμμα περιήγησης ή η εφαρμογή μπορεί να χρησιμοποιεί το μικρόφωνο και ότι δεν το χρησιμοποιεί άλλο πρόγραμμα.
+Ελέγξτε ότι η επιλεγμένη γλώσσα είναι αυτή που μιλάτε.
+Πείτε ολόκληρες προτάσεις κοντά στο μικρόφωνο και ελέγξτε το διαδίκτυο.
+Διαβάστε το κείμενο μία φορά πριν το στείλετε. Τα ονόματα και οι αριθμοί βγαίνουν πιο συχνά λάθος.
+Αποστολή…
+Λάβαμε το μήνυμα. Ευχαριστούμε!
+Δεν στάλθηκε. Ελέγξτε τη διεύθυνση email σας και δοκιμάστε ξανά σε λίγο.
+Δεν ξέρουμε αν έφτασε. Ελέγξτε το διαδίκτυο ή γράψτε μας με email.
 Όλες οι εκδόσεις του Kotha, η νεότερη πρώτη.
 Η γραμμή κινείται με τη φωνή σας, το Esc σταματά την υπαγόρευση και επιλέγετε δική σας συντόμευση. Ο ιστότοπος έχει βοήθεια για κάθε συσκευή.
 Το Kotha δεν σταματά πια στη μέση όταν το Mac κλείνει το Chrome ή κόβεται για λίγο το internet. Η εφαρμογή έχει παράθυρο για ρυθμίσεις, βοήθεια και έκδοση.
@@ -1728,24 +1785,28 @@ Kotha исчез или выключен
 Можно показать моё имя и отзыв на этом сайте.
 Ваш отзыв
 Отправить отзыв
-Последнее обновление: {DATE}
-Коротко
-Kotha никогда не хранит ваш голос и ваши слова. За расширением и приложением нет нашего сервера, нет аналитики и рекламы, и мы не продаём данные.
-Ваш голос
-Kotha использует микрофон только после того, как вы его включите, и останавливается, когда вы нажимаете Stop или Esc либо уходите со вкладки. Приложение слушает через Chrome или Edge на вашем компьютере и тоже останавливается после минуты без слов. Браузер отправляет звук в собственную службу речи: Google для Chrome, Microsoft для Edge. К этому звуку применяются их политики конфиденциальности.
-Ваши слова
-Слова попадают в выбранное вами поле, туда, где стоит курсор, или в буфер обмена. Kotha никуда их не отправляет.
-Сайты, которые вы посещаете
-Kotha работает на открытых вами страницах, чтобы показать микрофон и печатать в поле. Чтобы поставить пробел, он смотрит на символ перед курсором. Содержимое страниц и историю он не собирает.
-Что остаётся на вашем компьютере
-Выбранные языки, место микрофона и панели и завершена ли настройка. При удалении расширения сохранённое удаляется. Первый язык определяется по часовому поясу компьютера, который не хранится и не отправляется.
-Обновления
-Приложение спрашивает GitHub о новой версии при запуске и каждые шесть часов. GitHub видит ваш интернет-адрес, как при любой загрузке. О вас и ваших словах ничего не отправляется.
-Этот сайт
-Браузер запоминает выбранный язык и тёмное оформление. Сайт угадывает первый язык по стране и браузеру. Меню вверху приходит с accounts.softnove.com, это общий вход наших приложений. Kotha он не нужен. Сайт работает на Cloudflare.
-Сообщения и отзывы
-Когда вы пишете нам, мы получаем имя, почту и текст, а в сообщении о проблеме ещё устройство и указанные данные. Они хранятся в ящике поддержки SoftNove и приходят нам на почту, чтобы мы могли ответить. Отзыв мы показываем только с вашего разрешения и никогда с почтой. Напишите нам, если хотите удалить свой.
-Это перевод. При расхождениях действует английская версия.
+Как печатать голосом
+Три бесплатных способа писать голосом: в Google Docs, в любой программе с Kotha и на телефоне Android.
+В Google Docs
+Откройте в Chrome документ на docs.google.com.
+Выберите *Tools*, затем *Voice typing* или нажмите {Ctrl} {Shift} {S}.
+Выберите язык над микрофоном, нажмите на микрофон и говорите.
+Это работает только в Google Docs. Для чата или письма текст нужно скопировать.
+В любом текстовом поле и программе
+Kotha бесплатна. Расширение для Chrome показывает микрофон у текстового поля, а приложение печатает в любой программе на компьютере.
+На телефоне Android
+Если на телефоне нет Gboard, установите его из Google Play и выберите как клавиатуру.
+В настройках Gboard откройте *Languages* и добавьте свой язык.
+Откройте любое приложение, выберите этот язык на клавиатуре, нажмите на микрофон и говорите.
+Если не работает
+Проверьте, что браузеру или приложению разрешён микрофон и что его не занимает другая программа.
+Проверьте, что выбран язык, на котором вы говорите.
+Говорите целыми предложениями рядом с микрофоном и проверьте интернет.
+Прочитайте текст перед отправкой. Чаще всего ошибки бывают в именах и числах.
+Отправляем…
+Сообщение получено. Спасибо!
+Не удалось отправить. Проверьте адрес почты и попробуйте чуть позже.
+Неизвестно, дошло ли сообщение. Проверьте интернет или напишите нам на почту.
 Все версии Kotha, сначала новые.
 Панель движется вместе с голосом, Esc останавливает диктовку, а сочетание клавиш вы выбираете сами. На сайте есть помощь для каждого устройства.
 Kotha больше не останавливается на полпути, когда Mac закрывает Chrome или ненадолго пропадает интернет. В приложении есть окно с настройками, помощью и версией.
@@ -1845,24 +1906,28 @@ Kotha зник або вимкнений
 Можна показати моє ім’я та відгук на цьому сайті.
 Ваш відгук
 Надіслати відгук
-Останнє оновлення: {DATE}
-Коротко
-Kotha ніколи не зберігає ваш голос і ваші слова. За розширенням і застосунком немає нашого сервера, немає аналітики й реклами, і ми не продаємо даних.
-Ваш голос
-Kotha використовує мікрофон лише після того, як ви його ввімкнете, і зупиняється, коли ви натискаєте Stop чи Esc або залишаєте вкладку. Застосунок слухає через Chrome або Edge на вашому комп’ютері й теж зупиняється після хвилини без слів. Браузер надсилає звук до власної служби мовлення: Google для Chrome, Microsoft для Edge. До цього звуку застосовуються їхні політики конфіденційності.
-Ваші слова
-Слова потрапляють у вибране вами поле, туди, де стоїть курсор, або в буфер обміну. Kotha нікуди їх не надсилає.
-Сайти, які ви відвідуєте
-Kotha працює на відкритих вами сторінках, щоб показати мікрофон і друкувати в полі. Щоб поставити пробіл, він дивиться на символ перед курсором. Вмісту сторінок та історії він не збирає.
-Що лишається на вашому комп’ютері
-Вибрані мови, місце мікрофона й панелі та чи завершено налаштування. Після видалення розширення збережене видаляється. Перша мова визначається за часовим поясом комп’ютера, який не зберігається й не надсилається.
-Оновлення
-Застосунок питає GitHub про нову версію під час запуску й кожні шість годин. GitHub бачить вашу інтернет-адресу, як за будь-якого завантаження. Про вас і ваші слова нічого не надсилається.
-Цей сайт
-Браузер запам’ятовує вибрану мову й темний вигляд. Сайт угадує першу мову за країною та браузером. Меню вгорі надходить з accounts.softnove.com, це спільний вхід наших застосунків. Kotha його не потребує. Сайт працює на Cloudflare.
-Повідомлення та відгуки
-Коли ви пишете нам, ми отримуємо ім’я, пошту й текст, а в повідомленні про проблему ще й пристрій та вказані дані. Вони зберігаються у скриньці підтримки SoftNove і надходять на нашу пошту, щоб ми могли відповісти. Відгук показуємо лише з вашого дозволу й ніколи з поштою. Напишіть нам, якщо хочете видалити свій.
-Це переклад. У разі розбіжностей діє англійська версія.
+Як друкувати голосом
+Три безкоштовні способи писати голосом: у Google Docs, у будь-якій програмі з Kotha і на телефоні Android.
+У Google Docs
+Відкрийте в Chrome документ на docs.google.com.
+Виберіть *Tools*, потім *Voice typing* або натисніть {Ctrl} {Shift} {S}.
+Виберіть мову над мікрофоном, натисніть на мікрофон і говоріть.
+Це працює лише в Google Docs. Для чату чи листа текст треба скопіювати.
+У будь-якому текстовому полі та програмі
+Kotha безкоштовна. Розширення для Chrome показує мікрофон біля текстового поля, а застосунок друкує в будь-якій програмі на комп’ютері.
+На телефоні Android
+Якщо на телефоні немає Gboard, установіть його з Google Play і виберіть як клавіатуру.
+У налаштуваннях Gboard відкрийте *Languages* і додайте свою мову.
+Відкрийте будь-який застосунок, виберіть цю мову на клавіатурі, торкніться мікрофона й говоріть.
+Якщо не працює
+Перевірте, чи браузеру або застосунку дозволено мікрофон і чи не використовує його інша програма.
+Перевірте, чи вибрано мову, якою ви говорите.
+Говоріть цілими реченнями біля мікрофона й перевірте інтернет.
+Прочитайте текст перед надсиланням. Найчастіше помилки бувають в іменах і числах.
+Надсилаємо…
+Повідомлення отримано. Дякуємо!
+Не вдалося надіслати. Перевірте адресу пошти й спробуйте трохи пізніше.
+Невідомо, чи дійшло повідомлення. Перевірте інтернет або напишіть нам на пошту.
 Усі версії Kotha, спершу найновіші.
 Панель рухається разом із голосом, Esc зупиняє диктування, а сполучення клавіш ви вибираєте самі. На сайті є допомога для кожного пристрою.
 Kotha більше не зупиняється на півдорозі, коли Mac закриває Chrome або ненадовго зникає інтернет. У застосунку є вікно з налаштуваннями, допомогою та версією.
@@ -1962,24 +2027,28 @@ Bagaimana Kotha menurut Anda?
 Nama dan ulasan saya boleh ditampilkan di situs ini.
 Ulasan Anda
 Kirim ulasan
-Terakhir diperbarui: {DATE}
-Singkatnya
-Kotha tidak pernah menyimpan suara atau kata-kata Anda. Tidak ada server kami di balik ekstensi atau aplikasi, tidak ada analitik dan iklan, dan kami tidak menjual data.
-Suara Anda
-Kotha memakai mikrofon hanya setelah Anda memulai, dan berhenti saat Anda menekan Stop atau Esc, atau meninggalkan tab. Aplikasi desktop mendengar lewat Chrome atau Edge di komputer Anda dan juga berhenti setelah satu menit tanpa kata. Browser mengirim audio ke layanan suaranya sendiri: Google untuk Chrome, Microsoft untuk Edge. Kebijakan privasi mereka berlaku untuk audio itu.
-Kata-kata Anda
-Kata-kata masuk ke kotak teks yang Anda pilih, di tempat kursor, atau ke papan klip. Kotha tidak mengirimnya ke mana pun.
-Situs yang Anda kunjungi
-Kotha berjalan di halaman yang Anda kunjungi untuk menampilkan mikrofon dan mengetik di kotak teks. Untuk menambah spasi, Kotha memeriksa karakter sebelum kursor. Isi halaman dan riwayat penjelajahan tidak dikumpulkan.
-Yang tetap di komputer Anda
-Bahasa yang Anda pilih, letak mikrofon dan bilah, serta apakah penyiapan sudah selesai. Menghapus ekstensi akan menghapus yang disimpannya. Bahasa pertama berasal dari zona waktu komputer, yang tidak disimpan atau dikirim.
-Pembaruan
-Aplikasi desktop menanyakan versi baru ke GitHub saat dibuka dan setiap enam jam. GitHub melihat alamat internet Anda, seperti pada unduhan apa pun. Tidak ada yang dikirim tentang Anda atau kata-kata Anda.
-Situs web ini
-Browser mengingat bahasa dan tampilan gelap yang Anda pilih. Situs menebak bahasa pertama dari negara dan browser Anda. Menu di atas berasal dari accounts.softnove.com, login bersama aplikasi kami. Kotha tidak membutuhkannya. Situs ini dijalankan oleh Cloudflare.
-Pesan dan ulasan
-Saat Anda menulis kepada kami, kami menerima nama, email, dan teks, dan pada laporan masalah juga perangkat serta detail yang Anda beri. Semuanya disimpan di kotak masuk dukungan SoftNove dan dikirim ke email kami agar bisa dibalas. Ulasan hanya ditampilkan jika Anda izinkan, dan tidak pernah dengan email Anda. Tulis kepada kami jika ingin milik Anda dihapus.
-Ini terjemahan. Jika ada perbedaan, versi bahasa Inggris yang berlaku.
+Cara mengetik dengan suara
+Tiga cara gratis mengetik dengan berbicara: di Google Docs, di semua program dengan Kotha, dan di ponsel Android.
+Di Google Docs
+Buka dokumen di docs.google.com dengan Chrome.
+Pilih *Tools*, lalu *Voice typing*, atau tekan {Ctrl} {Shift} {S}.
+Pilih bahasa Anda di atas mikrofon, klik mikrofon, lalu bicara.
+Ini hanya berfungsi di Google Docs. Untuk obrolan atau email, salin teksnya.
+Di semua kotak teks dan program
+Kotha gratis. Ekstensi Chrome-nya menaruh mikrofon di kotak teks yang Anda pakai, dan aplikasinya mengetik di semua program di komputer.
+Di ponsel Android
+Pasang Gboard dari Google Play jika belum ada di ponsel, lalu jadikan papan ketik Anda.
+Di setelan Gboard, buka *Languages* dan tambahkan bahasa Anda.
+Buka aplikasi apa pun, pilih bahasa itu di papan ketik, ketuk mikrofon, lalu bicara.
+Jika tidak berfungsi
+Pastikan browser atau aplikasi boleh memakai mikrofon dan tidak ada program lain yang memakainya.
+Pastikan bahasa yang dipilih adalah bahasa yang Anda ucapkan.
+Ucapkan kalimat utuh dekat mikrofon dan periksa internet Anda.
+Baca teksnya sekali sebelum dikirim. Nama dan angka paling sering salah.
+Mengirim…
+Pesan diterima. Terima kasih!
+Gagal mengirim. Periksa alamat email Anda dan coba lagi sebentar lagi.
+Belum pasti pesan sudah sampai. Periksa internet Anda atau kirim email kepada kami.
 Semua versi Kotha, yang terbaru di atas.
 Bilah bergerak mengikuti suara Anda, Esc menghentikan dikte, dan Anda memilih pintasan sendiri. Situs punya bantuan untuk setiap perangkat.
 Kotha tidak lagi berhenti di tengah jalan saat Mac menutup Chrome atau internet putus sebentar. Aplikasi punya jendela untuk pengaturan, bantuan, dan versi.
@@ -2079,24 +2148,28 @@ Bagaimanakah Kotha bagi anda?
 Nama dan ulasan saya boleh dipaparkan di laman ini.
 Ulasan anda
 Hantar ulasan
-Kemas kini terakhir: {DATE}
-Ringkasnya
-Kotha tidak pernah menyimpan suara atau kata-kata anda. Tiada pelayan kami di belakang sambungan atau aplikasi, tiada analitik dan iklan, dan kami tidak menjual data.
-Suara anda
-Kotha menggunakan mikrofon hanya selepas anda memulakannya, dan berhenti apabila anda menekan Stop atau Esc, atau meninggalkan tab. Aplikasi desktop mendengar melalui Chrome atau Edge pada komputer anda dan juga berhenti selepas seminit tanpa kata. Pelayar menghantar audio ke perkhidmatan pertuturannya sendiri: Google bagi Chrome, Microsoft bagi Edge. Dasar privasi mereka terpakai pada audio itu.
-Kata-kata anda
-Kata-kata masuk ke kotak teks yang anda pilih, di tempat kursor, atau ke papan keratan. Kotha tidak menghantarnya ke mana-mana.
-Laman yang anda lawati
-Kotha berjalan pada halaman yang anda lawati untuk memaparkan mikrofon dan menaip dalam kotak teks. Untuk menambah ruang, ia memeriksa aksara sebelum kursor. Ia tidak mengumpul kandungan halaman atau sejarah penyemakan imbas.
-Apa yang kekal pada komputer anda
-Bahasa yang anda pilih, kedudukan mikrofon dan bar, dan sama ada persediaan sudah selesai. Membuang sambungan memadam apa yang disimpannya. Bahasa pertama datang daripada zon waktu komputer, yang tidak disimpan atau dihantar.
-Kemas kini
-Aplikasi desktop bertanya GitHub tentang versi baharu apabila dibuka dan setiap enam jam. GitHub melihat alamat internet anda, seperti mana-mana muat turun. Tiada apa tentang anda atau kata-kata anda dihantar.
-Laman web ini
-Pelayar mengingati bahasa dan rupa gelap yang anda pilih. Laman ini meneka bahasa pertama daripada negara dan pelayar anda. Menu di atas datang dari accounts.softnove.com, log masuk bersama aplikasi kami. Kotha tidak memerlukannya. Cloudflare menjalankan laman ini.
-Mesej dan ulasan
-Apabila anda menulis kepada kami, kami menerima nama, e-mel dan teks, dan bagi laporan masalah juga peranti serta butiran yang anda beri. Semuanya disimpan dalam peti masuk sokongan SoftNove dan dihantar ke e-mel kami supaya kami boleh menjawab. Ulasan dipaparkan hanya jika anda benarkan, dan tidak sekali-kali dengan e-mel anda. Tulis kepada kami jika mahu ulasan anda dipadam.
-Ini terjemahan. Jika ada perbezaan, versi bahasa Inggeris terpakai.
+Cara menaip dengan suara
+Tiga cara percuma menaip dengan bercakap: di Google Docs, di semua program dengan Kotha, dan pada telefon Android.
+Di Google Docs
+Buka dokumen di docs.google.com dengan Chrome.
+Pilih *Tools*, kemudian *Voice typing*, atau tekan {Ctrl} {Shift} {S}.
+Pilih bahasa anda di atas mikrofon, klik mikrofon dan bercakap.
+Ini hanya berfungsi di Google Docs. Untuk sembang atau e-mel, salin teksnya.
+Di semua kotak teks dan program
+Kotha percuma. Sambungan Chrome meletakkan mikrofon pada kotak teks yang anda guna, dan aplikasinya menaip di semua program pada komputer.
+Pada telefon Android
+Pasang Gboard dari Google Play jika telefon anda tiada, dan jadikannya papan kekunci anda.
+Dalam tetapan Gboard, buka *Languages* dan tambah bahasa anda.
+Buka mana-mana aplikasi, pilih bahasa itu pada papan kekunci, ketik mikrofon dan bercakap.
+Jika tidak berfungsi
+Pastikan pelayar atau aplikasi boleh menggunakan mikrofon dan tiada program lain menggunakannya.
+Pastikan bahasa yang dipilih ialah bahasa yang anda tuturkan.
+Sebut ayat penuh dekat dengan mikrofon dan periksa internet anda.
+Baca teks sekali sebelum dihantar. Nama dan nombor paling kerap salah.
+Menghantar…
+Mesej diterima. Terima kasih!
+Tidak dapat dihantar. Periksa alamat e-mel anda dan cuba lagi sebentar nanti.
+Tidak pasti sama ada mesej sampai. Periksa internet anda atau e-mel kepada kami.
 Semua versi Kotha, yang terbaharu dahulu.
 Bar bergerak mengikut suara anda, Esc menghentikan imlak, dan anda memilih pintasan sendiri. Laman web mempunyai bantuan bagi setiap peranti.
 Kotha tidak lagi berhenti separuh jalan apabila Mac menutup Chrome atau internet terputus sebentar. Aplikasi mempunyai tetingkap untuk tetapan, bantuan dan versi.
@@ -2196,24 +2269,28 @@ Kumusta ang Kotha para sa iyo?
 Puwede ninyong ipakita ang pangalan at review ko sa site na ito.
 Ang review mo
 Ipadala ang review
-Huling na-update: {DATE}
-Sa madaling salita
-Hindi kailanman itinatago ng Kotha ang boses o mga salita mo. Wala kaming server sa likod ng extension o app, walang analytics at walang ads, at hindi kami nagbebenta ng data.
-Ang boses mo
-Ginagamit lang ng Kotha ang mikropono pagkatapos mo itong simulan, at humihinto kapag pinindot mo ang Stop o Esc, o umalis sa tab. Nakikinig ang desktop app sa pamamagitan ng Chrome o Edge sa computer mo at humihinto rin pagkatapos ng isang minutong walang salita. Ipinapadala ng browser ang audio sa sarili nitong speech service: Google para sa Chrome, Microsoft para sa Edge. Sakop ng mga patakaran nila sa privacy ang audio na iyon.
-Ang mga salita mo
-Napupunta ang mga salita sa text box na pinili mo, kung nasaan ang cursor, o sa clipboard mo. Hindi ito ipinapadala ng Kotha kahit saan.
-Ang mga site na binibisita mo
-Tumatakbo ang Kotha sa mga page na binibisita mo para ipakita ang mikropono at mag-type sa text box. Para magdagdag ng espasyo, tinitingnan nito ang character bago ang cursor. Hindi nito kinokolekta ang laman ng page o browsing history.
-Ang nananatili sa computer mo
-Ang mga wikang pinili mo, ang puwesto ng mikropono at ng bar, at kung natapos mo na ang setup. Kapag inalis ang extension, mabubura ang itinago nito. Galing sa time zone ng computer ang unang wika, at hindi ito itinatago o ipinapadala.
-Mga update
-Tinatanong ng desktop app ang GitHub kung may bagong bersyon tuwing bubukas at kada anim na oras. Nakikita ng GitHub ang internet address mo, gaya ng sa anumang download. Walang ipinapadala tungkol sa iyo o sa mga salita mo.
-Ang website na ito
-Natatandaan ng browser mo ang wika at madilim na itsura na pinili mo. Hinuhulaan ng site ang unang wika mula sa bansa at browser mo. Galing sa accounts.softnove.com ang menu sa itaas, ang login na pinagsasaluhan ng mga app namin. Hindi ito kailangan ng Kotha. Cloudflare ang nagpapatakbo ng site.
-Mga mensahe at review
-Kapag sumulat ka sa amin, natatanggap namin ang pangalan, email at text mo, at sa report ng problema pati ang device at mga detalyeng ibinigay mo. Nakatago ang mga ito sa support inbox ng SoftNove at ipinapadala sa email namin para makasagot kami. Ipinapakita lang namin ang review kung pumayag ka, at hindi kailanman kasama ang email mo. Sumulat sa amin kung gusto mong ipabura ang sa iyo.
-Salin ito. Kung may pagkakaiba, ang bersyong Ingles ang masusunod.
+Paano mag-type gamit ang boses
+Tatlong libreng paraan para mag-type sa pagsasalita: sa Google Docs, sa anumang program gamit ang Kotha, at sa Android phone.
+Sa Google Docs
+Magbukas ng dokumento sa docs.google.com gamit ang Chrome.
+Piliin ang *Tools*, pagkatapos ang *Voice typing*, o pindutin ang {Ctrl} {Shift} {S}.
+Piliin ang wika mo sa itaas ng mikropono, i-click ang mikropono at magsalita.
+Sa Google Docs lang ito gumagana. Para sa chat o email, kopyahin ang teksto.
+Sa anumang text box o program
+Libre ang Kotha. Naglalagay ang Chrome extension nito ng mikropono sa text box na ginagamit mo, at nagta-type ang app nito sa bawat program sa computer.
+Sa Android phone
+I-install ang Gboard mula sa Google Play kung wala nito ang phone mo, at gawin itong keyboard mo.
+Sa settings ng Gboard, buksan ang *Languages* at idagdag ang wika mo.
+Magbukas ng anumang app, piliin ang wikang iyon sa keyboard, i-tap ang mikropono at magsalita.
+Kung hindi gumagana
+Tiyaking puwedeng gamitin ng browser o app ang mikropono at walang ibang program na gumagamit nito.
+Tiyaking ang napiling wika ang sinasalita mo.
+Magsalita nang buong pangungusap malapit sa mikropono, at tingnan ang internet mo.
+Basahin muna ang teksto bago ipadala. Mga pangalan at numero ang madalas magkamali.
+Ipinapadala…
+Natanggap ang mensahe. Salamat!
+Hindi naipadala. Tingnan ang email address mo at subukan ulit maya-maya.
+Hindi matiyak kung nakarating. Tingnan ang internet mo o mag-email sa amin.
 Lahat ng bersyon ng Kotha, pinakabago ang una.
 Gumagalaw ang bar kasabay ng boses mo, pinapahinto ng Esc ang pagdidikta, at ikaw ang pumipili ng shortcut. May tulong ang website para sa bawat device.
 Hindi na humihinto ang Kotha sa kalagitnaan kapag isinara ng Mac ang Chrome o saglit na nawala ang internet. May window ang app para sa settings, tulong at bersyon.
@@ -2313,24 +2390,28 @@ Bạn thấy Kotha thế nào?
 Có thể hiện tên và đánh giá của tôi trên trang này.
 Đánh giá của bạn
 Gửi đánh giá
-Cập nhật lần cuối: {DATE}
-Tóm tắt
-Kotha không bao giờ lưu giọng nói hay lời của bạn. Không có máy chủ nào của chúng tôi đứng sau tiện ích hay ứng dụng, không phân tích, không quảng cáo, và chúng tôi không bán dữ liệu.
-Giọng nói của bạn
-Kotha chỉ dùng micro sau khi bạn bắt đầu, và dừng khi bạn nhấn Stop hoặc Esc, hoặc rời khỏi thẻ. Ứng dụng máy tính nghe qua Chrome hoặc Edge trên máy của bạn và cũng dừng sau một phút không có lời nói. Trình duyệt gửi âm thanh đến dịch vụ giọng nói của chính nó: Google với Chrome, Microsoft với Edge. Chính sách quyền riêng tư của họ áp dụng cho âm thanh đó.
-Lời của bạn
-Chữ đi vào ô nhập bạn chọn, tại vị trí con trỏ, hoặc vào bộ nhớ tạm. Kotha không gửi chúng đi đâu cả.
-Các trang bạn truy cập
-Kotha chạy trên trang bạn truy cập để hiện micro và gõ vào ô nhập chữ. Để thêm dấu cách, nó xem ký tự trước con trỏ. Nó không thu thập nội dung trang hay lịch sử duyệt web.
-Những gì ở lại trên máy của bạn
-Ngôn ngữ bạn chọn, vị trí micro và thanh, và việc thiết lập đã xong hay chưa. Gỡ tiện ích sẽ xóa những gì nó đã lưu. Ngôn ngữ đầu tiên lấy từ múi giờ của máy, vốn không được lưu hay gửi đi.
-Cập nhật
-Ứng dụng máy tính hỏi GitHub về phiên bản mới khi mở và mỗi sáu giờ. GitHub thấy địa chỉ internet của bạn, như với mọi lượt tải. Không có gì về bạn hay lời của bạn được gửi đi.
-Trang web này
-Trình duyệt nhớ ngôn ngữ và giao diện tối bạn chọn. Trang đoán ngôn ngữ đầu tiên từ quốc gia và trình duyệt. Menu phía trên đến từ accounts.softnove.com, nơi đăng nhập chung của các ứng dụng chúng tôi. Kotha không cần đến nó. Trang chạy trên Cloudflare.
-Tin nhắn và đánh giá
-Khi bạn viết cho chúng tôi, chúng tôi nhận tên, email và nội dung, và với báo cáo sự cố còn có thiết bị cùng thông tin bạn cung cấp. Chúng được giữ trong hộp thư hỗ trợ của SoftNove và gửi đến email của chúng tôi để trả lời. Chúng tôi chỉ hiện đánh giá nếu bạn cho phép, và không bao giờ kèm email. Hãy viết cho chúng tôi nếu muốn xóa của bạn.
-Đây là bản dịch. Nếu có khác biệt, bản tiếng Anh được áp dụng.
+Cách gõ bằng giọng nói
+Ba cách miễn phí để gõ bằng lời nói: trong Google Docs, trong mọi chương trình với Kotha và trên điện thoại Android.
+Trong Google Docs
+Mở một tài liệu tại docs.google.com bằng Chrome.
+Chọn *Tools*, rồi *Voice typing*, hoặc nhấn {Ctrl} {Shift} {S}.
+Chọn ngôn ngữ phía trên micrô, bấm vào micrô và nói.
+Cách này chỉ dùng được trong Google Docs. Muốn dùng trong tin nhắn hay email, hãy sao chép văn bản.
+Trong mọi ô nhập và chương trình
+Kotha miễn phí. Tiện ích Chrome đặt micrô ở ô nhập bạn đang dùng, còn ứng dụng gõ trong mọi chương trình trên máy tính.
+Trên điện thoại Android
+Cài Gboard từ Google Play nếu điện thoại chưa có và chọn làm bàn phím.
+Trong cài đặt Gboard, mở *Languages* và thêm ngôn ngữ của bạn.
+Mở ứng dụng bất kỳ, chọn ngôn ngữ đó trên bàn phím, chạm vào micrô và nói.
+Nếu không dùng được
+Kiểm tra trình duyệt hoặc ứng dụng có được dùng micrô không và không có chương trình khác đang dùng.
+Kiểm tra ngôn ngữ đã chọn có đúng là ngôn ngữ bạn nói không.
+Nói trọn câu gần micrô và kiểm tra mạng.
+Đọc lại văn bản một lần trước khi gửi. Tên và số hay sai nhất.
+Đang gửi…
+Đã nhận tin nhắn. Cảm ơn bạn!
+Không gửi được. Hãy kiểm tra địa chỉ email và thử lại sau ít phút.
+Chưa rõ tin nhắn đã đến chưa. Hãy kiểm tra mạng hoặc gửi email cho chúng tôi.
 Mọi phiên bản của Kotha, mới nhất trước.
 Thanh chuyển động theo giọng nói, Esc dừng đọc, và bạn tự chọn phím tắt. Trang web có trợ giúp cho từng thiết bị.
 Kotha không còn dừng giữa chừng khi Mac đóng Chrome hay internet đứt một lúc. Ứng dụng có cửa sổ cho cài đặt, trợ giúp và phiên bản.
@@ -2430,24 +2511,28 @@ Unaionaje Kotha?
 Mnaweza kuonyesha jina langu na maoni yangu kwenye tovuti hii.
 Maoni yako
 Tuma maoni
-Ilisasishwa mwisho: {DATE}
-Kwa ufupi
-Kotha haihifadhi kamwe sauti yako wala maneno yako. Hakuna seva yetu nyuma ya kiendelezi au programu, hakuna takwimu wala matangazo, na hatuuzi data.
-Sauti yako
-Kotha hutumia maikrofoni baada tu ya wewe kuianzisha, na husimama ukibonyeza Stop au Esc, au ukiondoka kwenye kichupo. Programu ya kompyuta husikiliza kupitia Chrome au Edge kwenye kompyuta yako na pia husimama baada ya dakika moja bila maneno. Kivinjari chako hutuma sauti kwa huduma yake ya usemi: Google kwa Chrome, Microsoft kwa Edge. Sera zao za faragha zinahusu sauti hiyo.
-Maneno yako
-Maneno huingia kwenye kisanduku ulichochagua, kishale kilipo, au kwenye ubao wa kunakili. Kotha haiyatumi popote.
-Tovuti unazotembelea
-Kotha hufanya kazi kwenye kurasa unazotembelea ili kuonyesha maikrofoni na kuandika kwenye kisanduku chako. Ili kuongeza nafasi, huangalia herufi iliyo kabla ya kishale. Haikusanyi maudhui ya kurasa wala historia ya kuvinjari.
-Kinachobaki kwenye kompyuta yako
-Lugha ulizochagua, mahali pa maikrofoni na upau, na kama ulimaliza kuweka mipangilio. Kuondoa kiendelezi hufuta kilichohifadhi. Lugha ya kwanza hutokana na saa za eneo za kompyuta, ambazo hazihifadhiwi wala kutumwa.
-Masasisho
-Programu ya kompyuta huuliza GitHub kuhusu toleo jipya inapoanza na kila saa sita. GitHub huona anwani yako ya intaneti, kama katika upakuaji wowote. Hakuna kinachotumwa kuhusu wewe au maneno yako.
-Tovuti hii
-Kivinjari chako hukumbuka lugha na mwonekano wa giza unaochagua. Tovuti hukisia lugha yako ya kwanza kutokana na nchi na kivinjari. Menyu ya juu hutoka accounts.softnove.com, mlango mmoja wa kuingia kwa programu zetu. Kotha haiuhitaji. Cloudflare huendesha tovuti.
-Ujumbe na maoni
-Unapotuandikia, tunapokea jina, barua pepe na maandishi, na katika ripoti ya tatizo pia kifaa na maelezo unayotoa. Huhifadhiwa kwenye kikasha cha msaada cha SoftNove na kutumwa kwa barua pepe yetu ili tujibu. Tunaonyesha maoni ikiwa tu uliruhusu, na kamwe si pamoja na barua pepe yako. Tuandikie ukitaka yako yafutwe.
-Hii ni tafsiri. Kukiwa na tofauti, toleo la Kiingereza ndilo linalotumika.
+Jinsi ya kuandika kwa sauti
+Njia tatu za bure za kuandika kwa kuongea: kwenye Google Docs, kwenye programu yoyote kwa Kotha, na kwenye simu ya Android.
+Kwenye Google Docs
+Fungua hati kwenye docs.google.com ukitumia Chrome.
+Chagua *Tools*, kisha *Voice typing*, au bonyeza {Ctrl} {Shift} {S}.
+Chagua lugha yako juu ya maikrofoni, bofya maikrofoni na uongee.
+Hii inafanya kazi kwenye Google Docs pekee. Ili kutumia maandishi kwenye gumzo au barua pepe, yanakili.
+Kwenye kisanduku chochote cha maandishi au programu
+Kotha ni ya bure. Kiendelezi chake cha Chrome huweka maikrofoni kwenye kisanduku unachotumia, na programu yake huandika kwenye kila programu ya kompyuta.
+Kwenye simu ya Android
+Sakinisha Gboard kutoka Google Play kama simu yako haina, na uifanye kibodi yako.
+Kwenye mipangilio ya Gboard, fungua *Languages* na uongeze lugha yako.
+Fungua programu yoyote, chagua lugha hiyo kwenye kibodi, gusa maikrofoni na uongee.
+Ikiwa haifanyi kazi
+Hakikisha kivinjari au programu inaruhusiwa kutumia maikrofoni na hakuna programu nyingine inayoitumia.
+Hakikisha lugha iliyochaguliwa ndiyo unayoongea.
+Ongea sentensi kamili karibu na maikrofoni, na uangalie intaneti yako.
+Soma maandishi mara moja kabla ya kutuma. Majina na nambari hukosewa zaidi.
+Inatuma…
+Ujumbe umepokelewa. Asante!
+Haikutumwa. Angalia anwani yako ya barua pepe na ujaribu tena baada ya muda mfupi.
+Haijulikani kama umefika. Angalia intaneti yako, au tuandikie kwa barua pepe.
 Matoleo yote ya Kotha, jipya kwanza.
 Upau husogea pamoja na sauti yako, Esc husimamisha imla, na unachagua njia yako ya mkato. Tovuti ina msaada kwa kila kifaa.
 Kotha haisimami tena katikati Mac inapofunga Chrome au intaneti inapokatika kidogo. Programu ina dirisha la mipangilio, msaada na toleo.
@@ -2547,24 +2632,28 @@ ar
 يمكنكم عرض اسمي وتقييمي على هذا الموقع.
 تقييمك
 إرسال التقييم
-آخر تحديث: {DATE}
-باختصار
-لا يحتفظ Kotha بصوتك أو كلماتك أبدًا. لا خادم لنا وراء الإضافة أو التطبيق، ولا تحليلات ولا إعلانات، ولا نبيع البيانات.
-صوتك
-لا يستخدم Kotha الميكروفون إلا بعد أن تشغّله، ويتوقف عندما تضغط Stop أو Esc أو تغادر علامة التبويب. يستمع تطبيق الكمبيوتر عبر Chrome أو Edge على جهازك، ويتوقف أيضًا بعد دقيقة بلا كلام. يرسل المتصفح الصوت إلى خدمة الكلام الخاصة به: Google في Chrome وMicrosoft في Edge. تنطبق سياسات خصوصيتهما على ذلك الصوت.
-كلماتك
-تذهب الكلمات إلى مربع النص الذي اخترته عند المؤشر، أو إلى الحافظة. لا يرسلها Kotha إلى أي مكان.
-المواقع التي تزورها
-يعمل Kotha على الصفحات التي تزورها ليعرض الميكروفون ويكتب في مربع النص. ولإضافة مسافة، ينظر إلى الحرف الذي قبل المؤشر. لا يجمع محتوى الصفحات ولا سجل التصفح.
-ما يبقى على جهازك
-اللغات التي اخترتها، ومكان الميكروفون والشريط، وهل أكملت الإعداد. إزالة الإضافة تمحو ما احتفظت به. تأتي اللغة الأولى من المنطقة الزمنية لجهازك، وهي لا تُحفظ ولا تُرسل.
-التحديثات
-يسأل تطبيق الكمبيوتر GitHub عن إصدار جديد عند بدئه وكل ست ساعات. يرى GitHub عنوانك على الإنترنت كما في أي تنزيل. لا يُرسل شيء عنك أو عن كلماتك.
-هذا الموقع
-يتذكر متصفحك اللغة والمظهر الداكن اللذين تختارهما. يخمّن الموقع لغتك الأولى من بلدك ومتصفحك. تأتي القائمة العلوية من accounts.softnove.com، وهو تسجيل الدخول المشترك لتطبيقاتنا. لا يحتاج إليه Kotha. تستضيف Cloudflare الموقع.
-الرسائل والتقييمات
-عندما تكتب إلينا نستلم اسمك وبريدك والنص، وفي بلاغ المشكلة نستلم أيضًا الجهاز والتفاصيل التي تذكرها. تُحفظ في صندوق دعم SoftNove وتُرسل إلى بريدنا لنتمكن من الرد. لا نعرض تقييمًا إلا بإذنك، ولا نعرضه مع بريدك أبدًا. اكتب إلينا إن أردت حذف تقييمك.
-هذه ترجمة. إذا اختلف شيء، فالنسخة الإنجليزية هي المعتمدة.
+كيف تكتب بصوتك
+ثلاث طرق مجانية للكتابة بالكلام: في Google Docs، وفي أي برنامج مع Kotha، وعلى هاتف Android.
+في Google Docs
+افتح مستندًا على docs.google.com في Chrome.
+اختر *Tools* ثم *Voice typing*، أو اضغط {Ctrl} {Shift} {S}.
+اختر لغتك فوق الميكروفون، ثم انقر الميكروفون وتكلم.
+يعمل هذا في Google Docs فقط. لاستخدام النص في محادثة أو بريد إلكتروني، انسخه.
+في أي مربع نص أو برنامج
+Kotha مجاني. تضع إضافة Chrome ميكروفونًا على مربع النص الذي تستخدمه، ويكتب التطبيق في كل برامج جهازك.
+على هاتف Android
+ثبّت Gboard من Google Play إن لم يكن على هاتفك، واجعله لوحة مفاتيحك.
+في إعدادات Gboard افتح *Languages* وأضف لغتك.
+افتح أي تطبيق، واختر تلك اللغة في لوحة المفاتيح، ثم المس الميكروفون وتكلم.
+إذا لم يعمل
+تأكد من السماح للمتصفح أو التطبيق باستخدام الميكروفون ومن أن برنامجًا آخر لا يستخدمه.
+تأكد من أن اللغة المختارة هي التي تتكلمها.
+تكلم بجمل كاملة قرب الميكروفون، وتأكد من الإنترنت.
+اقرأ النص مرة قبل إرساله. الأسماء والأرقام هي الأكثر خطأً.
+جارٍ الإرسال…
+وصلت رسالتك. شكرًا لك!
+تعذر الإرسال. تأكد من عنوان بريدك الإلكتروني وحاول بعد قليل.
+لم نتأكد من وصول الرسالة. تحقق من الإنترنت أو راسلنا بالبريد الإلكتروني.
 كل إصدارات Kotha، الأحدث أولًا.
 يتحرك الشريط مع صوتك، ويوقف Esc الإملاء، وتختار اختصارك بنفسك. وفي الموقع مساعدة لكل جهاز.
 لم يعد Kotha يتوقف في المنتصف عندما يغلق Mac متصفح Chrome أو ينقطع الإنترنت لحظة. وللتطبيق نافذة للإعدادات والمساعدة والإصدار.
@@ -2664,24 +2753,28 @@ Kotha برای شما چطور است؟
 می‌توانید نام و نظر مرا در این سایت نشان دهید.
 نظر شما
 فرستادن نظر
-آخرین به‌روزرسانی: {DATE}
-خلاصه
-Kotha هرگز صدا یا کلمه‌های شما را نگه نمی‌دارد. پشت افزونه و برنامه سروری از ما نیست، تحلیل و تبلیغی نیست و داده نمی‌فروشیم.
-صدای شما
-Kotha فقط پس از شروع شما از میکروفون استفاده می‌کند و وقتی Stop یا Esc را بزنید یا از زبانه بروید می‌ایستد. برنامهٔ رایانه از راه Chrome یا Edge روی رایانهٔ شما می‌شنود و پس از یک دقیقه بی‌کلامی هم می‌ایستد. مرورگر صدا را به سرویس گفتار خودش می‌فرستد: Google برای Chrome و Microsoft برای Edge. سیاست‌های حریم خصوصی آن‌ها بر آن صدا حاکم است.
-کلمه‌های شما
-کلمه‌ها به کادر متنی که انتخاب کرده‌اید، جای مکان‌نما، یا به بریده‌دان می‌روند. Kotha آن‌ها را جایی نمی‌فرستد.
-سایت‌هایی که می‌بینید
-Kotha در صفحه‌هایی که می‌بینید اجرا می‌شود تا میکروفون را نشان دهد و در کادر متن بنویسد. برای گذاشتن فاصله به نویسهٔ پیش از مکان‌نما نگاه می‌کند. محتوای صفحه یا تاریخچهٔ مرور را جمع نمی‌کند.
-آنچه در رایانهٔ شما می‌ماند
-زبان‌هایی که انتخاب کرده‌اید، جای میکروفون و نوار، و اینکه راه‌اندازی تمام شده یا نه. حذف افزونه آنچه را نگه داشته پاک می‌کند. زبان اول از منطقهٔ زمانی رایانه می‌آید که نه نگه داشته می‌شود و نه فرستاده می‌شود.
-به‌روزرسانی‌ها
-برنامهٔ رایانه هنگام شروع و هر شش ساعت از GitHub دربارهٔ نسخهٔ تازه می‌پرسد. GitHub نشانی اینترنتی شما را مثل هر بارگیری دیگر می‌بیند. چیزی دربارهٔ شما یا کلمه‌هایتان فرستاده نمی‌شود.
-این سایت
-مرورگر زبان و ظاهر تیره‌ای را که انتخاب می‌کنید به یاد می‌سپارد. سایت زبان اول شما را از کشور و مرورگر حدس می‌زند. منوی بالا از accounts.softnove.com می‌آید که ورود مشترک برنامه‌های ماست. Kotha به آن نیاز ندارد. سایت را Cloudflare اجرا می‌کند.
-پیام‌ها و نظرها
-وقتی به ما می‌نویسید، نام، ایمیل و متن شما را می‌گیریم و در گزارش مشکل، دستگاه و جزئیاتی را که می‌دهید نیز. این‌ها در صندوق پشتیبانی SoftNove می‌ماند و به ایمیل ما فرستاده می‌شود تا پاسخ دهیم. نظر را فقط با اجازهٔ شما و هرگز با ایمیلتان نشان نمی‌دهیم. اگر می‌خواهید نظرتان پاک شود، به ما بنویسید.
-این یک ترجمه است. اگر تفاوتی باشد، نسخهٔ انگلیسی معتبر است.
+چطور با صدا تایپ کنیم
+سه راه رایگان برای نوشتن با حرف زدن: در Google Docs، در هر برنامه‌ای با Kotha و روی گوشی Android.
+در Google Docs
+در Chrome یک سند در docs.google.com باز کنید.
+*Tools* و سپس *Voice typing* را انتخاب کنید، یا {Ctrl} {Shift} {S} را فشار دهید.
+بالای میکروفون زبان خود را انتخاب کنید، روی میکروفون کلیک کنید و حرف بزنید.
+این فقط در Google Docs کار می‌کند. برای گفتگو یا ایمیل، متن را کپی کنید.
+در هر کادر متن یا برنامه
+Kotha رایگان است. افزونهٔ Chrome روی کادر متن شما میکروفون می‌گذارد و برنامه‌اش در همهٔ برنامه‌های رایانه تایپ می‌کند.
+روی گوشی Android
+اگر گوشی شما Gboard ندارد، آن را از Google Play نصب کنید و صفحه‌کلید خود قرار دهید.
+در تنظیمات Gboard بخش *Languages* را باز کنید و زبان خود را اضافه کنید.
+هر برنامه‌ای را باز کنید، آن زبان را در صفحه‌کلید انتخاب کنید، میکروفون را لمس کنید و حرف بزنید.
+اگر کار نکرد
+مطمئن شوید مرورگر یا برنامه اجازهٔ استفاده از میکروفون را دارد و برنامهٔ دیگری از آن استفاده نمی‌کند.
+مطمئن شوید زبان انتخاب‌شده همان زبانی است که حرف می‌زنید.
+نزدیک میکروفون و با جمله‌های کامل حرف بزنید و اینترنت خود را بررسی کنید.
+پیش از فرستادن، متن را یک بار بخوانید. نام‌ها و عددها بیشتر از همه اشتباه می‌شوند.
+در حال ارسال…
+پیام رسید. سپاسگزاریم!
+ارسال نشد. نشانی ایمیل خود را بررسی کنید و کمی بعد دوباره امتحان کنید.
+معلوم نیست پیام رسیده باشد. اینترنت خود را بررسی کنید یا به ما ایمیل بزنید.
 همهٔ نسخه‌های Kotha، تازه‌ترین در ابتدا.
 نوار با صدای شما حرکت می‌کند، Esc دیکته را متوقف می‌کند و میانبر را خودتان انتخاب می‌کنید. سایت برای هر دستگاه راهنما دارد.
 وقتی مک Chrome را می‌بندد یا اینترنت لحظه‌ای قطع می‌شود، Kotha دیگر نیمه‌کاره نمی‌ایستد. برنامه پنجره‌ای برای تنظیمات، راهنما و نسخه دارد.
@@ -2781,24 +2874,28 @@ Kotha کی تفصیل (اگر ہو)
 آپ میرا نام اور رائے اس سائٹ پر دکھا سکتے ہیں۔
 آپ کی رائے
 رائے بھیجیں
-آخری اپ ڈیٹ: {DATE}
-مختصراً
-Kotha آپ کی آواز یا الفاظ کبھی محفوظ نہیں کرتا۔ ایکسٹینشن یا ایپ کے پیچھے ہمارا کوئی سرور نہیں، کوئی تجزیہ یا اشتہار نہیں، اور ہم ڈیٹا نہیں بیچتے۔
-آپ کی آواز
-Kotha مائیکروفون صرف آپ کے شروع کرنے کے بعد استعمال کرتا ہے اور Stop یا Esc دبانے یا ٹیب چھوڑنے پر رک جاتا ہے۔ ڈیسک ٹاپ ایپ آپ کے کمپیوٹر کے Chrome یا Edge سے سنتی ہے اور ایک منٹ تک الفاظ نہ ہوں تو بھی رک جاتی ہے۔ براؤزر آواز اپنی سروس کو بھیجتا ہے: Chrome میں Google، Edge میں Microsoft۔ اس آواز پر ان کی رازداری کی پالیسیاں لاگو ہوتی ہیں۔
-آپ کے الفاظ
-الفاظ آپ کے چنے ہوئے ٹیکسٹ باکس میں، جہاں کرسر ہو، یا کلپ بورڈ میں جاتے ہیں۔ Kotha انہیں کہیں نہیں بھیجتا۔
-جو سائٹیں آپ دیکھتے ہیں
-Kotha آپ کے کھولے ہوئے صفحات پر چلتا ہے تاکہ مائیکروفون دکھائے اور ٹیکسٹ باکس میں لکھے۔ خالی جگہ ڈالنے کے لیے یہ کرسر سے پہلے کا حرف دیکھتا ہے۔ یہ صفحے کا مواد یا براؤزنگ ہسٹری جمع نہیں کرتا۔
-جو آپ کے کمپیوٹر پر رہتا ہے
-آپ کی چنی ہوئی زبانیں، مائیکروفون اور بار کی جگہ، اور یہ کہ سیٹ اپ مکمل ہوا یا نہیں۔ ایکسٹینشن ہٹانے سے اس کا محفوظ کیا ہوا مٹ جاتا ہے۔ پہلی زبان کمپیوٹر کے ٹائم زون سے آتی ہے، جو نہ محفوظ ہوتا ہے نہ بھیجا جاتا ہے۔
-اپ ڈیٹ
-ڈیسک ٹاپ ایپ کھلنے پر اور ہر چھ گھنٹے بعد GitHub سے نئے ورژن کا پوچھتی ہے۔ GitHub ہر ڈاؤن لوڈ کی طرح آپ کا انٹرنیٹ پتہ دیکھتا ہے۔ آپ یا آپ کے الفاظ کے بارے میں کچھ نہیں بھیجا جاتا۔
-یہ ویب سائٹ
-براؤزر آپ کی چنی ہوئی زبان اور گہرا رنگ یاد رکھتا ہے۔ سائٹ آپ کے ملک اور براؤزر سے پہلی زبان کا اندازہ لگاتی ہے۔ اوپر کا مینو accounts.softnove.com سے آتا ہے جو ہماری ایپس کا مشترکہ لاگ اِن ہے۔ Kotha کو اس کی ضرورت نہیں۔ سائٹ Cloudflare چلاتا ہے۔
-پیغامات اور آرا
-جب آپ ہمیں لکھتے ہیں تو ہمیں آپ کا نام، ای میل اور متن ملتا ہے، اور مسئلے کی رپورٹ میں ڈیوائس اور دی گئی تفصیل بھی۔ یہ SoftNove کے سپورٹ اِن باکس میں رہتے ہیں اور ہماری ای میل پر آتے ہیں تاکہ ہم جواب دے سکیں۔ رائے صرف آپ کی اجازت سے دکھاتے ہیں، ای میل کے ساتھ کبھی نہیں۔ اپنی رائے مٹوانی ہو تو ہمیں لکھیں۔
-یہ ترجمہ ہے۔ فرق ہو تو انگریزی ورژن معتبر ہے۔
+آواز سے کیسے لکھیں
+بول کر لکھنے کے تین مفت طریقے: Google Docs میں، Kotha کے ساتھ ہر پروگرام میں، اور Android فون پر۔
+Google Docs میں
+Chrome میں docs.google.com پر کوئی دستاویز کھولیں۔
+*Tools*، پھر *Voice typing* چنیں، یا {Ctrl} {Shift} {S} دبائیں۔
+مائیک کے اوپر اپنی زبان چنیں، مائیک پر کلک کریں اور بولیں۔
+یہ صرف Google Docs میں چلتا ہے۔ چیٹ یا ای میل میں استعمال کے لیے تحریر کاپی کریں۔
+ہر ٹیکسٹ باکس اور پروگرام میں
+Kotha مفت ہے۔ اس کی Chrome ایکسٹینشن آپ کے ٹیکسٹ باکس پر مائیک لگاتی ہے، اور اس کی ایپ کمپیوٹر کے ہر پروگرام میں لکھتی ہے۔
+Android فون پر
+اگر فون میں Gboard نہیں تو Google Play سے انسٹال کریں اور اسے اپنا کی بورڈ بنائیں۔
+Gboard کی سیٹنگز میں *Languages* کھولیں اور اپنی زبان شامل کریں۔
+کوئی بھی ایپ کھولیں، کی بورڈ پر وہ زبان چنیں، مائیک دبائیں اور بولیں۔
+اگر کام نہ کرے
+دیکھیں کہ براؤزر یا ایپ کو مائیک کی اجازت ہے اور کوئی دوسرا پروگرام اسے استعمال نہیں کر رہا۔
+دیکھیں کہ چنی ہوئی زبان وہی ہے جو آپ بول رہے ہیں۔
+مائیک کے قریب پورے جملے بولیں، اور اپنا انٹرنیٹ دیکھیں۔
+بھیجنے سے پہلے تحریر ایک بار پڑھ لیں۔ نام اور اعداد سب سے زیادہ غلط ہوتے ہیں۔
+بھیجا جا رہا ہے…
+پیغام مل گیا۔ شکریہ!
+نہیں بھیجا جا سکا۔ اپنا ای میل پتہ دیکھیں اور تھوڑی دیر بعد دوبارہ کوشش کریں۔
+معلوم نہیں ہو سکا کہ پیغام پہنچا یا نہیں۔ انٹرنیٹ دیکھیں یا ہمیں ای میل کریں۔
 Kotha کے تمام ورژن، تازہ ترین پہلے۔
 بار آپ کی آواز کے ساتھ ہلتا ہے، Esc املا روک دیتا ہے، اور شارٹ کٹ آپ خود چنتے ہیں۔ ویب سائٹ پر ہر ڈیوائس کے لیے مدد ہے۔
 Mac کے Chrome بند کرنے یا انٹرنیٹ ذرا دیر کٹنے پر Kotha اب بیچ میں نہیں رکتا۔ ایپ میں سیٹنگز، مدد اور ورژن کی ونڈو ہے۔
@@ -2898,24 +2995,28 @@ Kotha נעלם או כבוי
 אפשר להציג את השם והביקורת שלי באתר הזה.
 הביקורת שלכם
 שליחת ביקורת
-עדכון אחרון: {DATE}
-בקצרה
-Kotha אף פעם לא שומר את הקול או את המילים שלכם. אין שרת שלנו מאחורי התוסף או האפליקציה, אין ניתוח שימוש ואין פרסומות, ואנחנו לא מוכרים נתונים.
-הקול שלכם
-Kotha משתמש במיקרופון רק אחרי שהפעלתם אותו, ונעצר כשלוחצים Stop או Esc או עוזבים את הכרטיסייה. האפליקציה למחשב מקשיבה דרך Chrome או Edge שבמחשב שלכם ונעצרת גם אחרי דקה בלי מילים. הדפדפן שולח את הקול לשירות הדיבור שלו: Google ב-Chrome, Microsoft ב-Edge. מדיניות הפרטיות שלהם חלה על הקול הזה.
-המילים שלכם
-המילים נכנסות לתיבת הטקסט שבחרתם, במקום הסמן, או ללוח. Kotha לא שולח אותן לשום מקום.
-האתרים שאתם מבקרים בהם
-Kotha פועל בדפים שאתם פותחים כדי להציג את המיקרופון ולהקליד בתיבת הטקסט. כדי להוסיף רווח הוא בודק את התו שלפני הסמן. הוא לא אוסף תוכן דפים או היסטוריית גלישה.
-מה נשאר במחשב שלכם
-השפות שבחרתם, מקום המיקרופון והסרגל, והאם סיימתם את ההגדרה. הסרת התוסף מוחקת את מה ששמר. השפה הראשונה נקבעת לפי אזור הזמן של המחשב, שלא נשמר ולא נשלח.
-עדכונים
-האפליקציה למחשב שואלת את GitHub על גרסה חדשה בהפעלה וכל שש שעות. GitHub רואה את כתובת האינטרנט שלכם, כמו בכל הורדה. שום דבר עליכם או על המילים שלכם לא נשלח.
-האתר הזה
-הדפדפן זוכר את השפה והמראה הכהה שבחרתם. האתר מנחש את השפה הראשונה לפי המדינה והדפדפן. התפריט למעלה מגיע מ-accounts.softnove.com, הכניסה המשותפת לאפליקציות שלנו. Kotha לא צריך אותה. האתר פועל על Cloudflare.
-הודעות וביקורות
-כשאתם כותבים לנו אנחנו מקבלים את השם, הדוא״ל והטקסט, ובדיווח על בעיה גם את המכשיר והפרטים שמסרתם. הם נשמרים בתיבת התמיכה של SoftNove ונשלחים לדוא״ל שלנו כדי שנוכל לענות. ביקורת מוצגת רק אם הרשיתם, ולעולם לא עם הדוא״ל. כתבו לנו אם תרצו למחוק את שלכם.
-זהו תרגום. אם יש הבדל, הגרסה באנגלית קובעת.
+איך מקלידים בקול
+שלוש דרכים להקליד בדיבור בחינם: ב-Google Docs, בכל תוכנה עם Kotha ובטלפון Android.
+ב-Google Docs
+פתחו מסמך באתר docs.google.com ב-Chrome.
+בחרו *Tools* ואז *Voice typing*, או לחצו {Ctrl} {Shift} {S}.
+בחרו את השפה שלכם מעל המיקרופון, לחצו על המיקרופון ודברו.
+זה עובד רק ב-Google Docs. כדי להשתמש בטקסט בצ’אט או באימייל, העתיקו אותו.
+בכל תיבת טקסט ותוכנה
+Kotha חינמית. התוסף ל-Chrome מוסיף מיקרופון לתיבת הטקסט שלכם, והאפליקציה מקלידה בכל תוכנה במחשב.
+בטלפון Android
+אם אין בטלפון Gboard, התקינו אותו מ-Google Play והגדירו אותו כמקלדת.
+בהגדרות של Gboard פתחו את *Languages* והוסיפו את השפה שלכם.
+פתחו אפליקציה כלשהי, בחרו את השפה במקלדת, הקישו על המיקרופון ודברו.
+אם זה לא עובד
+ודאו שהדפדפן או האפליקציה רשאים להשתמש במיקרופון ושתוכנה אחרת לא משתמשת בו.
+ודאו שהשפה שנבחרה היא השפה שאתם מדברים.
+דברו במשפטים שלמים קרוב למיקרופון, ובדקו את האינטרנט.
+קראו את הטקסט פעם אחת לפני השליחה. הכי הרבה טעויות יש בשמות ובמספרים.
+שולח…
+ההודעה התקבלה. תודה!
+השליחה נכשלה. בדקו את כתובת האימייל ונסו שוב עוד מעט.
+לא ברור אם ההודעה הגיעה. בדקו את האינטרנט או כתבו לנו באימייל.
 כל הגרסאות של Kotha, החדשה ראשונה.
 הסרגל זז עם הקול שלכם, Esc עוצר את ההכתבה, ואתם בוחרים קיצור מקשים משלכם. באתר יש עזרה לכל מכשיר.
 Kotha כבר לא נעצר באמצע כשה-Mac סוגר את Chrome או כשהאינטרנט נופל לרגע. לאפליקציה יש חלון להגדרות, עזרה וגרסה.
@@ -3015,24 +3116,28 @@ Kotha はいかがですか？
 このサイトに私の名前とレビューを載せてもかまいません。
 レビュー
 レビューを送る
-最終更新：{DATE}
-要点
-Kotha はあなたの声も言葉も保存しません。拡張機能とアプリの裏に私たちのサーバーはなく、分析も広告もなく、データを売りません。
-あなたの声
-Kotha は、あなたが始めてからだけマイクを使い、Stop か Esc を押すか、タブを離れると止まります。パソコン用アプリは、お使いの Chrome か Edge を通して聞き、言葉が 1 分間ないときも止まります。ブラウザは音声を自分の音声サービスへ送ります。Chrome は Google、Edge は Microsoft です。その音声には各社のプライバシーポリシーが適用されます。
-あなたの言葉
-言葉は、選んだ入力欄のカーソルの位置か、クリップボードに入ります。Kotha はどこにも送りません。
-訪れるサイト
-Kotha は、マイクを表示して入力欄に書くために、開いたページで動きます。空白を入れるため、カーソルの前の文字を見ます。ページの内容や閲覧履歴は集めません。
-パソコンに残るもの
-選んだ言語、マイクとバーの位置、設定を終えたかどうかです。拡張機能を削除すると、保存したものは消えます。最初の言語はパソコンのタイムゾーンから決め、それは保存も送信もしません。
-更新
-パソコン用アプリは、起動時と 6 時間ごとに、新しい版があるか GitHub に尋ねます。GitHub には、ほかのダウンロードと同じく、あなたのインターネットアドレスが見えます。あなたや言葉については何も送りません。
-このサイト
-ブラウザは、選んだ言語と暗い表示を覚えます。サイトは国とブラウザから最初の言語を推測します。上のメニューは、私たちのアプリ共通のログインである accounts.softnove.com から来ます。Kotha には必要ありません。サイトは Cloudflare で動いています。
-メッセージとレビュー
-お便りをいただくと、名前、メール、本文を受け取り、問題の報告では機器と書かれた詳細も受け取ります。SoftNove のサポート受信箱に保管され、返信のため私たちのメールにも届きます。レビューは許可があるときだけ載せ、メールアドレスは決して載せません。削除したいときはご連絡ください。
-これは翻訳です。違いがある場合は、英語版が優先されます。
+声で文字を入力する方法
+話して入力できる無料の方法は 3 つ：Google Docs、Kotha を使ったあらゆるソフト、Android スマートフォンです。
+Google Docs で
+Chrome で docs.google.com の文書を開きます。
+*Tools*、*Voice typing* の順に選ぶか、{Ctrl} {Shift} {S} を押します。
+マイクの上で言語を選び、マイクをクリックして話します。
+使えるのは Google Docs の中だけです。チャットやメールで使うには、文章をコピーしてください。
+あらゆる入力欄やソフトで
+Kotha は無料です。Chrome 拡張機能は使っている入力欄にマイクを表示し、アプリはパソコンのあらゆるソフトに入力します。
+Android スマートフォンで
+Gboard がなければ Google Play からインストールし、キーボードに設定します。
+Gboard の設定で *Languages* を開き、使う言語を追加します。
+アプリを開き、キーボードでその言語を選び、マイクをタップして話します。
+うまくいかないとき
+ブラウザやアプリにマイクの使用が許可され、ほかのソフトが使っていないか確認してください。
+選んだ言語が、話している言語と同じか確認してください。
+マイクの近くで文を最後まで話し、インターネットも確認してください。
+送る前に一度読み返してください。名前と数字は特に間違いやすいところです。
+送信中…
+メッセージを受け取りました。ありがとうございます！
+送信できませんでした。メールアドレスを確認し、少し待ってからもう一度お試しください。
+届いたか確認できませんでした。インターネットを確認するか、メールでご連絡ください。
 Kotha のすべてのバージョン、新しい順です。
 バーが声に合わせて動き、Esc で止まり、ショートカットを自分で選べます。サイトには機器ごとのヘルプがあります。
 Mac が Chrome を閉じても、インターネットが一瞬切れても、Kotha は途中で止まらなくなりました。アプリに、設定、ヘルプ、バージョンのウインドウがあります。
@@ -3132,24 +3237,28 @@ Kotha는 어떤가요?
 이 사이트에 제 이름과 후기를 보여 줘도 됩니다.
 후기
 후기 보내기
-마지막 업데이트: {DATE}
-요약
-Kotha는 목소리나 말을 절대 저장하지 않습니다. 확장 프로그램과 앱 뒤에 저희 서버가 없고, 분석도 광고도 없으며, 데이터를 팔지 않습니다.
-목소리
-Kotha는 시작한 뒤에만 마이크를 쓰고, Stop이나 Esc를 누르거나 탭을 떠나면 멈춥니다. 컴퓨터용 앱은 컴퓨터의 Chrome이나 Edge로 듣고, 1분 동안 말이 없어도 멈춥니다. 브라우저는 소리를 자체 음성 서비스로 보냅니다. Chrome은 Google, Edge는 Microsoft입니다. 그 소리에는 각 회사의 개인정보 처리방침이 적용됩니다.
-말한 내용
-말은 고른 글 상자의 커서 자리나 클립보드로 갑니다. Kotha는 어디로도 보내지 않습니다.
-방문하는 사이트
-Kotha는 마이크를 보여 주고 글 상자에 입력하려고 방문한 페이지에서 실행됩니다. 띄어쓰기를 넣으려고 커서 앞의 글자를 봅니다. 페이지 내용이나 방문 기록은 모으지 않습니다.
-컴퓨터에 남는 것
-고른 언어, 마이크와 막대의 자리, 설정을 마쳤는지입니다. 확장 프로그램을 지우면 저장한 것도 지워집니다. 첫 언어는 컴퓨터의 시간대로 정하며, 시간대는 저장하거나 보내지 않습니다.
-업데이트
-컴퓨터용 앱은 시작할 때와 여섯 시간마다 GitHub에 새 버전을 묻습니다. GitHub는 다른 내려받기처럼 인터넷 주소를 봅니다. 사용자나 말한 내용에 대해서는 아무것도 보내지 않습니다.
-이 웹사이트
-브라우저는 고른 언어와 어두운 화면을 기억합니다. 사이트는 나라와 브라우저로 첫 언어를 짐작합니다. 위쪽 메뉴는 저희 앱의 공통 로그인인 accounts.softnove.com에서 옵니다. Kotha에는 필요 없습니다. 사이트는 Cloudflare에서 운영됩니다.
-메시지와 후기
-저희에게 글을 쓰면 이름, 이메일, 내용을 받고, 문제 신고에서는 기기와 적어 주신 정보도 받습니다. SoftNove 지원함에 보관되고, 답할 수 있도록 저희 이메일로도 옵니다. 후기는 허락한 경우에만, 이메일 없이 보여 줍니다. 지우고 싶으면 저희에게 알려 주세요.
-이 글은 번역입니다. 다른 점이 있으면 영어 원문이 우선합니다.
+음성으로 입력하는 방법
+말로 입력하는 무료 방법 세 가지: Google Docs, Kotha로 모든 프로그램, Android 휴대전화.
+Google Docs에서
+Chrome에서 docs.google.com의 문서를 여세요.
+*Tools*, *Voice typing*을 차례로 선택하거나 {Ctrl} {Shift} {S}를 누르세요.
+마이크 위에서 언어를 고르고 마이크를 클릭한 뒤 말하세요.
+Google Docs 안에서만 됩니다. 채팅이나 이메일에 쓰려면 글을 복사하세요.
+모든 입력란과 프로그램에서
+Kotha는 무료입니다. Chrome 확장 프로그램은 사용 중인 입력란에 마이크를 띄우고, 앱은 컴퓨터의 모든 프로그램에 입력합니다.
+Android 휴대전화에서
+휴대전화에 Gboard가 없으면 Google Play에서 설치하고 키보드로 설정하세요.
+Gboard 설정에서 *Languages*를 열고 언어를 추가하세요.
+아무 앱이나 열고 키보드에서 그 언어를 고른 뒤 마이크를 누르고 말하세요.
+작동하지 않으면
+브라우저나 앱이 마이크를 쓸 수 있는지, 다른 프로그램이 쓰고 있지 않은지 확인하세요.
+선택한 언어가 말하는 언어와 같은지 확인하세요.
+마이크 가까이에서 완전한 문장으로 말하고 인터넷을 확인하세요.
+보내기 전에 한 번 읽어 보세요. 이름과 숫자가 가장 자주 틀립니다.
+보내는 중…
+메시지를 받았습니다. 감사합니다!
+보내지 못했습니다. 이메일 주소를 확인하고 잠시 후 다시 시도하세요.
+도착했는지 확인하지 못했습니다. 인터넷을 확인하거나 이메일로 연락해 주세요.
 Kotha의 모든 버전, 최신순입니다.
 막대가 목소리에 맞춰 움직이고, Esc로 멈추며, 단축키를 직접 고릅니다. 웹사이트에 기기별 도움말이 있습니다.
 Mac이 Chrome을 닫거나 인터넷이 잠깐 끊겨도 Kotha가 도중에 멈추지 않습니다. 앱에 설정, 도움말, 버전 창이 있습니다.
@@ -3249,24 +3358,28 @@ Kotha 详细信息（如果有）
 你们可以在本网站显示我的名字和评价。
 您的评价
 发送评价
-最后更新：{DATE}
-简而言之
-Kotha 从不保存您的声音或文字。扩展程序和应用背后没有我们的服务器，没有分析，没有广告，我们也不出售数据。
-您的声音
-只有在您启动后，Kotha 才使用麦克风；当您按 Stop 或 Esc，或离开标签页时就会停止。电脑应用通过您电脑上的 Chrome 或 Edge 聆听，一分钟没有说话也会停止。浏览器会把音频发送到它自己的语音服务：Chrome 用 Google，Edge 用 Microsoft。这些音频适用它们的隐私政策。
-您的文字
-文字会进入您选择的文本框中光标所在的位置，或进入剪贴板。Kotha 不会把它们发送到任何地方。
-您访问的网站
-Kotha 在您访问的页面上运行，用来显示麦克风并在文本框中输入。为了加空格，它会查看光标前的字符。它不收集页面内容或浏览记录。
-留在您电脑上的内容
-您选择的语言、麦克风和条的位置，以及是否完成设置。移除扩展程序会清除它保存的内容。第一语言根据电脑的时区决定，时区不会被保存或发送。
-更新
-电脑应用在启动时和每六小时向 GitHub 询问是否有新版本。GitHub 会看到您的网络地址，与任何下载一样。不会发送有关您或您文字的任何信息。
-本网站
-浏览器会记住您选择的语言和深色外观。网站根据您的国家和浏览器猜测第一语言。顶部菜单来自 accounts.softnove.com，这是我们各应用共用的登录。Kotha 不需要它。网站由 Cloudflare 运行。
-消息和评价
-您给我们写信时，我们会收到您的姓名、邮箱和内容；反馈问题时还会收到设备和您填写的详细信息。它们保存在 SoftNove 的支持收件箱中，并发送到我们的邮箱以便回复。只有在您允许时才显示评价，并且绝不显示邮箱。如需删除您的评价，请写信给我们。
-这是译文。如有不同，以英文版为准。
+如何用语音打字
+三种免费的语音打字方法：在 Google Docs 中、用 Kotha 在任何程序中，以及在 Android 手机上。
+在 Google Docs 中
+用 Chrome 打开 docs.google.com 上的文档。
+选择 *Tools*，再选 *Voice typing*，或按 {Ctrl} {Shift} {S}。
+在麦克风上方选择语言，点击麦克风后说话。
+只能在 Google Docs 中使用。要用在聊天或邮件里，请复制文字。
+在任何输入框或程序中
+Kotha 免费。它的 Chrome 扩展会在您使用的输入框上显示麦克风，应用则可以在电脑的任何程序中打字。
+在 Android 手机上
+手机上没有 Gboard 的话，请从 Google Play 安装，并设为键盘。
+在 Gboard 设置中打开 *Languages*，添加您的语言。
+打开任意应用，在键盘上选择该语言，点按麦克风后说话。
+如果不能用
+检查浏览器或应用是否可以使用麦克风，以及是否有其他程序正在使用。
+检查所选语言是否就是您说的语言。
+靠近麦克风说完整的句子，并检查网络。
+发送前请读一遍。姓名和数字最容易出错。
+正在发送…
+消息已收到，谢谢！
+未能发送。请检查邮箱地址，稍后再试。
+无法确认是否送达。请检查网络，或给我们发邮件。
 Kotha 的所有版本，最新的在前。
 条会随您的声音而动，Esc 可停止听写，快捷键由您自己选择。网站上有每种设备的帮助。
 Mac 关闭 Chrome 或网络短暂中断时，Kotha 不再中途停止。应用有一个窗口，可查看设置、帮助和版本。
@@ -3366,24 +3479,28 @@ Kotha 詳細資料（如果有）
 你們可以在本網站顯示我的名字和評論。
 您的評論
 傳送評論
-最後更新：{DATE}
-簡單來說
-Kotha 從不保存您的聲音或文字。擴充功能和應用程式背後沒有我們的伺服器，沒有分析，沒有廣告，我們也不販售資料。
-您的聲音
-只有在您啟動後，Kotha 才使用麥克風；當您按 Stop 或 Esc，或離開分頁時就會停止。電腦應用程式透過您電腦上的 Chrome 或 Edge 聆聽，一分鐘沒有說話也會停止。瀏覽器會把聲音傳送到它自己的語音服務：Chrome 用 Google，Edge 用 Microsoft。這些聲音適用它們的隱私權政策。
-您的文字
-文字會進入您選擇的文字方塊中游標所在的位置，或進入剪貼簿。Kotha 不會把它們傳送到任何地方。
-您造訪的網站
-Kotha 在您造訪的頁面上執行，用來顯示麥克風並在文字方塊中輸入。為了加空格，它會查看游標前的字元。它不收集頁面內容或瀏覽記錄。
-留在您電腦上的內容
-您選擇的語言、麥克風和長條的位置，以及是否完成設定。移除擴充功能會清除它保存的內容。第一語言依電腦的時區決定，時區不會被保存或傳送。
-更新
-電腦應用程式在啟動時和每六小時向 GitHub 詢問是否有新版本。GitHub 會看到您的網路位址，與任何下載一樣。不會傳送有關您或您文字的任何資訊。
-本網站
-瀏覽器會記住您選擇的語言和深色外觀。網站依您的國家和瀏覽器猜測第一語言。上方選單來自 accounts.softnove.com，這是我們各應用程式共用的登入。Kotha 不需要它。網站由 Cloudflare 執行。
-訊息和評論
-您寫信給我們時，我們會收到您的姓名、電子郵件和內容；回報問題時還會收到裝置和您填寫的詳細資料。它們保存在 SoftNove 的支援收件匣中，並寄到我們的電子郵件以便回覆。只有在您允許時才顯示評論，並且絕不顯示電子郵件。如需刪除您的評論，請寫信給我們。
-這是譯文。如有不同，以英文版為準。
+如何用語音打字
+三種免費的語音打字方法：在 Google Docs 中、用 Kotha 在任何程式中，以及在 Android 手機上。
+在 Google Docs 中
+用 Chrome 開啟 docs.google.com 上的文件。
+選擇 *Tools*，再選 *Voice typing*，或按 {Ctrl} {Shift} {S}。
+在麥克風上方選擇語言，點一下麥克風後說話。
+只能在 Google Docs 中使用。要用在聊天或電子郵件裡，請複製文字。
+在任何輸入框或程式中
+Kotha 免費。它的 Chrome 擴充功能會在您使用的輸入框上顯示麥克風，應用程式則可以在電腦的任何程式中打字。
+在 Android 手機上
+手機上沒有 Gboard 的話，請從 Google Play 安裝，並設為鍵盤。
+在 Gboard 設定中開啟 *Languages*，加入您的語言。
+開啟任何應用程式，在鍵盤上選擇該語言，輕觸麥克風後說話。
+如果不能用
+檢查瀏覽器或應用程式是否可以使用麥克風，以及是否有其他程式正在使用。
+檢查所選語言是否就是您說的語言。
+靠近麥克風說完整的句子，並檢查網路。
+傳送前請讀一遍。姓名和數字最容易出錯。
+傳送中…
+已收到訊息，謝謝！
+無法傳送。請檢查電子郵件地址，稍後再試。
+無法確認是否送達。請檢查網路，或寄電子郵件給我們。
 Kotha 的所有版本，最新的在前。
 長條會隨您的聲音而動，Esc 可停止聽寫，快速鍵由您自己選擇。網站上有每種裝置的說明。
 Mac 關閉 Chrome 或網路短暫中斷時，Kotha 不再中途停止。應用程式有一個視窗，可查看設定、說明和版本。
@@ -3483,24 +3600,28 @@ Kotha เป็นอย่างไรสำหรับคุณ
 แสดงชื่อและรีวิวของฉันบนเว็บไซต์นี้ได้
 รีวิวของคุณ
 ส่งรีวิว
-อัปเดตล่าสุด: {DATE}
-โดยสรุป
-Kotha ไม่เก็บเสียงหรือคำพูดของคุณเลย ไม่มีเซิร์ฟเวอร์ของเราอยู่เบื้องหลังส่วนขยายหรือแอป ไม่มีการวิเคราะห์ ไม่มีโฆษณา และเราไม่ขายข้อมูล
-เสียงของคุณ
-Kotha ใช้ไมโครโฟนหลังจากคุณเริ่มเท่านั้น และหยุดเมื่อคุณกด Stop หรือ Esc หรือออกจากแท็บ แอปคอมพิวเตอร์ฟังผ่าน Chrome หรือ Edge ในเครื่องของคุณ และหยุดเมื่อไม่มีคำพูดหนึ่งนาทีด้วย เบราว์เซอร์ส่งเสียงไปยังบริการเสียงพูดของตนเอง: Google สำหรับ Chrome และ Microsoft สำหรับ Edge นโยบายความเป็นส่วนตัวของบริษัทเหล่านั้นใช้กับเสียงนั้น
-คำพูดของคุณ
-คำจะไปอยู่ในช่องข้อความที่คุณเลือก ตรงเคอร์เซอร์ หรือในคลิปบอร์ด Kotha ไม่ส่งไปที่ใด
-เว็บไซต์ที่คุณเข้าชม
-Kotha ทำงานบนหน้าที่คุณเปิดเพื่อแสดงไมโครโฟนและพิมพ์ในช่องข้อความ เพื่อเติมช่องว่าง จะดูอักขระก่อนเคอร์เซอร์ ไม่เก็บเนื้อหาหน้าหรือประวัติการเข้าชม
-สิ่งที่อยู่ในคอมพิวเตอร์ของคุณ
-ภาษาที่คุณเลือก ตำแหน่งของไมโครโฟนและแถบ และการตั้งค่าเสร็จแล้วหรือไม่ การลบส่วนขยายจะลบสิ่งที่เก็บไว้ ภาษาแรกมาจากเขตเวลาของคอมพิวเตอร์ ซึ่งไม่ถูกเก็บหรือส่งออก
-การอัปเดต
-แอปคอมพิวเตอร์ถาม GitHub ว่ามีรุ่นใหม่ไหมเมื่อเริ่มและทุกหกชั่วโมง GitHub เห็นที่อยู่อินเทอร์เน็ตของคุณเหมือนการดาวน์โหลดทั่วไป ไม่มีการส่งข้อมูลเกี่ยวกับคุณหรือคำพูดของคุณ
-เว็บไซต์นี้
-เบราว์เซอร์จำภาษาและหน้าตาแบบมืดที่คุณเลือก เว็บไซต์เดาภาษาแรกจากประเทศและเบราว์เซอร์ เมนูด้านบนมาจาก accounts.softnove.com ซึ่งเป็นระบบเข้าสู่ระบบร่วมของแอปเรา Kotha ไม่ต้องใช้ เว็บไซต์ทำงานบน Cloudflare
-ข้อความและรีวิว
-เมื่อคุณเขียนถึงเรา เราได้รับชื่อ อีเมล และข้อความ ส่วนรายงานปัญหามีอุปกรณ์และรายละเอียดที่คุณให้ด้วย ข้อมูลอยู่ในกล่องข้อความฝ่ายช่วยเหลือของ SoftNove และส่งมาที่อีเมลของเราเพื่อให้ตอบได้ เราแสดงรีวิวเมื่อคุณอนุญาตเท่านั้น และไม่แสดงอีเมลของคุณ เขียนถึงเราหากต้องการลบ
-นี่คือฉบับแปล หากมีข้อแตกต่าง ให้ถือตามฉบับภาษาอังกฤษ
+วิธีพิมพ์ด้วยเสียง
+สามวิธีฟรีในการพิมพ์ด้วยการพูด: ใน Google Docs, ในทุกโปรแกรมด้วย Kotha และบนโทรศัพท์ Android
+ใน Google Docs
+เปิดเอกสารที่ docs.google.com ใน Chrome
+เลือก *Tools* แล้วเลือก *Voice typing* หรือกด {Ctrl} {Shift} {S}
+เลือกภาษาของคุณเหนือไมโครโฟน คลิกไมโครโฟนแล้วพูด
+ใช้ได้เฉพาะใน Google Docs หากจะใช้ในแชตหรืออีเมล ให้คัดลอกข้อความไป
+ในทุกช่องข้อความและทุกโปรแกรม
+Kotha ใช้ฟรี ส่วนขยาย Chrome จะแสดงไมโครโฟนที่ช่องข้อความที่คุณใช้ และแอปพิมพ์ได้ในทุกโปรแกรมบนคอมพิวเตอร์
+บนโทรศัพท์ Android
+หากโทรศัพท์ไม่มี Gboard ให้ติดตั้งจาก Google Play แล้วตั้งเป็นแป้นพิมพ์
+ในการตั้งค่า Gboard เปิด *Languages* แล้วเพิ่มภาษาของคุณ
+เปิดแอปใดก็ได้ เลือกภาษานั้นบนแป้นพิมพ์ แตะไมโครโฟนแล้วพูด
+หากใช้ไม่ได้
+ตรวจว่าเบราว์เซอร์หรือแอปได้รับอนุญาตให้ใช้ไมโครโฟน และไม่มีโปรแกรมอื่นใช้อยู่
+ตรวจว่าภาษาที่เลือกเป็นภาษาที่คุณพูด
+พูดเต็มประโยคใกล้ไมโครโฟน และตรวจอินเทอร์เน็ต
+อ่านข้อความหนึ่งรอบก่อนส่ง ชื่อและตัวเลขมักผิดบ่อยที่สุด
+กำลังส่ง…
+ได้รับข้อความแล้ว ขอบคุณ!
+ส่งไม่สำเร็จ โปรดตรวจอีเมลของคุณแล้วลองใหม่อีกสักครู่
+ยังไม่แน่ใจว่าข้อความถึงหรือไม่ โปรดตรวจอินเทอร์เน็ต หรือส่งอีเมลถึงเรา
 Kotha ทุกรุ่น ใหม่ที่สุดก่อน
 แถบขยับตามเสียงของคุณ Esc หยุดการพูดพิมพ์ และคุณเลือกปุ่มลัดเอง เว็บไซต์มีความช่วยเหลือสำหรับแต่ละอุปกรณ์
 Kotha ไม่หยุดกลางคันอีกเมื่อ Mac ปิด Chrome หรืออินเทอร์เน็ตหลุดชั่วครู่ แอปมีหน้าต่างสำหรับการตั้งค่า ความช่วยเหลือ และรุ่น
@@ -3600,24 +3721,28 @@ Kotha की जानकारी (अगर हो)
 आप मेरा नाम और रिव्यू इस साइट पर दिखा सकते हैं।
 आपका रिव्यू
 रिव्यू भेजें
-पिछला अपडेट: {DATE}
-संक्षेप में
-Kotha आपकी आवाज़ या शब्द कभी नहीं रखता। एक्सटेंशन या ऐप के पीछे हमारा कोई सर्वर नहीं, कोई एनालिटिक्स या विज्ञापन नहीं, और हम डेटा नहीं बेचते।
-आपकी आवाज़
-Kotha आपके शुरू करने के बाद ही माइक इस्तेमाल करता है, और Stop या Esc दबाने या टैब छोड़ने पर रुक जाता है। डेस्कटॉप ऐप आपके कंप्यूटर के Chrome या Edge से सुनता है और एक मिनट तक शब्द न होने पर भी रुक जाता है। ब्राउज़र आवाज़ अपनी वॉइस सेवा को भेजता है: Chrome में Google, Edge में Microsoft। उस आवाज़ पर उनकी निजता नीतियाँ लागू होती हैं।
-आपके शब्द
-शब्द आपके चुने टेक्स्ट बॉक्स में, जहाँ कर्सर हो, या क्लिपबोर्ड में जाते हैं। Kotha उन्हें कहीं नहीं भेजता।
-जो साइटें आप देखते हैं
-Kotha आपके खोले पेजों पर चलता है ताकि माइक दिखाए और टेक्स्ट बॉक्स में लिखे। स्पेस जोड़ने के लिए यह कर्सर से पहले का अक्षर देखता है। यह पेज की सामग्री या ब्राउज़िंग इतिहास इकट्ठा नहीं करता।
-जो आपके कंप्यूटर पर रहता है
-आपकी चुनी भाषाएँ, माइक और पट्टी की जगह, और सेटअप पूरा हुआ या नहीं। एक्सटेंशन हटाने पर उसका रखा सब मिट जाता है। पहली भाषा कंप्यूटर के टाइम ज़ोन से आती है, जो न रखा जाता है न भेजा जाता है।
-अपडेट
-डेस्कटॉप ऐप खुलने पर और हर छह घंटे में GitHub से नए वर्शन के बारे में पूछता है। GitHub हर डाउनलोड की तरह आपका इंटरनेट पता देखता है। आपके या आपके शब्दों के बारे में कुछ नहीं भेजा जाता।
-यह वेबसाइट
-ब्राउज़र आपकी चुनी भाषा और गहरा रूप याद रखता है। साइट आपके देश और ब्राउज़र से पहली भाषा का अंदाज़ा लगाती है। ऊपर का मेन्यू accounts.softnove.com से आता है, जो हमारे ऐप का साझा लॉगिन है। Kotha को इसकी ज़रूरत नहीं। साइट Cloudflare चलाता है।
-संदेश और रिव्यू
-जब आप हमें लिखते हैं, हमें आपका नाम, ईमेल और संदेश मिलता है, और समस्या की रिपोर्ट में डिवाइस और दी गई जानकारी भी। ये SoftNove के सहायता इनबॉक्स में रहते हैं और हमारे ईमेल पर आते हैं ताकि हम जवाब दे सकें। रिव्यू सिर्फ़ आपकी अनुमति से दिखाते हैं, ईमेल के साथ कभी नहीं। अपना रिव्यू हटवाना हो तो हमें लिखें।
-यह अनुवाद है। कोई अंतर हो, तो अंग्रेज़ी संस्करण मान्य है।
+बोलकर कैसे टाइप करें
+बोलकर लिखने के तीन मुफ़्त तरीके: Google Docs में, Kotha से किसी भी प्रोग्राम में, और Android फ़ोन पर।
+Google Docs में
+Chrome में docs.google.com पर कोई दस्तावेज़ खोलें।
+*Tools*, फिर *Voice typing* चुनें, या {Ctrl} {Shift} {S} दबाएँ।
+माइक के ऊपर अपनी भाषा चुनें, माइक पर क्लिक करें और बोलें।
+यह सिर्फ़ Google Docs में चलता है। चैट या ईमेल में इस्तेमाल के लिए टेक्स्ट कॉपी करें।
+किसी भी टेक्स्ट बॉक्स या प्रोग्राम में
+Kotha मुफ़्त है। इसका Chrome एक्सटेंशन आपके टेक्स्ट बॉक्स पर माइक दिखाता है, और इसका ऐप कंप्यूटर के हर प्रोग्राम में लिखता है।
+Android फ़ोन पर
+फ़ोन में Gboard न हो, तो Google Play से इंस्टॉल करें और उसे अपना कीबोर्ड बनाएँ।
+Gboard की सेटिंग में *Languages* खोलें और अपनी भाषा जोड़ें।
+कोई भी ऐप खोलें, कीबोर्ड पर वह भाषा चुनें, माइक दबाएँ और बोलें।
+अगर काम न करे
+देखें कि ब्राउज़र या ऐप को माइक की अनुमति है और कोई दूसरा प्रोग्राम उसे इस्तेमाल नहीं कर रहा।
+देखें कि चुनी हुई भाषा वही है जो आप बोल रहे हैं।
+माइक के पास पूरे वाक्य बोलें, और अपना इंटरनेट जाँचें।
+भेजने से पहले एक बार पढ़ लें। नाम और अंक सबसे ज़्यादा गलत होते हैं।
+भेजा जा रहा है…
+संदेश मिल गया। धन्यवाद!
+नहीं भेजा जा सका। अपना ईमेल पता जाँचें और थोड़ी देर बाद फिर कोशिश करें।
+पता नहीं चल सका कि संदेश पहुँचा या नहीं। इंटरनेट जाँचें या हमें ईमेल करें।
 Kotha के सभी वर्शन, सबसे नया पहले।
 पट्टी आपकी आवाज़ के साथ हिलती है, Esc बोलना रोकता है, और शॉर्टकट आप खुद चुनते हैं। वेबसाइट पर हर डिवाइस के लिए मदद है।
 Mac के Chrome बंद करने या इंटरनेट पल भर जाने पर Kotha अब बीच में नहीं रुकता। ऐप में सेटिंग, मदद और वर्शन की विंडो है।
@@ -3717,24 +3842,28 @@ Kotha को विवरण (भए)
 मेरो नाम र समीक्षा यो साइटमा देखाउन सक्नुहुन्छ।
 तपाईंको समीक्षा
 समीक्षा पठाउनुहोस्
-पछिल्लो अपडेट: {DATE}
-छोटकरीमा
-Kotha ले तपाईंको आवाज वा शब्द कहिल्यै राख्दैन। एक्सटेन्सन वा एपपछाडि हाम्रो सर्भर छैन, विश्लेषण वा विज्ञापन छैन, र हामी डेटा बेच्दैनौँ।
-तपाईंको आवाज
-तपाईंले सुरु गरेपछि मात्र Kotha ले माइक चलाउँछ, र Stop वा Esc थिच्दा वा ट्याब छोड्दा रोकिन्छ। डेस्कटप एपले तपाईंको कम्प्युटरको Chrome वा Edge बाट सुन्छ र एक मिनेट शब्द नभए पनि रोकिन्छ। ब्राउजरले आवाज आफ्नै सेवामा पठाउँछ: Chrome मा Google, Edge मा Microsoft। त्यो आवाजमा उनीहरूको गोपनीयता नीति लागू हुन्छ।
-तपाईंका शब्द
-शब्द तपाईंले छानेको टेक्स्ट बक्समा, कर्सर भएको ठाउँमा, वा क्लिपबोर्डमा जान्छन्। Kotha ले कतै पठाउँदैन।
-तपाईंले हेर्ने साइट
-माइक देखाउन र टेक्स्ट बक्समा लेख्न Kotha तपाईंले खोलेका पेजमा चल्छ। खाली ठाउँ थप्न यसले कर्सरअघिको अक्षर हेर्छ। पेजको सामग्री वा ब्राउजिङ इतिहास जम्मा गर्दैन।
-तपाईंको कम्प्युटरमा रहने कुरा
-तपाईंले छानेका भाषा, माइक र पट्टीको ठाउँ, र सेटअप सकियो कि सकिएन। एक्सटेन्सन हटाउँदा यसले राखेको मेटिन्छ। पहिलो भाषा कम्प्युटरको समय क्षेत्रबाट आउँछ, जुन राखिँदैन र पठाइँदैन।
-अपडेट
-डेस्कटप एपले खुल्दा र हरेक छ घण्टामा GitHub लाई नयाँ संस्करणबारे सोध्छ। हरेक डाउनलोडमा जस्तै GitHub ले तपाईंको इन्टरनेट ठेगाना देख्छ। तपाईं वा तपाईंका शब्दबारे केही पठाइँदैन।
-यो वेबसाइट
-ब्राउजरले तपाईंले छानेको भाषा र गाढा रूप सम्झन्छ। साइटले देश र ब्राउजरबाट पहिलो भाषा अनुमान गर्छ। माथिको मेनु accounts.softnove.com बाट आउँछ, जुन हाम्रा एपको साझा लगइन हो। Kotha लाई यो चाहिँदैन। साइट Cloudflare ले चलाउँछ।
-सन्देश र समीक्षा
-तपाईंले हामीलाई लेख्दा हामी नाम, इमेल र सन्देश पाउँछौँ, र समस्याको रिपोर्टमा यन्त्र र दिइएको विवरण पनि। यी SoftNove को सहायता इनबक्समा रहन्छन् र जवाफ दिन हाम्रो इमेलमा आउँछन्। समीक्षा तपाईंको अनुमति भए मात्र देखाउँछौँ, इमेलसहित कहिल्यै होइन। आफ्नो हटाउन चाहे हामीलाई लेख्नुहोस्।
-यो अनुवाद हो। फरक भए अङ्ग्रेजी संस्करण मान्य हुन्छ।
+बोलेर कसरी टाइप गर्ने
+बोलेर लेख्ने तीन निःशुल्क तरिका: Google Docs मा, Kotha बाट जुनसुकै प्रोग्राममा, र Android फोनमा।
+Google Docs मा
+Chrome मा docs.google.com को कुनै कागजात खोल्नुहोस्।
+*Tools*, अनि *Voice typing* छान्नुहोस्, वा {Ctrl} {Shift} {S} थिच्नुहोस्।
+माइकमाथि आफ्नो भाषा छान्नुहोस्, माइकमा क्लिक गरेर बोल्नुहोस्।
+यो Google Docs मा मात्र चल्छ। च्याट वा इमेलमा चलाउन लेख कपी गर्नुहोस्।
+जुनसुकै टेक्स्ट बक्स वा प्रोग्राममा
+Kotha निःशुल्क छ। यसको Chrome एक्सटेन्सनले तपाईंको टेक्स्ट बक्समा माइक राख्छ, र यसको एपले कम्प्युटरको हरेक प्रोग्राममा लेख्छ।
+Android फोनमा
+फोनमा Gboard छैन भने Google Play बाट इन्स्टल गरी आफ्नो किबोर्ड बनाउनुहोस्।
+Gboard को सेटिङमा *Languages* खोलेर आफ्नो भाषा थप्नुहोस्।
+कुनै एप खोल्नुहोस्, किबोर्डमा त्यो भाषा छान्नुहोस्, माइक थिचेर बोल्नुहोस्।
+चलेन भने
+ब्राउजर वा एपलाई माइकको अनुमति छ र अर्को प्रोग्रामले चलाइरहेको छैन भन्ने जाँच्नुहोस्।
+छानिएको भाषा तपाईंले बोल्ने भाषा नै हो कि जाँच्नुहोस्।
+माइकको नजिक पूरा वाक्य बोल्नुहोस्, र इन्टरनेट जाँच्नुहोस्।
+पठाउनुअघि एक पटक पढ्नुहोस्। नाम र अङ्क धेरै गलत हुन्छन्।
+पठाउँदै…
+सन्देश पायौँ। धन्यवाद!
+पठाउन सकिएन। आफ्नो इमेल ठेगाना जाँचेर केही बेरपछि फेरि प्रयास गर्नुहोस्।
+सन्देश पुग्यो कि पुगेन थाहा भएन। इन्टरनेट जाँच्नुहोस् वा हामीलाई इमेल गर्नुहोस्।
 Kotha का सबै संस्करण, नयाँ पहिले।
 पट्टी तपाईंको आवाजसँगै हल्लिन्छ, Esc ले रोक्छ, र सर्टकट आफैँ छान्नुहुन्छ। वेबसाइटमा हरेक यन्त्रका लागि सहायता छ।
 Mac ले Chrome बन्द गर्दा वा इन्टरनेट एकछिन जाँदा Kotha अब बीचमा रोकिँदैन। एपमा सेटिङ, सहायता र संस्करणको विन्डो छ।
@@ -3834,24 +3963,28 @@ Kotha चा तपशील (असल्यास)
 माझे नाव आणि अभिप्राय या साइटवर दाखवू शकता.
 तुमचा अभिप्राय
 अभिप्राय पाठवा
-शेवटचे अपडेट: {DATE}
-थोडक्यात
-Kotha तुमचा आवाज किंवा शब्द कधीच साठवत नाही. एक्स्टेंशन किंवा अ‍ॅपमागे आमचा सर्व्हर नाही, विश्लेषण किंवा जाहिराती नाहीत, आणि आम्ही डेटा विकत नाही.
-तुमचा आवाज
-तुम्ही सुरू केल्यावरच Kotha माइक वापरते, आणि Stop किंवा Esc दाबल्यावर किंवा टॅब सोडल्यावर थांबते. डेस्कटॉप अ‍ॅप तुमच्या संगणकावरील Chrome किंवा Edge मधून ऐकते आणि एक मिनिट शब्द नसतील तरी थांबते. ब्राउझर आवाज स्वतःच्या सेवेकडे पाठवतो: Chrome साठी Google, Edge साठी Microsoft. त्या आवाजाला त्यांची गोपनीयता धोरणे लागू होतात.
-तुमचे शब्द
-शब्द तुम्ही निवडलेल्या मजकूर चौकटीत, कर्सरच्या जागी, किंवा क्लिपबोर्डवर जातात. Kotha ते कुठेही पाठवत नाही.
-तुम्ही पाहता त्या साइट
-माइक दाखवण्यासाठी आणि मजकूर चौकटीत लिहिण्यासाठी Kotha तुम्ही उघडलेल्या पेजवर चालते. जागा सोडण्यासाठी ते कर्सरआधीचे अक्षर पाहते. पेजचा मजकूर किंवा ब्राउझिंग इतिहास गोळा करत नाही.
-तुमच्या संगणकावर राहणारे
-तुम्ही निवडलेल्या भाषा, माइक आणि पट्टीची जागा, आणि सेटअप पूर्ण झाला का. एक्स्टेंशन काढल्यावर त्याने साठवलेले पुसले जाते. पहिली भाषा संगणकाच्या टाइम झोनवरून ठरते, जो साठवला किंवा पाठवला जात नाही.
-अपडेट
-डेस्कटॉप अ‍ॅप सुरू होताना आणि दर सहा तासांनी GitHub ला नव्या आवृत्तीबद्दल विचारते. प्रत्येक डाउनलोडप्रमाणे GitHub ला तुमचा इंटरनेट पत्ता दिसतो. तुमच्याबद्दल किंवा तुमच्या शब्दांबद्दल काहीही पाठवले जात नाही.
-ही वेबसाइट
-ब्राउझर तुम्ही निवडलेली भाषा आणि गडद रूप लक्षात ठेवतो. साइट देश आणि ब्राउझरवरून पहिली भाषा ओळखते. वरचा मेनू accounts.softnove.com वरून येतो, जो आमच्या अ‍ॅप्सचा सामायिक लॉगिन आहे. Kotha ला त्याची गरज नाही. साइट Cloudflare वर चालते.
-संदेश आणि अभिप्राय
-तुम्ही आम्हाला लिहिता तेव्हा नाव, ईमेल आणि मजकूर मिळतो, आणि अडचणीच्या रिपोर्टमध्ये डिव्हाइस व दिलेला तपशीलही. ते SoftNove च्या सपोर्ट इनबॉक्समध्ये राहतात आणि उत्तर देण्यासाठी आमच्या ईमेलवर येतात. अभिप्राय फक्त तुमच्या परवानगीने दाखवतो, ईमेलसह कधीच नाही. तुमचा काढायचा असेल तर आम्हाला लिहा.
-हे भाषांतर आहे. फरक असल्यास इंग्रजी आवृत्ती ग्राह्य आहे.
+बोलून टाइप कसे करावे
+बोलून लिहिण्याचे तीन मोफत मार्ग: Google Docs मध्ये, Kotha ने कोणत्याही प्रोग्राममध्ये, आणि Android फोनवर.
+Google Docs मध्ये
+Chrome मध्ये docs.google.com वर एखादा दस्तऐवज उघडा.
+*Tools*, मग *Voice typing* निवडा, किंवा {Ctrl} {Shift} {S} दाबा.
+माइकच्या वर तुमची भाषा निवडा, माइकवर क्लिक करा आणि बोला.
+हे फक्त Google Docs मध्ये चालते. चॅट किंवा ईमेलमध्ये वापरण्यासाठी मजकूर कॉपी करा.
+कोणत्याही मजकूर चौकटीत किंवा प्रोग्राममध्ये
+Kotha मोफत आहे. त्याचे Chrome एक्स्टेंशन तुमच्या मजकूर चौकटीवर माइक दाखवते, आणि त्याचे अ‍ॅप संगणकावरील प्रत्येक प्रोग्राममध्ये लिहिते.
+Android फोनवर
+फोनमध्ये Gboard नसेल तर Google Play वरून इन्स्टॉल करा आणि तुमचा कीबोर्ड म्हणून निवडा.
+Gboard च्या सेटिंगमध्ये *Languages* उघडा आणि तुमची भाषा जोडा.
+कोणतेही अ‍ॅप उघडा, कीबोर्डवर ती भाषा निवडा, माइक दाबा आणि बोला.
+चालत नसेल तर
+ब्राउझर किंवा अ‍ॅपला माइकची परवानगी आहे आणि दुसरा प्रोग्राम तो वापरत नाही हे तपासा.
+निवडलेली भाषा तुम्ही बोलता तीच आहे का ते तपासा.
+माइकजवळ पूर्ण वाक्ये बोला, आणि इंटरनेट तपासा.
+पाठवण्याआधी एकदा वाचा. नावे आणि आकडे सर्वात जास्त चुकतात.
+पाठवत आहे…
+संदेश मिळाला. धन्यवाद!
+पाठवता आले नाही. तुमचा ईमेल पत्ता तपासा आणि थोड्या वेळाने पुन्हा प्रयत्न करा.
+संदेश पोहोचला की नाही ते कळले नाही. इंटरनेट तपासा किंवा आम्हाला ईमेल करा.
 Kotha च्या सर्व आवृत्त्या, नवीनतम आधी.
 पट्टी तुमच्या आवाजाबरोबर हलते, Esc बोलणे थांबवते, आणि शॉर्टकट तुम्ही निवडता. वेबसाइटवर प्रत्येक डिव्हाइससाठी मदत आहे.
 Mac ने Chrome बंद केले किंवा इंटरनेट क्षणभर गेले तरी Kotha आता मध्येच थांबत नाही. अ‍ॅपमध्ये सेटिंग, मदत आणि आवृत्तीची विंडो आहे.
@@ -3951,24 +4084,28 @@ Kotha ની વિગતો (હોય તો)
 મારું નામ અને રિવ્યૂ આ સાઇટ પર બતાવી શકો છો.
 તમારો રિવ્યૂ
 રિવ્યૂ મોકલો
-છેલ્લું અપડેટ: {DATE}
-ટૂંકમાં
-Kotha તમારો અવાજ કે શબ્દો ક્યારેય રાખતું નથી. એક્સ્ટેન્શન કે ઍપ પાછળ અમારું કોઈ સર્વર નથી, વિશ્લેષણ કે જાહેરાત નથી, અને અમે ડેટા વેચતા નથી.
-તમારો અવાજ
-તમે શરૂ કરો પછી જ Kotha માઇક વાપરે છે, અને Stop કે Esc દબાવો અથવા ટૅબ છોડો ત્યારે અટકે છે. ડેસ્કટૉપ ઍપ તમારા કમ્પ્યુટરના Chrome કે Edge થી સાંભળે છે અને એક મિનિટ શબ્દો ન હોય તો પણ અટકે છે. બ્રાઉઝર અવાજ પોતાની સેવાને મોકલે છે: Chrome માટે Google, Edge માટે Microsoft. તે અવાજને તેમની ગોપનીયતા નીતિઓ લાગુ પડે છે.
-તમારા શબ્દો
-શબ્દો તમે પસંદ કરેલા ટેક્સ્ટ બૉક્સમાં, કર્સરની જગ્યાએ, અથવા ક્લિપબોર્ડમાં જાય છે. Kotha તેમને ક્યાંય મોકલતું નથી.
-તમે જુઓ છો તે સાઇટ
-માઇક બતાવવા અને ટેક્સ્ટ બૉક્સમાં લખવા Kotha તમે ખોલેલાં પેજ પર ચાલે છે. ખાલી જગ્યા ઉમેરવા તે કર્સર પહેલાંનો અક્ષર જુએ છે. તે પેજની સામગ્રી કે બ્રાઉઝિંગ ઇતિહાસ ભેગો કરતું નથી.
-તમારા કમ્પ્યુટર પર શું રહે છે
-તમે પસંદ કરેલી ભાષાઓ, માઇક અને પટ્ટીની જગ્યા, અને સેટઅપ પૂરું થયું કે નહીં. એક્સ્ટેન્શન કાઢવાથી તેણે રાખેલું ભૂંસાય છે. પહેલી ભાષા કમ્પ્યુટરના ટાઇમ ઝોન પરથી આવે છે, જે રખાતો કે મોકલાતો નથી.
-અપડેટ
-ડેસ્કટૉપ ઍપ શરૂ થતાં અને દર છ કલાકે GitHub ને નવા વર્ઝન વિશે પૂછે છે. દરેક ડાઉનલોડની જેમ GitHub તમારું ઇન્ટરનેટ સરનામું જુએ છે. તમારા કે તમારા શબ્દો વિશે કશું મોકલાતું નથી.
-આ વેબસાઇટ
-બ્રાઉઝર તમે પસંદ કરેલી ભાષા અને ઘેરો દેખાવ યાદ રાખે છે. સાઇટ તમારા દેશ અને બ્રાઉઝર પરથી પહેલી ભાષા ધારે છે. ઉપરનું મેનૂ accounts.softnove.com પરથી આવે છે, જે અમારી ઍપનું સહિયારું લૉગિન છે. Kotha ને તેની જરૂર નથી. સાઇટ Cloudflare ચલાવે છે.
-સંદેશા અને રિવ્યૂ
-તમે અમને લખો ત્યારે અમને નામ, ઇમેઇલ અને લખાણ મળે છે, અને સમસ્યાના રિપોર્ટમાં ઉપકરણ અને આપેલી વિગતો પણ. તે SoftNove ના સપોર્ટ ઇનબૉક્સમાં રહે છે અને જવાબ આપી શકીએ તે માટે અમારા ઇમેઇલ પર આવે છે. રિવ્યૂ ફક્ત તમારી મંજૂરીથી બતાવીએ છીએ, ઇમેઇલ સાથે ક્યારેય નહીં. તમારો કઢાવવો હોય તો અમને લખો.
-આ અનુવાદ છે. કંઈ ફરક હોય તો અંગ્રેજી આવૃત્તિ માન્ય છે.
+બોલીને કેવી રીતે ટાઇપ કરવું
+બોલીને લખવાની ત્રણ મફત રીતો: Google Docs માં, Kotha થી કોઈ પણ પ્રોગ્રામમાં, અને Android ફોન પર.
+Google Docs માં
+Chrome માં docs.google.com પર કોઈ દસ્તાવેજ ખોલો.
+*Tools*, પછી *Voice typing* પસંદ કરો, અથવા {Ctrl} {Shift} {S} દબાવો.
+માઇકની ઉપર તમારી ભાષા પસંદ કરો, માઇક પર ક્લિક કરો અને બોલો.
+આ ફક્ત Google Docs માં ચાલે છે. ચૅટ કે ઇમેઇલમાં વાપરવા લખાણ કૉપિ કરો.
+કોઈ પણ ટેક્સ્ટ બૉક્સ કે પ્રોગ્રામમાં
+Kotha મફત છે. તેનું Chrome એક્સ્ટેન્શન તમારા ટેક્સ્ટ બૉક્સ પર માઇક બતાવે છે, અને તેની ઍપ કમ્પ્યુટરના દરેક પ્રોગ્રામમાં લખે છે.
+Android ફોન પર
+ફોનમાં Gboard ન હોય તો Google Play પરથી ઇન્સ્ટોલ કરો અને તેને તમારું કીબોર્ડ બનાવો.
+Gboard ના સેટિંગમાં *Languages* ખોલો અને તમારી ભાષા ઉમેરો.
+કોઈ પણ ઍપ ખોલો, કીબોર્ડ પર તે ભાષા પસંદ કરો, માઇક દબાવો અને બોલો.
+ન ચાલે તો
+બ્રાઉઝર કે ઍપને માઇકની મંજૂરી છે અને બીજો પ્રોગ્રામ તે વાપરતો નથી તે તપાસો.
+પસંદ કરેલી ભાષા તમે બોલો છો તે જ છે કે નહીં તે તપાસો.
+માઇકની નજીક આખાં વાક્યો બોલો, અને ઇન્ટરનેટ તપાસો.
+મોકલતાં પહેલાં એક વાર વાંચો. નામ અને આંકડા સૌથી વધુ ખોટા પડે છે.
+મોકલાઈ રહ્યું છે…
+સંદેશ મળ્યો. આભાર!
+મોકલી શકાયું નહીં. તમારું ઇમેઇલ સરનામું તપાસો અને થોડી વાર પછી ફરી પ્રયત્ન કરો.
+સંદેશ પહોંચ્યો કે નહીં તે જાણી શકાયું નહીં. ઇન્ટરનેટ તપાસો અથવા અમને ઇમેઇલ કરો.
 Kotha નાં બધાં વર્ઝન, સૌથી નવું પહેલાં.
 પટ્ટી તમારા અવાજ સાથે હલે છે, Esc બોલવાનું અટકાવે છે, અને શૉર્ટકટ તમે પસંદ કરો છો. વેબસાઇટ પર દરેક ઉપકરણ માટે મદદ છે.
 Mac Chrome બંધ કરે કે ઇન્ટરનેટ ક્ષણભર જાય તો Kotha હવે વચ્ચે અટકતું નથી. ઍપમાં સેટિંગ, મદદ અને વર્ઝનની વિન્ડો છે.
@@ -4068,24 +4205,28 @@ Kotha உங்களுக்கு எப்படி இருக்கிற
 என் பெயரையும் கருத்தையும் இந்தத் தளத்தில் காட்டலாம்.
 உங்கள் கருத்து
 கருத்தை அனுப்பு
-கடைசியாகப் புதுப்பித்தது: {DATE}
-சுருக்கமாக
-Kotha உங்கள் குரலையோ சொற்களையோ ஒருபோதும் சேமிப்பதில்லை. நீட்டிப்புக்கும் செயலிக்கும் பின்னால் எங்கள் சர்வர் இல்லை, பகுப்பாய்வோ விளம்பரமோ இல்லை, தரவை விற்பதில்லை.
-உங்கள் குரல்
-நீங்கள் தொடங்கிய பிறகே Kotha மைக்கைப் பயன்படுத்தும்; Stop அல்லது Esc அழுத்தினாலோ தாவலை விட்டு நகர்ந்தாலோ நிற்கும். கணினிச் செயலி உங்கள் கணினியின் Chrome அல்லது Edge வழியாகக் கேட்கும்; ஒரு நிமிடம் சொற்கள் இல்லையென்றாலும் நிற்கும். உலாவி ஒலியைத் தன் பேச்சுச் சேவைக்கு அனுப்பும்: Chrome-க்கு Google, Edge-க்கு Microsoft. அந்த ஒலிக்கு அவர்களின் தனியுரிமைக் கொள்கைகள் பொருந்தும்.
-உங்கள் சொற்கள்
-சொற்கள் நீங்கள் தேர்ந்தெடுத்த உரைப்பெட்டியில் கர்சர் உள்ள இடத்துக்கோ கிளிப்போர்டுக்கோ செல்லும். Kotha அவற்றை எங்கும் அனுப்பாது.
-நீங்கள் பார்க்கும் தளங்கள்
-மைக்கைக் காட்டவும் உரைப்பெட்டியில் எழுதவும் Kotha நீங்கள் திறக்கும் பக்கங்களில் இயங்கும். இடைவெளி சேர்க்க கர்சருக்கு முந்தைய எழுத்தைப் பார்க்கும். பக்க உள்ளடக்கத்தையோ உலாவல் வரலாற்றையோ சேகரிக்காது.
-உங்கள் கணினியில் இருப்பவை
-நீங்கள் தேர்ந்தெடுத்த மொழிகள், மைக் மற்றும் பட்டியின் இடம், அமைப்பை முடித்தீர்களா என்பது. நீட்டிப்பை நீக்கினால் அது சேமித்தவை அழியும். முதல் மொழி கணினியின் நேர மண்டலத்திலிருந்து வருகிறது; அது சேமிக்கப்படுவதோ அனுப்பப்படுவதோ இல்லை.
-புதுப்பிப்புகள்
-கணினிச் செயலி தொடங்கும்போதும் ஆறு மணி நேரத்துக்கு ஒருமுறையும் புதிய பதிப்பு உள்ளதா என GitHub-இடம் கேட்கும். எந்தப் பதிவிறக்கத்தையும் போல GitHub உங்கள் இணைய முகவரியைப் பார்க்கும். உங்களைப் பற்றியோ உங்கள் சொற்களைப் பற்றியோ எதுவும் அனுப்பப்படாது.
-இந்த இணையதளம்
-நீங்கள் தேர்ந்தெடுத்த மொழியையும் இருண்ட தோற்றத்தையும் உலாவி நினைவில் வைக்கும். நாடு மற்றும் உலாவியிலிருந்து தளம் முதல் மொழியை ஊகிக்கும். மேல் மெனு எங்கள் செயலிகளின் பொது உள்நுழைவான accounts.softnove.com இலிருந்து வருகிறது. Kotha-வுக்கு அது தேவையில்லை. தளத்தை Cloudflare இயக்குகிறது.
-செய்திகளும் கருத்துகளும்
-நீங்கள் எழுதும்போது பெயர், மின்னஞ்சல், உரை ஆகியவற்றைப் பெறுகிறோம்; சிக்கல் புகாரில் சாதனமும் நீங்கள் தரும் விவரங்களும் வரும். அவை SoftNove உதவிப் பெட்டியில் இருக்கும்; பதிலளிக்க எங்கள் மின்னஞ்சலுக்கும் வரும். உங்கள் அனுமதி இருந்தால் மட்டுமே கருத்தைக் காட்டுவோம், மின்னஞ்சலுடன் ஒருபோதும் இல்லை. உங்களுடையதை நீக்க எங்களுக்கு எழுதுங்கள்.
-இது மொழிபெயர்ப்பு. வேறுபாடு இருந்தால் ஆங்கிலப் பதிப்பே செல்லும்.
+குரலால் தட்டச்சு செய்வது எப்படி
+பேசி எழுத மூன்று இலவச வழிகள்: Google Docs-இல், Kotha மூலம் எந்த நிரலிலும், Android கைபேசியில்.
+Google Docs-இல்
+Chrome-இல் docs.google.com தளத்தில் ஓர் ஆவணத்தைத் திறங்கள்.
+*Tools*, பிறகு *Voice typing* தேர்ந்தெடுங்கள், அல்லது {Ctrl} {Shift} {S} அழுத்துங்கள்.
+மைக்கிற்கு மேலே உங்கள் மொழியைத் தேர்ந்தெடுத்து, மைக்கைச் சொடுக்கிப் பேசுங்கள்.
+இது Google Docs-இல் மட்டுமே வேலை செய்யும். உரையாடலிலோ மின்னஞ்சலிலோ பயன்படுத்த உரையை நகலெடுங்கள்.
+எந்த உரைப்பெட்டியிலும் நிரலிலும்
+Kotha இலவசம். அதன் Chrome நீட்டிப்பு உங்கள் உரைப்பெட்டியில் மைக்கைக் காட்டும்; அதன் செயலி கணினியின் எல்லா நிரல்களிலும் எழுதும்.
+Android கைபேசியில்
+கைபேசியில் Gboard இல்லையென்றால் Google Play-இலிருந்து நிறுவி, உங்கள் விசைப்பலகையாக்குங்கள்.
+Gboard அமைப்புகளில் *Languages* திறந்து உங்கள் மொழியைச் சேருங்கள்.
+ஏதாவது ஒரு செயலியைத் திறந்து, விசைப்பலகையில் அந்த மொழியைத் தேர்ந்தெடுத்து, மைக்கைத் தொட்டுப் பேசுங்கள்.
+வேலை செய்யாவிட்டால்
+உலாவிக்கோ செயலிக்கோ மைக் அனுமதி உள்ளதா, வேறு நிரல் அதைப் பயன்படுத்தவில்லையா என்று பாருங்கள்.
+தேர்ந்தெடுத்த மொழி நீங்கள் பேசும் மொழியா என்று பாருங்கள்.
+மைக்கின் அருகில் முழு வாக்கியங்களாகப் பேசுங்கள்; இணையத்தையும் சோதியுங்கள்.
+அனுப்பும் முன் ஒருமுறை படியுங்கள். பெயர்களும் எண்களும் அதிகம் தவறும்.
+அனுப்புகிறது…
+செய்தி கிடைத்தது. நன்றி!
+அனுப்ப முடியவில்லை. உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்த்து, சற்று நேரம் கழித்து முயலுங்கள்.
+செய்தி வந்ததா என்று தெரியவில்லை. இணையத்தைச் சோதியுங்கள் அல்லது எங்களுக்கு மின்னஞ்சல் அனுப்புங்கள்.
 Kotha-வின் எல்லாப் பதிப்புகளும், புதியது முதலில்.
 பட்டி உங்கள் குரலுடன் அசைகிறது, Esc நிறுத்துகிறது, குறுக்குவழியை நீங்களே தேர்ந்தெடுக்கலாம். ஒவ்வொரு சாதனத்துக்கும் தளத்தில் உதவி உள்ளது.
 Mac Chrome-ஐ மூடினாலும் இணையம் சற்று நின்றாலும் Kotha இனி பாதியில் நிற்காது. செயலியில் அமைப்புகள், உதவி, பதிப்பு ஆகியவற்றுக்கான சாளரம் உள்ளது.
@@ -4185,24 +4326,28 @@ Kotha మీకు ఎలా ఉంది?
 నా పేరు, రివ్యూను ఈ సైట్‌లో చూపించవచ్చు.
 మీ రివ్యూ
 రివ్యూ పంపండి
-చివరి అప్‌డేట్: {DATE}
-క్లుప్తంగా
-Kotha మీ గొంతును గానీ మాటలను గానీ ఎప్పుడూ దాచుకోదు. ఎక్స్‌టెన్షన్ లేదా యాప్ వెనుక మా సర్వర్ లేదు, విశ్లేషణ లేదు, ప్రకటనలు లేవు, మేం డేటా అమ్మం.
-మీ గొంతు
-మీరు మొదలుపెట్టిన తర్వాతే Kotha మైక్ వాడుతుంది; Stop లేదా Esc నొక్కినా, ట్యాబ్ వదిలినా ఆగిపోతుంది. డెస్క్‌టాప్ యాప్ మీ కంప్యూటర్‌లోని Chrome లేదా Edge ద్వారా వింటుంది, ఒక నిమిషం మాటలు లేకపోయినా ఆగిపోతుంది. బ్రౌజర్ శబ్దాన్ని తన స్పీచ్ సేవకు పంపుతుంది: Chrome కు Google, Edge కు Microsoft. ఆ శబ్దానికి వారి గోప్యతా విధానాలు వర్తిస్తాయి.
-మీ మాటలు
-మాటలు మీరు ఎంచుకున్న టెక్స్ట్ బాక్స్‌లో కర్సర్ ఉన్న చోటికి, లేదా క్లిప్‌బోర్డ్‌కు వెళ్తాయి. Kotha వాటిని ఎక్కడికీ పంపదు.
-మీరు చూసే సైట్లు
-మైక్ చూపడానికి, టెక్స్ట్ బాక్స్‌లో రాయడానికి Kotha మీరు తెరిచే పేజీలలో నడుస్తుంది. ఖాళీ జోడించడానికి కర్సర్ ముందున్న అక్షరాన్ని చూస్తుంది. పేజీలోని విషయాన్ని గానీ బ్రౌజింగ్ చరిత్రను గానీ సేకరించదు.
-మీ కంప్యూటర్‌లో ఉండేవి
-మీరు ఎంచుకున్న భాషలు, మైక్ మరియు పట్టీ ఉన్న చోటు, సెటప్ పూర్తయిందా అనేది. ఎక్స్‌టెన్షన్ తీసేస్తే అది దాచినవి చెరిగిపోతాయి. మొదటి భాష కంప్యూటర్ టైమ్ జోన్ నుంచి వస్తుంది; దాన్ని దాచడం గానీ పంపడం గానీ జరగదు.
-అప్‌డేట్‌లు
-డెస్క్‌టాప్ యాప్ మొదలైనప్పుడు, ప్రతి ఆరు గంటలకు కొత్త వెర్షన్ గురించి GitHub ను అడుగుతుంది. ఏ డౌన్‌లోడ్‌లోనైనా లాగే GitHub మీ ఇంటర్నెట్ చిరునామా చూస్తుంది. మీ గురించి గానీ మీ మాటల గురించి గానీ ఏదీ పంపబడదు.
-ఈ వెబ్‌సైట్
-మీరు ఎంచుకున్న భాషను, ముదురు రూపాన్ని బ్రౌజర్ గుర్తుంచుకుంటుంది. సైట్ మీ దేశం, బ్రౌజర్ బట్టి మొదటి భాషను ఊహిస్తుంది. పై మెనూ మా యాప్‌ల ఉమ్మడి లాగిన్ అయిన accounts.softnove.com నుంచి వస్తుంది. Kotha కు అది అవసరం లేదు. సైట్‌ను Cloudflare నడుపుతుంది.
-సందేశాలు, రివ్యూలు
-మీరు మాకు రాసినప్పుడు పేరు, ఈమెయిల్, సందేశం మాకు వస్తాయి; సమస్య రిపోర్ట్‌లో పరికరం, మీరిచ్చే వివరాలు కూడా. అవి SoftNove సహాయ ఇన్‌బాక్స్‌లో ఉంటాయి, జవాబివ్వడానికి మా ఈమెయిల్‌కు వస్తాయి. మీరు అనుమతిస్తేనే రివ్యూ చూపిస్తాం, ఈమెయిల్‌తో ఎప్పుడూ కాదు. మీది తొలగించాలంటే మాకు రాయండి.
-ఇది అనువాదం. తేడా ఉంటే ఆంగ్ల వెర్షనే చెల్లుతుంది.
+మాట్లాడి ఎలా టైప్ చేయాలి
+మాట్లాడి రాయడానికి మూడు ఉచిత మార్గాలు: Google Docs లో, Kotha తో ఏ ప్రోగ్రామ్‌లోనైనా, Android ఫోన్‌లో.
+Google Docs లో
+Chrome లో docs.google.com లో ఒక పత్రం తెరవండి.
+*Tools*, తర్వాత *Voice typing* ఎంచుకోండి, లేదా {Ctrl} {Shift} {S} నొక్కండి.
+మైక్ పైన మీ భాష ఎంచుకుని, మైక్‌పై క్లిక్ చేసి మాట్లాడండి.
+ఇది Google Docs లోనే పనిచేస్తుంది. చాట్‌లో లేదా ఈమెయిల్‌లో వాడటానికి టెక్స్ట్ కాపీ చేయండి.
+ఏ టెక్స్ట్ బాక్స్‌లోనైనా, ప్రోగ్రామ్‌లోనైనా
+Kotha ఉచితం. దాని Chrome ఎక్స్‌టెన్షన్ మీ టెక్స్ట్ బాక్స్‌పై మైక్ చూపిస్తుంది, దాని యాప్ కంప్యూటర్‌లోని ప్రతి ప్రోగ్రామ్‌లో రాస్తుంది.
+Android ఫోన్‌లో
+ఫోన్‌లో Gboard లేకపోతే Google Play నుంచి ఇన్‌స్టాల్ చేసి మీ కీబోర్డ్‌గా పెట్టుకోండి.
+Gboard సెట్టింగ్‌లలో *Languages* తెరిచి మీ భాష జోడించండి.
+ఏదైనా యాప్ తెరిచి, కీబోర్డ్‌పై ఆ భాష ఎంచుకుని, మైక్ నొక్కి మాట్లాడండి.
+పనిచేయకపోతే
+బ్రౌజర్‌కు లేదా యాప్‌కు మైక్ అనుమతి ఉందో, వేరే ప్రోగ్రామ్ దాన్ని వాడడం లేదో చూడండి.
+ఎంచుకున్న భాష మీరు మాట్లాడేదేనా చూడండి.
+మైక్ దగ్గర పూర్తి వాక్యాలు మాట్లాడండి, ఇంటర్నెట్ చూడండి.
+పంపే ముందు ఒకసారి చదవండి. పేర్లు, అంకెలు ఎక్కువగా తప్పు వస్తాయి.
+పంపుతోంది…
+సందేశం అందింది. ధన్యవాదాలు!
+పంపలేకపోయాం. మీ ఈమెయిల్ చిరునామా చూసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
+సందేశం చేరిందో లేదో తెలియలేదు. ఇంటర్నెట్ చూడండి లేదా మాకు ఈమెయిల్ చేయండి.
 Kotha అన్ని వెర్షన్లు, కొత్తది ముందు.
 పట్టీ మీ గొంతుతో పాటు కదులుతుంది, Esc ఆపుతుంది, షార్ట్‌కట్‌ను మీరే ఎంచుకుంటారు. ప్రతి పరికరానికి వెబ్‌సైట్‌లో సహాయం ఉంది.
 Mac Chrome ను మూసినా, ఇంటర్నెట్ కాసేపు పోయినా Kotha ఇక మధ్యలో ఆగదు. యాప్‌లో సెట్టింగ్‌లు, సహాయం, వెర్షన్ కోసం విండో ఉంది.
@@ -4302,24 +4447,28 @@ Kotha ನಿಮಗೆ ಹೇಗಿದೆ?
 ನನ್ನ ಹೆಸರು ಮತ್ತು ವಿಮರ್ಶೆಯನ್ನು ಈ ಸೈಟ್‌ನಲ್ಲಿ ತೋರಿಸಬಹುದು.
 ನಿಮ್ಮ ವಿಮರ್ಶೆ
 ವಿಮರ್ಶೆ ಕಳುಹಿಸಿ
-ಕೊನೆಯ ಅಪ್‌ಡೇಟ್: {DATE}
-ಸಂಕ್ಷಿಪ್ತವಾಗಿ
-Kotha ನಿಮ್ಮ ಧ್ವನಿ ಅಥವಾ ಪದಗಳನ್ನು ಎಂದಿಗೂ ಉಳಿಸಿಕೊಳ್ಳುವುದಿಲ್ಲ. ವಿಸ್ತರಣೆ ಅಥವಾ ಆ್ಯಪ್ ಹಿಂದೆ ನಮ್ಮ ಸರ್ವರ್ ಇಲ್ಲ, ವಿಶ್ಲೇಷಣೆ ಅಥವಾ ಜಾಹೀರಾತು ಇಲ್ಲ, ನಾವು ಡೇಟಾ ಮಾರುವುದಿಲ್ಲ.
-ನಿಮ್ಮ ಧ್ವನಿ
-ನೀವು ಪ್ರಾರಂಭಿಸಿದ ನಂತರವೇ Kotha ಮೈಕ್ ಬಳಸುತ್ತದೆ; Stop ಅಥವಾ Esc ಒತ್ತಿದಾಗ, ಅಥವಾ ಟ್ಯಾಬ್ ಬಿಟ್ಟಾಗ ನಿಲ್ಲುತ್ತದೆ. ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನ Chrome ಅಥವಾ Edge ಮೂಲಕ ಕೇಳುತ್ತದೆ, ಒಂದು ನಿಮಿಷ ಪದಗಳಿಲ್ಲದಿದ್ದರೂ ನಿಲ್ಲುತ್ತದೆ. ಬ್ರೌಸರ್ ಧ್ವನಿಯನ್ನು ತನ್ನದೇ ಸೇವೆಗೆ ಕಳುಹಿಸುತ್ತದೆ: Chrome ಗೆ Google, Edge ಗೆ Microsoft. ಆ ಧ್ವನಿಗೆ ಅವರ ಗೌಪ್ಯತಾ ನೀತಿಗಳು ಅನ್ವಯಿಸುತ್ತವೆ.
-ನಿಮ್ಮ ಪದಗಳು
-ಪದಗಳು ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗೆ, ಕರ್ಸರ್ ಇರುವಲ್ಲಿಗೆ, ಅಥವಾ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಹೋಗುತ್ತವೆ. Kotha ಅವನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.
-ನೀವು ನೋಡುವ ಸೈಟ್‌ಗಳು
-ಮೈಕ್ ತೋರಿಸಲು ಮತ್ತು ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಬರೆಯಲು Kotha ನೀವು ತೆರೆಯುವ ಪುಟಗಳಲ್ಲಿ ಚಲಿಸುತ್ತದೆ. ಜಾಗ ಸೇರಿಸಲು ಕರ್ಸರ್‌ಗಿಂತ ಮುಂಚಿನ ಅಕ್ಷರವನ್ನು ನೋಡುತ್ತದೆ. ಪುಟದ ವಿಷಯ ಅಥವಾ ಬ್ರೌಸಿಂಗ್ ಇತಿಹಾಸವನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.
-ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಯುವುದು
-ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆಗಳು, ಮೈಕ್ ಮತ್ತು ಪಟ್ಟಿಯ ಜಾಗ, ಮತ್ತು ಸೆಟಪ್ ಮುಗಿದಿದೆಯೇ ಎಂಬುದು. ವಿಸ್ತರಣೆ ತೆಗೆದರೆ ಅದು ಉಳಿಸಿದ್ದು ಅಳಿಯುತ್ತದೆ. ಮೊದಲ ಭಾಷೆ ಕಂಪ್ಯೂಟರ್‌ನ ಸಮಯ ವಲಯದಿಂದ ಬರುತ್ತದೆ; ಅದನ್ನು ಉಳಿಸುವುದೂ ಇಲ್ಲ, ಕಳುಹಿಸುವುದೂ ಇಲ್ಲ.
-ಅಪ್‌ಡೇಟ್‌ಗಳು
-ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್ ಪ್ರಾರಂಭವಾದಾಗ ಮತ್ತು ಪ್ರತಿ ಆರು ಗಂಟೆಗೊಮ್ಮೆ ಹೊಸ ಆವೃತ್ತಿಯ ಬಗ್ಗೆ GitHub ಅನ್ನು ಕೇಳುತ್ತದೆ. ಯಾವುದೇ ಡೌನ್‌ಲೋಡ್‌ನಂತೆ GitHub ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ವಿಳಾಸವನ್ನು ನೋಡುತ್ತದೆ. ನಿಮ್ಮ ಅಥವಾ ನಿಮ್ಮ ಪದಗಳ ಬಗ್ಗೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.
-ಈ ವೆಬ್‌ಸೈಟ್
-ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆ ಮತ್ತು ಗಾಢ ನೋಟವನ್ನು ಬ್ರೌಸರ್ ನೆನಪಿಡುತ್ತದೆ. ಸೈಟ್ ನಿಮ್ಮ ದೇಶ ಮತ್ತು ಬ್ರೌಸರ್‌ನಿಂದ ಮೊದಲ ಭಾಷೆಯನ್ನು ಊಹಿಸುತ್ತದೆ. ಮೇಲಿನ ಮೆನು ನಮ್ಮ ಆ್ಯಪ್‌ಗಳ ಸಾಮಾನ್ಯ ಲಾಗಿನ್ ಆದ accounts.softnove.com ನಿಂದ ಬರುತ್ತದೆ. Kotha ಗೆ ಅದು ಬೇಕಿಲ್ಲ. ಸೈಟ್ ಅನ್ನು Cloudflare ನಡೆಸುತ್ತದೆ.
-ಸಂದೇಶಗಳು ಮತ್ತು ವಿಮರ್ಶೆಗಳು
-ನೀವು ನಮಗೆ ಬರೆದಾಗ ಹೆಸರು, ಇಮೇಲ್ ಮತ್ತು ಸಂದೇಶ ಸಿಗುತ್ತದೆ; ಸಮಸ್ಯೆಯ ವರದಿಯಲ್ಲಿ ಸಾಧನ ಮತ್ತು ನೀವು ನೀಡುವ ವಿವರಗಳೂ. ಅವು SoftNove ಸಹಾಯ ಇನ್‌ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಇರುತ್ತವೆ ಮತ್ತು ಉತ್ತರಿಸಲು ನಮ್ಮ ಇಮೇಲ್‌ಗೆ ಬರುತ್ತವೆ. ನೀವು ಅನುಮತಿಸಿದರೆ ಮಾತ್ರ ವಿಮರ್ಶೆ ತೋರಿಸುತ್ತೇವೆ, ಇಮೇಲ್ ಜೊತೆ ಎಂದಿಗೂ ಇಲ್ಲ. ನಿಮ್ಮದನ್ನು ಅಳಿಸಬೇಕಿದ್ದರೆ ನಮಗೆ ಬರೆಯಿರಿ.
-ಇದು ಅನುವಾದ. ವ್ಯತ್ಯಾಸವಿದ್ದರೆ ಇಂಗ್ಲಿಷ್ ಆವೃತ್ತಿಯೇ ಅನ್ವಯಿಸುತ್ತದೆ.
+ಮಾತನಾಡಿ ಟೈಪ್ ಮಾಡುವುದು ಹೇಗೆ
+ಮಾತನಾಡಿ ಬರೆಯಲು ಮೂರು ಉಚಿತ ದಾರಿಗಳು: Google Docs ನಲ್ಲಿ, Kotha ದಿಂದ ಯಾವುದೇ ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ, ಮತ್ತು Android ಫೋನ್‌ನಲ್ಲಿ.
+Google Docs ನಲ್ಲಿ
+Chrome ನಲ್ಲಿ docs.google.com ನ ಒಂದು ದಾಖಲೆ ತೆರೆಯಿರಿ.
+*Tools*, ನಂತರ *Voice typing* ಆಯ್ಕೆ ಮಾಡಿ, ಅಥವಾ {Ctrl} {Shift} {S} ಒತ್ತಿ.
+ಮೈಕ್ ಮೇಲೆ ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ, ಮೈಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಮಾತನಾಡಿ.
+ಇದು Google Docs ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಚಾಟ್ ಅಥವಾ ಇಮೇಲ್‌ನಲ್ಲಿ ಬಳಸಲು ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ.
+ಯಾವುದೇ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆ ಅಥವಾ ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ
+Kotha ಉಚಿತ. ಅದರ Chrome ವಿಸ್ತರಣೆ ನಿಮ್ಮ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಮೈಕ್ ತೋರಿಸುತ್ತದೆ, ಅದರ ಆ್ಯಪ್ ಕಂಪ್ಯೂಟರ್‌ನ ಪ್ರತಿ ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ ಬರೆಯುತ್ತದೆ.
+Android ಫೋನ್‌ನಲ್ಲಿ
+ಫೋನ್‌ನಲ್ಲಿ Gboard ಇಲ್ಲದಿದ್ದರೆ Google Play ನಿಂದ ಸ್ಥಾಪಿಸಿ, ನಿಮ್ಮ ಕೀಬೋರ್ಡ್ ಆಗಿ ಮಾಡಿ.
+Gboard ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ *Languages* ತೆರೆದು ನಿಮ್ಮ ಭಾಷೆ ಸೇರಿಸಿ.
+ಯಾವುದಾದರೂ ಆ್ಯಪ್ ತೆರೆದು, ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಆ ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ, ಮೈಕ್ ಒತ್ತಿ ಮಾತನಾಡಿ.
+ಕೆಲಸ ಮಾಡದಿದ್ದರೆ
+ಬ್ರೌಸರ್ ಅಥವಾ ಆ್ಯಪ್‌ಗೆ ಮೈಕ್ ಅನುಮತಿ ಇದೆಯೇ, ಬೇರೆ ಪ್ರೋಗ್ರಾಂ ಅದನ್ನು ಬಳಸುತ್ತಿಲ್ಲವೇ ಎಂದು ನೋಡಿ.
+ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆ ನೀವು ಮಾತನಾಡುವ ಭಾಷೆಯೇ ಎಂದು ನೋಡಿ.
+ಮೈಕ್ ಹತ್ತಿರ ಪೂರ್ಣ ವಾಕ್ಯಗಳನ್ನು ಮಾತನಾಡಿ, ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.
+ಕಳುಹಿಸುವ ಮೊದಲು ಒಮ್ಮೆ ಓದಿ. ಹೆಸರು ಮತ್ತು ಅಂಕಿಗಳು ಹೆಚ್ಚು ತಪ್ಪಾಗುತ್ತವೆ.
+ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…
+ಸಂದೇಶ ತಲುಪಿದೆ. ಧನ್ಯವಾದಗಳು!
+ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಪರಿಶೀಲಿಸಿ, ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+ಸಂದೇಶ ತಲುಪಿತೇ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ನಮಗೆ ಇಮೇಲ್ ಮಾಡಿ.
 Kotha ದ ಎಲ್ಲ ಆವೃತ್ತಿಗಳು, ಹೊಸದು ಮೊದಲು.
 ಪಟ್ಟಿ ನಿಮ್ಮ ಧ್ವನಿಯೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ, Esc ನಿಲ್ಲಿಸುತ್ತದೆ, ಶಾರ್ಟ್‌ಕಟ್ ಅನ್ನು ನೀವೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ. ಪ್ರತಿ ಸಾಧನಕ್ಕೂ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಸಹಾಯವಿದೆ.
 Mac Chrome ಮುಚ್ಚಿದರೂ ಇಂಟರ್ನೆಟ್ ಸ್ವಲ್ಪ ಹೊತ್ತು ಹೋದರೂ Kotha ಈಗ ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲುವುದಿಲ್ಲ. ಆ್ಯಪ್‌ನಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್, ಸಹಾಯ ಮತ್ತು ಆವೃತ್ತಿಯ ವಿಂಡೋ ಇದೆ.
@@ -4419,24 +4568,28 @@ Kotha എങ്ങനെയുണ്ട്?
 എന്റെ പേരും അവലോകനവും ഈ സൈറ്റിൽ കാണിക്കാം.
 നിങ്ങളുടെ അവലോകനം
 അവലോകനം അയയ്ക്കുക
-അവസാനം പുതുക്കിയത്: {DATE}
-ചുരുക്കത്തിൽ
-Kotha നിങ്ങളുടെ ശബ്ദമോ വാക്കുകളോ ഒരിക്കലും സൂക്ഷിക്കുന്നില്ല. എക്സ്റ്റൻഷനും ആപ്പിനും പിന്നിൽ ഞങ്ങളുടെ സെർവറില്ല, വിശകലനമോ പരസ്യമോ ഇല്ല, ഞങ്ങൾ ഡാറ്റ വിൽക്കുന്നില്ല.
-നിങ്ങളുടെ ശബ്ദം
-നിങ്ങൾ തുടങ്ങിയ ശേഷം മാത്രമേ Kotha മൈക്ക് ഉപയോഗിക്കൂ; Stop അല്ലെങ്കിൽ Esc അമർത്തുമ്പോഴോ ടാബ് വിടുമ്പോഴോ നിൽക്കും. ഡെസ്ക്ടോപ്പ് ആപ്പ് നിങ്ങളുടെ കമ്പ്യൂട്ടറിലെ Chrome അല്ലെങ്കിൽ Edge വഴി കേൾക്കുന്നു, ഒരു മിനിറ്റ് വാക്കുകളില്ലെങ്കിലും നിൽക്കും. ബ്രൗസർ ശബ്ദം സ്വന്തം സംഭാഷണ സേവനത്തിലേക്ക് അയയ്ക്കുന്നു: Chrome-ന് Google, Edge-ന് Microsoft. ആ ശബ്ദത്തിന് അവരുടെ സ്വകാര്യതാ നയങ്ങൾ ബാധകമാണ്.
-നിങ്ങളുടെ വാക്കുകൾ
-വാക്കുകൾ നിങ്ങൾ തിരഞ്ഞെടുത്ത ടെക്സ്റ്റ് ബോക്സിൽ കഴ്സർ ഉള്ളിടത്തേക്കോ ക്ലിപ്പ്ബോർഡിലേക്കോ പോകുന്നു. Kotha അവ എങ്ങോട്ടും അയയ്ക്കുന്നില്ല.
-നിങ്ങൾ സന്ദർശിക്കുന്ന സൈറ്റുകൾ
-മൈക്ക് കാണിക്കാനും ടെക്സ്റ്റ് ബോക്സിൽ എഴുതാനും Kotha നിങ്ങൾ തുറക്കുന്ന പേജുകളിൽ പ്രവർത്തിക്കുന്നു. ഇട ചേർക്കാൻ കഴ്സറിനു മുമ്പുള്ള അക്ഷരം നോക്കുന്നു. പേജിന്റെ ഉള്ളടക്കമോ ബ്രൗസിംഗ് ചരിത്രമോ ശേഖരിക്കുന്നില്ല.
-നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ നിൽക്കുന്നത്
-നിങ്ങൾ തിരഞ്ഞെടുത്ത ഭാഷകൾ, മൈക്കിന്റെയും ബാറിന്റെയും സ്ഥാനം, സജ്ജീകരണം പൂർത്തിയായോ എന്നത്. എക്സ്റ്റൻഷൻ നീക്കിയാൽ അത് സൂക്ഷിച്ചത് മായും. ആദ്യ ഭാഷ കമ്പ്യൂട്ടറിന്റെ സമയ മേഖലയിൽ നിന്നാണ്; അത് സൂക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല.
-അപ്ഡേറ്റുകൾ
-ഡെസ്ക്ടോപ്പ് ആപ്പ് തുടങ്ങുമ്പോഴും ആറു മണിക്കൂർ കൂടുമ്പോഴും പുതിയ പതിപ്പുണ്ടോ എന്ന് GitHub-നോട് ചോദിക്കുന്നു. ഏതു ഡൗൺലോഡിലും പോലെ GitHub നിങ്ങളുടെ ഇന്റർനെറ്റ് വിലാസം കാണുന്നു. നിങ്ങളെക്കുറിച്ചോ നിങ്ങളുടെ വാക്കുകളെക്കുറിച്ചോ ഒന്നും അയയ്ക്കുന്നില്ല.
-ഈ വെബ്സൈറ്റ്
-നിങ്ങൾ തിരഞ്ഞെടുത്ത ഭാഷയും ഇരുണ്ട രൂപവും ബ്രൗസർ ഓർക്കുന്നു. രാജ്യവും ബ്രൗസറും നോക്കി സൈറ്റ് ആദ്യ ഭാഷ ഊഹിക്കുന്നു. മുകളിലെ മെനു ഞങ്ങളുടെ ആപ്പുകളുടെ പൊതു ലോഗിനായ accounts.softnove.com-ൽ നിന്നാണ്. Kotha-യ്ക്ക് അത് വേണ്ട. സൈറ്റ് Cloudflare-ൽ പ്രവർത്തിക്കുന്നു.
-സന്ദേശങ്ങളും അവലോകനങ്ങളും
-നിങ്ങൾ എഴുതുമ്പോൾ പേരും ഇമെയിലും സന്ദേശവും ഞങ്ങൾക്ക് കിട്ടുന്നു; പ്രശ്ന റിപ്പോർട്ടിൽ ഉപകരണവും നിങ്ങൾ നൽകുന്ന വിവരങ്ങളും. അവ SoftNove സഹായ ഇൻബോക്സിൽ സൂക്ഷിക്കുന്നു, മറുപടി നൽകാൻ ഞങ്ങളുടെ ഇമെയിലിലേക്കും വരുന്നു. നിങ്ങൾ അനുവദിച്ചാൽ മാത്രം അവലോകനം കാണിക്കും, ഇമെയിലോടെ ഒരിക്കലുമില്ല. നിങ്ങളുടേത് നീക്കണമെങ്കിൽ എഴുതുക.
-ഇത് വിവർത്തനമാണ്. വ്യത്യാസമുണ്ടെങ്കിൽ ഇംഗ്ലീഷ് പതിപ്പാണ് ബാധകം.
+സംസാരിച്ച് ടൈപ്പ് ചെയ്യുന്നത് എങ്ങനെ
+സംസാരിച്ച് എഴുതാൻ മൂന്ന് സൗജന്യ വഴികൾ: Google Docs-ൽ, Kotha ഉപയോഗിച്ച് ഏതു പ്രോഗ്രാമിലും, Android ഫോണിൽ.
+Google Docs-ൽ
+Chrome-ൽ docs.google.com എന്നതിലെ ഒരു ഡോക്യുമെന്റ് തുറക്കുക.
+*Tools*, പിന്നെ *Voice typing* തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ {Ctrl} {Shift} {S} അമർത്തുക.
+മൈക്കിനു മുകളിൽ നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുത്ത്, മൈക്കിൽ ക്ലിക്ക് ചെയ്ത് സംസാരിക്കുക.
+ഇത് Google Docs-ൽ മാത്രമേ പ്രവർത്തിക്കൂ. ചാറ്റിലോ ഇമെയിലിലോ ഉപയോഗിക്കാൻ എഴുത്ത് പകർത്തുക.
+ഏതു ടെക്സ്റ്റ് ബോക്സിലും പ്രോഗ്രാമിലും
+Kotha സൗജന്യമാണ്. അതിന്റെ Chrome എക്സ്റ്റൻഷൻ നിങ്ങളുടെ ടെക്സ്റ്റ് ബോക്സിൽ മൈക്ക് കാണിക്കുന്നു, ആപ്പ് കമ്പ്യൂട്ടറിലെ എല്ലാ പ്രോഗ്രാമിലും എഴുതുന്നു.
+Android ഫോണിൽ
+ഫോണിൽ Gboard ഇല്ലെങ്കിൽ Google Play-ൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്ത് നിങ്ങളുടെ കീബോർഡാക്കുക.
+Gboard ക്രമീകരണത്തിൽ *Languages* തുറന്ന് നിങ്ങളുടെ ഭാഷ ചേർക്കുക.
+ഏതെങ്കിലും ആപ്പ് തുറന്ന്, കീബോർഡിൽ ആ ഭാഷ തിരഞ്ഞെടുത്ത്, മൈക്ക് അമർത്തി സംസാരിക്കുക.
+പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ
+ബ്രൗസറിനോ ആപ്പിനോ മൈക്ക് അനുമതിയുണ്ടെന്നും മറ്റൊരു പ്രോഗ്രാം അത് ഉപയോഗിക്കുന്നില്ലെന്നും നോക്കുക.
+തിരഞ്ഞെടുത്ത ഭാഷ നിങ്ങൾ സംസാരിക്കുന്നതു തന്നെയാണോ എന്ന് നോക്കുക.
+മൈക്കിനടുത്ത് മുഴുവൻ വാക്യങ്ങൾ പറയുക, ഇന്റർനെറ്റും നോക്കുക.
+അയയ്ക്കുന്നതിനു മുമ്പ് ഒരിക്കൽ വായിക്കുക. പേരുകളും അക്കങ്ങളുമാണ് കൂടുതൽ തെറ്റുന്നത്.
+അയയ്ക്കുന്നു…
+സന്ദേശം കിട്ടി. നന്ദി!
+അയയ്ക്കാനായില്ല. ഇമെയിൽ വിലാസം നോക്കി അൽപസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.
+സന്ദേശം എത്തിയോ എന്ന് ഉറപ്പില്ല. ഇന്റർനെറ്റ് നോക്കുക, അല്ലെങ്കിൽ ഞങ്ങൾക്ക് ഇമെയിൽ അയയ്ക്കുക.
 Kotha-യുടെ എല്ലാ പതിപ്പുകളും, പുതിയത് ആദ്യം.
 ബാർ നിങ്ങളുടെ ശബ്ദത്തിനൊപ്പം അനങ്ങുന്നു, Esc നിർത്തുന്നു, ഷോർട്ട്കട്ട് നിങ്ങൾ തന്നെ തിരഞ്ഞെടുക്കുന്നു. ഓരോ ഉപകരണത്തിനും വെബ്സൈറ്റിൽ സഹായമുണ്ട്.
 Mac Chrome അടച്ചാലും ഇന്റർനെറ്റ് അൽപനേരം പോയാലും Kotha ഇനി പാതിവഴിയിൽ നിൽക്കില്ല. ആപ്പിൽ ക്രമീകരണം, സഹായം, പതിപ്പ് എന്നിവയ്ക്ക് വിൻഡോയുണ്ട്.
@@ -4536,24 +4689,28 @@ Kotha ඔබට කොහොමද?
 මගේ නම සහ සමාලෝචනය මෙම අඩවියේ පෙන්විය හැකියි.
 ඔබේ සමාලෝචනය
 සමාලෝචනය යවන්න
-අවසන් වරට යාවත්කාලීන කළේ: {DATE}
-කෙටියෙන්
-Kotha ඔබේ හඬ හෝ වචන කිසිදා තබාගන්නේ නැත. දිගුව හෝ යෙදුම පිටුපස අපේ සේවාදායකයක් නැත, විශ්ලේෂණ හෝ දැන්වීම් නැත, අපි දත්ත විකුණන්නේ නැත.
-ඔබේ හඬ
-Kotha මයික්‍රෆෝනය භාවිත කරන්නේ ඔබ ඇරඹූ පසු පමණයි; Stop හෝ Esc ඔබන විට, හෝ ටැබයෙන් ඉවත් වන විට නවතී. පරිගණක යෙදුම ඔබේ පරිගණකයේ Chrome හෝ Edge හරහා සවන් දෙන අතර, විනාඩියක් වචන නැති වූ විටද නවතී. බ්‍රවුසරය ශබ්දය තමන්ගේම කථන සේවාවට යවයි: Chrome සඳහා Google, Edge සඳහා Microsoft. එම ශබ්දයට ඔවුන්ගේ පෞද්ගලිකත්ව ප්‍රතිපත්ති අදාළයි.
-ඔබේ වචන
-වචන යන්නේ ඔබ තේරූ පෙළ කොටුවේ කර්සරය ඇති තැනට හෝ පසුරු පුවරුවටයි. Kotha ඒවා කොහේවත් යවන්නේ නැත.
-ඔබ බලන අඩවි
-මයික්‍රෆෝනය පෙන්වන්න සහ පෙළ කොටුවේ ලියන්න Kotha ඔබ විවෘත කරන පිටුවල ධාවනය වේ. හිස්තැනක් එක් කරන්න එය කර්සරයට පෙර අකුර බලයි. පිටු අන්තර්ගතය හෝ බ්‍රවුස් ඉතිහාසය එකතු නොකරයි.
-ඔබේ පරිගණකයේ පවතින දේ
-ඔබ තේරූ භාෂා, මයික්‍රෆෝනයේ සහ තීරුවේ තැන, සහ සැකසීම අවසන්ද යන්න. දිගුව ඉවත් කළ විට එය තැබූ දේ මැකේ. පළමු භාෂාව එන්නේ පරිගණකයේ වේලා කලාපයෙන්; එය තබාගන්නේවත් යවන්නේවත් නැත.
-යාවත්කාලීන
-පරිගණක යෙදුම ඇරඹෙන විට සහ සෑම පැය හයකට වරක් නව අනුවාදයක් ගැන GitHub ගෙන් අසයි. ඕනෑම බාගැනීමකදී මෙන් GitHub ඔබේ අන්තර්ජාල ලිපිනය දකියි. ඔබ ගැන හෝ ඔබේ වචන ගැන කිසිවක් යවන්නේ නැත.
-මෙම වෙබ් අඩවිය
-බ්‍රවුසරය ඔබ තේරූ භාෂාව සහ අඳුරු පෙනුම මතක තබාගනී. අඩවිය ඔබේ රටෙන් සහ බ්‍රවුසරයෙන් පළමු භාෂාව අනුමාන කරයි. ඉහළ මෙනුව එන්නේ අපේ යෙදුම්වල පොදු පිවිසුම වන accounts.softnove.com වෙතිනි. Kotha ට එය අවශ්‍ය නැත. අඩවිය Cloudflare මත ධාවනය වේ.
-පණිවිඩ සහ සමාලෝචන
-ඔබ අපට ලියන විට නම, විද්‍යුත් තැපෑල සහ පෙළ අපට ලැබේ; ගැටලු වාර්තාවකදී උපාංගය සහ ඔබ දෙන විස්තරද ලැබේ. ඒවා SoftNove සහාය එන පෙට්ටියේ පවතින අතර, පිළිතුරු දෙන්න අපේ විද්‍යුත් තැපෑලටද එයි. ඔබ ඉඩ දුන්නොත් පමණක් සමාලෝචනය පෙන්වමු, විද්‍යුත් තැපෑල සමඟ කිසිදා නැත. ඔබේ එක මකන්න අවශ්‍ය නම් අපට ලියන්න.
-මෙය පරිවර්තනයකි. වෙනසක් ඇත්නම් ඉංග්‍රීසි අනුවාදය බල පවත්වයි.
+කතා කර ටයිප් කරන්නේ කෙසේද
+කතා කර ලියන්න නොමිලේ ක්‍රම තුනක්: Google Docs හි, Kotha සමඟ ඕනෑම වැඩසටහනක, සහ Android දුරකථනයක.
+Google Docs හි
+Chrome හි docs.google.com වෙත ගොස් ලේඛනයක් විවෘත කරන්න.
+*Tools*, ඉන්පසු *Voice typing* තෝරන්න, නැත්නම් {Ctrl} {Shift} {S} ඔබන්න.
+මයික්‍රෆෝනයට ඉහළින් ඔබේ භාෂාව තෝරා, මයික්‍රෆෝනය ක්ලික් කර කතා කරන්න.
+මෙය ක්‍රියා කරන්නේ Google Docs හි පමණයි. චැට් එකක හෝ විද්‍යුත් තැපෑලක භාවිත කරන්න පෙළ පිටපත් කරන්න.
+ඕනෑම පෙළ කොටුවක හෝ වැඩසටහනක
+Kotha නොමිලේ. එහි Chrome දිගුව ඔබේ පෙළ කොටුවේ මයික්‍රෆෝනයක් පෙන්වයි, එහි යෙදුම පරිගණකයේ සෑම වැඩසටහනකම ලියයි.
+Android දුරකථනයක
+දුරකථනයේ Gboard නැත්නම් Google Play වෙතින් ස්ථාපනය කර, ඔබේ යතුරුපුවරුව කරගන්න.
+Gboard සැකසීම්වල *Languages* විවෘත කර ඔබේ භාෂාව එක් කරන්න.
+ඕනෑම යෙදුමක් විවෘත කර, යතුරුපුවරුවේ එම භාෂාව තෝරා, මයික්‍රෆෝනය ඔබා කතා කරන්න.
+ක්‍රියා නොකරන්නේ නම්
+බ්‍රවුසරයට හෝ යෙදුමට මයික්‍රෆෝන අවසරය ඇති බවත්, වෙනත් වැඩසටහනක් එය භාවිත නොකරන බවත් බලන්න.
+තේරූ භාෂාව ඔබ කතා කරන භාෂාවදැයි බලන්න.
+මයික්‍රෆෝනය ළඟ සම්පූර්ණ වාක්‍ය කියන්න, අන්තර්ජාලයත් බලන්න.
+යවන්න පෙර එක් වරක් කියවන්න. නම් සහ අංක වැඩිපුරම වරදියි.
+යවමින්…
+පණිවිඩය ලැබුණා. ස්තුතියි!
+යැවිය නොහැකි විය. ඔබේ විද්‍යුත් තැපැල් ලිපිනය බලා ටික වේලාවකින් නැවත උත්සාහ කරන්න.
+පණිවිඩය ලැබුණාදැයි තහවුරු නොවීය. අන්තර්ජාලය බලන්න, නැත්නම් අපට විද්‍යුත් තැපෑලක් එවන්න.
 Kotha හි සියලු අනුවාද, අලුත්ම එක මුලින්.
 තීරුව ඔබේ හඬ සමඟ චලනය වේ, Esc නවත්වයි, කෙටිමඟ ඔබම තෝරයි. සෑම උපාංගයකටම වෙබ් අඩවියේ උදව් ඇත.
 Mac විසින් Chrome වැසුවත් අන්තර්ජාලය මොහොතකට ගියත් Kotha තවදුරටත් අතරමග නවතින්නේ නැත. යෙදුමේ සැකසීම්, උදව් සහ අනුවාදය සඳහා කවුළුවක් ඇත.
@@ -4570,3 +4727,7 @@ const blocks = TEXTS.trim().split('\n\n').map((block) => block.split('\n'));
 /** The English lines, and address → the same lines in that language. */
 export const MORE_ENGLISH = blocks[0].slice(1);
 export const MORE = Object.fromEntries(blocks.slice(1).map(([code, ...lines]) => [code, lines]));
+
+const place = new Map(MORE_ENGLISH.map((english, i) => [english, i]));
+/** The line in that language for its English, or undefined. */
+export const more = (lang, english) => MORE[lang][place.get(english)];

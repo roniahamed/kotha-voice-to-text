@@ -28,6 +28,14 @@ if (device) {
   device.form.elements.details.value = details.join('\n').slice(0, 600);
 }
 
+// Sumtiko's contact.js answers in English or Bangla only. The page carries its own language's words on <body>.
+const answer = document.getElementById('contact-status'), says = document.body.dataset;
+if (answer && says.sending) new MutationObserver(() => {
+  const text = answer.textContent;
+  if (!text || [says.sending, says.received, says.failed, says.unsure].includes(text)) return;
+  answer.textContent = text === 'Sending…' ? says.sending : /^(Message received|Saved in)/.test(text) ? says.received : text.startsWith('Could not confirm') ? says.unsure : says.failed;
+}).observe(answer, { childList: true });
+
 // Opens the tab for this computer, or the one named in the address, such as #mac.
 const where = document.querySelector('.where');
 const { userAgent } = navigator;

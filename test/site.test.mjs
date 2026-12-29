@@ -30,7 +30,7 @@ for (const [code, { lines, t }] of Object.entries(LOCAL)) {
 }
 // So do the other pages, whose links stay in the language.
 const tokens = (line) => (line.match(/\*.+?\*|~.+?~|\{\w+\}/g) ?? []).sort().join();
-const LOCAL_PATHS = ['', '/privacy', '/review', '/releases', '/help', '/report', ...HELP];
+const LOCAL_PATHS = ['', '/voice-typing', '/review', '/releases', '/help', '/report', ...HELP];
 assert.deepEqual(Object.keys(MORE).sort(), Object.keys(LOCAL).sort());
 for (const [code, lines] of Object.entries(MORE)) {
   assert.equal(lines.length, MORE_ENGLISH.length, code);
@@ -39,9 +39,10 @@ for (const [code, lines] of Object.entries(MORE)) {
   for (const [url, page] of Object.entries(pages)) {
     assert(!/undefined|\$\{|\{\w+\}|\*\w|~/.test(page.replace(/<script[^]*?<\/script>/g, '')), url);
     assert.equal(page.includes(' dir="rtl"'), ['ar', 'fa', 'he', 'ur'].includes(code), url);
-    assert(page.includes('>Log in</a>'), url);
+    assert(page.includes('>Log in</a>') && page.includes('href="/privacy"'), url);
+    for (const name of ['sending', 'received', 'failed', 'unsure']) assert(new RegExp(` data-${name}="[^"]+"`).test(page), `${url} ${name}`);
     for (const [, path, id] of page.matchAll(/href="(\/[^"#?]*)?(?:#([^"]+))?"/g)) {
-      if (/\.\w+$/.test(path) || path === '/' || path === undefined && !id) continue;
+      if (/\.\w+$/.test(path) || path === '/' || path === '/privacy' || path === undefined && !id) continue;
       const target = pages[path ?? url];
       assert(target, `${url} links to ${path}`);
       assert(!id || target.includes(`id="${id}"`) || target.includes(`name="where" value="${id}"`) || target.includes(`<option value="${id}"`), `${url} #${id}`);
@@ -84,11 +85,14 @@ assert.equal((await get('/', { 'Accept-Language': 'de' })).headers.get('Location
 assert.equal((await get('/', { ...bangla, Cookie: 'lang=ja' })).headers.get('Location'), '/ja');
 assert.equal((await get('/help', { 'Accept-Language': 'de' })).headers.get('Location'), '/de/help');
 assert.equal((await get('/review?lang=ja')).headers.get('Location'), '/ja/review');
-assert.equal((await get('/bangla-voice-typing', { 'Accept-Language': 'de' })).status, 200);
+for (const path of ['/bangla-voice-typing', '/privacy']) assert.equal((await get(path, { 'Accept-Language': 'de' })).status, 200);
+assert.equal((await get('/de/privacy')).headers.get('Location'), '/privacy');
+assert.equal((await get('/bangla-voice-typing?lang=ja')).headers.get('Location'), '/ja/voice-typing');
+assert.equal((await get('/bangla-voice-typing?lang=bn')).headers.get('Location'), '/bn/bangla-voice-typing');
 const chosen = await get('/?lang=fr');
 assert(chosen.headers.get('Location') === '/fr' && chosen.headers.get('Set-Cookie').startsWith('lang=fr;'));
 assert.equal((await get('/review?lang=en', bangla)).headers.get('Location'), '/review');
-for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing', '/constructor', '/de/nothing', '/de/constructor', '/de/bangla-voice-typing']) assert.equal((await get(path)).status, 404, path);
+for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing', '/constructor', '/de/nothing', '/de/constructor', '/de/bangla-voice-typing', '/voice-typing', '/bn/voice-typing']) assert.equal((await get(path)).status, 404, path);
 const sitemap = await (await get('/sitemap.xml')).text();
 assert(sitemap.includes('/bn/bangla-voice-typing<') && sitemap.includes('/ja/help/mac<'));
 console.log('Website checks passed');

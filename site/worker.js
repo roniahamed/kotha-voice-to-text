@@ -14,6 +14,7 @@ const HEADERS = {
 };
 const send = (body, type, more) => new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8`, ...more, ...HEADERS } });
 const go = (path, more) => new Response(null, { status: 302, headers: { Location: path, 'Cache-Control': 'no-store', ...more, ...HEADERS } });
+const choose = (lang) => ({ 'Set-Cookie': `lang=${lang}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax` });
 
 export default {
   async fetch(request) {
@@ -21,11 +22,13 @@ export default {
     const [, code, path] = /^(?:\/([a-z]{2,3}(?:-tw)?)(?=\/|$))?(.*?)\/?$/.exec(url.pathname);
     const pages = code === 'bn' ? PAGES : code && Object.hasOwn(LOCAL, code) ? LOCAL_PAGES : null;
     if (pages && Object.hasOwn(pages, path)) return send(pages[path](code), 'text/html', { 'Content-Language': LOCAL[code]?.speech ?? code, 'Cache-Control': 'public, max-age=300' });
+    if (pages === LOCAL_PAGES && path === '/privacy') return go(path);
     if (!code && Object.hasOwn(PAGES, path)) {
-      // The guide to typing Bangla is only in English and Bangla.
       const inLanguage = (code) => (code === 'bn' || (Object.hasOwn(LOCAL_PAGES, path) && Object.hasOwn(LOCAL, code ?? '')) ? `/${code}${path}` : null);
       const chosen = url.searchParams.get('lang');
-      if (chosen === 'en' || inLanguage(chosen)) return go(inLanguage(chosen) ?? (path || '/'), { 'Set-Cookie': `lang=${chosen}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax` });
+      // The other languages have a guide of their own. Only a choice leads there: a search for Bangla typing must reach this one.
+      if (path === '/bangla-voice-typing' && Object.hasOwn(LOCAL, chosen ?? '')) return go(`/${chosen}/voice-typing`, choose(chosen));
+      if (chosen === 'en' || inLanguage(chosen)) return go(inLanguage(chosen) ?? (path || '/'), choose(chosen));
       // The visitor's own choice, then the browser's language and the country's.
       const lang = /(?:^|; )lang=([\w-]+)/.exec(request.headers.get('Cookie') ?? '')?.[1] ?? languageFor(request.cf?.country, request.headers.get('Accept-Language') ?? '');
       if (inLanguage(lang)) return go(inLanguage(lang));

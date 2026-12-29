@@ -1,16 +1,14 @@
-// Every page in the languages besides English and Bangla, except the guide to typing Bangla.
+// Every page in the languages besides English and Bangla. The privacy policy is only in those two.
 import { cards, details, DEVICES, places, problems, stuck } from './help.js';
 import { LOCAL } from './languages.js';
-import { MORE, MORE_ENGLISH } from './local-texts.js';
+import { more, MORE, MORE_ENGLISH } from './local-texts.js';
 import { EMAIL, form, I, local, mayShow, rich, shell, stars } from './page.js';
 import { RELEASES } from './releases.js';
-
-const place = new Map(MORE_ENGLISH.map((english, i) => [english, i]));
 
 /** t(English) gives the line in the language, ready for the page. */
 const phrases = (lang) => {
   const own = { '': `/${lang}`, 'Write on WhatsApp': 'WhatsApp', 'Chrome extension': 'Chrome' };
-  return (english) => own[english] ?? rich(MORE[lang][place.get(english)] ?? LOCAL[lang].t(english));
+  return (english) => own[english] ?? rich(more(lang, english) ?? LOCAL[lang].t(english));
 };
 const day = (lang, date) => new Intl.DateTimeFormat(LOCAL[lang].speech, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 // A message as Kotha or the computer shows it, always in English.
@@ -150,23 +148,32 @@ ${form(t, stars(t), t('Your review'), mayShow(t), t('Send review'))}
 ` });
 }
 
-function privacy(lang) {
+/** How to type by voice in the reader's own language. The English and Bangla guide is about typing Bangla. */
+function guide(lang) {
   const t = phrases(lang);
-  const from = place.get('In short');
-  const lines = MORE[lang].slice(from, place.get('This is a translation. If something differs, the English version applies.')).map(rich);
-  return shell(lang, '/privacy', { title: `Kotha: ${t('Privacy policy')}`, description: lines[1], main: `<h1>${t('Privacy policy')}</h1>
-<p>${t('Last updated: {DATE}').replace('{DATE}', day(lang, '2026-12-28'))}</p>
-<p>${t('This is a translation. If something differs, the English version applies.')} <a class="link" href="/privacy?lang=en" hreflang="en">English</a></p>
-${lines.map((line, i) => (i % 2 ? `<p>${line}</p>` : `<h2>${line}</h2>`)).join('\n')}
-<h2>${t('Contact')}</h2>
-<p><a class="link" href="mailto:${EMAIL}">${I('mail')}${EMAIL}</a></p>
+  const title = t('How to type by voice'), lead = t('Three free ways to type by speaking: in Google Docs, in any program with Kotha, and on an Android phone.');
+  const list = (tag, ...lines) => `<${tag}>${lines.map((line) => `<li>${t(line)}</li>`).join('')}</${tag}>`;
+  return shell(lang, '/voice-typing', { title, description: lead, main: `<h1>${title}</h1>
+<p>${lead}</p>
+<h2>${t('In Google Docs')}</h2>
+${list('ol', 'Open a document at docs.google.com in Chrome.', 'Choose *Tools*, then *Voice typing*, or press {Ctrl} {Shift} {S}.', 'Choose your language above the microphone, click the microphone and speak.')}
+<p>${t('This works only in Google Docs. To use the text in a chat or an email, copy it over.')}</p>
+<h2>${t('In any text box or program')}</h2>
+<p>${t('Kotha is free. Its Chrome extension puts a mic on the text box you are using, and its app types in every program on your computer.')}</p>
+<div class="actions"><a class="btn" href="/${lang}#install">${I('download')}${t('Download Kotha')}</a></div>
+<h2>${t('On an Android phone')}</h2>
+${list('ol', 'Install Gboard from Google Play if your phone does not have it, and make it your keyboard.', 'In the settings of Gboard, open *Languages* and add your language.', 'Open any app, choose that language on the keyboard, tap the microphone and speak.')}
+<h2>${t('If it does not work')}</h2>
+${list('ul', 'Check that the browser or app may use the microphone and that no other program is using it.', 'Check that the chosen language is the one you speak.', 'Speak whole sentences close to the microphone, and check your internet.')}
+<p>${t('Read the text once before you send it. Names and numbers go wrong most often.')}</p>
+<p><a class="link" href="/${lang}/help">${t('Help')}</a></p>
 ` });
 }
 
 function releases(lang) {
   const t = phrases(lang);
   const lead = t('Every version of Kotha, newest first.');
-  const notes = MORE[lang].slice(place.get('Every version of Kotha, newest first.') + 1);
+  const notes = MORE[lang].slice(MORE_ENGLISH.indexOf('Every version of Kotha, newest first.') + 1);
   // Counted from the first version, so a new one without a line here shows its English title.
   const note = (i) => (RELEASES.length - i > notes.length ? RELEASES[i].title[0] : rich(notes.at(i - RELEASES.length)));
   return shell(lang, '/releases', { title: `Kotha: ${t('What’s new')}`, description: lead, main: `<h1>${t('What’s new')}</h1>
@@ -178,4 +185,4 @@ ${RELEASES.map(({ version, date }, i) => `<article class="release" id="v${versio
 ` });
 }
 
-export const LOCAL_PAGES = { '': local, '/privacy': privacy, '/review': review, '/releases': releases, '/help': help, '/report': report, ...Object.fromEntries(DEVICES.map(([id, name]) => [`/help/${id}`, helpFor(id, name)])) };
+export const LOCAL_PAGES = { '': local, '/voice-typing': guide, '/review': review, '/releases': releases, '/help': help, '/report': report, ...Object.fromEntries(DEVICES.map(([id, name]) => [`/help/${id}`, helpFor(id, name)])) };
