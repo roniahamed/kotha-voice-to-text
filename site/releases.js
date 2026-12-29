@@ -15,7 +15,7 @@ export const RELEASES = [
     items: [
       [['No more stopping halfway', 'মাঝপথে আর থেমে যায় না'], ['Some Macs close the hidden Chrome that Kotha listens through after about 30 seconds. Kotha now opens it again within about a second, keeps what you said, and shows how to stop the Mac doing it. A short break in the internet no longer ends your dictation either.', 'Kotha আড়ালে যে Chrome দিয়ে শোনে, কিছু Mac সেটা ৩০ সেকেন্ড পর বন্ধ করে দেয়। এখন Kotha প্রায় এক সেকেন্ডে আবার চালু হয়, আগের কথা থেকে যায়, আর কীভাবে এটা পুরোপুরি বন্ধ করবেন তা দেখিয়ে দেয়। ইন্টারনেট একটু গেলেও লেখা আর থামে না।']],
       [['Settings, Help and About', 'সেটিংস, হেল্প আর ভার্সন'], ['The desktop app has a window for all of it: language, startup, permissions, answers to common problems, and which version you have. Click the Kotha icon to open it.', 'ডেস্কটপ অ্যাপে এখন সবকিছুর একটা জানালা আছে: ভাষা, কম্পিউটারের সাথে চালু হওয়া, অনুমতি, সাধারণ সমস্যার সমাধান, আর কোন ভার্সন চলছে। Kotha আইকনে ক্লিক করলেই পাবেন।']],
-      [['4,000 English words', '৪,০০০ ইংরেজি শব্দ'], ['Kotha knew about 1,600 English words used in Bangla. Now it knows about 4,000. Everyday Banglish is spelled better too: tarpor, bepar, namaz.', 'বাংলার মধ্যে বলা ইংরেজি শব্দ আগে চিনত প্রায় ১,৬০০টা, এখন প্রায় ৪,০০০। রোজকার বাংলিশ বানানও আরও স্বাভাবিক: tarpor, bepar, namaz.']],
+      [['3,982 English words', '৩,৯৮২টা ইংরেজি শব্দ'], ['Kotha knew 1,624 English words used in Bangla. Now it knows 3,982, in Chrome and in the apps. Everyday Banglish is spelled better too: tarpor, bepar, namaz.', 'বাংলার মধ্যে বলা ইংরেজি শব্দ আগে চিনত ১,৬২৪টা, এখন ৩,৯৮২টা, Chrome আর অ্যাপ দুটোতেই। রোজকার বাংলিশ বানানও আরও স্বাভাবিক: tarpor, bepar, namaz.']],
       [['The right mark in Bangla', 'ঠিক জায়গায় ঠিক চিহ্ন'], ['A request such as “tell me where it is” now ends with a full stop, not a question mark. Commas come before “so”, “because” and “then”.', '“কোথায় আছে বলো” বললে এখন প্রশ্নচিহ্ন নয়, দাঁড়ি বসে। “তাই”, “কারণ” আর “তাহলে”-র আগে কমা বসে।']],
     ],
   },
@@ -47,7 +47,7 @@ export const RELEASES = [
   {
     version: '1.3.0', date: '2026-12-27', title: ['English words in English', 'ইংরেজি শব্দ ইংরেজিতে'], picture: 'demo-still.webp',
     items: [
-      [['No setting needed', 'আলাদা কিছু বাছতে হয় না'], ['English words inside a Bangla sentence are typed in English. Kotha knows about 1,600 of them, up from about 500.', 'বাংলার মধ্যে ইংরেজি শব্দ বললে ইংরেজিতেই লেখা হয়। আগে চিনত প্রায় ৫০০ শব্দ, এখন প্রায় ১,৬০০।']],
+      [['No setting needed', 'আলাদা কিছু বাছতে হয় না'], ['English words inside a Bangla sentence are typed in English. This version raised the list from 512 words to 1,624. Later versions know more.', 'বাংলার মধ্যে ইংরেজি শব্দ বললে ইংরেজিতেই লেখা হয়। এই ভার্সনে শব্দ ৫১২ থেকে বেড়ে ১,৬২৪ হয়েছিল। পরের ভার্সনগুলো আরও বেশি চেনে।']],
       [['Natural Banglish', 'স্বাভাবিক বাংলিশ'], ['Spelled the way people write in chats: Ajker kaj ta shesh kore phone dibo.', 'চ্যাটে মানুষ যেভাবে লেখে, সেভাবে: Ajker kaj ta shesh kore phone dibo.']],
       [['Only Bangla letters', 'শুধু বাংলা অক্ষর'], ['A choice in the language menu for those who want no English letters.', 'ইংরেজি অক্ষর না চাইলে ভাষার মেনু থেকে এটা বেছে নিন।']],
     ],

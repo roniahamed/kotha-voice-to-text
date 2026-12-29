@@ -43,7 +43,7 @@ It is built for the way people in Bangladesh really talk, with English words in 
     <td width="50%"><img src="store/screenshot-3-banglish.png" alt="A Bangla sentence typed in Banglish"></td>
   </tr>
   <tr>
-    <td valign="top"><b>English words stay English.</b> Kotha knows about 4,000 English words that people use in Bangla, and types them in English.</td>
+    <td valign="top"><b>English words stay English.</b> Kotha knows 3,982 English words that people use in Bangla, and types them in English. The list is the same in Chrome and in the apps.</td>
     <td valign="top"><b>Natural Banglish.</b> Speak Bangla and get it in English letters, spelled the way people write in chats.</td>
   </tr>
   <tr>

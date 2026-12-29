@@ -26,7 +26,7 @@ Use it for chat messages, email, search, comments and forms.
 - See your words as you speak them.
 - Full stops and question marks are added when you pause, or say "comma" and "question mark".
 - Speak Bangla and get Banglish: Ajker kaj ta shesh kore phone dibo.
-- Mix English words into Bangla and they are typed in English. Kotha knows about 4,000 of them.
+- Mix English words into Bangla and they are typed in English. Kotha knows 3,982 of them.
 - Starts in the main language of your country.
 - Switch between Bangla, English, Hindi, Arabic, Urdu, Spanish and more while dictating.
 - Allow the microphone once, and it works on every site.
@@ -45,7 +45,7 @@ Kotha uses your browser's own speech recognition, so it needs an internet connec
 - বলার সাথে সাথেই লেখা দেখা যায়।
 - থামলে দাঁড়ি বা প্রশ্নচিহ্ন নিজে থেকে বসে। মুখে "কমা" বা "প্রশ্নবোধক চিহ্ন" বললেও বসে।
 - বাংলায় বলে বাংলিশে লেখা যায়: Ajker kaj ta shesh kore phone dibo.
-- বাংলার মধ্যে বলা প্রচলিত ইংরেজি শব্দ ইংরেজিতেই লেখা হয়। এমন প্রায় ৪,০০০ শব্দ Kotha চেনে।
+- বাংলার মধ্যে বলা প্রচলিত ইংরেজি শব্দ ইংরেজিতেই লেখা হয়। এমন ৩,৯৮২টা শব্দ Kotha চেনে।
 - বাংলা, ইংরেজি, হিন্দি, আরবিসহ ৩৯টি ভাষা।
 - মাইক্রোফোনের অনুমতি একবার দিলেই সব সাইটে চলে।
 - পাসওয়ার্ডের ঘরে কখনো আসে না।

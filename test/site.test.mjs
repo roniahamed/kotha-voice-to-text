@@ -28,6 +28,10 @@ for (const [file, devices] of [['../desktop/app.js', HELP.slice(0, 3)], ['../ext
   if (/language/.test(message)) continue; // It says itself what to do.
   assert(text(html[device]).includes(message.split('. ')[0]), `${device} explains: ${message}`);
 }
+// The number of English words we state is the number in the list.
+await import('../extension/english-words.js');
+const known = new Set(globalThis.kothaEnglishWords.trim().split(/\s+/).map((entry) => entry.split('=')[0].toLowerCase())).size;
+for (const url of ['/', '/bn', '/help/mac', '/bn/help/mac']) assert(html[url].includes(known.toLocaleString(url.startsWith('/bn') ? 'bn' : 'en')), `${url} states ${known} words`);
 // The newest version on the page is the one the extension and the app carry.
 const { version } = JSON.parse(await readFile(new URL('../extension/manifest.json', import.meta.url)));
 for (const file of ['../package.json', '../desktop/package.json']) assert.equal(JSON.parse(await readFile(new URL(file, import.meta.url))).version, version, file);
