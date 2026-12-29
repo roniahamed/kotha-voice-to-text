@@ -189,7 +189,6 @@ try {
   };
   const wide = { word: 350, line: 92, left: 84, gap: 17, bar: 19, size: 64, tagline: 'Say it, and it’s written.' };
   await draw('banner.png', 1280, 640, 2, poster({ ...wide, sub: 'Free voice typing in 39 languages, in every text box' }));
-  await draw('../site/public/img/og.png', 1200, 630, 1, poster({ ...wide, sub: 'Free voice typing in 39 languages' }));
   await draw('promo-440x280.png', 440, 280, 1, poster({ word: 136, line: 34, left: 32, gap: 7, bar: 8, size: 32, tagline: 'Say it, and<br>it’s written.' }));
   await draw('screenshot-1-mixed.png', 1280, 800, 1, framed('English words stay English', 'Speak Bangla the way you do every day.', windowOf(mixed)));
   await draw('screenshot-2-mic.png', 1280, 800, 1, framed('A mic on every text box', 'Chats, emails, comments and forms.', windowOf(mic)));

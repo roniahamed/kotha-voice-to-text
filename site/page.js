@@ -93,7 +93,10 @@ ${path === '/voice-typing' ? '' : `<link rel="alternate" hreflang="x-default" hr
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
-<meta property="og:image" content="${SITE}/img/og.png">
+<meta property="og:image" content="${SITE}/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kotha: free voice typing in 39 languages">
 <meta name="twitter:card" content="summary_large_image">
 ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/kit.css">
