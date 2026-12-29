@@ -4,6 +4,8 @@
   "compatibility_date": "2026-12-20",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "public", "html_handling": "none" },
+  "assets": { "directory": "public", "html_handling": "none", "binding": "ASSETS", "run_worker_first": ["/video/*"] },
+  // The films are not in git. Without them the site would lose its videos, so the deploy stops here.
+  "build": { "command": "for f in kotha guide business replies developers; do ls public/video/$f-en.mp4 public/video/$f-bn.mp4 || exit 1; done" },
   "routes": [{ "pattern": "kotha.softnove.com", "custom_domain": true }]
 }

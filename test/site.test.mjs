@@ -10,7 +10,7 @@ import '../extension/local-language.js';
 const get = (path, headers) => worker.fetch(new Request('https://kotha.softnove.com' + path, { headers }));
 const html = {};
 const HELP = ['mac', 'windows', 'linux', 'chrome'].map((device) => `/help/${device}`);
-for (const path of ['/', '/privacy', '/review', '/releases', '/bangla-voice-typing', '/help', '/report', ...HELP]) for (const url of [path, `/bn${path}`.replace(/\/$/, '')]) {
+for (const path of ['/', '/privacy', '/review', '/releases', '/bangla-voice-typing', '/videos', '/contribute', '/help', '/report', ...HELP]) for (const url of [path, `/bn${path}`.replace(/\/$/, '')]) {
   const answer = await get(url);
   assert.equal(answer.status, 200, url);
   html[url] = await answer.text();
@@ -42,7 +42,7 @@ for (const [code, lines] of Object.entries(MORE)) {
     assert(page.includes('>Log in</a>') && page.includes('href="/privacy"'), url);
     for (const name of ['sending', 'received', 'failed', 'unsure']) assert(new RegExp(` data-${name}="[^"]+"`).test(page), `${url} ${name}`);
     for (const [, path, id] of page.matchAll(/href="(\/[^"#?]*)?(?:#([^"]+))?"/g)) {
-      if (/\.\w+$/.test(path) || path === '/' || path === '/privacy' || path === undefined && !id) continue;
+      if (/\.\w+$/.test(path) || path === '/' || ['/privacy', '/videos', '/contribute'].includes(path) || path === undefined && !id) continue;
       const target = pages[path ?? url];
       assert(target, `${url} links to ${path}`);
       assert(!id || target.includes(`id="${id}"`) || target.includes(`name="where" value="${id}"`) || target.includes(`<option value="${id}"`), `${url} #${id}`);
@@ -60,7 +60,7 @@ for (const [url, page] of Object.entries(html)) {
   assert(page.includes(`href="${bangla ? '/bn' : ''}/privacy"`), `${url} links to the privacy page`);
   assert(!/github\.com[^"]*(PRIVACY|issues)/.test(page), `${url} keeps people on our site`);
   if (!bangla && url !== '/') assert(!/[ঀ-৿]/.test(page.replace(/<nav class="tongues"[^]*?<\/nav>/, '')), `${url} has no Bangla`);
-  for (const [, path, id] of page.matchAll(/href="(\/(?:bn)?(?:\/?(?:privacy|review|releases|bangla-voice-typing|help\/\w+))?)?#([^"]+)"/g)) assert(html[path || url].includes(`id="${id}"`) || html[path || url].includes(`name="where" value="${id}"`), `${url} #${id}`); // A device opens its tab.
+  for (const [, path, id] of page.matchAll(/href="(\/(?:bn)?(?:\/?(?:privacy|review|releases|bangla-voice-typing|videos|contribute|help\/\w+))?)?#([^"]+)"/g)) assert(html[path || url].includes(`id="${id}"`) || html[path || url].includes(`name="where" value="${id}"`), `${url} #${id}`); // A device opens its tab.
 }
 for (const url of ['/', '/bn', '/review', '/bn/review', '/report', '/bn/report']) assert(html[url].includes('id="contact-form"'), url);
 // Every message Kotha can show is explained on the page of the device that shows it.
@@ -95,4 +95,12 @@ assert.equal((await get('/review?lang=en', bangla)).headers.get('Location'), '/r
 for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing', '/constructor', '/de/nothing', '/de/constructor', '/de/bangla-voice-typing', '/voice-typing', '/bn/voice-typing']) assert.equal((await get(path)).status, 404, path);
 const sitemap = await (await get('/sitemap.xml')).text();
 assert(sitemap.includes('/bn/bangla-voice-typing<') && sitemap.includes('/ja/help/mac<'));
+for (const [path, film] of [['/', 'kotha-en'], ['/bn', 'kotha-bn'], ['/ja', 'kotha-en']]) assert((await (await get(path, { Cookie: 'lang=en' })).text()).includes(`src="/video/${film}.mp4"`), `${path} shows its film`);
+for (const code of ['en', 'bn']) assert.deepEqual([...(await (await get(code === 'bn' ? '/bn/videos' : '/videos?', { Cookie: 'lang=en' })).text()).matchAll(/src="\/video\/(\w+)-(\w+)\.mp4"/g)].map((m) => m.slice(1).join()), ['kotha', 'guide', 'business', 'replies', 'developers'].map((name) => `${name},${code}`));
+assert.equal((await get('/de/contribute')).headers.get('Location'), '/contribute');
+const part = (Range) => worker.fetch(new Request('https://kotha.softnove.com/video/x.mp4', { headers: Range ? { Range } : {} }), { ASSETS: { fetch: async () => new Response('0123456789') } });
+for (const [range, status, body, where] of [[null, 200, '0123456789', null], ['bytes=0-1', 206, '01', 'bytes 0-1/10'], ['bytes=4-', 206, '456789', 'bytes 4-9/10'], ['bytes=-3', 206, '789', 'bytes 7-9/10'], ['bytes=8-99', 206, '89', 'bytes 8-9/10'], ['bytes=20-', 416, '', 'bytes */10']]) {
+  const answer = await part(range);
+  assert.deepEqual([answer.status, await answer.text(), answer.headers.get('Content-Range')], [status, body, where], `film part ${range}`);
+}
 console.log('Website checks passed');

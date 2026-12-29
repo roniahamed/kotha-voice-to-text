@@ -21,6 +21,7 @@
 .kit .typed p{color:inherit;font-size:25px;font-weight:700;line-height:1.5;margin-top:6px}
 .typed p:after{content:"";display:inline-block;width:2px;height:1.1em;margin-inline-start:3px;background:#08674f;vertical-align:-.18em}
 .clip{display:block;width:100%;height:auto;margin-bottom:60px;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.kit .film{padding-top:84px}.film .clip{margin:0;aspect-ratio:16/9;background:#003d36}.film p{margin-top:22px}#install h3:has(+.clip){margin:64px 0 22px}.text .clip{margin:22px 0 56px;aspect-ratio:16/9;background:#003d36}
 .does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 7%}
 .kit .does h3,.kit :is(#features,#install,#questions) h2{margin-top:0}
 .kit #features h2{margin-bottom:46px}

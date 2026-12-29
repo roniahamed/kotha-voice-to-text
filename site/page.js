@@ -65,7 +65,7 @@ export function shell(lang, path, { title, description, main, head = '' }) {
   const t = words(lang);
   const address = (code) => SITE + (code === 'en' ? path || '/' : `/${code}${path}`);
   const guide = path === '/bangla-voice-typing';
-  const two = guide || path === '/privacy'; // Only in English and Bangla. The guide of the other languages is /voice-typing, about their own.
+  const two = guide || ['/privacy', '/contribute', '/videos'].includes(path); // Only in English and Bangla. The guide of the other languages is /voice-typing, about their own.
   const codes = two ? ['en', 'bn'] : path === '/voice-typing' ? Object.keys(LOCAL) : LANGUAGES.map(([code]) => code);
   // What site.js puts in place of the English messages of Sumtiko's contact.js.
   const says = LOCAL[lang] ? Object.entries(FORM_SAYS).map(([name, english]) => ` data-${name}="${more(lang, english)}"`).join('') : '';
@@ -112,12 +112,12 @@ ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff
   </div>
 </div></header>
 <main${path && ' class="wrap text"'}>
-${main}${path && path !== '/privacy' ? tongues(t, path === '/voice-typing' ? '/bangla-voice-typing' : path) : ''}</main>
+${main}${path && (guide || !two) ? tongues(t, path === '/voice-typing' ? '/bangla-voice-typing' : path) : ''}</main>
 <footer><div class="wrap">
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? `<a href="${base}/voice-typing">${more(lang, 'How to type by voice')}</a>` : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${LOCAL[lang] ? '' : base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? `<a href="${base}/voice-typing">${more(lang, 'How to type by voice')}</a>` : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${base}/videos">${t('Videos', 'ভিডিও')}</a><a href="${base}/contribute">${t('For developers', 'ডেভেলপারদের জন্য')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${LOCAL[lang] ? '' : base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
@@ -217,6 +217,9 @@ const tongues = (t, path = '/') => `<nav class="tongues" id="languages" aria-lab
 /** The app's bar over a page of writing, in the visitor's language. */
 const screen = (code, _name, said, typed) => `<div class="screen" lang="${code}" aria-hidden="true"><div class="listen"><div class="voice">${bars(7, 40)}</div><span dir="auto">${said}</span></div><p class="typed" dir="auto">${typed}</p></div>`;
 
+/** A film from store/video, with its words on the picture. Only in Bangla and English. */
+const film = (name, lang, label) => `<video class="clip" controls playsinline preload="none" width="1920" height="1080" poster="/video/${name}-${lang === 'bn' ? 'bn' : 'en'}.webp" src="/video/${name}-${lang === 'bn' ? 'bn' : 'en'}.mp4" aria-label="${label}"></video>`;
+
 /** The home page in English and Bangla. */
 export function page(lang) {
   const t = words(lang);
@@ -236,6 +239,8 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     t('Kotha puts a mic on the text box you are using. Click it and speak. Your words are typed right there, in chats, emails and forms.', 'যে টেক্সট বক্সে লিখছেন, Kotha তার কোণায় একটা মাইক দেখায়। ক্লিক করে কথা বলুন। চ্যাট, ইমেইল বা ফর্মে আপনার কথা সেখানেই লেখা হয়ে যাবে।'),
     t('Download Kotha', 'Kotha ডাউনলোড করুন'), t('In 39 languages, for Windows, Mac, Linux and Chrome. Free, with no account and no ads.', '৩৯টি ভাষায়, Windows, Mac, Linux ও Chrome-এ চলে। একদম ফ্রি, অ্যাকাউন্ট বা বিজ্ঞাপন নেই।'),
     t('Example language', 'নমুনার ভাষা'), t('You say', 'আপনি বলেন'), t('Kotha types', 'Kotha লেখে'), examples)}
+
+<section class="wrap film">${film('kotha', lang, t('Film: what Kotha is and how it works', 'ভিডিও: Kotha কী আর কীভাবে কাজ করে'))}<p><a class="link" href="${t('', '/bn')}/videos">${t('More videos: setup, business, support and developers', 'আরও ভিডিও: ইনস্টল, ব্যবসা, সাপোর্ট ও ডেভেলপার')}</a></p></section>
 
 <section class="wrap space" id="features">
   <h2>${t('It writes the way you talk', 'আপনি যেভাবে বলেন, সেভাবেই লেখে')}</h2>
@@ -269,6 +274,8 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     <ol>${steps.map((step) => `<li>${step}</li>`).join('')}</ol>
     <div class="keys"><h4>${t('Shortcuts', 'শর্টকাট')}</h4><dl>${shortcuts.map(([press, does]) => `<div><dt>${press}</dt><dd>${does}</dd></div>`).join('')}</dl></div>
   </div>`).join('\n  ')}
+  <h3>${t('Or watch how it is done', 'অথবা ভিডিওতে দেখে নিন')}</h3>
+  ${film('guide', lang, t('Film: how to set up Kotha', 'ভিডিও: Kotha কীভাবে চালু করবেন'))}
 </div></section>
 
 <section class="wrap space ask" id="questions">
@@ -279,7 +286,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     [t('Why does Chrome say it can read data on all sites?', 'Chrome কেন বলে এটা সব সাইটের ডেটা পড়তে পারে?'), t('The mic has to appear in text boxes on every site. Kotha checks only the text box you are using, and listens only after you click the mic, the icon or the shortcut.', 'সব সাইটের টেক্সট বক্সে মাইক দেখাতে এই অনুমতি লাগে। Kotha শুধু আপনার ব্যবহার করা বক্সটা দেখে। মাইক, আইকন বা শর্টকাট চাপার আগে কিছু শোনে না।')],
     [t('Does it work on a phone or in Firefox?', 'মোবাইলে বা Firefox-এ চলে?'), t('Not on a phone. The extension is for Chrome on a computer. To type in Firefox, use the desktop app. Both need the internet.', 'মোবাইলে চলে না। এক্সটেনশনটা কম্পিউটারের Chrome-এর জন্য। Firefox-এ লিখতে ডেস্কটপ অ্যাপটা নিন। দুটোতেই ইন্টারনেট লাগে।')],
     [t('Why does my computer warn me about the desktop app?', 'ডেস্কটপ অ্যাপ খুলতে কম্পিউটার সতর্ক করে কেন?'), t(`Apple and Microsoft check only apps whose makers pay for a yearly certificate. Kotha is free and does not have one yet. Its code is public, so anyone can check it.`, `Apple আর Microsoft যাচাই করে শুধু সেসব অ্যাপ, যাদের নির্মাতা প্রতি বছর টাকা দিয়ে সার্টিফিকেট নেয়। Kotha ফ্রি, এখনো সার্টিফিকেট নেই। এর কোড সবার জন্য খোলা, যে কেউ দেখে নিতে পারে।`)],
-    [t('Can I help improve Kotha?', 'Kotha-র উন্নতিতে আমি কি সাহায্য করতে পারি?'), t(`Yes. Kotha is open source under the MIT licence. Add missing words, fix a mark in your language, or change the code, and send it to us on GitHub. We check it, and it reaches everyone in the next version. <a class="link" href="${REPO}/blob/main/CONTRIBUTING.md">How to contribute</a>`, `হ্যাঁ। Kotha ওপেন সোর্স, MIT লাইসেন্সে। বাদ পড়া শব্দ যোগ করুন, আপনার ভাষার বিরাম চিহ্ন ঠিক করুন বা কোড বদলে GitHub-এ আমাদের পাঠান। আমরা দেখে নিলে পরের ভার্সনে সবার কাছে পৌঁছে যায়। <a class="link" href="${REPO}/blob/main/CONTRIBUTING.md">কীভাবে সাহায্য করবেন</a>`)],
+    [t('Can I help improve Kotha?', 'Kotha-র উন্নতিতে আমি কি সাহায্য করতে পারি?'), t(`Yes. Kotha is open source under the MIT licence. Add missing words, fix a mark in your language, or change the code, and send it to us on GitHub. We check it, and it reaches everyone in the next version. <a class="link" href="/contribute">How to contribute</a>`, `হ্যাঁ। Kotha ওপেন সোর্স, MIT লাইসেন্সে। বাদ পড়া শব্দ যোগ করুন, আপনার ভাষার বিরাম চিহ্ন ঠিক করুন বা কোড বদলে GitHub-এ আমাদের পাঠান। আমরা দেখে নিলে পরের ভার্সনে সবার কাছে পৌঁছে যায়। <a class="link" href="/bn/contribute">কীভাবে সাহায্য করবেন</a>`)],
   ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 </section>
 
@@ -324,6 +331,8 @@ export function local(lang) {
   ];
   const share = encodeURIComponent(`Kotha: ${LOCAL[lang].t(name)} ${SITE}/${lang}`);
   return shell(lang, '', { title: `Kotha: ${t(name)}`, description: t(tagline), main: `${hero(t(h1), t(lead), t(download), t(free), t('Languages'), t(says), t(types), examples)}
+
+<section class="wrap film">${film('kotha', lang, 'Kotha (English)')}</section>
 
 <section class="wrap space" id="features">
   <h2>${t(talk)}</h2>
@@ -429,6 +438,79 @@ export function review(lang) {
     main: `<h1>${t('Write a review', 'রিভিউ লিখুন')}</h1>
 <p>${t('Tell us what works and what does not. You do not need an account, and we never show your email.', 'কী ভালো লাগছে আর কী লাগছে না, দুটোই লিখুন। কোনো অ্যাকাউন্ট লাগে না। আপনার ইমেইল কাউকে দেখাব না।')}</p>
 ${form(t, stars(t), t('Your review', 'আপনার রিভিউ'), mayShow(t), t('Send review', 'রিভিউ পাঠান'))}
+`,
+  });
+}
+
+/** The films besides the main one, and who each is for. */
+const FILMS = (t) => [
+  ['kotha', t('What Kotha is', 'Kotha কী'), t('What it does and how it works, in a minute and a half.', 'কী করে আর কীভাবে কাজ করে, দেড় মিনিটে।')],
+  ['guide', t('How to set it up', 'কীভাবে চালু করবেন'), t('Download, install and first words on Windows, Mac, Linux and Chrome.', 'Windows, Mac, Linux ও Chrome-এ ডাউনলোড, ইনস্টল আর প্রথম ব্যবহার।')],
+  ['business', t('For business owners', 'ব্যবসায়ীদের জন্য'), t('Answer customers, write quotations and leave notes for your team by speaking.', 'মুখে বলে কাস্টমারের উত্তর, কোটেশন আর টিমের জন্য নোট লেখা।')],
+  ['replies', t('For support and marketing teams', 'সাপোর্ট ও মার্কেটিং টিমের জন্য'), t('Get through a full inbox by talking, and draft captions and ads the same way.', 'মুখে বলে ইনবক্সের রিপ্লাই দেওয়া, ক্যাপশন আর বিজ্ঞাপনের খসড়া লেখা।')],
+  ['developers', t('For developers', 'ডেভেলপারদের জন্য'), t(`Use the code in your own work and help build Kotha. <a class="link" href="/contribute">How to contribute</a>`, `কোডটা নিজের কাজে লাগান, আর Kotha বানাতে সাহায্য করুন। <a class="link" href="/bn/contribute">কীভাবে সাহায্য করবেন</a>`)],
+];
+
+/** Every film on one page. Only in English and Bangla, like the films. */
+export function videos(lang) {
+  const t = words(lang);
+  return shell(lang, '/videos', {
+    title: t('Kotha videos: see it, set it up, use it at work', 'Kotha-র ভিডিও: দেখুন, চালু করুন, কাজে লাগান'),
+    description: t('Short films about Kotha, the free voice typing app: what it is, how to set it up, and how businesses, support teams and developers use it.', 'ফ্রি ভয়েস টাইপিং অ্যাপ Kotha নিয়ে ছোট ছোট ভিডিও: এটা কী, কীভাবে চালু করবেন, আর ব্যবসা, সাপোর্ট টিম ও ডেভেলপারদের কী কাজে লাগে।'),
+    main: `<h1>${t('Videos', 'ভিডিও')}</h1>
+<p>${t('Each one is about a minute long. They are also <a class="link" href="/bn/videos">in Bangla</a>.', 'প্রতিটা মিনিটখানেকের। <a class="link" href="/videos?lang=en">ইংরেজিতেও</a> আছে।')}</p>
+${FILMS(t).map(([name, title, text]) => `<h2 id="${name}">${title}</h2>
+<p>${text}</p>
+${film(name, lang, title)}`).join('\n')}
+<div class="actions"><a class="btn" href="${t('/', '/bn')}#install">${t('Get Kotha for free', 'ফ্রিতে Kotha নিন')}</a></div>
+`,
+  });
+}
+
+/** For people who want to use the code or send a change. CONTRIBUTING.md in the repository says the same, shorter. */
+export function contribute(lang) {
+  const t = words(lang), base = t('', '/bn');
+  const file = (path) => `<a class="link" href="${REPO}/blob/main/${path}"><code>${path}</code></a>`;
+  const list = (tag, items) => `<${tag}>${items.map((x) => `<li>${x}</li>`).join('')}</${tag}>`;
+  return shell(lang, '/contribute', {
+    title: t('Kotha for developers: open source voice typing', 'ডেভেলপারদের জন্য Kotha: ওপেন সোর্স ভয়েস টাইপিং'),
+    description: t('Kotha is free, open source voice typing under the MIT licence. Use the code in your own product, run it without a build step, and send a change.', 'Kotha ফ্রি, ওপেন সোর্স ভয়েস টাইপিং, MIT লাইসেন্সে। কোড নিজের প্রোডাক্টে ব্যবহার করুন, build ছাড়াই চালান, আর আপনার বদল পাঠান।'),
+    main: `<h1>${t('Help build Kotha', 'Kotha বানাতে সাহায্য করুন')}</h1>
+<p>${t('Kotha is free and open source. You can use its code in your own work, and you can make Kotha better for everyone. You do not have to be a programmer.', 'Kotha ফ্রি আর ওপেন সোর্স। এর কোড নিজের কাজে লাগাতে পারেন, আবার সবার জন্য Kotha-কে আরও ভালো করতেও পারেন। প্রোগ্রামার না হলেও চলবে।')}</p>
+${film('developers', lang, t('Film: Kotha for developers', 'ভিডিও: ডেভেলপারদের জন্য Kotha'))}
+<div class="actions"><a class="btn" href="${REPO}">${t('Open the code on GitHub', 'GitHub-এ কোড দেখুন')}</a><a class="btn alt" href="${base}/report">${t('Tell us what went wrong', 'কী ভুল হলো, জানান')}</a></div>
+<h2>${t('Use it in your own work', 'নিজের কাজে ব্যবহার')}</h2>
+${list('ul', [
+    t('The licence is MIT. Change the code, share it, and put it in your own product, also a paid one. Keep the licence text with it.', 'লাইসেন্স MIT। কোড বদলান, শেয়ার করুন, নিজের প্রোডাক্টে বসান, পেইড হলেও। শুধু লাইসেন্সের লেখাটা সাথে রাখুন।'),
+    t(`The rules for punctuation in 39 languages are in one file, ${file('extension/writing.js')}. It is plain JavaScript and needs nothing else.`, `৩৯ ভাষার বিরাম চিহ্নের নিয়ম একটা ফাইলেই আছে, ${file('extension/writing.js')}। সাধারণ JavaScript, আর কিছু লাগে না।`),
+    t('While you code, the desktop app types commit messages, documentation and prompts wherever your cursor is.', 'কোড করার সময় ডেস্কটপ অ্যাপ commit message, documentation আর prompt লিখে দেয়, কার্সর যেখানে সেখানেই।'),
+  ])}
+<h2>${t('Run it', 'চালিয়ে দেখুন')}</h2>
+${list('ol', [
+    t(`Clone the code: <code>git clone ${REPO}</code>`, `কোড clone করুন: <code>git clone ${REPO}</code>`),
+    t('Open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, choose <b>Load unpacked</b> and pick the <code>extension</code> folder. There is no build step.', '<code>chrome://extensions</code> খুলে <b>Developer mode</b> চালু করুন, <b>Load unpacked</b> চেপে <code>extension</code> ফোল্ডারটা দেখিয়ে দিন। কোনো build লাগে না।'),
+    t('For the desktop app: <code>cd desktop</code>, <code>npm install</code>, then <code>npm start</code>. On a Mac, run <code>npm run helper</code> once before that.', 'ডেস্কটপ অ্যাপের জন্য: <code>cd desktop</code>, <code>npm install</code>, তারপর <code>npm start</code>। Mac-এ তার আগে একবার <code>npm run helper</code> চালান।'),
+  ])}
+<h2>${t('Good places to start', 'শুরু করার মতো কাজ')}</h2>
+${list('ul', [
+    t(`<b>A word is missing:</b> add it to ${file('extension/english-words.js')}.`, `<b>কোনো ইংরেজি শব্দ বাদ পড়েছে:</b> ${file('extension/english-words.js')}-এ যোগ করুন।`),
+    t(`<b>A mark is wrong in your language:</b> change ${file('extension/writing.js')} and add your sentence to the tests.`, `<b>আপনার ভাষায় কোনো চিহ্ন ভুল বসে:</b> ${file('extension/writing.js')} ঠিক করে টেস্টে আপনার বাক্যটা যোগ করুন।`),
+    t(`<b>A text on this website reads badly:</b> correct it in ${file('site/page.js')}.`, `<b>এই সাইটের কোনো লেখা ঠিক নেই:</b> ${file('site/page.js')}-এ ঠিক করুন।`),
+    t(`<b>You do not write code:</b> <a class="link" href="/report">tell us</a> what you said, what Kotha typed, and what you expected.`, `<b>কোড লেখেন না:</b> আপনি কী বললেন, Kotha কী লিখল আর কী হওয়ার কথা ছিল, <a class="link" href="/bn/report">আমাদের জানান</a>।`),
+  ])}
+<h2>${t('Send your change', 'আপনার বদল পাঠান')}</h2>
+${list('ol', [
+    t('Fork the repository and make a branch.', 'Repository fork করে একটা branch বানান।'),
+    t('Make one change. Small ones are checked sooner.', 'একবারে একটা বদল করুন। ছোট হলে তাড়াতাড়ি দেখা যায়।'),
+    t('Run <code>npm install</code> and <code>npm test</code>. The tests use a fake speech engine, so your microphone stays off.', '<code>npm install</code> আর <code>npm test</code> চালান। টেস্টে নকল স্পিচ ইঞ্জিন চলে, তাই আপনার মাইক্রোফোন চালু হয় না।'),
+    t('Open a pull request and say what is better now, with an example. The tests run again by themselves on Mac, Windows and Linux.', 'Pull request খুলে উদাহরণসহ লিখুন কী ভালো হলো। Mac, Windows আর Linux-এ টেস্ট নিজে থেকেই আবার চলে।'),
+  ])}
+<p>${t('We read every change. Once it is merged, it reaches everyone in the next version.', 'প্রতিটা বদল আমরা পড়ে দেখি। Merge হলে পরের ভার্সনে সবার কাছে পৌঁছে যায়।')}</p>
+<h2>${t('Two rules', 'দুটো নিয়ম')}</h2>
+${list('ul', [
+    t('<b>Never test with the real speech service.</b> It sends the sound of your room to Google.', '<b>আসল স্পিচ সার্ভিস দিয়ে টেস্ট করবেন না।</b> সেটা আপনার ঘরের আওয়াজ Google-এ পাঠায়।'),
+    t('<b>Kotha stays private.</b> We do not accept accounts, tracking, advertising, or code that sends words anywhere.', '<b>Kotha ব্যক্তিগত থাকবে।</b> অ্যাকাউন্ট, ট্র্যাকিং, বিজ্ঞাপন বা লেখা কোথাও পাঠায় এমন কোড আমরা নিই না।'),
+  ])}
 `,
   });
 }

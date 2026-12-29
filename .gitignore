@@ -1,3 +1,7 @@
 node_modules/
 kotha.zip
 .DS_Store
+# The films are large, so they are not in git. store/video makes them, and site/wrangler.jsonc stops a deploy without them.
+store/video/*.mp4
+site/public/video/*.mp4
+store/video/*.wav

@@ -1,0 +1,51 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><title>Kotha explainer</title>
+<style>
+@font-face{font-family:Manrope;src:url(../../site/public/fonts/manrope.woff2);font-weight:200 800}
+@font-face{font-family:Bangla;src:url(../../site/public/fonts/noto-bengali-regular.woff2);font-weight:400 500;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D}
+@font-face{font-family:Bangla;src:url(../../site/public/fonts/noto-bengali-bold.woff2);font-weight:600 800;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D}
+@font-face{font-family:Word;src:url(../../site/public/fonts/noto-bengali-bold.woff2);font-weight:800}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;font:500 34px/1.5 Manrope,Bangla,system-ui,sans-serif;color:#f4fff9;background:#003d36}
+#ground{position:absolute;inset:0 -40%;background:linear-gradient(112deg,#12946c 8%,#0a5d4b 38%,#003d36 72%)}
+#world{position:absolute;inset:0;will-change:transform}
+.s{position:absolute;top:0;width:1920px;height:1080px}.s>*,.abs{position:absolute}
+.s>svg.wires{inset:0;width:1920px;height:1080px;overflow:visible;z-index:3}
+h1{font-weight:800;font-size:74px;line-height:1.25;letter-spacing:-.02em;left:150px;top:140px;white-space:nowrap}
+.card{background:#fff;color:#0c3029;border-radius:30px;box-shadow:0 30px 80px #021a1677}
+.dark{background:#092a24;border-radius:30px;box-shadow:0 30px 80px #021a1666}
+.sub{color:#c0d9d1}.mint{color:#92efc6}b{font-weight:800}
+.mic{border-radius:50%;background:#9df6cc;color:#073328;display:grid;place-items:center;box-shadow:0 24px 60px #021a1688}
+.mic svg{width:46%;height:46%;fill:currentColor}
+.ring{border-radius:50%;border:4px solid #92efc6}
+.ic{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.step{width:64px;height:64px;border-radius:20px;background:#9df6cc;color:#073328;font-weight:800;font-size:36px;line-height:1;display:grid;place-items:center;z-index:4}
+kbd{font:800 40px/1 Manrope;color:#073328;background:#9df6cc;border-radius:20px;padding:30px 34px;box-shadow:0 10px 0 #3f9d78}
+.chip{display:flex;align-items:center;gap:20px;padding:0 34px;height:96px;font-weight:700;font-size:34px;white-space:nowrap}
+.chip .ic{width:44px;height:44px;color:#92efc6}
+.caret{display:inline-block;width:4px;height:1.05em;background:#08674f;vertical-align:-.18em;margin-left:5px}
+.bars{display:flex}.bars i{flex:none;background:#92efc6;transform-origin:top}
+#matra{position:absolute;left:0;right:0;top:0}#matra>div{height:14px;background:#92efc6}
+#matra .bars{position:absolute;right:70px;top:13px;gap:14px}#matra i{width:15px;border-radius:0 0 9px 9px}
+#cap{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:37px;font-weight:600;color:#eafff5;z-index:9}
+#cap span{display:inline-block;padding:9px 30px 11px;border-radius:18px;background:#03211cd9}
+.win .tabs{display:flex;gap:12px;align-items:center;height:58px;padding:0 24px;background:#dae6e1;border-radius:30px 30px 0 0}.win .tabs i{width:16px;height:16px;border-radius:50%;background:#a9beb6}
+.bub{padding:14px 26px;border-radius:24px;font-size:30px;background:#fff;border:2px solid #dae6e1;color:#0c3029;white-space:nowrap}
+.word{font:800 460px/1 Word;color:#92efc6;white-space:nowrap}
+.lang{font-size:28px;font-weight:700;white-space:nowrap;color:#eafff5;text-align:center;width:240px}
+#cursor{width:54px;height:54px;z-index:6}
+.mono{font-family:Menlo,monospace;font-weight:600}
+.term{background:#041f1a;border:3px solid #1c5043;border-radius:28px;box-shadow:0 30px 80px #021a1688;padding:86px 44px 30px;font:600 36px/1.72 Menlo,Bangla,monospace;color:#f4fff9;white-space:pre}
+.term::before{content:'';position:absolute;left:36px;top:32px;width:18px;height:18px;border-radius:50%;background:#1f5a4b;box-shadow:32px 0 #1f5a4b,64px 0 #1f5a4b}.term s{text-decoration:none;color:#92efc6}
+.btn{display:grid;place-items:center;background:#08674f;color:#fff;border-radius:18px;font-weight:800;white-space:nowrap}
+.big{font-size:44px;font-weight:800;line-height:1.35}
+.icon{display:block;border-radius:24%}
+.file{display:flex;align-items:center;gap:26px;padding:0 36px;font-size:38px;font-weight:800;white-space:nowrap}.file svg{width:56px;height:56px;color:#086b53}
+.lbl{text-align:center;font-weight:700;font-size:38px;line-height:1.35}
+</style>
+<div id="ground"></div><div id="world"></div>
+<div id="matra"><div></div><div class="bars"></div></div>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="stage.js"></script>
+<script>document.write(`<script src="${film}.js"><\/script><script src="play.js"><\/script>`)</script>
+</html>
