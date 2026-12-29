@@ -1,5 +1,6 @@
 import { DEVICES, help, helpFor, report } from './help.js';
-import { guide, page, privacy, releases, review } from './page.js';
+import { languageFor, LOCAL } from './languages.js';
+import { guide, local, page, privacy, releases, review } from './page.js';
 
 const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/bangla-voice-typing': guide, '/help': help, '/report': report, ...Object.fromEntries(DEVICES.map(([id]) => [`/help/${id}`, helpFor(id)])) };
 
@@ -20,19 +21,24 @@ export default {
     const render = PAGES[path];
     if (render) {
       if (inBangla) return send(render('bn'), 'text/html', { 'Content-Language': 'bn', 'Cache-Control': 'public, max-age=300' });
-      if (url.searchParams.get('lang') === 'en') return go(path || '/', { 'Set-Cookie': 'lang=en; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax' });
-      // The same choice as softnove.com: Bangla in Bangladesh or with a Bangla browser, unless the visitor chose English.
-      const bangla = request.cf?.country === 'BD' || /\bbn\b/i.test(request.headers.get('Accept-Language') ?? '');
-      if (bangla && !/(?:^|; )lang=en/.test(request.headers.get('Cookie') ?? '')) return go(`/bn${path}`);
+      // Only the home page is in every language. The others are in English and Bangla.
+      const inLanguage = (code) => (code === 'bn' || (!path && Object.hasOwn(LOCAL, code ?? '')) ? `/${code}${path}` : null);
+      const chosen = url.searchParams.get('lang');
+      if (chosen === 'en' || inLanguage(chosen)) return go(inLanguage(chosen) ?? (path || '/'), { 'Set-Cookie': `lang=${chosen}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax` });
+      // The visitor's own choice, then the browser's language and the country's.
+      const lang = /(?:^|; )lang=([\w-]+)/.exec(request.headers.get('Cookie') ?? '')?.[1] ?? languageFor(request.cf?.country, request.headers.get('Accept-Language') ?? '');
+      if (inLanguage(lang)) return go(inLanguage(lang));
       return send(render('en'), 'text/html', { 'Cache-Control': 'private, no-cache' });
     }
+    const code = /^\/([\w-]+)\/?$/.exec(url.pathname)?.[1];
+    if (Object.hasOwn(LOCAL, code ?? '')) return send(local(code), 'text/html', { 'Content-Language': LOCAL[code].speech, 'Cache-Control': 'public, max-age=300' });
     switch (url.pathname) {
       case '/favicon.ico':
         return go('/icon-128.png');
       case '/robots.txt':
         return send(`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`, 'text/plain');
       case '/sitemap.xml':
-        return send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(PAGES).map((path) => `<url><loc>${SITE}${path || '/'}</loc></url><url><loc>${SITE}/bn${path}</loc></url>`).join('')}</urlset>\n`, 'application/xml');
+        return send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(PAGES).map((path) => `<url><loc>${SITE}${path || '/'}</loc></url><url><loc>${SITE}/bn${path}</loc></url>`).join('')}${Object.keys(LOCAL).map((code) => `<url><loc>${SITE}/${code}</loc></url>`).join('')}</urlset>\n`, 'application/xml');
       default:
         return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS } });
     }

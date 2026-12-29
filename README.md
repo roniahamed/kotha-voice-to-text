@@ -19,7 +19,9 @@ Kotha (কথা, “words”) types what you say. It is free and comes in two f
 - **A Chrome extension** that puts a mic on every text box: in a chat, an email, a comment or a form.
 - **A desktop app** for Mac, Windows and Linux that types in every program on your computer.
 
-It is built for the way people in Bangladesh really talk, with English words in the middle of a Bangla sentence, and it also writes in 37 other languages.
+It writes in **39 languages**, starts in the main language of your country, and adds the punctuation. The [website](https://kotha.softnove.com) speaks them too.
+
+العربية &nbsp;বাংলা &nbsp;中文 &nbsp;Čeština &nbsp;Deutsch &nbsp;Ελληνικά &nbsp;English &nbsp;Español &nbsp;فارسی &nbsp;Filipino &nbsp;Français &nbsp;ગુજરાતી &nbsp;עברית &nbsp;हिन्दी &nbsp;Magyar &nbsp;Bahasa Indonesia &nbsp;Italiano &nbsp;日本語 &nbsp;ಕನ್ನಡ &nbsp;한국어 &nbsp;മലയാളം &nbsp;मराठी &nbsp;Bahasa Melayu &nbsp;नेपाली &nbsp;Nederlands &nbsp;Polski &nbsp;Português &nbsp;Română &nbsp;Русский &nbsp;සිංහල &nbsp;Svenska &nbsp;Kiswahili &nbsp;தமிழ் &nbsp;తెలుగు &nbsp;ไทย &nbsp;Türkçe &nbsp;Українська &nbsp;اردو &nbsp;Tiếng Việt
 
 <p align="center">
   <img src="site/public/img/demo.webp" alt="Spoken Bangla being typed into a chat, with the English words in English" width="860">
@@ -29,11 +31,13 @@ It is built for the way people in Bangladesh really talk, with English words in 
 
 | You say | Language menu | Kotha types |
 | --- | --- | --- |
+| are you bringing the report | English | Are you bringing the report? |
+| wann kommst du | Deutsch | Wann kommst du? |
+| 明日来ますか | 日本語 | 明日来ますか？ |
+| آپ کب آئیں گے | اردو | آپ کب آئیں گے؟ |
 | কাল অফিসে মিটিং আছে | বাংলা + English | কাল office-এ meeting আছে। |
 | আজকের কাজটা শেষ করে ফোন দিব | Banglish | Ajker kaj ta shesh kore phone dibo. |
 | তুমি কখন আসবে | শুধু বাংলা অক্ষর | তুমি কখন আসবে? |
-| are you bringing the report | English | Are you bringing the report? |
-| آپ کب آئیں گے | اردو | آپ کب آئیں گے؟ |
 
 ## Features
 

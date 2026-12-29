@@ -3,7 +3,7 @@
   "name": "Kotha: Voice to Text",
   "short_name": "Kotha",
   "version": "1.8.0",
-  "description": "A mic in every text box. Speak, and Kotha types for you. Works in Bangla, Banglish, English and 37 more languages.",
+  "description": "A mic in every text box. Speak, and Kotha types for you. Free, in 39 languages.",
   "homepage_url": "https://kotha.softnove.com/",
   "minimum_chrome_version": "116",
   "permissions": ["scripting", "offscreen", "storage"],

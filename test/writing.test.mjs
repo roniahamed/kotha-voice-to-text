@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import '../extension/english-words.js';
 import '../extension/writing.js';
 import '../extension/local-language.js';
+import { LOCAL } from '../site/languages.js';
 import { EXAMPLES } from '../site/page.js';
 
 const { compose, preview, listenFor } = globalThis.kothaWriting;
@@ -211,6 +212,7 @@ for (const [lang, cases] of Object.entries({
 
 // The examples on kotha.softnove.com show what the extension really types.
 for (const [lang, , said, typed] of EXAMPLES) all(lang, { [said]: typed });
+for (const { speech, said, typed } of Object.values(LOCAL)) all(speech, { [said]: typed });
 
 assert.deepEqual(failures, []);
 

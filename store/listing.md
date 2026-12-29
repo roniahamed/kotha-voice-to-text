@@ -14,11 +14,11 @@ Upload `kotha.zip` (made by `npm run package`). The pictures are made by `npm ru
 
 ## Summary
 
-A mic in every text box. Speak, and Kotha types for you. Works in Bangla, Banglish, English and 37 more languages.
+A mic in every text box. Speak, and Kotha types for you. Free, in 39 languages.
 
 ## Description
 
-Kotha puts a small mic on the text box you are using. Click it and speak. Your words are typed where the cursor is.
+Kotha puts a small mic on the text box you are using. Click it and speak. Your words are typed where the cursor is, in English, Spanish, Hindi, Arabic, Japanese, Bangla and 33 more languages.
 
 Use it for chat messages, email, search, comments and forms.
 

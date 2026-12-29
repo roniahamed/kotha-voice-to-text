@@ -74,7 +74,7 @@ body.kit{margin:0;-webkit-text-size-adjust:100%}
 .kit details{border-bottom:1px solid var(--line);font-size:18px}
 .kit summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:44px;padding:20px 0;color:inherit}
 .kit summary::-webkit-details-marker{display:none}
-.kit summary:after{content:"+";margin-left:auto;font-size:26px;font-weight:500;line-height:1;color:var(--green)}
+.kit summary:after{content:"+";margin-inline-start:auto;font-size:26px;font-weight:500;line-height:1;color:var(--green)}
 .kit details[open]>summary{color:var(--green)}
 .kit details[open]>summary:after{content:"–"}
 .kit details p{font-size:16px;padding-bottom:22px}
@@ -104,10 +104,10 @@ body.kit{margin:0;-webkit-text-size-adjust:100%}
 .kit .legal a{display:inline-flex;align-items:center;gap:6px;min-height:36px}
 
 /* The links sit in the middle, the language at the end. */
-@media(min-width:931px){
+@media(min-width:1081px){
  .kit .burger{display:none}
- .kit .top nav>:first-child,.kit .top nav>.lang{margin-left:auto}
- .kit .top nav>:last-child:not(.lang){margin-right:auto}
+ .kit .top nav>:first-child,.kit .top nav>.lang{margin-inline-start:auto}
+ .kit .top nav>:last-child:not(.lang){margin-inline-end:auto}
 }
 @media(max-width:1080px){
  .kit .wrap{width:91%}
@@ -117,8 +117,8 @@ body.kit{margin:0;-webkit-text-size-adjust:100%}
  .kit .foot>:not(:first-child){column-gap:22px}
  .kit .cards article{padding:21px}
 }
-@media(max-width:930px){
- .kit .top nav{display:none;position:absolute;right:0;top:calc(100% - 4px);width:min(300px,100%);gap:0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);font-size:16px}
+@media(max-width:1080px){
+ .kit .top nav{display:none;position:absolute;inset-inline-end:0;top:calc(100% - 4px);width:min(300px,100%);gap:0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);font-size:16px}
  .kit .top nav>*{padding:6px 12px}
  .kit .open nav{display:grid}
  .kit .bar{min-height:68px;gap:12px}

@@ -1,8 +1,10 @@
 // kotha.softnove.com: every page answers in both languages, and its links to our own pages work.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { ENGLISH, languageFor, LOCAL } from '../site/languages.js';
 import { RELEASES } from '../site/releases.js';
 import worker from '../site/worker.js';
+import '../extension/local-language.js';
 
 const get = (path, headers) => worker.fetch(new Request('https://kotha.softnove.com' + path, { headers }));
 const html = {};
@@ -12,6 +14,23 @@ for (const path of ['/', '/privacy', '/review', '/releases', '/bangla-voice-typi
   assert.equal(answer.status, 200, url);
   html[url] = await answer.text();
 }
+// Every language the extension writes has its own home page, with every line and no missing button or key.
+const spoken = Object.keys(globalThis.kothaLanguages).map((code) => (code === 'zh-TW' ? 'zh-tw' : code.split('-')[0]));
+assert.deepEqual(new Set(['en', 'bn', ...Object.keys(LOCAL)]), new Set(spoken));
+const marks = (line) => (line.match(/\*.+?\*|\{\w+\}|kotha\.softnove\.com/g) ?? []).sort().join();
+for (const [code, { lines, t }] of Object.entries(LOCAL)) {
+  assert.equal(lines.length, ENGLISH.length, code);
+  ENGLISH.forEach((english, i) => assert(lines[i] && marks(lines[i]) === marks(english), `${code}: ${english}`));
+  const answer = await get(`/${code}`);
+  const page = await answer.text();
+  assert.equal(answer.status, 200, code);
+  assert(page.includes(t('Say it, and it’s written.')) && page.includes('id="contact-form"') && !/undefined|\$\{|\{\w+\}/.test(page), code);
+  for (const id of ['features', 'install', 'questions', 'review', 'contact', 'languages']) assert(page.includes(`id="${id}"`), `/${code} #${id}`);
+}
+for (const [country, accept, lang] of [
+  ['IN', 'en-IN,en', 'hi'], ['IN', 'en-IN,ta;q=0.8', 'ta'], ['DE', 'en-US', 'de'], ['US', 'en-US,es;q=0.5', 'en'], ['SA', 'ar', 'ar'], ['SA', 'bn-BD', 'bn'],
+  ['BD', 'en-US', 'bn'], ['HK', 'en', 'zh-tw'], ['CN', 'zh-CN', 'zh'], ['CA', 'en-CA', 'en'], ['NG', 'en', 'en'], [undefined, '', 'en'], [undefined, 'constructor', 'en'],
+]) assert.equal(languageFor(country, accept), lang, `${country} ${accept}`);
 for (const [url, page] of Object.entries(html)) {
   const bangla = url.startsWith('/bn');
   assert(page.includes(`<html lang="${bangla ? 'bn' : 'en'}">`) && !/undefined|\$\{/.test(page), url);
@@ -39,7 +58,12 @@ assert.equal(RELEASES[0].version, version);
 const bangla = { 'Accept-Language': 'bn-BD,bn;q=0.9' };
 assert.equal((await get('/privacy', bangla)).headers.get('Location'), '/bn/privacy');
 assert.equal((await get('/privacy', { ...bangla, Cookie: 'lang=en' })).status, 200);
+assert.equal((await get('/', { 'Accept-Language': 'de' })).headers.get('Location'), '/de');
+assert.equal((await get('/', { ...bangla, Cookie: 'lang=ja' })).headers.get('Location'), '/ja');
+assert.equal((await get('/help', { 'Accept-Language': 'de' })).status, 200);
+const chosen = await get('/?lang=fr');
+assert(chosen.headers.get('Location') === '/fr' && chosen.headers.get('Set-Cookie').startsWith('lang=fr;'));
 assert.equal((await get('/review?lang=en', bangla)).headers.get('Location'), '/review');
-for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing']) assert.equal((await get(path)).status, 404, path);
+for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing', '/constructor', '/de/help']) assert.equal((await get(path)).status, 404, path);
 assert((await (await get('/sitemap.xml')).text()).includes('/bn/bangla-voice-typing<'));
 console.log('Website checks passed');

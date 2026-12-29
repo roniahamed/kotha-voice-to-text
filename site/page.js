@@ -1,3 +1,4 @@
+import { ENGLISH, LOCAL } from './languages.js';
 import { RELEASES } from './releases.js';
 
 const REPO = 'https://github.com/roniahamed/kotha-voice-to-text';
@@ -33,11 +34,13 @@ export const EXAMPLES = [
   ['ur-PK', 'اردو', 'آپ کب آئیں گے', 'آپ کب آئیں گے؟'],
   ['ja-JP', '日本語', '明日来ますか', '明日来ますか？'],
 ];
-const LANGUAGES = 'বাংলা, Banglish, English, हिन्दी, اردو, العربية, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം, नेपाली, සිංහල, فارسی, עברית, Türkçe, Español, Français, Deutsch, Português, Italiano, Nederlands, Svenska, Polski, Čeština, Română, Magyar, Ελληνικά, Русский, Українська, Bahasa Indonesia, Bahasa Melayu, Filipino, Tiếng Việt, ไทย, 日本語, 한국어, 中文, Kiswahili'.split(', ');
+const LANGUAGES = [['bn', 'বাংলা'], ['en', 'English'], ...Object.entries(LOCAL).map(([code, { name }]) => [code, name])];
 
+const example = (code) => { const { speech, name, said, typed } = LOCAL[code]; return [speech, name, said, typed]; };
 const bars = (count, height) => Array.from({ length: count }, (_, i) => `<i style="height:${Math.round(12 + height * Math.abs(Math.sin(i * 0.9) * Math.sin(i * 0.17 + 0.5)))}px"></i>`).join('');
 
-export const words = (lang) => (en, bn) => (lang === 'bn' ? bn : en);
+/** t(English, Bangla) gives the phrase in the page's language. Other languages look up the English. */
+export const words = (lang) => (LOCAL[lang] ? LOCAL[lang].t : (en, bn) => (lang === 'bn' ? bn : en));
 
 // Sent by Sumtiko's contact.js to the support inbox that all SoftNove sites share.
 export const form = (t, first = '', label = t('Message', 'বার্তা'), last = '', send = t('Send message', 'বার্তা পাঠান')) => `<form id="contact-form" method="post" action="https://sumtiko.softnove.com/api/contact">
@@ -52,13 +55,15 @@ export const form = (t, first = '', label = t('Message', 'বার্তা'), 
 /** The header, footer and head of every page. path is '' for the home page. Every phrase is t(English, Bangla), so the two languages can only differ in words. */
 export function shell(lang, path, { title, description, main, head = '' }) {
   const t = words(lang);
-  const url = SITE + t(path || '/', `/bn${path}`);
+  const address = (code) => SITE + (code === 'en' ? path || '/' : `/${code}${path}`);
+  const codes = path ? ['en', 'bn'] : LANGUAGES.map(([code]) => code); // Only the home page is in every language.
+  const url = address(lang);
   const home = path && t('/', '/bn');
   const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
   const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${t('', '/bn')}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${t('', '/bn')}/help">${t('Help', 'সমাধান')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
 
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${LOCAL[lang]?.speech ?? lang}"${['ar', 'fa', 'he', 'ur'].includes(lang) ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -66,8 +71,7 @@ export function shell(lang, path, { title, description, main, head = '' }) {
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#0f3d32">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${SITE}${path || '/'}">
-<link rel="alternate" hreflang="bn" href="${SITE}/bn${path}">
+${codes.map((code) => `<link rel="alternate" hreflang="${{ zh: 'zh-Hans', 'zh-tw': 'zh-Hant' }[code] ?? code}" href="${address(code)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${SITE}${path || '/'}">
 <link rel="icon" type="image/svg+xml" href="/brand/Kotha.svg">
 <link rel="apple-touch-icon" href="/icon-128.png">
@@ -87,7 +91,7 @@ ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff
 <body class="kit" id="top">
 <header class="top"><div class="wrap bar">
   <a class="brand" href="${home || '#top'}" aria-label="${t('Kotha home', 'Kotha-র প্রথম পাতা')}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a>
-  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}<a class="lang" href="${t(`/bn${path}`, `${path || '/'}?lang=en`)}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a></nav>
+  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}${path ? `<a class="lang" href="${t(`/bn${path}`, `${path}?lang=en`)}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a>` : `<a class="lang" href="#languages">${I('languages')} ${t('Languages', 'ভাষা')}</a>`}</nav>
   <div class="tools">
     <button class="round" id="theme-toggle" type="button" aria-label="${t('Dark mode', 'গাঢ় রং')}">${I('moon', 'moon')}${I('sun', 'sun')}</button>
     <softnove-bar><a class="btn small" href="https://accounts.softnove.com/account?ui_locales=${lang}">${t('Log in', 'লগইন')}</a></softnove-bar>
@@ -100,7 +104,7 @@ ${main}</main>
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}<a href="${t('', '/bn')}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${t('', '/bn')}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${t('', '/bn')}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? '' : `<a href="${t('', '/bn')}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a>`}<a href="${t('', '/bn')}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${t('', '/bn')}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
@@ -116,6 +120,8 @@ const keys = (...names) => names.map((name) => `<kbd>${name}</kbd>`).join(' ');
 const TOGGLE = (t) => t('Start and stop', 'চালু ও বন্ধ');
 const ESC = (t) => [keys('Esc'), t('Stop', 'বন্ধ')];
 const MOUSE = (t, where) => [t('Click the Kotha icon', 'Kotha-র আইকনে ক্লিক'), `${t('Language, settings and your own shortcut', 'ভাষা, সেটিংস আর নিজের পছন্দের শর্টকাট')}${where}`];
+
+const copyButton = (copy, copied) => `<button id="copy" type="button" data-done="${copied}"><code>chrome://extensions</code> <span role="status">${copy}</span></button>`;
 
 /** The ways to install Kotha, one tab each. */
 const WAYS = (t) => [
@@ -162,7 +168,7 @@ const WAYS = (t) => [
     need: t('Chrome 116 or later.', 'Chrome 116 বা তার পরের ভার্সন।'),
     steps: [
       t('Unzip the file. Keep the folder: Chrome runs Kotha from there.', 'ফাইলটা আনজিপ করুন। ফোল্ডারটা মুছবেন না, Chrome ওখান থেকেই Kotha চালায়।'),
-      `${t('Open this address in Chrome:', 'Chrome-এ এই ঠিকানা খুলুন:')} <button id="copy" type="button" data-done="${t('Copied', 'কপি হয়েছে')}"><code>chrome://extensions</code> <span role="status">${t('Copy', 'কপি')}</span></button>`,
+      `${t('Open this address in Chrome:', 'Chrome-এ এই ঠিকানা খুলুন:')} ${copyButton(t('Copy', 'কপি'), t('Copied', 'কপি হয়েছে'))}`,
       t('Turn on <b>Developer mode</b> at the top right.', 'উপরে ডান দিকে <b>Developer mode</b> চালু করুন।'),
       t('Choose <b>Load unpacked</b> and pick the unzipped folder.', '<b>Load unpacked</b>-এ ক্লিক করে আনজিপ করা ফোল্ডারটা দেখিয়ে দিন।'),
       t('On the page that opens, click <b>Allow microphone</b>.', 'যে পাতা খুলবে, সেখানে <b>Allow microphone</b> চাপুন।'),
@@ -175,13 +181,37 @@ const WAYS = (t) => [
     ] },
 ];
 
-/** The home page. */
+const hero = (h1, lead, download, free, pick, says, types, examples) => `<section class="hero deep">
+  <div class="hang" aria-hidden="true">${bars(80, 120)}</div>
+  <div class="wrap split">
+    <div class="intro">
+      <h1>${h1}</h1>
+      <p>${lead}</p>
+      <div class="actions"><a class="btn" href="#install">${I('download')}${download}</a></div>
+      <small>${free}</small>
+    </div>
+    <div class="demo">
+      <div class="pick" role="group" aria-label="${pick}">${examples.map(([code, name, said, typed], i) => `<button type="button" aria-pressed="${i === 0}" data-said="${said}" data-typed="${typed}" lang="${code}">${name}</button>`).join('')}</div>
+      <div class="listen"><div class="voice" aria-hidden="true">${bars(7, 40)}</div><div><small>${says}</small><span id="said" dir="auto">${examples[0][2]}</span></div></div>
+      <div class="typed"><small>${types}</small><p id="typed" dir="auto" aria-live="polite">${examples[0][3]}</p></div>
+    </div>
+  </div>
+</section>`;
+
+/** Every language as a link to its own home page. The choice is remembered. */
+const tongues = (t) => `<nav class="tongues" id="languages" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map(([code, name]) => `<a href="/?lang=${code}" lang="${LOCAL[code]?.speech ?? code}" dir="auto">${name}</a>`).join('')}</nav>`;
+
+/** The app's bar over a page of writing, in the visitor's language. */
+const screen = (code, _name, said, typed) => `<div class="screen" lang="${code}" aria-hidden="true"><div class="listen"><div class="voice">${bars(7, 40)}</div><span dir="auto">${said}</span></div><p class="typed" dir="auto">${typed}</p></div>`;
+
+/** The home page in English and Bangla. */
 export function page(lang) {
   const t = words(lang);
+  const examples = lang === 'bn' ? EXAMPLES : [...EXAMPLES.filter(([code]) => code === 'en-US'), ...['es', 'hi', 'ar', 'ja'].map(example), EXAMPLES[0]];
   const url = t(`${SITE}/`, `${SITE}/bn`);
-  const title = t('Kotha: free voice typing in any text box', 'Kotha (কথা): বাংলা ভয়েস টাইপিং, যেকোনো টেক্সট বক্সে');
+  const title = t('Kotha: free voice typing in 39 languages', 'Kotha (কথা): বাংলা ভয়েস টাইপিং, যেকোনো টেক্সট বক্সে');
   const description = t(
-    'Free voice typing for Chrome, Mac, Windows and Linux. Speak, and your words are typed. Bangla, Banglish, English and 37 more languages.',
+    'Free voice typing for Chrome, Mac, Windows and Linux. Speak, and your words are typed. English, Spanish, Hindi, Arabic, Japanese, Bangla and 33 more languages.',
     'Chrome, Mac, Windows ও Linux-এ ফ্রি ভয়েস টাইপিং। মুখে বলুন, লেখা হয়ে যাবে। বাংলা, বাংলিশ, ইংরেজিসহ ৩৯টি ভাষায় চলে।');
   const share = encodeURIComponent(t('Kotha types what you say, in any text box. Free: ', 'Kotha দিয়ে মুখে বললেই লেখা হয়ে যায়। একদম ফ্রি: ') + url);
   const head = `<script type="application/ld+json">
@@ -189,41 +219,28 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 </script>
 `;
 
-  return shell(lang, '', { title, description, head, main: `<section class="hero deep">
-  <div class="hang" aria-hidden="true">${bars(80, 120)}</div>
-  <div class="wrap split">
-    <div class="intro">
-      <h1>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</h1>
-      <p>${t('Kotha puts a mic on the text box you are using. Click it and speak. Your words are typed right there, in chats, emails and forms.', 'যে টেক্সট বক্সে লিখছেন, Kotha তার কোণায় একটা মাইক দেখায়। ক্লিক করে কথা বলুন। চ্যাট, ইমেইল বা ফর্মে আপনার কথা সেখানেই লেখা হয়ে যাবে।')}</p>
-      <div class="actions"><a class="btn" href="#install">${I('download')}${t('Download Kotha', 'Kotha ডাউনলোড করুন')}</a></div>
-      <small>${t('For Windows, Mac, Linux and Chrome. Free, with no account and no ads.', 'Windows, Mac, Linux ও Chrome-এ চলে। একদম ফ্রি, অ্যাকাউন্ট বা বিজ্ঞাপন নেই।')}</small>
-    </div>
-    <div class="demo">
-      <div class="pick" role="group" aria-label="${t('Example language', 'নমুনার ভাষা')}">${EXAMPLES.map(([code, name, said, typed], i) => `<button type="button" aria-pressed="${i === 0}" data-said="${said}" data-typed="${typed}" lang="${code}">${name}</button>`).join('')}</div>
-      <div class="listen"><div class="voice" aria-hidden="true">${bars(7, 40)}</div><div><small>${t('You say', 'আপনি বলেন')}</small><span id="said" dir="auto">${EXAMPLES[0][2]}</span></div></div>
-      <div class="typed"><small>${t('Kotha types', 'Kotha লেখে')}</small><p id="typed" dir="auto" aria-live="polite">${EXAMPLES[0][3]}</p></div>
-    </div>
-  </div>
-</section>
+  return shell(lang, '', { title, description, head, main: `${hero(t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।'),
+    t('Kotha puts a mic on the text box you are using. Click it and speak. Your words are typed right there, in chats, emails and forms.', 'যে টেক্সট বক্সে লিখছেন, Kotha তার কোণায় একটা মাইক দেখায়। ক্লিক করে কথা বলুন। চ্যাট, ইমেইল বা ফর্মে আপনার কথা সেখানেই লেখা হয়ে যাবে।'),
+    t('Download Kotha', 'Kotha ডাউনলোড করুন'), t('In 39 languages, for Windows, Mac, Linux and Chrome. Free, with no account and no ads.', '৩৯টি ভাষায়, Windows, Mac, Linux ও Chrome-এ চলে। একদম ফ্রি, অ্যাকাউন্ট বা বিজ্ঞাপন নেই।'),
+    t('Example language', 'নমুনার ভাষা'), t('You say', 'আপনি বলেন'), t('Kotha types', 'Kotha লেখে'), examples)}
 
 <section class="wrap space" id="features">
   <h2>${t('It writes the way you talk', 'আপনি যেভাবে বলেন, সেভাবেই লেখে')}</h2>
-  <picture><source media="(prefers-reduced-motion:reduce)" srcset="/img/demo-still.webp"><img class="clip" src="/img/demo.webp" width="1440" height="741" loading="lazy" alt="${t('A chat. Spoken Bangla is typed into the message box, with the English words in English.', 'একটা চ্যাট। মুখে বলা বাংলা মেসেজ বক্সে লেখা হচ্ছে, ইংরেজি শব্দগুলো ইংরেজিতে।')}"></picture>
+  ${lang === 'bn' ? `<picture><source media="(prefers-reduced-motion:reduce)" srcset="/img/demo-still.webp"><img class="clip" src="/img/demo.webp" width="1440" height="741" loading="lazy" alt="${t('A chat. Spoken Bangla is typed into the message box, with the English words in English.', 'একটা চ্যাট। মুখে বলা বাংলা মেসেজ বক্সে লেখা হচ্ছে, ইংরেজি শব্দগুলো ইংরেজিতে।')}"></picture>` : ''}
   <div class="does">${[
-    [t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')],
-    [t('English words stay English', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows 3,982 of them, the same in Chrome and in the Mac, Windows and Linux apps.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন ৩,৯৮২টা শব্দ Kotha চেনে, Chrome-এ আর Mac, Windows, Linux অ্যাপে একই।')],
+    ...t([[t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়।')], [t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')]], [[t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')], [t('English words stay English', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows 3,982 of them, the same in Chrome and in the Mac, Windows and Linux apps.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন ৩,৯৮২টা শব্দ Kotha চেনে, Chrome-এ আর Mac, Windows, Linux অ্যাপে একই।')]]),
     [t('Adds your punctuation', 'বিরাম চিহ্ন নিজেই বসায়'), t('Pause, and it adds the mark your language uses: . ? ! or । or ؟ or 。 You can also say “comma” or “question mark”.', 'বাক্য শেষে একটু থামলে দাঁড়ি, প্রশ্নচিহ্ন বা বিস্ময়চিহ্ন বসে যায়। মুখে “কমা” বা “উদ্ধৃতি শুরু” বললেও বসে। অন্য ভাষায় সেই ভাষার চিহ্ন বসে, যেমন ؟ আর 。')],
-    [t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়।')],
+    ...t([[t('Bangla with English in it', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows 3,982 of them, the same in Chrome and in the Mac, Windows and Linux apps.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন ৩,৯৮২টা শব্দ Kotha চেনে, Chrome-এ আর Mac, Windows, Linux অ্যাপে একই।')]], [[t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়।')]]),
     [t('No mouse needed', 'মাউস লাগে না'), t('Press <kbd>Ctrl</kbd> twice to start, and twice again to stop. <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> switches between your last two languages. If the mic is in the way, drag it.', '<kbd>Ctrl</kbd> দুবার চাপলে চালু, আবার দুবার চাপলে বন্ধ। <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> চাপলে শেষ দুই ভাষার মধ্যে বদলে যায়। মাইকটা টেনে যেখানে খুশি রাখা যায়।')],
     [t('Banglish too', 'বাংলিশেও লেখে'), t('Speak Bangla and get it in English letters: “আজকের কাজটা শেষ” becomes “Ajker kaj ta shesh.”', 'বাংলায় বলুন, ইংরেজি অক্ষরে লেখা হবে: “আজকের কাজটা শেষ” হয়ে যাবে “Ajker kaj ta shesh.”')],
   ].map(([h, p]) => `<article><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
-  <ul class="tongues" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map((name) => `<li dir="auto">${name}</li>`).join('')}</ul>
+  ${tongues(t)}
 </section>
 
 <section class="wrap space" id="desktop">
   <h2>${t('Type by voice in every program', 'কম্পিউটারের যেকোনো অ্যাপে মুখে বলে লিখুন')}</h2>
   <p>${t('The Kotha app waits in your menu bar, or beside the clock on Windows. Click where you write, press the shortcut and speak: in Word, Telegram, Notes or a browser. A bar at the top shows what it hears, and the words land at the cursor.', 'Kotha অ্যাপ থাকে উপরের মেনু বারে, Windows-এ ঘড়ির পাশে। যেখানে লিখবেন সেখানে ক্লিক করে শর্টকাট চাপুন, তারপর কথা বলুন। Word, Telegram, Notes বা ব্রাউজার, কার্সর যেখানে সেখানেই লেখা উঠবে। কী শুনছে, তা স্ক্রিনের উপরে একটা বারে দেখা যায়।')}</p>
-  <img class="clip" src="/img/desktop.webp" width="1440" height="821" loading="lazy" alt="${t('A letter in a writing program. The Kotha bar shows at the top of the screen while spoken Bangla is typed.', 'একটা লেখার অ্যাপে চিঠি। স্ক্রিনের উপরে Kotha-র বার ভাসছে, মুখে বলা বাংলা লেখা হচ্ছে।')}">
+  ${lang === 'bn' ? `<img class="clip" src="/img/desktop.webp" width="1440" height="821" loading="lazy" alt="${t('A letter in a writing program. The Kotha bar shows at the top of the screen while spoken Bangla is typed.', 'একটা লেখার অ্যাপে চিঠি। স্ক্রিনের উপরে Kotha-র বার ভাসছে, মুখে বলা বাংলা লেখা হচ্ছে।')}">` : screen(...examples[0])}
 </section>
 
 <section class="wash" id="install"><div class="wrap space">
@@ -276,6 +293,76 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 ` });
 }
 
+// *Buttons* and {keys} in languages.js.
+const rich = (text) => text.replace(/&/g, '&amp;').replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/\{(\w+)\}/g, '<kbd>$1</kbd>');
+
+/** The home page in every other language: the same parts, without what is only about Bangla. */
+export function local(lang) {
+  const [name, tagline, h1, lead, download, free, says, types, , , , , , , , talk, ...rest] = ENGLISH;
+  const t = (english) => rich(LOCAL[lang].t(english));
+  const [box, boxText, marks, marksText, start, startText, mouse, mouseText, every, everyText, whereTo, phone, yours, all, only, need, open, warning, allow, speak, macOpen, macStop, linuxOpen, linuxAsk, unzip, address, developer, load, microphone, copy, copied, voice, voiceText, onPhone, onPhoneText, warn, warnText, helps, tell, write] = rest;
+  const examples = [example(lang), EXAMPLES[2], ...['es', 'hi', 'ar', 'ja'].filter((code) => code !== lang).slice(0, 3).map(example)];
+  const keysFor = (mac) => t(speak).replace('<kbd>K</kbd>', mac ? keys('⌥', '⇧', 'K') : keys('Alt', 'Shift', 'K'));
+  const ways = [
+    ['windows', 'Windows', all, [['Kotha-windows.exe', 'Windows']], [t(open), t(warning), t(allow), keysFor()]],
+    ['mac', 'Mac', all, [['Kotha-mac-arm64.dmg', 'Apple (M1+)'], ['Kotha-mac-x64.dmg', 'Intel']], [t(macOpen), t(macStop), t(allow), keysFor(true)]],
+    ['linux', 'Linux', all, [['Kotha-linux.deb', 'Linux']], [t(linuxOpen), t(linuxAsk), keysFor()]],
+    ['chrome', 'Chrome', only, [['kotha.zip', 'Chrome']], [t(unzip), `${t(address)} ${copyButton(t(copy), t(copied))}`, t(developer), t(load), t(microphone), t(mouseText)]],
+  ];
+  const share = encodeURIComponent(`Kotha: ${LOCAL[lang].t(name)} ${SITE}/${lang}`);
+  return shell(lang, '', { title: `Kotha: ${t(name)}`, description: t(tagline), main: `${hero(t(h1), t(lead), t(download), t(free), t('Languages'), t(says), t(types), examples)}
+
+<section class="wrap space" id="features">
+  <h2>${t(talk)}</h2>
+  <div class="does">${[[start, startText], [box, boxText], [marks, marksText], [mouse, mouseText]].map(([h, p]) => `<article><h3>${t(h)}</h3><p>${t(p)}</p></article>`).join('')}</div>
+  ${tongues(t)}
+</section>
+
+<section class="wrap space" id="desktop">
+  <h2>${t(every)}</h2>
+  <p>${t(everyText)}</p>
+  ${screen(...examples[0])}
+</section>
+
+<section class="wash" id="install"><div class="wrap space">
+  <h2>${t(whereTo)}</h2>
+  <p id="phone" hidden>${t(phone)}</p>
+  <fieldset class="where" data-yours="${t(yours)}"><legend>${t(whereTo)}</legend>${ways.map(([id, name, sub], i) => `<label><input type="radio" name="where" value="${id}"${i ? '' : ' checked'}>${I(id)}<b>${name}</b><small>${t(sub)}</small></label>`).join('')}</fieldset>
+  ${ways.map(([id, name, , files, steps]) => `<div class="way split ${id}">
+    <div><h3>Kotha · ${name}</h3>
+      <div class="actions">${files.map(([file, label], i) => `<a class="btn${i ? ' alt' : ''}" href="${LATEST}/${file}">${I('download')}${label}</a>`).join('')}</div>
+      <small>${t(need)}</small>
+      <a class="link" href="/help/${id}" hreflang="en">${t('Help')} (English)</a></div>
+    <ol>${steps.map((step) => `<li>${step}</li>`).join('')}</ol>
+  </div>`).join('\n  ')}
+</div></section>
+
+<section class="wrap space ask" id="questions">
+  <h2>${t('Questions')}</h2>
+  ${[[voice, voiceText], [onPhone, onPhoneText], [warn, warnText]].map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join('')}
+</section>
+
+<section class="deep" id="review"><div class="wrap space">
+  <h2>${t(helps)}</h2>
+  <p>${t(tell)}</p>
+  <div class="actions">
+    <a class="btn" href="https://wa.me/?text=${share}">WhatsApp</a>
+    <a class="btn alt" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}/${lang}`)}">Facebook</a>
+    <a class="btn alt" href="${REPO}">GitHub</a>
+  </div>
+</div></section>
+
+<section class="wash" id="contact"><div class="wrap space split">
+  <div>
+    <h2>${t('Contact')}</h2>
+    <p>${t(write)}</p>
+    <a class="link" href="mailto:${EMAIL}">${I('mail')}${EMAIL}</a>
+  </div>
+  ${form(t)}
+</div></section>
+` });
+}
+
 export function privacy(lang) {
   const t = words(lang);
   return shell(lang, '/privacy', {
@@ -290,7 +377,7 @@ ${[
     [t('The sites you visit', 'আপনি যেসব সাইটে যান'), t('Kotha runs on the pages you visit so it can show the mic and type into the text box you are using. To add a space where needed, it checks the character before the cursor. It does not collect page content or browsing history.', 'মাইক দেখাতে আর আপনার ব্যবহার করা টেক্সট বক্সে লিখতে Kotha সব পাতায় চলে। দরকারে ফাঁকা জায়গা বসাতে কার্সরের আগের অক্ষরটা দেখে। পাতার লেখা বা ব্রাউজিংয়ের ইতিহাস সংগ্রহ করে না।')],
     [t('What stays on your computer', 'আপনার কম্পিউটারে যা থাকে'), t('The languages you chose, where you put the mic on a site or the bar on your screen, and whether you finished setting up the app. Removing the extension deletes what it kept. Until you choose one, Kotha picks the main language of your country from the computer’s time zone, without storing or sending it.', 'আপনার বেছে নেওয়া ভাষা, কোন সাইটে মাইকটা আর স্ক্রিনে বারটা কোথায় রেখেছেন, আর অ্যাপ সেট করা শেষ কি না। এক্সটেনশন সরালে তার রাখা তথ্য মুছে যায়। আপনি ভাষা বাছার আগে Kotha কম্পিউটারের টাইম জোন দেখে দেশের প্রধান ভাষা বেছে নেয়। টাইম জোনটা জমা রাখে না, কোথাও পাঠায়ও না।')],
     [t('Updates', 'আপডেট'), t('The desktop app asks GitHub, where its versions are kept, whether there is a new one: when it starts and every six hours. As with any download, GitHub sees your internet address. Nothing about you or your words is sent.', 'নতুন ভার্সন এসেছে কি না জানতে ডেস্কটপ অ্যাপ চালু হওয়ার সময় আর প্রতি ছয় ঘণ্টায় GitHub-এ খোঁজ নেয়, ভার্সনগুলো সেখানেই থাকে। যেকোনো ডাউনলোডের মতোই GitHub আপনার ইন্টারনেট ঠিকানা দেখতে পায়। আপনার বা আপনার লেখার কোনো তথ্য পাঠানো হয় না।')],
-    [t('This website', 'এই ওয়েবসাইট'), t('If you choose English or the dark look, your browser remembers it. The site guesses your first language from your country and browser. The menu at the top comes from accounts.softnove.com, the login our apps share. Kotha does not need it. Cloudflare runs the site.', 'আপনি ইংরেজি বা গাঢ় রং বেছে নিলে আপনার ব্রাউজার সেটা মনে রাখে। দেশ আর ব্রাউজার দেখে সাইটটা প্রথম ভাষা ঠিক করে। উপরের মেনুটা আসে accounts.softnove.com থেকে, যা আমাদের সব অ্যাপের লগইন। Kotha চালাতে লগইন লাগে না। সাইটটা চলে Cloudflare-এ।')],
+    [t('This website', 'এই ওয়েবসাইট'), t('If you choose a language or the dark look, your browser remembers it. The site guesses your first language from your country and browser. The menu at the top comes from accounts.softnove.com, the login our apps share. Kotha does not need it. Cloudflare runs the site.', 'আপনি কোনো ভাষা বা গাঢ় রং বেছে নিলে আপনার ব্রাউজার সেটা মনে রাখে। দেশ আর ব্রাউজার দেখে সাইটটা প্রথম ভাষা ঠিক করে। উপরের মেনুটা আসে accounts.softnove.com থেকে, যা আমাদের সব অ্যাপের লগইন। Kotha চালাতে লগইন লাগে না। সাইটটা চলে Cloudflare-এ।')],
     [t('Messages and reviews', 'বার্তা ও রিভিউ'), t('When you write to us or send a review here, we receive your name, email and text. A problem report also has the device and the details you put in the form. They are kept in SoftNove’s support inbox and sent to our email, so we can read them and answer. We show a review on this site only if you allowed it, and never with your email. Write to us if you want yours deleted.', 'এখান থেকে বার্তা বা রিভিউ পাঠালে আপনার নাম, ইমেইল আর লেখাটা আমরা পাই। সমস্যার রিপোর্টে ফর্মে দেওয়া ডিভাইসের নাম আর তথ্যও থাকে। পড়তে ও উত্তর দিতে তা SoftNove-এর সাপোর্ট ইনবক্সে থাকে, আর আমাদের ইমেইলেও আসে। আপনি অনুমতি দিলে তবেই রিভিউ এই সাইটে দেখাব, ইমেইল কখনো দেখাব না। মুছে ফেলতে চাইলে আমাদের লিখুন।')],
     [t('Contact', 'যোগাযোগ'), `<a class="link" href="mailto:${EMAIL}">${I('mail')}${EMAIL}</a>`],
   ].map(([h, p]) => `<h2>${h}</h2>\n<p>${p}</p>`).join('\n')}
