@@ -95,6 +95,7 @@ assert.equal((await get('/review?lang=en', bangla)).headers.get('Location'), '/r
 for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing', '/constructor', '/de/nothing', '/de/constructor', '/de/bangla-voice-typing', '/voice-typing', '/bn/voice-typing']) assert.equal((await get(path)).status, 404, path);
 const sitemap = await (await get('/sitemap.xml')).text();
 assert(sitemap.includes('/bn/bangla-voice-typing<') && sitemap.includes('/ja/help/mac<'));
+for (const url of ['/bn', '/bn/videos', '/bn/contribute']) assert.equal(html[url].split('<video').length, html[url].split('</video><button').length, `${url}: a press in the middle plays every film`);
 for (const [path, film] of [['/', 'kotha-en'], ['/bn', 'kotha-bn'], ['/ja', 'kotha-en']]) assert((await (await get(path, { Cookie: 'lang=en' })).text()).includes(`src="/video/${film}.mp4"`), `${path} shows its film`);
 for (const code of ['en', 'bn']) assert.deepEqual([...(await (await get(code === 'bn' ? '/bn/videos' : '/videos?', { Cookie: 'lang=en' })).text()).matchAll(/src="\/video\/(\w+)-(\w+)\.mp4"/g)].map((m) => m.slice(1).join()), ['kotha', 'guide', 'business', 'replies', 'developers'].map((name) => `${name},${code}`));
 assert.equal((await get('/de/contribute')).headers.get('Location'), '/contribute');

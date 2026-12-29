@@ -221,7 +221,7 @@ const tongues = (t, path = '/') => `<nav class="tongues" id="languages" aria-lab
 const screen = (code, _name, said, typed) => `<div class="screen" lang="${code}" aria-hidden="true"><div class="listen"><div class="voice">${bars(7, 40)}</div><span dir="auto">${said}</span></div><p class="typed" dir="auto">${typed}</p></div>`;
 
 /** A film from store/video, with its words on the picture. Only in Bangla and English. */
-const film = (name, lang, label) => `<video class="clip" controls playsinline preload="none" width="1920" height="1080" poster="/video/${name}-${lang === 'bn' ? 'bn' : 'en'}.webp" src="/video/${name}-${lang === 'bn' ? 'bn' : 'en'}.mp4" aria-label="${label}"></video>`;
+const film = (name, lang, label) => `<div class="clip player"><video controls playsinline preload="none" width="1920" height="1080" poster="/video/${name}-${lang === 'bn' ? 'bn' : 'en'}.webp" src="/video/${name}-${lang === 'bn' ? 'bn' : 'en'}.mp4" aria-label="${label}"></video><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></button></div>`;
 
 /** The home page in English and Bangla. */
 export function page(lang) {

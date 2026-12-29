@@ -51,3 +51,10 @@ if (where?.localName === 'nav') {
   addEventListener('hashchange', named);
   named();
 }
+
+// A press in the middle of a film starts or stops it.
+for (const player of document.querySelectorAll('.player')) {
+  const video = player.querySelector('video'), button = player.querySelector('button');
+  button.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+  for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, () => button.classList.toggle('on', !video.paused && !video.ended));
+}
