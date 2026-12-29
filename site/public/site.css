@@ -24,6 +24,7 @@
 .does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 7%}
 .kit .does h3,.kit :is(#features,#install,#questions) h2{margin-top:0}
 .kit #features h2{margin-bottom:46px}
+kbd,code{direction:ltr;unicode-bidi:isolate}
 kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--soft);border-radius:6px;padding:1px 8px}
 .tongues{display:flex;flex-wrap:wrap;gap:0 24px;color:var(--sub);font-size:17px;font-weight:600}
 .kit .tongues{margin-top:60px;padding-top:30px;border-top:1px solid var(--line)}

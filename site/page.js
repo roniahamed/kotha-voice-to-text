@@ -56,11 +56,13 @@ export const form = (t, first = '', label = t('Message', 'বার্তা'), 
 export function shell(lang, path, { title, description, main, head = '' }) {
   const t = words(lang);
   const address = (code) => SITE + (code === 'en' ? path || '/' : `/${code}${path}`);
-  const codes = path ? ['en', 'bn'] : LANGUAGES.map(([code]) => code); // Only the home page is in every language.
+  const guide = path === '/bangla-voice-typing'; // The only page that is not in every language.
+  const codes = guide ? ['en', 'bn'] : LANGUAGES.map(([code]) => code);
+  const base = lang === 'en' ? '' : `/${lang}`;
   const url = address(lang);
-  const home = path && t('/', '/bn');
+  const home = path && (base || '/');
   const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
-  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${t('', '/bn')}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${t('', '/bn')}/help">${t('Help', 'সমাধান')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
+  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${base}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${base}/help">${t('Help', 'সমাধান')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
 
   return `<!doctype html>
 <html lang="${LOCAL[lang]?.speech ?? lang}"${['ar', 'fa', 'he', 'ur'].includes(lang) ? ' dir="rtl"' : ''}>
@@ -91,20 +93,20 @@ ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff
 <body class="kit" id="top">
 <header class="top"><div class="wrap bar">
   <a class="brand" href="${home || '#top'}" aria-label="${t('Kotha home', 'Kotha-র প্রথম পাতা')}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a>
-  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}${path ? `<a class="lang" href="${t(`/bn${path}`, `${path}?lang=en`)}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a>` : `<a class="lang" href="#languages">${I('languages')} ${t('Languages', 'ভাষা')}</a>`}</nav>
+  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}${guide ? `<a class="lang" href="${t(`/bn${path}`, `${path}?lang=en`)}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a>` : `<a class="lang" href="#languages">${I('languages')} ${t('Languages', 'ভাষা')}</a>`}</nav>
   <div class="tools">
     <button class="round" id="theme-toggle" type="button" aria-label="${t('Dark mode', 'গাঢ় রং')}">${I('moon', 'moon')}${I('sun', 'sun')}</button>
-    <softnove-bar><a class="btn small" href="https://accounts.softnove.com/account?ui_locales=${lang}">${t('Log in', 'লগইন')}</a></softnove-bar>
+    <softnove-bar><a class="btn small" href="https://accounts.softnove.com/account?ui_locales=${lang}">${lang === 'bn' ? 'লগইন' : 'Log in'}</a></softnove-bar>
     <button class="round burger" id="menu" type="button" aria-expanded="false" aria-label="${t('Menu', 'মেনু')}">${I('menu')}</button>
   </div>
 </div></header>
 <main${path && ' class="wrap text"'}>
-${main}</main>
+${main}${path && !guide ? tongues(t, path) : ''}</main>
 <footer><div class="wrap">
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? '' : `<a href="${t('', '/bn')}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a>`}<a href="${t('', '/bn')}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${t('', '/bn')}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? '' : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
@@ -199,7 +201,7 @@ const hero = (h1, lead, download, free, pick, says, types, examples) => `<sectio
 </section>`;
 
 /** Every language as a link to its own home page. The choice is remembered. */
-const tongues = (t) => `<nav class="tongues" id="languages" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map(([code, name]) => `<a href="/?lang=${code}" lang="${LOCAL[code]?.speech ?? code}" dir="auto">${name}</a>`).join('')}</nav>`;
+const tongues = (t, path = '/') => `<nav class="tongues" id="languages" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map(([code, name]) => `<a href="${path}?lang=${code}" lang="${LOCAL[code]?.speech ?? code}" dir="auto">${name}</a>`).join('')}</nav>`;
 
 /** The app's bar over a page of writing, in the visitor's language. */
 const screen = (code, _name, said, typed) => `<div class="screen" lang="${code}" aria-hidden="true"><div class="listen"><div class="voice">${bars(7, 40)}</div><span dir="auto">${said}</span></div><p class="typed" dir="auto">${typed}</p></div>`;
@@ -294,7 +296,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
 }
 
 // *Buttons* and {keys} in languages.js.
-const rich = (text) => text.replace(/&/g, '&amp;').replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/\{(\w+)\}/g, '<kbd>$1</kbd>');
+export const rich = (text) => text.replace(/&/g, '&amp;').replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/~(.+?)~/g, '<code>$1</code>').replace(/\{(Ctrl|Alt|Shift|Esc|K|V)\}/g, '<kbd>$1</kbd>');
 
 /** The home page in every other language: the same parts, without what is only about Bangla. */
 export function local(lang) {
@@ -332,7 +334,7 @@ export function local(lang) {
     <div><h3>Kotha · ${name}</h3>
       <div class="actions">${files.map(([file, label], i) => `<a class="btn${i ? ' alt' : ''}" href="${LATEST}/${file}">${I('download')}${label}</a>`).join('')}</div>
       <small>${t(need)}</small>
-      <a class="link" href="/help/${id}" hreflang="en">${t('Help')} (English)</a></div>
+      <a class="link" href="/${lang}/help/${id}">${t('Help')}</a></div>
     <ol>${steps.map((step) => `<li>${step}</li>`).join('')}</ol>
   </div>`).join('\n  ')}
 </div></section>
@@ -403,18 +405,19 @@ ${RELEASES.map(({ version, date, title, picture, still, items }, i) => `<article
   });
 }
 
+export const stars = (t) => `<fieldset><legend>${t('How is Kotha for you?', 'Kotha আপনার কেমন লাগছে?')}</legend>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="stars" value="${n}" required aria-label="${t('{N} out of 5', '৫-এ {N}').replace('{N}', t(String(n), '১২৩৪৫'[n - 1]))}">${I('star')}</label>`).join('')}</fieldset>
+    `;
+export const mayShow = (t) => `<label class="allow"><input type="checkbox" name="show">${t('You may show my name and review on this site.', 'আমার নাম ও রিভিউ এই সাইটে দেখাতে পারেন।')}</label>
+    `;
+
 export function review(lang) {
   const t = words(lang);
-  const stars = `<fieldset><legend>${t('How is Kotha for you?', 'Kotha আপনার কেমন লাগছে?')}</legend>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="stars" value="${n}" required aria-label="${t(`${n} out of 5`, `৫-এ ${'১২৩৪৫'[n - 1]}`)}">${I('star')}</label>`).join('')}</fieldset>
-    `;
-  const show = `<label class="allow"><input type="checkbox" name="show">${t('You may show my name and review on this site.', 'আমার নাম ও রিভিউ এই সাইটে দেখাতে পারেন।')}</label>
-    `;
   return shell(lang, '/review', {
     title: t('Review Kotha', 'Kotha নিয়ে রিভিউ লিখুন'),
     description: t('Tell us how Kotha works for you. No account needed.', 'Kotha কেমন চলছে, আমাদের জানান। কোনো অ্যাকাউন্ট লাগে না।'),
     main: `<h1>${t('Write a review', 'রিভিউ লিখুন')}</h1>
 <p>${t('Tell us what works and what does not. You do not need an account, and we never show your email.', 'কী ভালো লাগছে আর কী লাগছে না, দুটোই লিখুন। কোনো অ্যাকাউন্ট লাগে না। আপনার ইমেইল কাউকে দেখাব না।')}</p>
-${form(t, stars, t('Your review', 'আপনার রিভিউ'), show, t('Send review', 'রিভিউ পাঠান'))}
+${form(t, stars(t), t('Your review', 'আপনার রিভিউ'), mayShow(t), t('Send review', 'রিভিউ পাঠান'))}
 `,
   });
 }

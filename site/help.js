@@ -117,9 +117,9 @@ const PROBLEMS = {
   ],
 };
 
-const cards = (t, here) => `<nav class="where" aria-label="${t('Choose your device', 'আপনার ডিভাইস বেছে নিন')}" data-yours="${t('Your computer', 'আপনার কম্পিউটার')}">${DEVICES.map(([id, name]) => `<a href="${t('', '/bn')}/help/${id}" data-device="${id}"${id === here ? ' aria-current="page"' : ''}>${I(id)}<b>${name}</b><small>${id === 'chrome' ? t('The extension', 'এক্সটেনশন') : t('The app', 'অ্যাপ')}</small></a>`).join('')}</nav>`;
+export const cards = (t, here) => `<nav class="where" aria-label="${t('Where do you use Kotha?', 'Kotha কোথায় ব্যবহার করছেন?')}" data-yours="${t('Your computer', 'আপনার কম্পিউটার')}">${DEVICES.map(([id, name]) => `<a href="${t('', '/bn')}/help/${id}" data-device="${id}"${id === here ? ' aria-current="page"' : ''}>${I(id)}<b>${name}</b><small>${id === 'chrome' ? t('The extension', 'এক্সটেনশন') : t('The app', 'অ্যাপ')}</small></a>`).join('')}</nav>`;
 
-const stuck = (t, device) => `<section class="stuck">
+export const stuck = (t, device) => `<section class="stuck">
   <h2>${t('Still not working?', 'এখনো কাজ করছে না?')}</h2>
   <p>${t('Tell us what happens. We read every report and answer by email.', 'কী হচ্ছে আমাদের জানান। প্রতিটা রিপোর্ট আমরা পড়ি, উত্তর দিই ইমেইলে।')}</p>
   <div class="actions"><a class="btn" href="${t('', '/bn')}/report${device ? `#${device}` : ''}">${t('Report a problem', 'সমস্যা জানান')}</a><a class="btn alt" href="https://wa.me/8801616092707">${t('Write on WhatsApp', 'WhatsApp-এ লিখুন')}</a></div>
@@ -161,30 +161,31 @@ ${stuck(t, device)}`,
   });
 };
 
+const choice = (t, name, label, options) => `<label>${label}<select name="${name}" required><option value="">${t('Choose', 'বেছে নিন')}</option>${options.map(([value, text]) => `<option value="${value}">${text}</option>`).join('')}</select></label>
+  `;
+export const places = (t) => choice(t, 'device', t('Where do you use Kotha?', 'Kotha কোথায় ব্যবহার করছেন?'), DEVICES.map(([id, name]) => [id, id === 'chrome' ? t('Chrome extension', 'Chrome এক্সটেনশন') : name]));
+export const problems = (t) => choice(t, 'problem', t('What is the problem?', 'কী সমস্যা?'), [
+  ['Installing or opening', t('It does not install or open', 'ইনস্টল হয় না বা খোলে না')],
+  ['Listening', t('It does not hear me', 'আমার কথা শোনে না')],
+  ['Stops', t('It stops by itself', 'নিজে থেকে থেমে যায়')],
+  ['Typing', t('The words do not land in my program', 'কথা শোনে, কিন্তু অ্যাপে লেখা হয় না')],
+  ['Wrong words', t('Words or marks are wrong', 'ভুল শব্দ বা ভুল চিহ্ন লেখে')],
+  ['Shortcut', t('The shortcut does not work', 'শর্টকাট কাজ করে না')],
+  ['Update', t('It does not update', 'আপডেট হয় না')],
+  ['Something else', t('Something else', 'অন্য কিছু')],
+]);
+export const details = (t, hint) => `<label>${t('Kotha details (if you have them)', 'Kotha-র তথ্য (থাকলে)')}<textarea name="details" rows="3" maxlength="600" aria-describedby="details-help"></textarea></label>
+    <p class="hint" id="details-help">${hint}</p>
+    `;
+
 export function report(lang) {
   const t = words(lang);
-  const choice = (name, label, options) => `<label>${label}<select name="${name}" required><option value="">${t('Choose', 'বেছে নিন')}</option>${options.map(([value, text]) => `<option value="${value}">${text}</option>`).join('')}</select></label>
-    `;
-  const device = choice('device', t('Where do you use Kotha?', 'Kotha কোথায় ব্যবহার করছেন?'), DEVICES.map(([id, name]) => [id, id === 'chrome' ? t('Chrome extension', 'Chrome এক্সটেনশন') : name]));
-  const problem = choice('problem', t('What is the problem?', 'কী সমস্যা?'), [
-    ['Installing or opening', t('It does not install or open', 'ইনস্টল হয় না বা খোলে না')],
-    ['Listening', t('It does not hear me', 'আমার কথা শোনে না')],
-    ['Stops', t('It stops by itself', 'নিজে থেকে থেমে যায়')],
-    ['Typing', t('The words do not land in my program', 'কথা শোনে, কিন্তু অ্যাপে লেখা হয় না')],
-    ['Wrong words', t('Words or marks are wrong', 'ভুল শব্দ বা ভুল চিহ্ন লেখে')],
-    ['Shortcut', t('The shortcut does not work', 'শর্টকাট কাজ করে না')],
-    ['Update', t('It does not update', 'আপডেট হয় না')],
-    ['Something else', t('Something else', 'অন্য কিছু')],
-  ]);
-  const details = `<label>${t('Kotha details (if you have them)', 'Kotha-র তথ্য (থাকলে)')}<textarea name="details" rows="3" maxlength="600" aria-describedby="details-help"></textarea></label>
-    <p class="hint" id="details-help">${t('In the app, open <b>Help</b> and press <b>Copy details</b>, then paste here. It has the version of Kotha and of your computer, and nothing you dictated.', 'অ্যাপে <b>Help</b> খুলে <b>Copy details</b> চাপুন, তারপর এখানে পেস্ট করুন। এতে Kotha আর কম্পিউটারের ভার্সন থাকে, আপনার বলা কোনো কথা থাকে না।')}</p>
-    `;
   return shell(lang, '/report', {
     title: t('Report a problem with Kotha', 'Kotha-র সমস্যা জানান'),
     description: t('Tell us what goes wrong in Kotha, so we can fix it. No account needed.', 'Kotha-তে কী সমস্যা হচ্ছে জানান, আমরা ঠিক করে দেব। কোনো অ্যাকাউন্ট লাগে না।'),
     main: `<h1>${t('Report a problem', 'সমস্যা জানান')}</h1>
 <p>${t(`Many problems have a quick fix: <a class="link" href="/help">look for yours first</a>. If it is not there, tell us here. We answer by email, usually within one working day.`, `অনেক সমস্যার সমাধান সাথে সাথেই করা যায়, <a class="link" href="/bn/help">আগে এখানে খুঁজে দেখুন</a>। না পেলে নিচে লিখে পাঠান। উত্তর দিই ইমেইলে, সাধারণত এক কর্মদিবসের মধ্যে।`)}</p>
-${form(t, device + problem, t('What did you do, and what happened?', 'কী করছিলেন, আর কী হলো?'), details, t('Send report', 'রিপোর্ট পাঠান'))}
+${form(t, places(t) + problems(t), t('What did you do, and what happened?', 'কী করছিলেন, আর কী হলো?'), details(t, t('In the app, open <b>Help</b> and press <b>Copy details</b>, then paste here. It has the version of Kotha and of your computer, and nothing you dictated.', 'অ্যাপে <b>Help</b> খুলে <b>Copy details</b> চাপুন, তারপর এখানে পেস্ট করুন। এতে Kotha আর কম্পিউটারের ভার্সন থাকে, আপনার বলা কোনো কথা থাকে না।')), t('Send report', 'রিপোর্ট পাঠান'))}
 <p class="hint">${t(`Have a screenshot? Send it on <a class="link" href="https://wa.me/8801616092707">WhatsApp</a> or to <a class="link" href="mailto:${EMAIL}">${EMAIL}</a>.`, `স্ক্রিনশট থাকলে <a class="link" href="https://wa.me/8801616092707">WhatsApp</a>-এ বা <a class="link" href="mailto:${EMAIL}">${EMAIL}</a>-এ পাঠান।`)}</p>
 `,
   });
