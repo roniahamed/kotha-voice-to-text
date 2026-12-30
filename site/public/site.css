@@ -142,3 +142,10 @@ fieldset label:has(:focus-visible){outline:3px solid var(--green)}
 .kit:lang(ar,fa,ur,he,hi,mr,ne,ta,te,kn,ml,si,gu,th,ja,ko,zh) :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
 .kit:lang(ar,fa,ur,he,hi,mr,ne,ta,te,kn,ml,si,gu,th) h1{font-size:clamp(33px,4.2vw,58px)}
 .kit :is(h1,h2,h3,legend,.btn){overflow-wrap:break-word}
+.tbl-wrap{margin:24px 0 32px;overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+.cmp{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55}
+.cmp th,.cmp td{text-align:start;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:var(--soft);color:var(--ink);font-weight:750}
+.cmp tbody th{font-weight:700;color:var(--ink);width:26%}
+.cmp tbody tr:last-child :is(th,td){border-bottom:0}
+.cmp tbody td:nth-child(2){background:color-mix(in srgb,var(--soft) 45%,transparent);font-weight:600}

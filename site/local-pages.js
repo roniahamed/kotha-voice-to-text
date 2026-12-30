@@ -2,7 +2,7 @@
 import { cards, details, DEVICES, places, problems, stuck } from './help.js';
 import { LOCAL } from './languages.js';
 import { more, MORE, MORE_ENGLISH } from './local-texts.js';
-import { EMAIL, form, I, local, mayShow, rich, shell, stars } from './page.js';
+import { articleSchema, EMAIL, form, I, local, mayShow, rich, shell, stars } from './page.js';
 import { RELEASES } from './releases.js';
 
 /** t(English) gives the line in the language, ready for the page. */
@@ -153,7 +153,7 @@ function guide(lang) {
   const t = phrases(lang);
   const title = t('How to type by voice'), lead = t('Three free ways to type by speaking: in Google Docs, in any program with Kotha, and on an Android phone.');
   const list = (tag, ...lines) => `<${tag}>${lines.map((line) => `<li>${t(line)}</li>`).join('')}</${tag}>`;
-  return shell(lang, '/voice-typing', { title, description: lead, main: `<h1>${title}</h1>
+  return shell(lang, '/voice-typing', { title, description: lead, head: articleSchema(lang, '/voice-typing', title, lead), main: `<h1>${title}</h1>
 <p>${lead}</p>
 <h2>${t('In Google Docs')}</h2>
 ${list('ol', 'Open a document at docs.google.com in Chrome.', 'Choose *Tools*, then *Voice typing*, or press {Ctrl} {Shift} {S}.', 'Choose your language above the microphone, click the microphone and speak.')}

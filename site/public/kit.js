@@ -14,6 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('softnove_theme', root.dataset.theme); } catch {}
   });
   appear();
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-lang]');
+    if (!link) return;
+    const code = link.dataset.lang;
+    document.cookie = `lang=${code}; Path=/; Max-Age=31536000; Secure; SameSite=Lax`;
+    if (code === 'en' && !/(?:^|; )lang=en(?:;|$)/.test(document.cookie)) {
+      event.preventDefault();
+      location.href = (link.getAttribute('href') || '/') + '?lang=en';
+    }
+  });
   if (!menu) return;
   const open = on => { menu.setAttribute('aria-expanded', String(on)); menu.closest('.bar').classList.toggle('open', on); };
   menu.addEventListener('click', () => open(menu.getAttribute('aria-expanded') !== 'true'));

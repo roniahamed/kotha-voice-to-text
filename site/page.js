@@ -61,18 +61,35 @@ const FORM_SAYS = {
   unsure: 'Could not tell whether it arrived. Check your internet, or write to us by email.',
 };
 
+const hrefTag = (code) => ({ zh: 'zh-Hans', 'zh-tw': 'zh-Hant' }[code] ?? code);
+const ALL_LANG_TAGS = LANGUAGES.map(([code]) => hrefTag(code));
+const ORG_LD = { '@type': 'Organization', '@id': 'https://softnove.com/#organization', name: 'SoftNove', url: 'https://softnove.com/', logo: { '@type': 'ImageObject', url: 'https://softnove.com/icon-512.png', width: 512, height: 512 }, sameAs: ['https://www.facebook.com/softnove', 'https://www.youtube.com/@softnove', 'https://www.linkedin.com/company/softnove'] };
+const appSchema = (lang, description) => `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  ORG_LD,
+  { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Kotha', inLanguage: ALL_LANG_TAGS, publisher: { '@id': 'https://softnove.com/#organization' } },
+  { '@type': 'SoftwareApplication', '@id': `${SITE}${lang === 'en' ? '/' : `/${lang}`}#app`, name: 'Kotha', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome, macOS, Windows, Linux', softwareVersion: RELEASES[0].version, url: `${SITE}${lang === 'en' ? '/' : `/${lang}`}`, image: `${SITE}/img/share.jpg`, description, isAccessibleForFree: true, license: 'https://opensource.org/licenses/MIT', inLanguage: ALL_LANG_TAGS, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@id': 'https://softnove.com/#organization' } },
+] })}\n</script>\n`;
+export const articleSchema = (lang, path, headline, description) => `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline, description, url: `${SITE}${lang === 'en' ? path : `/${lang}${path}`}`, inLanguage: hrefTag(lang), image: `${SITE}/img/share.jpg`, author: ORG_LD, publisher: ORG_LD })}\n</script>\n`;
+
 /** The header, footer and head of every page. path is '' for the home page. Every phrase is t(English, Bangla), so the two languages can only differ in words. */
 export function shell(lang, path, { title, description, main, head = '' }) {
   const t = words(lang);
   const address = (code) => SITE + (code === 'en' ? path || '/' : `/${code}${path}`);
   const guide = path === '/bangla-voice-typing';
-  const two = guide || ['/privacy', '/contribute', '/videos'].includes(path); // Only in English and Bangla. The guide of the other languages is /voice-typing, about their own.
+  const article = guide || path === '/voice-typing' || path.startsWith('/compare/') || path === '/windows-voice-typing' || path === '/mac-voice-typing';
+  const two = guide || ['/privacy', '/contribute', '/videos', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing'].includes(path); // Only in English and Bangla. The guide of the other languages is /voice-typing, about their own.
   const codes = two ? ['en', 'bn'] : path === '/voice-typing' ? Object.keys(LOCAL) : LANGUAGES.map(([code]) => code);
   // What site.js puts in place of the English messages of Sumtiko's contact.js.
   const says = LOCAL[lang] ? Object.entries(FORM_SAYS).map(([name, english]) => ` data-${name}="${more(lang, english)}"`).join('') : '';
   const base = lang === 'en' ? '' : `/${lang}`;
   const url = address(lang);
   const home = path && (base || '/');
+  const langTag = hrefTag(lang);
+  const suffix = lang === 'en' ? '' : lang;
+  const softnove = `https://softnove.com/${suffix}`;
+  const sumtiko = `https://sumtiko.softnove.com/${suffix}`;
+  const monotiko = `https://monotiko.softnove.com/${lang === 'en' ? '' : `${lang}/`}`;
+  const breadcrumb = path ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kotha', item: `${SITE}${base || '/'}` }, { '@type': 'ListItem', position: 2, name: title, item: url }] })}</script>\n` : '';
   const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
   const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${base}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${base}/help">${t('Help', 'সমাধান')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
 
@@ -83,23 +100,29 @@ export function shell(lang, path, { title, description, main, head = '' }) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${description}">
+<meta http-equiv="content-language" content="${langTag}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0f3d32">
 <link rel="canonical" href="${url}">
-${codes.map((code) => `<link rel="alternate" hreflang="${{ zh: 'zh-Hans', 'zh-tw': 'zh-Hant' }[code] ?? code}" href="${address(code)}">`).join('\n')}
+${codes.map((code) => `<link rel="alternate" hreflang="${hrefTag(code)}" href="${address(code)}">`).join('\n')}
 ${path === '/voice-typing' ? '' : `<link rel="alternate" hreflang="x-default" href="${SITE}${path || '/'}">`}
 <link rel="icon" type="image/svg+xml" href="/brand/Kotha.svg">
 <link rel="apple-touch-icon" href="/icon-128.png">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${article ? 'article' : 'website'}">
 <meta property="og:site_name" content="Kotha">
+<meta property="og:locale" content="${langTag.replace('-', '_')}">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:image" content="${SITE}/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kotha: free voice typing in 39 languages">
+<meta property="og:image:alt" content="${title}">
 <meta name="twitter:card" content="summary_large_image">
-${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${SITE}/img/share.jpg">
+${breadcrumb}${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/kit.css">
 <link rel="stylesheet" href="/site.css">
 <script src="/kit.js"></script>
@@ -108,7 +131,7 @@ ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff
 <body class="kit" id="top"${says}>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="${home || '#top'}" aria-label="${t('Kotha home', 'Kotha-র প্রথম পাতা')}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a>
-  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}${two ? `<a class="lang" href="${t(`/bn${path}`, `${path}?lang=en`)}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a>` : `<a class="lang" href="#languages">${I('languages')} ${t('Languages', 'ভাষা')}</a>`}</nav>
+  <nav aria-label="${t('Main', 'প্রধান মেনু')}">${nav}${two ? `<a class="lang" href="${t(`/bn${path}`, path)}" data-lang="${t('bn', 'en')}" hreflang="${t('bn', 'en')}">${I('languages')} ${t('Bangla', 'English')}</a>` : `<a class="lang" href="#languages">${I('languages')} ${t('Languages', 'ভাষা')}</a>`}</nav>
   <div class="tools">
     <button class="round" id="theme-toggle" type="button" aria-label="${t('Dark mode', 'গাঢ় রং')}">${I('moon', 'moon')}${I('sun', 'sun')}</button>
     <softnove-bar><a class="btn small" href="https://accounts.softnove.com/account?ui_locales=${lang}">${lang === 'bn' ? 'লগইন' : 'Log in'}</a></softnove-bar>
@@ -116,12 +139,12 @@ ${head}<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff
   </div>
 </div></header>
 <main${path && ' class="wrap text"'}>
-${main}${path && (guide || !two) ? tongues(t, path === '/voice-typing' ? '/bangla-voice-typing' : path) : ''}</main>
+${main}${path && (guide || !two) ? tongues(t, path === '/voice-typing' ? '/bangla-voice-typing' : path, lang) : ''}</main>
 <footer><div class="wrap">
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(t('https://softnove.com', 'https://softnove.com/bn'), 'SoftNove')}${ext('https://sumtiko.softnove.com/', 'Sumtiko')}${ext(t('https://monotiko.softnove.com/', 'https://monotiko.softnove.com/bn/'), 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? `<a href="${base}/voice-typing">${more(lang, 'How to type by voice')}</a>` : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${base}/videos">${t('Videos', 'ভিডিও')}</a><a href="${base}/contribute">${t('For developers', 'ডেভেলপারদের জন্য')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${LOCAL[lang] ? '' : base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(softnove, 'SoftNove')}${ext(sumtiko, 'Sumtiko')}${ext(monotiko, 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? `<a href="${base}/voice-typing">${more(lang, 'How to type by voice')}</a>` : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${base}/windows-voice-typing">${t('Windows voice typing', 'Windows ভয়েস টাইপিং')}</a><a href="${base}/mac-voice-typing">${t('Mac voice typing', 'Mac ভয়েস টাইপিং')}</a><a href="${base}/compare/voice-in">${t('Kotha vs Voice In', 'Kotha বনাম Voice In')}</a><a href="${base}/compare/wispr-flow">${t('Kotha vs Wispr Flow', 'Kotha বনাম Wispr Flow')}</a><a href="${base}/videos">${t('Videos', 'ভিডিও')}</a><a href="${base}/contribute">${t('For developers', 'ডেভেলপারদের জন্য')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${LOCAL[lang] ? '' : base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>
@@ -215,8 +238,13 @@ const hero = (h1, lead, download, free, pick, says, types, examples) => `<sectio
   </div>
 </section>`;
 
-/** Every language as a link to its own home page. The choice is remembered. */
-const tongues = (t, path = '/') => `<nav class="tongues" id="languages" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map(([code, name]) => `<a href="${path}?lang=${code}" lang="${LOCAL[code]?.speech ?? code}" dir="auto">${name}</a>`).join('')}</nav>`;
+/** Every language as a direct canonical link to its own page. */
+const tongues = (t, path = '/', current = '') => `<nav class="tongues" id="languages" aria-label="${t('Languages', 'ভাষা')}">${LANGUAGES.map(([code, name]) => {
+  const href = path === '/' ? (code === 'en' ? '/' : `/${code}`)
+    : path === '/bangla-voice-typing' ? (code === 'en' ? '/bangla-voice-typing' : code === 'bn' ? '/bn/bangla-voice-typing' : `/${code}/voice-typing`)
+      : (code === 'en' ? path : `/${code}${path}`);
+  return `<a href="${href}" data-lang="${code}" lang="${LOCAL[code]?.speech ?? code}" dir="auto"${code === current ? ' aria-current="page"' : ''}>${name}</a>`;
+}).join('')}</nav>`;
 
 /** The app's bar over a page of writing, in the visitor's language. */
 const screen = (code, _name, said, typed) => `<div class="screen" lang="${code}" aria-hidden="true"><div class="listen"><div class="voice">${bars(7, 40)}</div><span dir="auto">${said}</span></div><p class="typed" dir="auto">${typed}</p></div>`;
@@ -229,15 +257,12 @@ export function page(lang) {
   const t = words(lang);
   const examples = lang === 'bn' ? EXAMPLES : [...EXAMPLES.filter(([code]) => code === 'en-US'), ...['es', 'hi', 'ar', 'ja'].map(example), EXAMPLES[0]];
   const url = t(`${SITE}/`, `${SITE}/bn`);
-  const title = t('Kotha: free voice typing in 39 languages', 'Kotha (কথা): বাংলা ভয়েস টাইপিং, যেকোনো টেক্সট বক্সে');
+  const title = t('Free Voice Typing in 39 Languages | Kotha', 'বাংলা ভয়েস টাইপিং (ফ্রি) — যেকোনো টেক্সট বক্সে | Kotha');
   const description = t(
     'Free voice typing for Chrome, Mac, Windows and Linux. Speak, and your words are typed. English, Spanish, Hindi, Arabic, Japanese, Bangla and 33 more languages.',
     'Chrome, Mac, Windows ও Linux-এ ফ্রি ভয়েস টাইপিং। মুখে বলুন, লেখা হয়ে যাবে। বাংলা, বাংলিশ, ইংরেজিসহ ৩৯টি ভাষায় চলে।');
   const share = encodeURIComponent(t('Kotha types what you say, in any text box. Free: ', 'Kotha দিয়ে মুখে বললেই লেখা হয়ে যায়। একদম ফ্রি: ') + url);
-  const head = `<script type="application/ld+json">
-${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Kotha', applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome, macOS, Windows, Linux', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@type': 'Organization', name: 'SoftNove', url: 'https://softnove.com/' } })}
-</script>
-`;
+  const head = appSchema(lang, description);
 
   return shell(lang, '', { title, description, head, main: `${hero(t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।'),
     t('Kotha puts a mic on the text box you are using. Click it and speak. Your words are typed right there, in chats, emails and forms.', 'যে টেক্সট বক্সে লিখছেন, Kotha তার কোণায় একটা মাইক দেখায়। ক্লিক করে কথা বলুন। চ্যাট, ইমেইল বা ফর্মে আপনার কথা সেখানেই লেখা হয়ে যাবে।'),
@@ -256,7 +281,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplicati
     [t('No mouse needed', 'মাউস লাগে না'), t('Press <kbd>Ctrl</kbd> twice to start, and twice again to stop. <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> switches between your last two languages. If the mic is in the way, drag it.', '<kbd>Ctrl</kbd> দুবার চাপলে চালু, আবার দুবার চাপলে বন্ধ। <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> চাপলে শেষ দুই ভাষার মধ্যে বদলে যায়। মাইকটা টেনে যেখানে খুশি রাখা যায়।')],
     [t('Banglish too', 'বাংলিশেও লেখে'), t('Speak Bangla and get it in English letters: “আজকের কাজটা শেষ” becomes “Ajker kaj ta shesh.”', 'বাংলায় বলুন, ইংরেজি অক্ষরে লেখা হবে: “আজকের কাজটা শেষ” হয়ে যাবে “Ajker kaj ta shesh.”')],
   ].map(([h, p]) => `<article><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
-  ${tongues(t)}
+  ${tongues(t, '/', lang)}
 </section>
 
 <section class="wrap space" id="desktop">
@@ -334,14 +359,14 @@ export function local(lang) {
     ['chrome', 'Chrome', only, [['kotha.zip', 'Chrome']], [t(unzip), `${t(address)} ${copyButton(t(copy), t(copied))}`, t(developer), t(load), t(microphone), t(mouseText)]],
   ];
   const share = encodeURIComponent(`Kotha: ${LOCAL[lang].t(name)} ${SITE}/${lang}`);
-  return shell(lang, '', { title: `Kotha: ${t(name)}`, description: t(tagline), main: `${hero(t(h1), t(lead), t(download), t(free), t('Languages'), t(says), t(types), examples)}
+  return shell(lang, '', { title: `${t(name)} | Kotha`, description: t(tagline), head: appSchema(lang, t(tagline)), main: `${hero(t(h1), t(lead), t(download), t(free), t('Languages'), t(says), t(types), examples)}
 
 <section class="wrap film">${film('kotha', lang, 'Kotha (English)')}</section>
 
 <section class="wrap space" id="features">
   <h2>${t(talk)}</h2>
   <div class="does">${[[start, startText], [box, boxText], [marks, marksText], [mouse, mouseText]].map(([h, p]) => `<article><h3>${t(h)}</h3><p>${t(p)}</p></article>`).join('')}</div>
-  ${tongues(t)}
+  ${tongues(t, '/', lang)}
 </section>
 
 <section class="wrap space" id="desktop">
@@ -458,11 +483,14 @@ const FILMS = (t) => [
 /** Every film on one page. Only in English and Bangla, like the films. */
 export function videos(lang) {
   const t = words(lang);
+  const videoTag = lang === 'bn' ? 'bn' : 'en';
+  const head = `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': FILMS(t).map(([name, title, text]) => ({ '@type': 'VideoObject', name: title, description: text.replace(/<[^>]+>/g, ''), thumbnailUrl: `${SITE}/video/${name}-${videoTag}.webp`, contentUrl: `${SITE}/video/${name}-${videoTag}.mp4`, uploadDate: '2026-12-30', inLanguage: videoTag, publisher: ORG_LD })) })}\n</script>\n`;
   return shell(lang, '/videos', {
     title: t('Kotha videos: see it, set it up, use it at work', 'Kotha-র ভিডিও: দেখুন, চালু করুন, কাজে লাগান'),
     description: t('Short films about Kotha, the free voice typing app: what it is, how to set it up, and how businesses, support teams and developers use it.', 'ফ্রি ভয়েস টাইপিং অ্যাপ Kotha নিয়ে ছোট ছোট ভিডিও: এটা কী, কীভাবে চালু করবেন, আর ব্যবসা, সাপোর্ট টিম ও ডেভেলপারদের কী কাজে লাগে।'),
+    head,
     main: `<h1>${t('Videos', 'ভিডিও')}</h1>
-<p>${t('Each one is about a minute long. They are also <a class="link" href="/bn/videos">in Bangla</a>.', 'প্রতিটা মিনিটখানেকের। <a class="link" href="/videos?lang=en">ইংরেজিতেও</a> আছে।')}</p>
+<p>${t('Each one is about a minute long. They are also <a class="link" href="/bn/videos">in Bangla</a>.', 'প্রতিটা মিনিটখানেকের। <a class="link" href="/videos" data-lang="en">ইংরেজিতেও</a> আছে।')}</p>
 ${FILMS(t).map(([name, title, text]) => `<h2 id="${name}">${title}</h2>
 <p>${text}</p>
 ${film(name, lang, title)}`).join('\n')}
@@ -524,11 +552,14 @@ export function guide(lang) {
   const t = words(lang);
   const home = t('/', '/bn');
   const list = (items) => `<ol>${items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+  const title = t('How to type Bangla by voice on a computer or phone', 'বাংলা ভয়েস টাইপিং: কম্পিউটার ও মোবাইলে মুখে বলে লেখার নিয়ম');
+  const description = t(
+    'Three free ways to type Bangla by speaking: in Google Docs, in any text box in Chrome, and on an Android phone. With steps and fixes for common problems.',
+    'মুখে বলে বাংলা লেখার তিনটি ফ্রি উপায়: Google Docs-এ, Chrome-এর যেকোনো টেক্সট বক্সে আর Android মোবাইলে। ধাপে ধাপে নিয়ম ও সাধারণ সমস্যার সমাধান।');
   return shell(lang, '/bangla-voice-typing', {
-    title: t('How to type Bangla by voice on a computer or phone', 'বাংলা ভয়েস টাইপিং: কম্পিউটার ও মোবাইলে মুখে বলে লেখার নিয়ম'),
-    description: t(
-      'Three free ways to type Bangla by speaking: in Google Docs, in any text box in Chrome, and on an Android phone. With steps and fixes for common problems.',
-      'মুখে বলে বাংলা লেখার তিনটি ফ্রি উপায়: Google Docs-এ, Chrome-এর যেকোনো টেক্সট বক্সে আর Android মোবাইলে। ধাপে ধাপে নিয়ম ও সাধারণ সমস্যার সমাধান।'),
+    title,
+    description,
+    head: articleSchema(lang, '/bangla-voice-typing', title, description),
     main: `<h1>${t('How to type Bangla by voice', 'বাংলা ভয়েস টাইপিং করার নিয়ম')}</h1>
 <p>${t('You can type Bangla by speaking, without learning a keyboard layout and without paying. Which way suits you depends on where you write:', 'কিবোর্ড না শিখে, টাকা খরচ না করেও মুখে বলে বাংলা লেখা যায়। কোন উপায়টা আপনার জন্য ভালো, তা নির্ভর করে আপনি কোথায় লেখেন:')}</p>
 <ul>

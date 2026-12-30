@@ -10,7 +10,7 @@ import '../extension/local-language.js';
 const get = (path, headers) => worker.fetch(new Request('https://kotha.softnove.com' + path, { headers }));
 const html = {};
 const HELP = ['mac', 'windows', 'linux', 'chrome'].map((device) => `/help/${device}`);
-for (const path of ['/', '/privacy', '/review', '/releases', '/bangla-voice-typing', '/videos', '/contribute', '/help', '/report', ...HELP]) for (const url of [path, `/bn${path}`.replace(/\/$/, '')]) {
+for (const path of ['/', '/privacy', '/review', '/releases', '/bangla-voice-typing', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing', '/videos', '/contribute', '/help', '/report', ...HELP]) for (const url of [path, `/bn${path}`.replace(/\/$/, '')]) {
   const answer = await get(url);
   assert.equal(answer.status, 200, url);
   html[url] = await answer.text();
@@ -41,7 +41,7 @@ for (const [code, lines] of Object.entries(MORE)) {
     assert.equal(page.includes(' dir="rtl"'), ['ar', 'fa', 'he', 'ur'].includes(code), url);
     assert(page.includes('>Log in</a>') && page.includes('href="/privacy"'), url);
     for (const name of ['sending', 'received', 'failed', 'unsure']) assert(new RegExp(` data-${name}="[^"]+"`).test(page), `${url} ${name}`);
-    for (const [, path, id] of page.matchAll(/href="(\/[^"#?]*)?(?:#([^"]+))?"/g)) {
+    for (const [, path, id] of page.replace(/<nav class="tongues"[^]*?<\/nav>/, '').matchAll(/href="(\/[^"#?]*)?(?:#([^"]+))?"/g)) {
       if (/\.\w+$/.test(path) || path === '/' || ['/privacy', '/videos', '/contribute'].includes(path) || path === undefined && !id) continue;
       const target = pages[path ?? url];
       assert(target, `${url} links to ${path}`);
@@ -82,6 +82,12 @@ const bangla = { 'Accept-Language': 'bn-BD,bn;q=0.9' };
 assert.equal((await get('/privacy', bangla)).headers.get('Location'), '/bn/privacy');
 assert.equal((await get('/privacy', { ...bangla, Cookie: 'lang=en' })).status, 200);
 assert.equal((await get('/', { 'Accept-Language': 'de' })).headers.get('Location'), '/de');
+assert.equal((await get('/', { 'Accept-Language': 'bn-BD', 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' })).status, 200, 'Googlebot gets canonical English');
+assert.equal((await get('/', { 'Accept-Language': 'de', 'User-Agent': 'OAI-SearchBot/1.0' })).status, 200, 'AI crawler gets canonical English');
+assert.equal((await get('/llms.txt')).status, 200);
+assert.equal((await get('/ja')).headers.get('Content-Language'), 'ja');
+const jaHtml = await (await get('/ja')).text();
+assert(jaHtml.includes('application/ld+json') && jaHtml.includes('https://softnove.com/ja') && jaHtml.includes('https://sumtiko.softnove.com/ja') && jaHtml.includes('https://monotiko.softnove.com/ja/'), 'localized Kotha schema and cross-site links');
 assert.equal((await get('/', { ...bangla, Cookie: 'lang=ja' })).headers.get('Location'), '/ja');
 assert.equal((await get('/help', { 'Accept-Language': 'de' })).headers.get('Location'), '/de/help');
 assert.equal((await get('/review?lang=ja')).headers.get('Location'), '/ja/review');
@@ -94,7 +100,9 @@ assert(chosen.headers.get('Location') === '/fr' && chosen.headers.get('Set-Cooki
 assert.equal((await get('/review?lang=en', bangla)).headers.get('Location'), '/review');
 for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing', '/constructor', '/de/nothing', '/de/constructor', '/de/bangla-voice-typing', '/voice-typing', '/bn/voice-typing']) assert.equal((await get(path)).status, 404, path);
 const sitemap = await (await get('/sitemap.xml')).text();
-assert(sitemap.includes('/bn/bangla-voice-typing<') && sitemap.includes('/ja/help/mac<'));
+assert(sitemap.includes('/bn/bangla-voice-typing<') && sitemap.includes('/ja/help/mac<') && sitemap.includes('/compare/voice-in<') && sitemap.includes('/bn/compare/wispr-flow<') && sitemap.includes('/windows-voice-typing<') && sitemap.includes('/mac-voice-typing<'));
+assert.equal((await get('/a4e816ff2026c0de730b643350f7a0e1.txt')).status, 200);
+assert(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') && sitemap.includes('hreflang="x-default" href="https://kotha.softnove.com/"'));
 for (const url of ['/bn', '/bn/videos', '/bn/contribute']) assert.equal(html[url].split('<video').length, html[url].split('</video><button').length, `${url}: a press in the middle plays every film`);
 for (const [path, film] of [['/', 'kotha-en'], ['/bn', 'kotha-bn'], ['/ja', 'kotha-en']]) assert((await (await get(path, { Cookie: 'lang=en' })).text()).includes(`src="/video/${film}.mp4"`), `${path} shows its film`);
 for (const code of ['en', 'bn']) assert.deepEqual([...(await (await get(code === 'bn' ? '/bn/videos' : '/videos?', { Cookie: 'lang=en' })).text()).matchAll(/src="\/video\/(\w+)-(\w+)\.mp4"/g)].map((m) => m.slice(1).join()), ['kotha', 'guide', 'business', 'replies', 'developers'].map((name) => `${name},${code}`));
