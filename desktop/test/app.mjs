@@ -12,7 +12,7 @@ import { FAKE_ENGINE } from '../../test/fake-engine.mjs';
 globalThis.kothaTestEngine = FAKE_ENGINE;
 app.setPath('userData', mkdtempSync(join(tmpdir(), 'kotha-desktop-')));
 writeFileSync(join(app.getPath('userData'), 'settings.json'), '{"lang":"bn-BD"}');
-setTimeout(() => { console.error('Timed out'); app.exit(1); }, 150_000);
+setTimeout(() => { console.error('Timed out'); app.exit(1); }, 220_000);
 
 const until = async (check, what) => {
   for (let i = 0; i < 400; i++) { // The browser's first start on a new computer is slow.
@@ -125,6 +125,29 @@ app.whenReady().then(async () => {
   await speech.page.evaluate(() => globalThis.engine.finish('aborted'));
   await until(running, 'a short failure passes');
   assert.ok((await text()).startsWith('Listening'), 'and nobody sees it');
+
+  // The browser hears speech but goes quiet without an error: the unfinished words are kept, listening starts again, and the user is told.
+  const starts = () => speech.page.evaluate(() => globalThis.engine.starts);
+  const goQuiet = async () => {
+    const count = await starts();
+    await speech.page.evaluate(() => globalThis.engine.onspeechstart());
+    await until(async () => await starts() > count, 'listens again');
+  };
+  await hear('আমি যাব', false);
+  await goQuiet();
+  await until(async () => (canType ? await area() : await clipboard.readText()).includes('আমি যাব'), 'the unfinished words are kept');
+  await goQuiet();
+  await goQuiet();
+  await until(async () => (await text()).startsWith('I hear you, but'), 'says that no words come');
+  await shot('no-words');
+  await hear('ঠিক আছে');
+  await until(async () => !(await text()).startsWith('I hear you, but'), 'the words are back');
+  // A browser that does not answer to stop still stops.
+  await speech.page.evaluate(() => { globalThis.engine.stop = () => {}; });
+  pressEscape();
+  await until(async () => (canType ? small() : (await text()).startsWith('Copied')), 'stops without an answer');
+  await click('mic');
+  await until(async () => (await text()).startsWith('Listening'), 'listening once more');
 
   // macOS or the user closes the hidden browser: the unfinished words are kept and dictation goes on.
   await wait(5000);

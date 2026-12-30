@@ -136,8 +136,11 @@ function heard() {
   quietTimer = setTimeout(stop, QUIET);
 }
 
-function onSpeech({ type: kind, text, on, error }) {
-  if (kind === 'listening' && !stopping) show({ speaking: false, text: copied === null ? 'Listening…' : `Listening… Then press ${PASTE} to paste.` });
+function onSpeech({ type: kind, text, on, error, stuck }) {
+  if (kind === 'listening' && stuck && !stopping) {
+    problem = 'the browser heard speech but sent no words';
+    show({ speaking: false, text: 'I hear you, but no words are coming back. Check your internet connection.' });
+  } else if (kind === 'listening' && !stopping) show({ speaking: false, text: copied === null ? 'Listening…' : `Listening… Then press ${PASTE} to paste.` });
   else if (kind === 'speech') show({ speaking: on });
   else if (kind === 'interim' && text) {
     clearTimeout(pauseTimer); // Still talking, so the sentence may go on.

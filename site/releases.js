@@ -2,6 +2,14 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.1', date: '2026-12-30', title: ['No more silent freezes', 'চুপচাপ আর আটকে থাকে না'],
+    items: [
+      [['It notices when no words come', 'লেখা না এলে নিজেই টের পায়'], ['Chrome sometimes hears you but sends no words and no error, and the bar just froze. Kotha now starts listening again after 8 seconds. Words the bar was already showing are kept.', 'Chrome মাঝে মাঝে কথা শোনে, কিন্তু লেখাও পাঠায় না, এররও দেয় না। তখন বারটা স্থির হয়ে থাকত। এখন ৮ সেকেন্ড লেখা না এলে Kotha নিজেই আবার শোনা শুরু করে। বারে যেটুকু উঠেছিল, সেটা থেকে যায়।']],
+      [['It tells you what is wrong', 'সমস্যাটা কী, জানিয়ে দেয়'], ['If it keeps happening, the bar says that Kotha hears you but no words are coming back, so you can check your internet connection.', 'বারবার এমন হলে বারে লেখা আসে যে Kotha শুনছে কিন্তু লেখা আসছে না। তখন ইন্টারনেটটা একবার দেখে নিন।']],
+      [['Stop always stops', 'থামালে থামবেই'], ['Dictation now ends within about 3 seconds even when Chrome does not answer. This and the rest are in the Chrome extension too.', 'Chrome সাড়া না দিলেও এখন প্রায় ৩ সেকেন্ডের মধ্যে লেখা বন্ধ হয়। সবগুলো পরিবর্তন Chrome এক্সটেনশনেও আছে।']],
+    ],
+  },
+  {
     version: '1.8.0', date: '2026-12-28', title: ['See your voice, and choose your keys', 'কণ্ঠের সাথে নড়ে, শর্টকাট নিজের মতো'], picture: 'desktop-live.webp', still: 'desktop.webp',
     items: [
       [['The bar moves with your voice', 'কথার সাথে সাথে নড়ে'], ['The desktop app now has the moving bars of the Chrome extension. They move while Kotha hears you and rest when you pause.', 'এক্সটেনশনের সেই অ্যানিমেশন এখন ডেস্কটপ অ্যাপেও। আপনি কথা বললে দাগগুলো ওঠানামা করে, চুপ করলে থেমে যায়।']],

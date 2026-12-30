@@ -4,7 +4,7 @@ globalThis.webkitSpeechRecognition = class {
   constructor() { globalThis.engine = this; this.starts = 0; this.results = []; }
   start() { this.starts++; this.results = []; this.running = true; setTimeout(() => this.onstart()); }
   stop() { setTimeout(() => this.finish()); }
-  abort() { this.running = false; }
+  abort() { this.running = false; setTimeout(() => this.onend()); }
   finish(error) { if (error) this.onerror({ error }); this.running = false; this.onend(); }
   hear(transcript, isFinal = true) {
     const result = Object.assign([{ transcript }], { isFinal });

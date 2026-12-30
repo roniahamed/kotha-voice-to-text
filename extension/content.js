@@ -338,10 +338,11 @@
     setButton(ui.main, 'Close', close);
   }
 
-  async function onMessage({ type, text, on, error }) {
+  async function onMessage({ type, text, on, error, stuck }) {
     if (type === 'listening') {
       trackTarget();
-      if (!pending) say(target ? 'Listening…' : 'Listening… Click a text box, or speak and copy.');
+      if (stuck) say('I hear you, but no words are coming back. Check your internet connection.');
+      else if (!pending) say(target ? 'Listening…' : 'Listening… Click a text box, or speak and copy.');
     } else if (type === 'speech') {
       ui.bar.classList.toggle('speaking', on);
     } else if (type === 'interim') {
