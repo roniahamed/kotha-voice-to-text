@@ -132,8 +132,6 @@ export default {
       return send(PAGES[path]('en'), 'text/html', { 'Content-Language': 'en', Vary: 'Accept-Language', 'Cache-Control': 'private, no-cache' });
     }
     switch (url.pathname) {
-      case '/favicon.ico':
-        return go('/icon-128.png');
       case `/${INDEXNOW_KEY}.txt`:
         return send(INDEXNOW_KEY, 'text/plain', { 'Cache-Control': 'public, max-age=86400' });
       case '/robots.txt':

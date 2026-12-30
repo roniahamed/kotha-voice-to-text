@@ -106,8 +106,10 @@ export function shell(lang, path, { title, description, main, head = '' }) {
 <link rel="canonical" href="${url}">
 ${codes.map((code) => `<link rel="alternate" hreflang="${hrefTag(code)}" href="${address(code)}">`).join('\n')}
 ${path === '/voice-typing' ? '' : `<link rel="alternate" hreflang="x-default" href="${SITE}${path || '/'}">`}
-<link rel="icon" type="image/svg+xml" href="/brand/Kotha.svg">
-<link rel="apple-touch-icon" href="/icon-128.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+<link rel="shortcut icon" href="/favicon.ico?v=2">
+<link rel="icon" type="image/svg+xml" href="/brand/Kotha.svg?v=2">
+<link rel="apple-touch-icon" href="/icon-192.png?v=2">
 <meta property="og:type" content="${article ? 'article' : 'website'}">
 <meta property="og:site_name" content="Kotha">
 <meta property="og:locale" content="${langTag.replace('-', '_')}">
