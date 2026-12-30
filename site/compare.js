@@ -81,19 +81,19 @@ export function compareWisprFlow(lang) {
     head: articleSchema(lang, '/compare/wispr-flow', title, description),
     main: `<h1>${t('Kotha vs Wispr Flow', 'Kotha বনাম Wispr Flow')}</h1>
 <p>${t(
-      '<strong>Short answer:</strong> Wispr Flow is a paid AI dictation tool that rewrites and polishes your speech on cloud servers for a monthly subscription. Kotha is a 100% free, open-source (MIT) voice typing app for Windows, Mac, Linux, and Chrome that types exactly what you say across 39 languages with automatic punctuation — with no subscription, no word cap, no account, and no SoftNove server storing your words.',
-      '<strong>সংক্ষেপে:</strong> Wispr Flow একটি পেইড AI ডিক্টেশন অ্যাপ, যা সাবস্ক্রিপশন ফি নিয়ে ক্লাউড সার্ভারে আপনার কথা এডিট ও রি-রাইট করে। অন্যদিকে Kotha সম্পূর্ণ ফ্রি ও ওপেন সোর্স (MIT) ভয়েস টাইপিং অ্যাপ, যা Windows, Mac, Linux ও Chrome-এ ৩৯টি ভাষায় (বাংলা, মিশ্র বাংলা+ইংরেজি ও বাংলিশসহ) কোনো অ্যাকাউন্ট, মাসিক ফি বা শব্দ-সীমা ছাড়াই আপনার বলা কথা সরাসরি টাইপ করে।',
+      '<strong>Short answer:</strong> Wispr Flow is a paid Electron-based AI dictation tool (~250+ MB RAM) that requires a monthly subscription and account. Kotha v1.8.2 is a 100% free, open-source (MIT), native Rust desktop app (~5.2 MB, ~24 MB RAM) for Windows, Mac, Linux, and Chrome. It works out of the box with zero API key, includes hands-free voice commands, and lets you plug in your own free Groq or Gemini key locally for 100+ language AI cleanup — with no subscription, no word cap, and no central server storing your words.',
+      '<strong>সংক্ষেপে:</strong> Wispr Flow একটি পেইড Electron-ভিত্তিক AI ডিক্টেশন অ্যাপ (~২৫০+ MB RAM), যার জন্য অ্যাকাউন্ট ও মাসিক সাবস্ক্রিপশন লাগে। অন্যদিকে Kotha v1.8.2 সম্পূর্ণ ফ্রি ও ওপেন সোর্স (MIT), নেটিভ Rust-এ তৈরি (~৫.২ MB, ~২৪ MB RAM) যা Windows, Mac, Linux ও Chrome-এ চলে। এটি কোনো API Key ছাড়াই ফ্রিতে চলে, আছে ভয়েস কমান্ড, এবং চাইলে নিজের ফ্রি Groq/Gemini Key দিয়ে ১০০+ ভাষা ও AI ক্লিনআপ পাওয়া যায়—কোনো মাসিক ফি বা শব্দ-সীমা ছাড়াই।',
     )}</p>
 <h2>${t('Side-by-side comparison', 'পাশাপাশি তুলনা')}</h2>
 ${table(
-      [t('Feature', 'বৈশিষ্ট্য'), 'Kotha', 'Wispr Flow'],
+      [t('Feature', 'বৈশিষ্ট্য'), 'Kotha (v1.8.2 Rust)', 'Wispr Flow'],
       [
-        [t('Pricing', 'খরচ'), t('$0 forever — unlimited words', 'আজীবন ফ্রি — আনলিমিটেড শব্দ'), t('Free word cap, then paid monthly/annual subscription', 'ফ্রি শব্দ-সীমা শেষ হলে মাসিক বা বার্ষিক সাবস্ক্রিপশন')],
+        [t('Pricing', 'খরচ'), t('$0 forever — unlimited words (Free Zero-Key + optional Free BYOK AI)', 'আজীবন ফ্রি — আনলিমিটেড শব্দ (জিরো-কী ফ্রি + অপশনাল ফ্রি BYOK AI)'), t('Free word cap, then paid monthly/annual subscription', 'ফ্রি শব্দ-সীমা শেষ হলে মাসিক বা বার্ষিক সাবস্ক্রিপশন')],
+        [t('App size & RAM', 'অ্যাপ সাইজ ও RAM'), t('~5.2 MB native Rust app · ~24 MB RAM', '~৫.২ MB নেটিভ Rust অ্যাপ · ~২৪ MB RAM'), t('~250+ MB Electron app · ~250–400 MB RAM', '~২৫০+ MB Electron অ্যাপ · ~২৫০–৪০০ MB RAM')],
         [t('Platforms', 'প্ল্যাটফর্ম'), t('Windows, Mac (Apple Silicon & Intel), Linux (.deb), Chrome', 'Windows, Mac, Linux (.deb) এবং Chrome'), t('Mac, Windows, iOS (no Linux desktop)', 'Mac, Windows, iOS (Linux ডেস্কটপ নেই)')],
-        [t('Account & cloud storage', 'অ্যাকাউন্ট ও ক্লাউড ডেটা'), t('No account, no SoftNove server, no saved history', 'অ্যাকাউন্ট লাগে না, আমাদের সার্ভারে কোনো ডেটা থাকে না'), t('Account required; cloud AI processing', 'অ্যাকাউন্ট বাধ্যতামূলক; ক্লাউড AI প্রসেসিং')],
-        [t('Open source', 'ওপেন সোর্স'), t('Yes — MIT licence', 'হ্যাঁ — MIT লাইসেন্স'), t('Closed source', 'ক্লোজড সোর্স')],
-        [t('How it writes', 'লেখার ধরন'), t('Faithful dictation + automatic punctuation', 'আপনি যা বলেন তাই লেখে + স্বয়ংক্রিয় বিরাম চিহ্ন'), t('AI rewrites, removes fillers, and reformats tone', 'AI নিজে থেকে বাক্য গুছিয়ে ও রি-রাইট করে')],
-        [t('Bangla + English mixed & Banglish', 'মিশ্র বাংলা-ইংরেজি ও বাংলিশ'), t('Built specifically for mixed Bangla+English (3,982 words) & Banglish', 'বাংলা বাক্যে ৩,৯৮২ ইংরেজি শব্দ ও বাংলিশের জন্য বিশেষভাবে তৈরি'), t('General multilingual support without Banglish mode', 'সাধারণ মাল্টিল্যাঙ্গুয়েজ সাপোর্ট; আলাদা বাংলিশ মোড নেই')],
+        [t('Account & cloud storage', 'অ্যাকাউন্ট ও ক্লাউড ডেটা'), t('No account, no SoftNove server, keys & history stay 100% local', 'অ্যাকাউন্ট লাগে না, আমাদের সার্ভারে কোনো ডেটা থাকে না'), t('Account required; cloud AI processing', 'অ্যাকাউন্ট বাধ্যতামূলক; ক্লাউড AI প্রসেসিং')],
+        [t('Voice commands & AI cleanup', 'ভয়েস কমান্ড ও AI ক্লিনআপ'), t('Hands-free voice commands (“Kotha stop”, “Send now”, “Undo last”) + optional free Groq/Gemini AI cleanup', 'ভয়েস কমান্ড (“কথা স্টপ”, “সেন্ড নাও”, “মুছে ফেলো”) + অপশনাল ফ্রি Groq/Gemini AI ক্লিনআপ'), t('AI rewrites, removes fillers, and reformats tone', 'AI নিজে থেকে বাক্য গুছিয়ে ও রি-রাইট করে')],
+        [t('Bangla + English mixed & Banglish', 'মিশ্র বাংলা-ইংরেজি ও বাংলিশ'), t('Built specifically for mixed Bangla+English (4,208 words) & Banglish', 'বাংলা বাক্যে ৪,২০৮ ইংরেজি শব্দ ও বাংলিশের জন্য বিশেষভাবে তৈরি'), t('General multilingual support without Banglish mode', 'সাধারণ মাল্টিল্যাঙ্গুয়েজ সাপোর্ট; আলাদা বাংলিশ মোড নেই')],
       ],
     )}
 <h2>${t('When to choose Kotha', 'কখন Kotha আপনার জন্য সেরা')}</h2>
@@ -128,8 +128,8 @@ export function windowsVoiceTyping(lang) {
     head: articleSchema(lang, '/windows-voice-typing', title, description),
     main: `<h1>${t('Free voice typing for Windows 10 &amp; 11', 'Windows 10 ও 11-এ ফ্রি ভয়েস টাইপিং')}</h1>
 <p>${t(
-      'Kotha for Windows is a free, open-source dictation app that types wherever your cursor is — Microsoft Word, Excel, Gmail, WhatsApp Web, Telegram, Slack, Notion, or VS Code. Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>, speak in any of 39 languages, and press <kbd>Esc</kbd> when done.',
-      'Windows-এর জন্য Kotha একটি ফ্রি ও ওপেন সোর্স ভয়েস টাইপিং অ্যাপ, যা আপনার কার্সর যেখানেই থাকুক সেখানেই লেখে — Microsoft Word, Gmail, WhatsApp, Telegram, Notion কিংবা কোড এডিটর। <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd> চেপে ৩৯টি ভাষার যেকোনোটিতে কথা বলুন, শেষ হলে <kbd>Esc</kbd> চাপুন।',
+      'Kotha for Windows is a free, open-source native Rust dictation app (~5 MB, ~24 MB RAM) that types wherever your cursor is — Microsoft Word, Excel, Gmail, WhatsApp Web, Telegram, Slack, Notion, or VS Code. Press <kbd>Alt</kbd> <kbd>Space</kbd>, speak in 45+ free (or 100+ AI) languages, and press <kbd>Esc</kbd> or say “Kotha stop” when done.',
+      'Windows-এর জন্য Kotha একটি ফ্রি, ওপেন সোর্স নেটিভ Rust ভয়েস টাইপিং অ্যাপ (~৫ MB, ~২৪ MB RAM), যা আপনার কার্সর যেখানেই থাকুক সেখানেই লেখে — Word, Gmail, WhatsApp, Telegram, Notion কিংবা কোড এডিটর। <kbd>Alt</kbd> <kbd>Space</kbd> চেপে কথা বলুন, শেষ হলে <kbd>Esc</kbd> চাপুন বা “কথা স্টপ” বলুন।',
     )}</p>
 <div class="actions"><a class="btn" href="${LATEST}/Kotha-windows.exe">${I('download')}${t('Download for Windows (.exe)', 'Windows-এর জন্য ডাউনলোড (.exe)')}</a><a class="btn alt" href="${base}/help/windows">${t('Windows troubleshooting', 'Windows সমস্যার সমাধান')}</a></div>
 <h2>${t('Kotha vs built-in Windows Voice Typing (Win + H)', 'Kotha বনাম Windows-এর নিজস্ব ভয়েস টাইপিং (Win + H)')}</h2>
@@ -148,7 +148,7 @@ ${list('ol', [
       t(`Download <a class="link" href="${LATEST}/Kotha-windows.exe">Kotha-windows.exe</a> and double-click it. (Requires Windows 10 or 11 with Chrome or Microsoft Edge.)`, `<a class="link" href="${LATEST}/Kotha-windows.exe">Kotha-windows.exe</a> ডাউনলোড করে খুলুন। (Windows 10 বা 11 এবং Chrome বা Edge থাকতে হবে।)`),
       t('If Windows SmartScreen shows a blue box, click <b>More info</b>, then <b>Run anyway</b>.', 'Windows-এর নীল সতর্কবার্তা এলে <b>More info</b>, তারপর <b>Run anyway</b> চাপুন।'),
       t('Test your microphone inside the setup window and click <b>Done</b>.', 'সেটআপ উইন্ডোতে কথা বলে মাইক্রোফোন যাচাই করুন এবং <b>Done</b> চাপুন।'),
-      t('Click inside any app, press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>, and start speaking. New versions update automatically.', 'যেকোনো অ্যাপে ক্লিক করে <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd> চেপে কথা বলুন। নতুন ভার্সন নিজে থেকেই আপডেট হবে।'),
+      t('Click inside any app, press <kbd>Alt</kbd> <kbd>Space</kbd>, and start speaking. Press <kbd>Esc</kbd> or say “Kotha stop” to stop.', 'যেকোনো অ্যাপে ক্লিক করে <kbd>Alt</kbd> <kbd>Space</kbd> চেপে কথা বলুন। থামতে <kbd>Esc</kbd> চাপুন বা “কথা স্টপ” বলুন।'),
     ])}
 ${relatedLinks(t, base, '/windows-voice-typing')}
 `,
@@ -169,17 +169,17 @@ export function macVoiceTyping(lang) {
     head: articleSchema(lang, '/mac-voice-typing', title, description),
     main: `<h1>${t('Free voice typing for Mac', 'Mac-এ ফ্রি ভয়েস টাইপিং')}</h1>
 <p>${t(
-      'Kotha for Mac is a free, open-source voice typing app for Apple Silicon (M1, M2, M3, M4) and Intel Macs. Press <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd> in any Mac program — Notes, Pages, Mail, Slack, Notion, Google Docs, or Terminal — and speak naturally in 39 languages.',
-      'Mac-এর জন্য Kotha একটি ফ্রি ও ওপেন সোর্স ভয়েস টাইপিং অ্যাপ (Apple Silicon M1–M4 ও Intel দুটোর জন্যই)। Notes, Mail, Slack, Notion বা Terminal — যেকোনো অ্যাপে <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd> চেপে ৩৯টি ভাষায় স্বাভাবিকভাবে কথা বলুন।',
+      'Kotha for Mac is a free, open-source native Rust voice typing app (~5.2 MB, ~24 MB RAM) for Apple Silicon (M1–M5) and Intel Macs. Press <kbd>⌥</kbd> <kbd>Space</kbd> in any Mac program — Notes, Pages, Mail, Slack, Notion, Google Docs, or Terminal — and speak naturally in 45+ free (or 100+ AI) languages.',
+      'Mac-এর জন্য Kotha একটি ফ্রি ও ওপেন সোর্স নেটিভ Rust ভয়েস টাইপিং অ্যাপ (~৫.২ MB, ~২৪ MB RAM; Apple Silicon M1–M5 ও Intel)। Notes, Mail, Slack, Notion বা Terminal — যেকোনো অ্যাপে <kbd>⌥</kbd> <kbd>Space</kbd> চেপে স্বাভাবিকভাবে কথা বলুন।',
     )}</p>
 <div class="actions"><a class="btn" href="${LATEST}/Kotha-mac-arm64.dmg">${I('download')}${t('Apple Silicon (M1 or later)', 'Apple চিপ (M1 বা নতুন)')}</a><a class="btn alt" href="${LATEST}/Kotha-mac-x64.dmg">${I('download')}Intel Mac</a></div>
 <h2>${t('Kotha vs macOS built-in Dictation', 'Kotha বনাম macOS-এর নিজস্ব Dictation')}</h2>
 ${table(
       [t('Capability', 'সুবিধা'), 'Kotha for Mac', t('macOS Dictation', 'macOS Dictation')],
       [
-        [t('Bangla & Banglish support', 'বাংলা ও বাংলিশ সাপোর্ট'), t('Bangla + 3,982 mixed English words + Banglish', 'বাংলা + ৩,৯৮২ মিশ্র ইংরেজি শব্দ + বাংলিশ'), t('No Bangla dictation support', 'বাংলা ভয়েস টাইপিং সাপোর্ট নেই')],
-        [t('Continuous dictation', 'টানা কথা বলা'), t('Keeps listening across sentences until you press Esc', 'Esc না চাপা পর্যন্ত টানা শুনতে ও লিখতে থাকে'), t('Often times out after pauses', 'একটু থামলেই প্রায়ই বন্ধ হয়ে যায়')],
-        [t('Custom shortcut', 'নিজের শর্টকাট'), t('Default ⌥ ⇧ K or set any shortcut from the menu bar', 'ডিফল্ট ⌥ ⇧ K অথবা মেনু বার থেকে নিজের শর্টকাট'), t('Limited system triggers', 'সীমিত সিস্টেম শর্টকাট')],
+        [t('Bangla & Banglish support', 'বাংলা ও বাংলিশ সাপোর্ট'), t('Bangla + 4,208 mixed English words + Banglish', 'বাংলা + ৪,২০৮ মিশ্র ইংরেজি শব্দ + বাংলিশ'), t('No Bangla dictation support', 'বাংলা ভয়েস টাইপিং সাপোর্ট নেই')],
+        [t('Continuous dictation', 'টানা কথা বলা'), t('Keeps listening across pauses until you press Esc or say “Kotha stop”', 'Esc না চাপা বা “কথা স্টপ” না বলা পর্যন্ত টানা শুনতে ও লিখতে থাকে'), t('Often times out after pauses', 'একটু থামলেই প্রায়ই বন্ধ হয়ে যায়')],
+        [t('Custom shortcut', 'নিজের শর্টকাট'), t('Default ⌥ Space or customize any shortcut in Settings', 'ডিফল্ট ⌥ Space অথবা Settings থেকে নিজের শর্টকাট'), t('Limited system triggers', 'সীমিত সিস্টেম শর্টকাট')],
         [t('Cost & updates', 'খরচ ও আপডেট'), t('100% free, MIT open source, auto-updates', 'সম্পূর্ণ ফ্রি, MIT ওপেন সোর্স, অটো-আপডেট'), t('Built into macOS', 'macOS-এর সাথে বিল্ট-ইন')],
       ],
     )}
@@ -188,7 +188,7 @@ ${list('ol', [
       t('Download the file for your chip (check <b>Apple menu → About This Mac</b> if unsure). Requires Chrome or Edge installed.', 'আপনার চিপ অনুযায়ী ফাইল ডাউনলোড করুন (না জানলে <b>Apple মেনু → About This Mac</b> দেখুন)। Mac-এ Chrome বা Edge থাকতে হবে।'),
       t('Open the <code>.dmg</code> file and drag <b>Kotha</b> into <b>Applications</b>.', '<code>.dmg</code> ফাইল খুলে <b>Kotha</b>-কে <b>Applications</b> ফোল্ডারে টেনে আনুন।'),
       t('If macOS blocks the first launch, open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.', 'প্রথমবার Mac আটকালে <b>System Settings → Privacy &amp; Security</b>-তে গিয়ে <b>Open Anyway</b> চাপুন।'),
-      t('Grant <b>Microphone</b> and <b>Accessibility</b> permissions when prompted, then press <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd> in any app to speak.', 'অনুমতি চাইলে <b>Microphone</b> এবং <b>Accessibility</b>-তে <b>Allow</b> দিন, তারপর যেকোনো অ্যাপে <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd> চেপে কথা বলুন।'),
+      t('Grant <b>Microphone</b> and <b>Accessibility</b> permissions in Quick Setup, then press <kbd>⌥</kbd> <kbd>Space</kbd> in any app to speak.', 'Quick Setup থেকে <b>Microphone</b> এবং <b>Accessibility</b> অনুমতি দিন, তারপর যেকোনো অ্যাপে <kbd>⌥</kbd> <kbd>Space</kbd> চেপে কথা বলুন।'),
     ])}
 <p>${t('Need help with macOS permissions? See our <a class="link" href="/help/mac">Mac troubleshooting guide</a>.', 'macOS-এর অনুমতি নিয়ে কোনো সমস্যা হলে দেখুন <a class="link" href="/bn/help/mac">Mac সমস্যার সমাধান</a>।')}</p>
 ${relatedLinks(t, base, '/mac-voice-typing')}

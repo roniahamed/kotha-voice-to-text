@@ -20,7 +20,7 @@ const browser = (t) => [
 ];
 const wrongWords = (t) => [
   [t('The words are wrong', 'ভুল শব্দ লেখা হচ্ছে'), t('Check the language first. Then speak whole sentences at a normal pace, close to the microphone, and turn off music or a fan. Names and numbers go wrong most often, so read them once.', 'আগে ভাষাটা ঠিক আছে কি না দেখুন। তারপর মাইক্রোফোনের কাছে, স্বাভাবিক গতিতে পুরো বাক্য বলুন। গান বা ফ্যান বন্ধ রাখুন। নাম আর সংখ্যায় ভুল বেশি হয়, তাই একবার পড়ে নিন।')],
-  [t('A Bangla word comes out in English, or the other way round', 'বাংলা শব্দ ইংরেজিতে, বা ইংরেজি শব্দ বাংলায় লেখা হচ্ছে'), t('Kotha knows 3,982 English words used in Bangla, and sometimes picks the wrong one. For no English letters at all, choose the Bangla-only language in the list. Please report the word, so we can correct it for everyone.', 'বাংলায় চলা ৩,৯৮২টা ইংরেজি শব্দ Kotha চেনে, মাঝেমধ্যে ভুল করে। একদমই ইংরেজি অক্ষর না চাইলে ভাষার তালিকা থেকে “শুধু বাংলা অক্ষর” বেছে নিন। আর শব্দটা আমাদের জানান, সবার জন্য ঠিক করে দেব।')],
+  [t('A Bangla word comes out in English, or the other way round', 'বাংলা শব্দ ইংরেজিতে, বা ইংরেজি শব্দ বাংলায় লেখা হচ্ছে'), t('Kotha knows 4,208 English words used in Bangla, and sometimes picks the wrong one. For no English letters at all, choose the Bangla-only language in the list. Please report the word, so we can correct it for everyone.', 'বাংলায় চলা ৪,২০৮টা ইংরেজি শব্দ Kotha চেনে, মাঝেমধ্যে ভুল করে। একদমই ইংরেজি অক্ষর না চাইলে ভাষার তালিকা থেকে “শুধু বাংলা অক্ষর” বেছে নিন। আর শব্দটা আমাদের জানান, সবার জন্য ঠিক করে দেব।')],
 ];
 const appStops = (t) => [
   [t('It stops by itself', 'নিজে থেকে বন্ধ হয়ে যায়'), t('After a minute without words Kotha turns the microphone off. Start it again with the shortcut. If it stops while you are speaking, please report it.', 'এক মিনিট কোনো কথা না শুনলে Kotha নিজেই মাইক্রোফোন বন্ধ করে। শর্টকাট চেপে আবার চালু করুন। কথা বলার মাঝখানে বন্ধ হলে আমাদের জানান।')],
@@ -47,7 +47,7 @@ const PROBLEMS = {
       ...wrongWords(t),
     ]],
     [t('Shortcut and updates', 'শর্টকাট ও আপডেট'), [
-      [t('⌥ ⇧ K does nothing', '⌥ ⇧ K চাপলে কিছু হয় না'), t('Check that the Kotha icon is in the menu bar. If it is, another app probably uses the same keys: open <b>Settings…</b>, press <b>Change</b> next to the shortcut and choose others.', 'মেনু বারে Kotha-র আইকন আছে কি না দেখুন। থাকলে সম্ভবত অন্য অ্যাপ একই কী ব্যবহার করছে। <b>Settings…</b> খুলে শর্টকাটের পাশে <b>Change</b> চেপে অন্য কী বেছে নিন।')],
+      [t('⌥ Space does nothing', '⌥ Space চাপলে কিছু হয় না'), t('Check that the Kotha icon is in the menu bar. If it is, another app probably uses the same keys: open <b>Settings</b>, change the Start/Stop shortcut, and click Save.', 'মেনু বারে Kotha-র আইকন আছে কি না দেখুন। থাকলে সম্ভবত অন্য অ্যাপ একই কী ব্যবহার করছে। <b>Settings</b> খুলে Start/Stop শর্টকাট বদলে Save চাপুন।')],
       update(t, 'mac'),
     ]],
   ],
@@ -68,7 +68,7 @@ const PROBLEMS = {
       ...wrongWords(t),
     ]],
     [t('Shortcut and updates', 'শর্টকাট ও আপডেট'), [
-      [t('Alt Shift K changes the keyboard language, or does nothing', 'Alt Shift K চাপলে কিবোর্ডের ভাষা বদলায়, বা কিছুই হয় না'), t('Windows uses <kbd>Alt</kbd> <kbd>Shift</kbd> to switch keyboards when you have more than one. Click the Kotha icon, choose <b>Settings…</b>, press <b>Change</b> next to the shortcut and choose other keys, such as <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>.', 'একাধিক কিবোর্ড থাকলে Windows <kbd>Alt</kbd> <kbd>Shift</kbd> দিয়ে কিবোর্ড বদলায়। Kotha-র আইকনে ক্লিক করে <b>Settings…</b> খুলুন, শর্টকাটের পাশে <b>Change</b> চেপে অন্য কী বেছে নিন, যেমন <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>।')],
+      [t('Alt Space does nothing', 'Alt Space চাপলে কিছু হয় না'), t('Another app may be using <kbd>Alt</kbd> <kbd>Space</kbd>. Click the Kotha icon, open <b>Settings</b>, change the Start/Stop shortcut (e.g. <kbd>Alt+Shift+K</kbd> or <kbd>Ctrl+Alt+D</kbd>), and click Save.', 'অন্য কোনো অ্যাপ <kbd>Alt</kbd> <kbd>Space</kbd> ব্যবহার করছে। Kotha-র আইকনে ক্লিক করে <b>Settings</b> খুলুন, Start/Stop শর্টকাট বদলে (যেমন <kbd>Alt+Shift+K</kbd> বা <kbd>Ctrl+Alt+D</kbd>) Save চাপুন।')],
       update(t, 'windows'),
     ]],
   ],

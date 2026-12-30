@@ -114,6 +114,8 @@ Message received. Thank you!
 Could not send it. Check your email address and try again in a little while.
 Could not tell whether it arrived. Check your internet, or write to us by email.
 Every version of Kotha, newest first.
+Rebuilt natively in Rust (5 MB, 24 MB RAM) with hands-free voice commands (Kotha stop, Kotha open, Send now, Undo last), an 11-language app interface, optional free Groq/Gemini AI for 100+ languages, and 4,208 English words synced across Desktop and Chrome.
+No more silent freezes: Kotha automatically recovers if Chrome hears speech without returning words, and stops cleanly within 3 seconds.
 The bar moves with your voice, Esc stops dictation, and you choose your own shortcut. The website has help for each device.
 Kotha no longer stops halfway when the Mac closes Chrome or the internet breaks for a moment. The app has a window for settings, help and your version.
 One window takes the permissions. Then Kotha waits in the menu bar or beside the clock, your words show at the top of the screen, and it can open when the computer starts.
@@ -235,6 +237,8 @@ Mensaje recibido. ¡Gracias!
 No se pudo enviar. Revisa tu correo electrónico e inténtalo de nuevo en un rato.
 No sabemos si ha llegado. Revisa tu conexión a internet o escríbenos por correo.
 Todas las versiones de Kotha, la más nueva primero.
+Reconstruida de forma nativa en Rust (5 MB, 24 MB de RAM) con comandos de voz manos libres (Kotha stop, Kotha open, Send now, Undo last), interfaz en 11 idiomas, IA gratuita opcional con Groq/Gemini para más de 100 idiomas y 4.208 palabras en inglés sincronizadas en escritorio y Chrome.
+Sin bloqueos silenciosos: Kotha se recupera automáticamente si Chrome escucha tu voz sin devolver texto y se detiene limpiamente en 3 segundos.
 La barra se mueve con tu voz, Esc detiene el dictado y eliges tu propio atajo. La web tiene ayuda para cada dispositivo.
 Kotha ya no se para a medias cuando el Mac cierra Chrome o internet falla un momento. La aplicación tiene una ventana con ajustes, ayuda y tu versión.
 Una ventana recoge los permisos. Después Kotha espera en la barra de menús o junto al reloj, tus palabras se ven en la parte superior de la pantalla y puede abrirse al encender el ordenador.
@@ -356,6 +360,8 @@ Message reçu. Merci !
 L’envoi a échoué. Vérifiez votre adresse e-mail et réessayez dans un moment.
 Impossible de savoir si le message est arrivé. Vérifiez votre connexion internet ou écrivez-nous par e-mail.
 Toutes les versions de Kotha, la plus récente en premier.
+Reconstruite nativement en Rust (5 Mo, 24 Mo de RAM) avec commandes vocales mains libres (Kotha stop, Kotha open, Send now, Undo last), interface en 11 langues, IA gratuite optionnelle Groq/Gemini pour plus de 100 langues et 4 208 mots anglais synchronisés sur ordinateur et Chrome.
+Fini les blocages silencieux : Kotha redémarre automatiquement si Chrome entend votre voix sans renvoyer de texte et s’arrête proprement en 3 secondes.
 La barre bouge avec votre voix, Esc arrête la dictée et vous choisissez votre raccourci. Le site propose une aide pour chaque appareil.
 Kotha ne s’arrête plus en route quand le Mac ferme Chrome ou qu’internet se coupe un instant. L’application a une fenêtre pour les réglages, l’aide et votre version.
 Une seule fenêtre règle les autorisations. Ensuite Kotha attend dans la barre des menus ou près de l’horloge, vos mots s’affichent en haut de l’écran, et il peut s’ouvrir au démarrage.
@@ -477,6 +483,8 @@ Nachricht erhalten. Danke!
 Senden nicht möglich. Prüfe deine E-Mail-Adresse und versuche es gleich noch einmal.
 Unklar, ob die Nachricht angekommen ist. Prüfe dein Internet oder schreib uns eine E-Mail.
 Alle Versionen von Kotha, die neueste zuerst.
+Nativ in Rust neu gebaut (5 MB, 24 MB RAM) mit Freisprech-Sprachbefehlen (Kotha stop, Kotha open, Send now, Undo last), App-Oberfläche in 11 Sprachen, optionaler kostenloser Groq/Gemini-KI für über 100 Sprachen und 4.208 englischen Wörtern für Desktop und Chrome.
+Keine stillen Hänger mehr: Kotha startet automatisch neu, wenn Chrome Sprache hört, aber keinen Text liefert, und stoppt sauber innerhalb von 3 Sekunden.
 Die Leiste bewegt sich mit Ihrer Stimme, Esc beendet das Diktat, und Sie wählen Ihr eigenes Tastenkürzel. Die Website hat Hilfe für jedes Gerät.
 Kotha bricht nicht mehr ab, wenn der Mac Chrome schließt oder das Internet kurz ausfällt. Die App hat ein Fenster für Einstellungen, Hilfe und Ihre Version.
 Ein Fenster holt alle Berechtigungen. Danach wartet Kotha in der Menüleiste oder neben der Uhr, Ihre Worte erscheinen oben am Bildschirm, und es kann mit dem Computer starten.
@@ -598,6 +606,8 @@ Mensagem recebida. Obrigado!
 Não foi possível enviar. Verifique o seu e-mail e tente de novo daqui a pouco.
 Não sabemos se chegou. Verifique a sua internet ou escreva-nos por e-mail.
 Todas as versões do Kotha, a mais nova primeiro.
+Reconstruído nativamente em Rust (5 MB, 24 MB de RAM) com comandos de voz sem usar as mãos (Kotha stop, Kotha open, Send now, Undo last), interface em 11 idiomas, IA gratuita opcional Groq/Gemini para mais de 100 idiomas e 4.208 palavras em inglês no app e no Chrome.
+Sem travamentos silenciosos: o Kotha se recupera automaticamente se o Chrome ouvir sua voz sem retornar texto e para em até 3 segundos.
 A barra se move com sua voz, Esc encerra o ditado e você escolhe seu atalho. O site tem ajuda para cada dispositivo.
 O Kotha não para mais no meio quando o Mac fecha o Chrome ou a internet falha por um instante. O aplicativo tem uma janela com configurações, ajuda e sua versão.
 Uma janela cuida das permissões. Depois o Kotha espera na barra de menus ou ao lado do relógio, suas palavras aparecem no alto da tela, e ele pode abrir junto com o computador.
@@ -719,6 +729,8 @@ Messaggio ricevuto. Grazie!
 Invio non riuscito. Controlla il tuo indirizzo email e riprova tra poco.
 Non sappiamo se è arrivato. Controlla la connessione a internet o scrivici un’email.
 Tutte le versioni di Kotha, dalla più recente.
+Riscritta nativamente in Rust (5 MB, 24 MB di RAM) con comandi vocali a mani libere (Kotha stop, Kotha open, Send now, Undo last), interfaccia in 11 lingue, IA gratuita opzionale Groq/Gemini per oltre 100 lingue e 4.208 parole inglesi sincronizzate su desktop e Chrome.
+Niente più blocchi silenziosi: Kotha si riavvia automaticamente se Chrome sente la voce senza restituire parole e si ferma in 3 secondi.
 La barra si muove con la tua voce, Esc ferma la dettatura e scegli tu la scorciatoia. Il sito ha un aiuto per ogni dispositivo.
 Kotha non si ferma più a metà quando il Mac chiude Chrome o internet cade per un attimo. L’app ha una finestra con impostazioni, aiuto e versione.
 Una sola finestra raccoglie i permessi. Poi Kotha aspetta nella barra dei menu o accanto all’orologio, le parole appaiono in alto sullo schermo, e può aprirsi all’avvio del computer.
@@ -840,6 +852,8 @@ Bericht ontvangen. Bedankt!
 Verzenden lukt niet. Controleer je e-mailadres en probeer het zo nog eens.
 Niet duidelijk of het is aangekomen. Controleer je internet of stuur ons een e-mail.
 Alle versies van Kotha, de nieuwste eerst.
+Volledig nieuw gebouwd in Rust (5 MB, 24 MB RAM) met handsfree spraakopdrachten (Kotha stop, Kotha open, Send now, Undo last), interface in 11 talen, optionele gratis Groq/Gemini-AI voor 100+ talen en 4.208 Engelse woorden voor desktop en Chrome.
+Geen stille vastlopers meer: Kotha herstelt automatisch als Chrome spraak hoort maar geen tekst teruggeeft, en stopt binnen 3 seconden.
 De balk beweegt met je stem, Esc stopt het dicteren en je kiest je eigen sneltoets. De website heeft hulp voor elk apparaat.
 Kotha stopt niet meer halverwege als de Mac Chrome sluit of het internet even wegvalt. De app heeft een venster voor instellingen, hulp en je versie.
 Eén venster regelt de toestemmingen. Daarna wacht Kotha in de menubalk of naast de klok, staan je woorden bovenaan het scherm, en kan het met de computer opstarten.
@@ -961,6 +975,8 @@ Meddelandet har kommit fram. Tack!
 Det gick inte att skicka. Kontrollera din e-postadress och försök igen om en stund.
 Det är oklart om det kom fram. Kontrollera ditt internet eller mejla oss.
 Alla versioner av Kotha, den nyaste först.
+Ombyggd i Rust (5 MB, 24 MB RAM) med röstkommandon (Kotha stop, Kotha open, Send now, Undo last), gränssnitt på 11 språk, valfri gratis Groq/Gemini-AI för över 100 språk och 4 208 engelska ord i både appen och Chrome.
+Inga fler tysta frysningar: Kotha startar automatiskt om ifall Chrome hör tal utan att skicka tillbaka text och stannar rent inom 3 sekunder.
 Raden rör sig med din röst, Esc stoppar dikteringen och du väljer ditt eget kortkommando. Webbplatsen har hjälp för varje enhet.
 Kotha stannar inte längre halvvägs när Mac stänger Chrome eller internet bryts en stund. Appen har ett fönster för inställningar, hjälp och din version.
 Ett fönster ordnar behörigheterna. Sedan väntar Kotha i menyraden eller bredvid klockan, dina ord syns högst upp på skärmen, och det kan starta med datorn.
@@ -1082,6 +1098,8 @@ Wiadomość dotarła. Dziękujemy!
 Nie udało się wysłać. Sprawdź adres e-mail i spróbuj ponownie za chwilę.
 Nie wiadomo, czy dotarła. Sprawdź internet albo napisz do nas e-mail.
 Wszystkie wersje Kotha, od najnowszej.
+Przepisana natywnie w Rust (5 MB, 24 MB RAM) z poleceniami głosowymi (Kotha stop, Kotha open, Send now, Undo last), interfejsem w 11 językach, opcjonalną darmową AI Groq/Gemini dla ponad 100 języków i 4 208 angielskimi słowami na komputerze i w Chrome.
+Koniec z cichym zawieszaniem: Kotha automatycznie wznawia nasłuch, gdy Chrome słyszy mowę bez zwracania tekstu, i zatrzymuje się w ciągu 3 sekund.
 Pasek porusza się z twoim głosem, Esc kończy dyktowanie, a skrót wybierasz sam. Strona ma pomoc dla każdego urządzenia.
 Kotha nie przerywa już w połowie, gdy Mac zamyka Chrome lub internet na chwilę zniknie. Aplikacja ma okno z ustawieniami, pomocą i numerem wersji.
 Jedno okno zbiera zgody. Potem Kotha czeka na pasku menu lub obok zegara, słowa widać u góry ekranu, a aplikacja może startować z komputerem.
@@ -1203,6 +1221,8 @@ Zpráva dorazila. Děkujeme!
 Nepodařilo se odeslat. Zkontrolujte e-mailovou adresu a zkuste to za chvíli znovu.
 Není jisté, zda zpráva dorazila. Zkontrolujte internet nebo nám napište e-mail.
 Všechny verze Kotha, nejnovější první.
+Nově napsáno nativně v Rustu (5 MB, 24 MB RAM) s hlasovými příkazy (Kotha stop, Kotha open, Send now, Undo last), rozhraním v 11 jazycích, volitelnou bezplatnou AI Groq/Gemini pro více než 100 jazyků a 4 208 anglickými slovy v aplikaci i v Chrome.
+Žádné tiché zamrzání: Kotha se automaticky obnoví, když Chrome slyší řeč bez vrácení textu, a čistě se zastaví do 3 sekund.
 Lišta se hýbe s vaším hlasem, Esc ukončí diktování a zkratku si zvolíte sami. Web má nápovědu pro každé zařízení.
 Kotha se už nezastaví v půlce, když Mac zavře Chrome nebo na chvíli vypadne internet. Aplikace má okno s nastavením, nápovědou a verzí.
 Jedno okno vyřídí oprávnění. Pak Kotha čeká v řádku nabídek nebo vedle hodin, slova se ukazují nahoře na obrazovce a může se spouštět s počítačem.
@@ -1324,6 +1344,8 @@ Mesaj primit. Mulțumim!
 Nu s-a putut trimite. Verifică adresa de e-mail și încearcă din nou puțin mai târziu.
 Nu știm dacă a ajuns. Verifică internetul sau scrie-ne pe e-mail.
 Toate versiunile Kotha, cea mai nouă prima.
+Reconstruită nativ în Rust (5 MB, 24 MB RAM) cu comenzi vocale (Kotha stop, Kotha open, Send now, Undo last), interfață în 11 limbi, AI gratuit opțional Groq/Gemini pentru peste 100 de limbi și 4.208 cuvinte englezești pe desktop și Chrome.
+Fără blocări silențioase: Kotha se recuperează automat dacă Chrome aude voce fără să returneze text și se oprește curat în 3 secunde.
 Bara se mișcă odată cu vocea ta, Esc oprește dictarea și îți alegi propria scurtătură. Site-ul are ajutor pentru fiecare dispozitiv.
 Kotha nu se mai oprește la jumătate când Mac-ul închide Chrome sau internetul cade o clipă. Aplicația are o fereastră cu setări, ajutor și versiune.
 O singură fereastră cere permisiunile. Apoi Kotha așteaptă în bara de meniu sau lângă ceas, cuvintele apar sus pe ecran și poate porni odată cu calculatorul.
@@ -1445,6 +1467,8 @@ Az üzenet megérkezett. Köszönjük!
 Nem sikerült elküldeni. Ellenőrizd az e-mail-címedet, és próbáld újra kicsit később.
 Nem tudni, megérkezett-e. Ellenőrizd az internetet, vagy írj nekünk e-mailt.
 A Kotha összes verziója, a legújabb elöl.
+Natív Rust alapokra újraírva (5 MB, 24 MB RAM) hangparancsokkal (Kotha stop, Kotha open, Send now, Undo last), 11 nyelvű felülettel, opcionális ingyenes Groq/Gemini AI-val 100+ nyelvre és 4 208 angol szóval asztalon és Chrome-ban.
+Nincs több néma lefagyás: a Kotha automatikusan újraindul, ha a Chrome hallja a beszédet, de nem ad vissza szöveget, és 3 másodpercen belül leáll.
 A sáv együtt mozog a hangjával, az Esc leállítja a diktálást, és saját gyorsbillentyűt választhat. A weboldalon minden eszközhöz van segítség.
 A Kotha már nem áll le félúton, ha a Mac bezárja a Chrome-ot, vagy egy pillanatra megszakad az internet. Az alkalmazásnak van ablaka a beállításokhoz, a súgóhoz és a verzióhoz.
 Egyetlen ablak kéri az engedélyeket. Utána a Kotha a menüsorban vagy az óra mellett vár, a szavak a képernyő tetején látszanak, és a géppel együtt is indulhat.
@@ -1566,6 +1590,8 @@ Mesajınız ulaştı. Teşekkürler!
 Gönderilemedi. E-posta adresinizi kontrol edip biraz sonra yeniden deneyin.
 Ulaşıp ulaşmadığı anlaşılamadı. İnternetinizi kontrol edin ya da bize e-posta yazın.
 Kotha’nın bütün sürümleri, en yenisi önce.
+Rust ile sıfırdan yeniden yazıldı (5 MB, 24 MB RAM): eller serbest sesli komutlar (Kotha stop, Kotha open, Send now, Undo last), 11 dilde uygulama arayüzü, 100+ dil için isteğe bağlı ücretsiz Groq/Gemini yapay zekası ve masaüstü ile Chrome için 4.208 İngilizce kelime.
+Sessiz donmalar bitti: Chrome konuşmayı duyup metin döndürmediğinde Kotha otomatik olarak toparlanır ve 3 saniye içinde temizce durur.
 Çubuk sesinizle hareket eder, Esc dikteyi durdurur ve kısayolunuzu siz seçersiniz. Sitede her cihaz için yardım var.
 Mac Chrome’u kapatınca veya internet bir an kesilince Kotha artık yarıda durmaz. Uygulamada ayarlar, yardım ve sürüm için bir pencere var.
 İzinleri tek pencere alır. Sonra Kotha menü çubuğunda veya saatin yanında bekler, sözleriniz ekranın üstünde görünür ve bilgisayarla birlikte açılabilir.
@@ -1687,6 +1713,8 @@ el
 Δεν στάλθηκε. Ελέγξτε τη διεύθυνση email σας και δοκιμάστε ξανά σε λίγο.
 Δεν ξέρουμε αν έφτασε. Ελέγξτε το διαδίκτυο ή γράψτε μας με email.
 Όλες οι εκδόσεις του Kotha, η νεότερη πρώτη.
+Ξαναχτίστηκε σε Rust (5 MB, 24 MB RAM) με φωνητικές εντολές (Kotha stop, Kotha open, Send now, Undo last), διεπαφή σε 11 γλώσσες, προαιρετική δωρεάν AI Groq/Gemini για 100+ γλώσσες και 4.208 αγγλικές λέξεις σε υπολογιστή και Chrome.
+Τέλος τα σιωπηλά παγώματα: το Kotha επανέρχεται αυτόματα αν το Chrome ακούει ομιλία χωρίς να επιστρέφει κείμενο και σταματά μέσα σε 3 δευτερόλεπτα.
 Η γραμμή κινείται με τη φωνή σας, το Esc σταματά την υπαγόρευση και επιλέγετε δική σας συντόμευση. Ο ιστότοπος έχει βοήθεια για κάθε συσκευή.
 Το Kotha δεν σταματά πια στη μέση όταν το Mac κλείνει το Chrome ή κόβεται για λίγο το internet. Η εφαρμογή έχει παράθυρο για ρυθμίσεις, βοήθεια και έκδοση.
 Ένα παράθυρο παίρνει τις άδειες. Μετά το Kotha περιμένει στη γραμμή μενού ή δίπλα στο ρολόι, τα λόγια σας φαίνονται στο πάνω μέρος της οθόνης και μπορεί να ανοίγει μαζί με τον υπολογιστή.
@@ -1808,6 +1836,8 @@ Kotha бесплатна. Расширение для Chrome показывае�
 Не удалось отправить. Проверьте адрес почты и попробуйте чуть позже.
 Неизвестно, дошло ли сообщение. Проверьте интернет или напишите нам на почту.
 Все версии Kotha, сначала новые.
+Переписано нативно на Rust (5 МБ, 24 МБ ОЗУ) с голосовыми командами (Kotha stop, Kotha open, Send now, Undo last), интерфейсом на 11 языках, опциональным бесплатным ИИ Groq/Gemini для 100+ языков и 4 208 английскими словами в приложении и Chrome.
+Больше никаких тихих зависаний: Kotha автоматически восстанавливается, если Chrome слышит речь без возврата текста, и корректно останавливается за 3 секунды.
 Панель движется вместе с голосом, Esc останавливает диктовку, а сочетание клавиш вы выбираете сами. На сайте есть помощь для каждого устройства.
 Kotha больше не останавливается на полпути, когда Mac закрывает Chrome или ненадолго пропадает интернет. В приложении есть окно с настройками, помощью и версией.
 Одно окно собирает разрешения. Затем Kotha ждёт в строке меню или рядом с часами, слова видны вверху экрана, и он может запускаться вместе с компьютером.
@@ -1929,6 +1959,8 @@ Kotha безкоштовна. Розширення для Chrome показує 
 Не вдалося надіслати. Перевірте адресу пошти й спробуйте трохи пізніше.
 Невідомо, чи дійшло повідомлення. Перевірте інтернет або напишіть нам на пошту.
 Усі версії Kotha, спершу найновіші.
+Переписано нативно на Rust (5 МБ, 24 МБ ОЗП) із голосовими командами (Kotha stop, Kotha open, Send now, Undo last), інтерфейсом 11 мовами, опціональним безкоштовним ШІ Groq/Gemini для 100+ мов і 4 208 англійськими словами на комп’ютері та в Chrome.
+Більше жодних тихих зависань: Kotha автоматично відновлюється, якщо Chrome чує мовлення без повернення тексту, і коректно зупиняється за 3 секунди.
 Панель рухається разом із голосом, Esc зупиняє диктування, а сполучення клавіш ви вибираєте самі. На сайті є допомога для кожного пристрою.
 Kotha більше не зупиняється на півдорозі, коли Mac закриває Chrome або ненадовго зникає інтернет. У застосунку є вікно з налаштуваннями, допомогою та версією.
 Одне вікно збирає дозволи. Потім Kotha чекає в рядку меню або біля годинника, слова видно вгорі екрана, і він може запускатися разом із комп’ютером.
@@ -2050,6 +2082,8 @@ Pesan diterima. Terima kasih!
 Gagal mengirim. Periksa alamat email Anda dan coba lagi sebentar lagi.
 Belum pasti pesan sudah sampai. Periksa internet Anda atau kirim email kepada kami.
 Semua versi Kotha, yang terbaru di atas.
+Dibangun ulang secara natif dengan Rust (5 MB, 24 MB RAM) lengkap dengan perintah suara (Kotha stop, Kotha open, Send now, Undo last), antarmuka 11 bahasa, AI gratis opsional Groq/Gemini untuk 100+ bahasa, dan 4.208 kata Inggris di desktop serta Chrome.
+Tidak ada lagi macet diam-diam: Kotha pulih otomatis jika Chrome mendengar suara tanpa mengembalikan teks, dan berhenti rapi dalam 3 detik.
 Bilah bergerak mengikuti suara Anda, Esc menghentikan dikte, dan Anda memilih pintasan sendiri. Situs punya bantuan untuk setiap perangkat.
 Kotha tidak lagi berhenti di tengah jalan saat Mac menutup Chrome atau internet putus sebentar. Aplikasi punya jendela untuk pengaturan, bantuan, dan versi.
 Satu jendela mengurus semua izin. Lalu Kotha menunggu di bilah menu atau di samping jam, kata-kata tampil di atas layar, dan bisa terbuka saat komputer menyala.
@@ -2171,6 +2205,8 @@ Mesej diterima. Terima kasih!
 Tidak dapat dihantar. Periksa alamat e-mel anda dan cuba lagi sebentar nanti.
 Tidak pasti sama ada mesej sampai. Periksa internet anda atau e-mel kepada kami.
 Semua versi Kotha, yang terbaharu dahulu.
+Dibina semula secara natif dengan Rust (5 MB, 24 MB RAM) bersama arahan suara (Kotha stop, Kotha open, Send now, Undo last), antara muka 11 bahasa, AI percuma pilihan Groq/Gemini untuk 100+ bahasa, dan 4,208 perkataan Inggeris pada desktop serta Chrome.
+Tiada lagi tersekat secara senyap: Kotha pulih secara automatik jika Chrome mendengar suara tanpa memulangkan teks, dan berhenti dalam 3 saat.
 Bar bergerak mengikut suara anda, Esc menghentikan imlak, dan anda memilih pintasan sendiri. Laman web mempunyai bantuan bagi setiap peranti.
 Kotha tidak lagi berhenti separuh jalan apabila Mac menutup Chrome atau internet terputus sebentar. Aplikasi mempunyai tetingkap untuk tetapan, bantuan dan versi.
 Satu tetingkap menguruskan kebenaran. Kemudian Kotha menunggu di bar menu atau di sebelah jam, kata-kata dipaparkan di atas skrin, dan ia boleh dibuka bersama komputer.
@@ -2292,6 +2328,8 @@ Natanggap ang mensahe. Salamat!
 Hindi naipadala. Tingnan ang email address mo at subukan ulit maya-maya.
 Hindi matiyak kung nakarating. Tingnan ang internet mo o mag-email sa amin.
 Lahat ng bersyon ng Kotha, pinakabago ang una.
+Muling binuo nang natibo sa Rust (5 MB, 24 MB RAM) na may voice commands (Kotha stop, Kotha open, Send now, Undo last), 11-wikang interface, opsyonal na libreng Groq/Gemini AI para sa 100+ wika, at 4,208 salitang Ingles sa desktop at Chrome.
+Wala nang tahimik na pag-freeze: kusang bumabalik ang Kotha kung nakakarinig ang Chrome nang walang tekstong bumabalik, at malinis na humihinto sa loob ng 3 segundo.
 Gumagalaw ang bar kasabay ng boses mo, pinapahinto ng Esc ang pagdidikta, at ikaw ang pumipili ng shortcut. May tulong ang website para sa bawat device.
 Hindi na humihinto ang Kotha sa kalagitnaan kapag isinara ng Mac ang Chrome o saglit na nawala ang internet. May window ang app para sa settings, tulong at bersyon.
 Isang window ang kumukuha ng mga pahintulot. Tapos naghihintay ang Kotha sa menu bar o sa tabi ng orasan, lumalabas ang mga salita sa itaas ng screen, at puwede itong bumukas kasabay ng computer.
@@ -2413,6 +2451,8 @@ Nói trọn câu gần micrô và kiểm tra mạng.
 Không gửi được. Hãy kiểm tra địa chỉ email và thử lại sau ít phút.
 Chưa rõ tin nhắn đã đến chưa. Hãy kiểm tra mạng hoặc gửi email cho chúng tôi.
 Mọi phiên bản của Kotha, mới nhất trước.
+Được viết lại hoàn toàn bằng Rust (5 MB, 24 MB RAM) với lệnh giọng nói rảnh tay (Kotha stop, Kotha open, Send now, Undo last), giao diện 11 ngôn ngữ, tùy chọn AI miễn phí Groq/Gemini cho hơn 100 ngôn ngữ và 4.208 từ tiếng Anh trên máy tính và Chrome.
+Không còn treo im lặng: Kotha tự động khôi phục nếu Chrome nghe thấy giọng nói nhưng không trả về chữ, và dừng gọn trong vòng 3 giây.
 Thanh chuyển động theo giọng nói, Esc dừng đọc, và bạn tự chọn phím tắt. Trang web có trợ giúp cho từng thiết bị.
 Kotha không còn dừng giữa chừng khi Mac đóng Chrome hay internet đứt một lúc. Ứng dụng có cửa sổ cho cài đặt, trợ giúp và phiên bản.
 Một cửa sổ lo hết quyền truy cập. Sau đó Kotha chờ ở thanh menu hoặc cạnh đồng hồ, chữ hiện ở đầu màn hình, và có thể mở cùng máy tính.
@@ -2534,6 +2574,8 @@ Ujumbe umepokelewa. Asante!
 Haikutumwa. Angalia anwani yako ya barua pepe na ujaribu tena baada ya muda mfupi.
 Haijulikani kama umefika. Angalia intaneti yako, au tuandikie kwa barua pepe.
 Matoleo yote ya Kotha, jipya kwanza.
+Imejengwa upya kwa Rust (5 MB, 24 MB RAM) ikiwa na amri za sauti (Kotha stop, Kotha open, Send now, Undo last), kiolesura cha lugha 11, AI ya bure ya hiari ya Groq/Gemini kwa lugha 100+, na maneno 4,208 ya Kiingereza kwenye kompyuta na Chrome.
+Hakuna tena kuganda kimya: Kotha hurejea moja kwa moja Chrome inaposikia sauti bila kurudisha maneno, na husimama vizuri ndani ya sekunde 3.
 Upau husogea pamoja na sauti yako, Esc husimamisha imla, na unachagua njia yako ya mkato. Tovuti ina msaada kwa kila kifaa.
 Kotha haisimami tena katikati Mac inapofunga Chrome au intaneti inapokatika kidogo. Programu ina dirisha la mipangilio, msaada na toleo.
 Dirisha moja huchukua ruhusa zote. Kisha Kotha husubiri kwenye upau wa menyu au kando ya saa, maneno huonekana juu ya skrini, na inaweza kufunguka pamoja na kompyuta.
@@ -2655,6 +2697,8 @@ Kotha مجاني. تضع إضافة Chrome ميكروفونًا على مربع 
 تعذر الإرسال. تأكد من عنوان بريدك الإلكتروني وحاول بعد قليل.
 لم نتأكد من وصول الرسالة. تحقق من الإنترنت أو راسلنا بالبريد الإلكتروني.
 كل إصدارات Kotha، الأحدث أولًا.
+أُعيد بناؤه أصليًا بلغة Rust (حجم 5 ميجابايت وذاكرة 24 ميجابايت) مع أوامر صوتية (Kotha stop وKotha open وSend now وUndo last) وواجهة بـ 11 لغة وذكاء اصطناعي مجاني اختياري من Groq/Gemini لأكثر من 100 لغة و4,208 كلمات إنجليزية لسطح المكتب وChrome.
+لا مزيد من التجمّد الصامت: يستعيد Kotha الاستماع تلقائيًا إذا سمع Chrome صوتك دون إرجاع كلمات، ويتوقف بسلاسة خلال 3 ثوانٍ.
 يتحرك الشريط مع صوتك، ويوقف Esc الإملاء، وتختار اختصارك بنفسك. وفي الموقع مساعدة لكل جهاز.
 لم يعد Kotha يتوقف في المنتصف عندما يغلق Mac متصفح Chrome أو ينقطع الإنترنت لحظة. وللتطبيق نافذة للإعدادات والمساعدة والإصدار.
 نافذة واحدة تأخذ الأذونات. ثم ينتظر Kotha في شريط القوائم أو بجانب الساعة، وتظهر كلماتك أعلى الشاشة، ويمكنه أن يفتح مع الجهاز.
@@ -2776,6 +2820,8 @@ Kotha رایگان است. افزونهٔ Chrome روی کادر متن شما �
 ارسال نشد. نشانی ایمیل خود را بررسی کنید و کمی بعد دوباره امتحان کنید.
 معلوم نیست پیام رسیده باشد. اینترنت خود را بررسی کنید یا به ما ایمیل بزنید.
 همهٔ نسخه‌های Kotha، تازه‌ترین در ابتدا.
+بازنویسی‌شده به‌صورت بومی با Rust (حجم ۵ مگابایت، ۲۴ مگابایت رم) همراه با فرمان‌های صوتی (Kotha stop، Kotha open، Send now، Undo last)، رابط کاربری ۱۱ زبانه، هوش مصنوعی رایگان اختیاری Groq/Gemini برای بیش از ۱۰۰ زبان و ۴٬۲۰۸ واژهٔ انگلیسی در دسکتاپ و Chrome.
+دیگر خبری از توقف بی‌صدا نیست: اگر Chrome صدا را بشنود ولی متنی برنگرداند، Kotha به‌طور خودکار دوباره گوش می‌دهد و ظرف ۳ ثانیه تمیز متوقف می‌شود.
 نوار با صدای شما حرکت می‌کند، Esc دیکته را متوقف می‌کند و میانبر را خودتان انتخاب می‌کنید. سایت برای هر دستگاه راهنما دارد.
 وقتی مک Chrome را می‌بندد یا اینترنت لحظه‌ای قطع می‌شود، Kotha دیگر نیمه‌کاره نمی‌ایستد. برنامه پنجره‌ای برای تنظیمات، راهنما و نسخه دارد.
 یک پنجره همهٔ اجازه‌ها را می‌گیرد. سپس Kotha در نوار منو یا کنار ساعت منتظر می‌ماند، کلمه‌ها بالای صفحه دیده می‌شوند و می‌تواند همراه رایانه باز شود.
@@ -2897,6 +2943,8 @@ Gboard کی سیٹنگز میں *Languages* کھولیں اور اپنی زبا�
 نہیں بھیجا جا سکا۔ اپنا ای میل پتہ دیکھیں اور تھوڑی دیر بعد دوبارہ کوشش کریں۔
 معلوم نہیں ہو سکا کہ پیغام پہنچا یا نہیں۔ انٹرنیٹ دیکھیں یا ہمیں ای میل کریں۔
 Kotha کے تمام ورژن، تازہ ترین پہلے۔
+اب Rust میں نئے سرے سے تیار (5 MB، 24 MB RAM)، وائس کمانڈز (Kotha stop، Kotha open، Send now، Undo last)، 11 زبانوں کے انٹرفیس، 100 سے زائد زبانوں کے لیے اختیاری مفت Groq/Gemini AI اور ڈیسک ٹاپ و Chrome میں 4,208 انگریزی الفاظ کے ساتھ۔
+اب خاموش فریز نہیں ہوتا: اگر Chrome آواز سنے مگر الفاظ نہ بھیجے تو Kotha خودکار طور پر دوبارہ شروع ہو جاتا ہے اور 3 سیکنڈ میں صاف بند ہوتا ہے۔
 بار آپ کی آواز کے ساتھ ہلتا ہے، Esc املا روک دیتا ہے، اور شارٹ کٹ آپ خود چنتے ہیں۔ ویب سائٹ پر ہر ڈیوائس کے لیے مدد ہے۔
 Mac کے Chrome بند کرنے یا انٹرنیٹ ذرا دیر کٹنے پر Kotha اب بیچ میں نہیں رکتا۔ ایپ میں سیٹنگز، مدد اور ورژن کی ونڈو ہے۔
 ایک ہی ونڈو اجازتیں لیتی ہے۔ پھر Kotha مینو بار میں یا گھڑی کے ساتھ رہتا ہے، الفاظ اسکرین کے اوپر دکھتے ہیں، اور یہ کمپیوٹر کے ساتھ کھل سکتا ہے۔
@@ -3018,6 +3066,8 @@ Kotha חינמית. התוסף ל-Chrome מוסיף מיקרופון לתיבת 
 השליחה נכשלה. בדקו את כתובת האימייל ונסו שוב עוד מעט.
 לא ברור אם ההודעה הגיעה. בדקו את האינטרנט או כתבו לנו באימייל.
 כל הגרסאות של Kotha, החדשה ראשונה.
+נבנה מחדש ב-Rust (נפח 5 MB, זיכרון 24 MB) עם פקודות קוליות (Kotha stop, Kotha open, Send now, Undo last), ממשק ב-11 שפות, בינה מלאכותית חינמית אופציונלית של Groq/Gemini ליותר מ-100 שפות ו-4,208 מילים באנגלית למחשב ול-Chrome.
+אין יותר קיפאון שקט: Kotha מתאושש אוטומטית אם Chrome שומע דיבור בלי להחזיר מילים, ונעצר בצורה נקייה תוך 3 שניות.
 הסרגל זז עם הקול שלכם, Esc עוצר את ההכתבה, ואתם בוחרים קיצור מקשים משלכם. באתר יש עזרה לכל מכשיר.
 Kotha כבר לא נעצר באמצע כשה-Mac סוגר את Chrome או כשהאינטרנט נופל לרגע. לאפליקציה יש חלון להגדרות, עזרה וגרסה.
 חלון אחד מטפל בהרשאות. אחר כך Kotha ממתין בשורת התפריטים או ליד השעון, המילים מופיעות בראש המסך, והוא יכול להיפתח עם המחשב.
@@ -3139,6 +3189,8 @@ Gboard の設定で *Languages* を開き、使う言語を追加します。
 送信できませんでした。メールアドレスを確認し、少し待ってからもう一度お試しください。
 届いたか確認できませんでした。インターネットを確認するか、メールでご連絡ください。
 Kotha のすべてのバージョン、新しい順です。
+Rustでネイティブ再構築（約5 MB、メモリ約24 MB）。音声コマンド（Kotha stop、Kotha open、Send now、Undo last）、11言語UI、100言語以上に対応する無料のGroq/Gemini AI連携（任意）、デスクトップとChrome共通の4,208英単語を搭載しました。
+無音フリーズを解消：Chromeが音声を認識しても文字が返らない場合に自動で再接続し、3秒以内に確実に停止します。
 バーが声に合わせて動き、Esc で止まり、ショートカットを自分で選べます。サイトには機器ごとのヘルプがあります。
 Mac が Chrome を閉じても、インターネットが一瞬切れても、Kotha は途中で止まらなくなりました。アプリに、設定、ヘルプ、バージョンのウインドウがあります。
 許可は 1 つのウインドウで済みます。そのあと Kotha はメニューバーか時計の横で待ち、言葉は画面の上に出て、パソコンと一緒に起動できます。
@@ -3260,6 +3312,8 @@ Gboard 설정에서 *Languages*를 열고 언어를 추가하세요.
 보내지 못했습니다. 이메일 주소를 확인하고 잠시 후 다시 시도하세요.
 도착했는지 확인하지 못했습니다. 인터넷을 확인하거나 이메일로 연락해 주세요.
 Kotha의 모든 버전, 최신순입니다.
+Rust로 네이티브 재구축(5 MB, 메모리 24 MB)되었으며 음성 명령(Kotha stop, Kotha open, Send now, Undo last), 11개 언어 앱 UI, 100개 이상 언어를 지원하는 무료 Groq/Gemini AI 연동(선택), 데스크톱과 Chrome 공통 4,208개 영단어를 지원합니다.
+조용히 멈추는 문제를 해결했습니다: Chrome이 음성을 듣고도 텍스트를 반환하지 않으면 자동으로 복구하며 3초 이내에 깔끔하게 종료됩니다.
 막대가 목소리에 맞춰 움직이고, Esc로 멈추며, 단축키를 직접 고릅니다. 웹사이트에 기기별 도움말이 있습니다.
 Mac이 Chrome을 닫거나 인터넷이 잠깐 끊겨도 Kotha가 도중에 멈추지 않습니다. 앱에 설정, 도움말, 버전 창이 있습니다.
 창 하나로 권한을 모두 받습니다. 그 뒤 Kotha는 메뉴 막대나 시계 옆에서 기다리고, 말은 화면 위에 나타나며, 컴퓨터와 함께 열릴 수 있습니다.
@@ -3381,6 +3435,8 @@ Kotha 免费。它的 Chrome 扩展会在您使用的输入框上显示麦克风
 未能发送。请检查邮箱地址，稍后再试。
 无法确认是否送达。请检查网络，或给我们发邮件。
 Kotha 的所有版本，最新的在前。
+采用 Rust 原生重构（约 5 MB，内存约 24 MB），新增免提语音命令（Kotha stop、Kotha open、Send now、Undo last）、11 种界面语言、可选免费 Groq/Gemini AI（支持 100+ 语言），以及桌面端与 Chrome 同步的 4,208 个英文词库。
+不再静默卡死：当 Chrome 听到声音却未返回文字时，Kotha 会自动重新恢复监听，并在 3 秒内干净停止。
 条会随您的声音而动，Esc 可停止听写，快捷键由您自己选择。网站上有每种设备的帮助。
 Mac 关闭 Chrome 或网络短暂中断时，Kotha 不再中途停止。应用有一个窗口，可查看设置、帮助和版本。
 一个窗口完成所有授权。之后 Kotha 在菜单栏或时钟旁等待，文字显示在屏幕顶部，还可以随电脑启动。
@@ -3502,6 +3558,8 @@ Kotha 免費。它的 Chrome 擴充功能會在您使用的輸入框上顯示麥
 無法傳送。請檢查電子郵件地址，稍後再試。
 無法確認是否送達。請檢查網路，或寄電子郵件給我們。
 Kotha 的所有版本，最新的在前。
+採用 Rust 原生重構（約 5 MB，記憶體約 24 MB），新增免持語音指令（Kotha stop、Kotha open、Send now、Undo last）、11 種介面語言、可選免費 Groq/Gemini AI（支援 100+ 語言），以及桌面版與 Chrome 同步的 4,208 個英文詞庫。
+不再靜默卡住：當 Chrome 聽到聲音卻未回傳文字時，Kotha 會自動重新恢復聆聽，並在 3 秒內乾淨停止。
 長條會隨您的聲音而動，Esc 可停止聽寫，快速鍵由您自己選擇。網站上有每種裝置的說明。
 Mac 關閉 Chrome 或網路短暫中斷時，Kotha 不再中途停止。應用程式有一個視窗，可查看設定、說明和版本。
 一個視窗完成所有授權。之後 Kotha 在選單列或時鐘旁等待，文字顯示在螢幕上方，還可以隨電腦啟動。
@@ -3623,6 +3681,8 @@ Kotha ใช้ฟรี ส่วนขยาย Chrome จะแสดงไ�
 ส่งไม่สำเร็จ โปรดตรวจอีเมลของคุณแล้วลองใหม่อีกสักครู่
 ยังไม่แน่ใจว่าข้อความถึงหรือไม่ โปรดตรวจอินเทอร์เน็ต หรือส่งอีเมลถึงเรา
 Kotha ทุกรุ่น ใหม่ที่สุดก่อน
+สร้างใหม่ด้วย Rust แบบเนทีฟ (5 MB, แรม 24 MB) พร้อมคำสั่งเสียง (Kotha stop, Kotha open, Send now, Undo last) อินเทอร์เฟซ 11 ภาษา AI ฟรีเสริมจาก Groq/Gemini รองรับกว่า 100 ภาษา และคำภาษาอังกฤษ 4,208 คำทั้งบนเดสก์ท็อปและ Chrome
+ไม่ค้างเงียบอีกต่อไป: Kotha จะกู้คืนการฟังอัตโนมัติหาก Chrome ได้ยินเสียงแต่ไม่ส่งข้อความกลับมา และหยุดทำงานอย่างสมบูรณ์ภายใน 3 วินาที
 แถบขยับตามเสียงของคุณ Esc หยุดการพูดพิมพ์ และคุณเลือกปุ่มลัดเอง เว็บไซต์มีความช่วยเหลือสำหรับแต่ละอุปกรณ์
 Kotha ไม่หยุดกลางคันอีกเมื่อ Mac ปิด Chrome หรืออินเทอร์เน็ตหลุดชั่วครู่ แอปมีหน้าต่างสำหรับการตั้งค่า ความช่วยเหลือ และรุ่น
 หน้าต่างเดียวจัดการสิทธิ์ทั้งหมด จากนั้น Kotha รอที่แถบเมนูหรือข้างนาฬิกา คำพูดขึ้นที่ด้านบนของจอ และเปิดพร้อมคอมพิวเตอร์ได้
@@ -3744,6 +3804,8 @@ Gboard की सेटिंग में *Languages* खोलें और �
 नहीं भेजा जा सका। अपना ईमेल पता जाँचें और थोड़ी देर बाद फिर कोशिश करें।
 पता नहीं चल सका कि संदेश पहुँचा या नहीं। इंटरनेट जाँचें या हमें ईमेल करें।
 Kotha के सभी वर्शन, सबसे नया पहले।
+Rust में नेटिव रूप से फिर से बनाया गया (5 MB, 24 MB RAM): हैंड्स-फ़्री वॉइस कमांड (Kotha stop, Kotha open, Send now, Undo last), 11 भाषाओं का ऐप इंटरफ़ेस, 100+ भाषाओं के लिए वैकल्पिक मुफ़्त Groq/Gemini AI और डेस्कटॉप व Chrome में 4,208 अंग्रेज़ी शब्द।
+अब चुपचाप फ्रीज़ नहीं होता: यदि Chrome आवाज़ सुनकर भी शब्द न भेजे तो Kotha अपने-आप फिर से सुनना शुरू करता है और 3 सेकंड में साफ़ बंद होता है।
 पट्टी आपकी आवाज़ के साथ हिलती है, Esc बोलना रोकता है, और शॉर्टकट आप खुद चुनते हैं। वेबसाइट पर हर डिवाइस के लिए मदद है।
 Mac के Chrome बंद करने या इंटरनेट पल भर जाने पर Kotha अब बीच में नहीं रुकता। ऐप में सेटिंग, मदद और वर्शन की विंडो है।
 एक ही विंडो सारी अनुमतियाँ लेती है। फिर Kotha मेन्यू बार में या घड़ी के पास रहता है, शब्द स्क्रीन पर ऊपर दिखते हैं, और यह कंप्यूटर के साथ खुल सकता है।
@@ -3865,6 +3927,8 @@ Gboard को सेटिङमा *Languages* खोलेर आफ्नो 
 पठाउन सकिएन। आफ्नो इमेल ठेगाना जाँचेर केही बेरपछि फेरि प्रयास गर्नुहोस्।
 सन्देश पुग्यो कि पुगेन थाहा भएन। इन्टरनेट जाँच्नुहोस् वा हामीलाई इमेल गर्नुहोस्।
 Kotha का सबै संस्करण, नयाँ पहिले।
+Rust मा नेटिभ रूपमा पुनः निर्मित (5 MB, 24 MB RAM): भ्वाइस कमाण्ड (Kotha stop, Kotha open, Send now, Undo last), ११ भाषाको एप इन्टरफेस, १००+ भाषाका लागि ऐच्छिक निःशुल्क Groq/Gemini AI र डेस्कटप तथा Chrome मा ४,२०८ अङ्ग्रेजी शब्दहरू।
+अब चुपचाप फ्रिज हुँदैन: Chrome ले आवाज सुनेर पनि शब्द नपठाएमा Kotha स्वतः पुनः सुरु हुन्छ र ३ सेकेन्डभित्र सफासँग रोकिन्छ।
 पट्टी तपाईंको आवाजसँगै हल्लिन्छ, Esc ले रोक्छ, र सर्टकट आफैँ छान्नुहुन्छ। वेबसाइटमा हरेक यन्त्रका लागि सहायता छ।
 Mac ले Chrome बन्द गर्दा वा इन्टरनेट एकछिन जाँदा Kotha अब बीचमा रोकिँदैन। एपमा सेटिङ, सहायता र संस्करणको विन्डो छ।
 एउटै विन्डोले अनुमति लिन्छ। अनि Kotha मेनु बारमा वा घडीको छेउमा बस्छ, शब्द स्क्रिनको माथि देखिन्छन्, र यो कम्प्युटरसँगै खुल्न सक्छ।
@@ -3986,6 +4050,8 @@ Gboard च्या सेटिंगमध्ये *Languages* उघडा �
 पाठवता आले नाही. तुमचा ईमेल पत्ता तपासा आणि थोड्या वेळाने पुन्हा प्रयत्न करा.
 संदेश पोहोचला की नाही ते कळले नाही. इंटरनेट तपासा किंवा आम्हाला ईमेल करा.
 Kotha च्या सर्व आवृत्त्या, नवीनतम आधी.
+Rust मध्ये नेटिव्हरीत्या पुन्हा तयार केले (5 MB, 24 MB RAM): व्हॉइस कमांड्स (Kotha stop, Kotha open, Send now, Undo last), 11 भाषांतील ॲप इंटरफेस, 100+ भाषांसाठी ऐच्छिक मोफत Groq/Gemini AI आणि डेस्कटॉप व Chrome मध्ये 4,208 इंग्रजी शब्द.
+आता शांतपणे थांबत नाही: Chrome ने आवाज ऐकूनही शब्द परत न दिल्यास Kotha आपोआप पुन्हा सुरू होते आणि 3 सेकंदांत नीट थांबते.
 पट्टी तुमच्या आवाजाबरोबर हलते, Esc बोलणे थांबवते, आणि शॉर्टकट तुम्ही निवडता. वेबसाइटवर प्रत्येक डिव्हाइससाठी मदत आहे.
 Mac ने Chrome बंद केले किंवा इंटरनेट क्षणभर गेले तरी Kotha आता मध्येच थांबत नाही. अ‍ॅपमध्ये सेटिंग, मदत आणि आवृत्तीची विंडो आहे.
 एकच विंडो सर्व परवानग्या घेते. मग Kotha मेनू बारमध्ये किंवा घड्याळाशेजारी थांबते, शब्द स्क्रीनच्या वर दिसतात, आणि ते संगणकाबरोबर उघडू शकते.
@@ -4107,6 +4173,8 @@ Gboard ના સેટિંગમાં *Languages* ખોલો અને ત
 મોકલી શકાયું નહીં. તમારું ઇમેઇલ સરનામું તપાસો અને થોડી વાર પછી ફરી પ્રયત્ન કરો.
 સંદેશ પહોંચ્યો કે નહીં તે જાણી શકાયું નહીં. ઇન્ટરનેટ તપાસો અથવા અમને ઇમેઇલ કરો.
 Kotha નાં બધાં વર્ઝન, સૌથી નવું પહેલાં.
+Rust માં નેટિવ રીતે ફરી બનાવાયું (5 MB, 24 MB RAM): વૉઇસ કમાન્ડ્સ (Kotha stop, Kotha open, Send now, Undo last), 11 ભાષાઓનું ઍપ ઇન્ટરફેસ, 100+ ભાષાઓ માટે વૈકલ્પિક ફ્રી Groq/Gemini AI અને ડેસ્કટૉપ તથા Chrome માં 4,208 અંગ્રેજી શબ્દો.
+હવે ચૂપચાપ અટકતું નથી: જો Chrome અવાજ સાંભળીને પણ શબ્દો ન મોકલે તો Kotha આપમેળે ફરી સાંભળવાનું શરૂ કરે છે અને 3 સેકન્ડમાં બંધ થાય છે.
 પટ્ટી તમારા અવાજ સાથે હલે છે, Esc બોલવાનું અટકાવે છે, અને શૉર્ટકટ તમે પસંદ કરો છો. વેબસાઇટ પર દરેક ઉપકરણ માટે મદદ છે.
 Mac Chrome બંધ કરે કે ઇન્ટરનેટ ક્ષણભર જાય તો Kotha હવે વચ્ચે અટકતું નથી. ઍપમાં સેટિંગ, મદદ અને વર્ઝનની વિન્ડો છે.
 એક જ વિન્ડો બધી મંજૂરી લે છે. પછી Kotha મેનૂ બારમાં કે ઘડિયાળની બાજુમાં રહે છે, શબ્દો સ્ક્રીનની ઉપર દેખાય છે, અને તે કમ્પ્યુટર સાથે ખૂલી શકે છે.
@@ -4228,6 +4296,8 @@ Gboard அமைப்புகளில் *Languages* திறந்து �
 அனுப்ப முடியவில்லை. உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்த்து, சற்று நேரம் கழித்து முயலுங்கள்.
 செய்தி வந்ததா என்று தெரியவில்லை. இணையத்தைச் சோதியுங்கள் அல்லது எங்களுக்கு மின்னஞ்சல் அனுப்புங்கள்.
 Kotha-வின் எல்லாப் பதிப்புகளும், புதியது முதலில்.
+Rust-இல் நேட்டிவாக மீண்டும் உருவாக்கப்பட்டது (5 MB, 24 MB RAM): குரல் கட்டளைகள் (Kotha stop, Kotha open, Send now, Undo last), 11 மொழி இடைமுகம், 100+ மொழிகளுக்கான விருப்ப இலவச Groq/Gemini AI மற்றும் டெஸ்க்டாப், Chrome இரண்டிலும் 4,208 ஆங்கிலச் சொற்கள்.
+இனி அமைதியாக உறையாது: Chrome குரலைக் கேட்டும் சொற்களைத் திருப்பி அனுப்பாவிட்டால் Kotha தானாக மீண்டு 3 வினாடிகளில் சுத்தமாக நிற்கும்.
 பட்டி உங்கள் குரலுடன் அசைகிறது, Esc நிறுத்துகிறது, குறுக்குவழியை நீங்களே தேர்ந்தெடுக்கலாம். ஒவ்வொரு சாதனத்துக்கும் தளத்தில் உதவி உள்ளது.
 Mac Chrome-ஐ மூடினாலும் இணையம் சற்று நின்றாலும் Kotha இனி பாதியில் நிற்காது. செயலியில் அமைப்புகள், உதவி, பதிப்பு ஆகியவற்றுக்கான சாளரம் உள்ளது.
 ஒரே சாளரம் அனுமதிகளைப் பெறுகிறது. பிறகு Kotha மெனு பட்டியில் அல்லது கடிகாரத்தின் அருகில் காத்திருக்கும், சொற்கள் திரையின் மேல் தெரியும், கணினியுடன் சேர்ந்து திறக்கவும் முடியும்.
@@ -4349,6 +4419,8 @@ Gboard సెట్టింగ్‌లలో *Languages* తెరిచి �
 పంపలేకపోయాం. మీ ఈమెయిల్ చిరునామా చూసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
 సందేశం చేరిందో లేదో తెలియలేదు. ఇంటర్నెట్ చూడండి లేదా మాకు ఈమెయిల్ చేయండి.
 Kotha అన్ని వెర్షన్లు, కొత్తది ముందు.
+Rust లో నేటివ్‌గా మళ్లీ నిర్మించబడింది (5 MB, 24 MB RAM): వాయిస్ కమాండ్స్ (Kotha stop, Kotha open, Send now, Undo last), 11 భాషల యాప్ ఇంటర్‌ఫేస్, 100+ భాషల కోసం ఐచ్ఛిక ఉచిత Groq/Gemini AI మరియు డెస్క్‌టాప్, Chrome లలో 4,208 ఇంగ్లీష్ పదాలు.
+ఇకపై నిశ్శబ్దంగా నిలిచిపోదు: Chrome మాట విని కూడా పదాలు పంపకపోతే Kotha స్వయంగా మళ్లీ ప్రారంభిస్తుంది మరియు 3 సెకన్లలో శుభ్రంగా ఆగుతుంది.
 పట్టీ మీ గొంతుతో పాటు కదులుతుంది, Esc ఆపుతుంది, షార్ట్‌కట్‌ను మీరే ఎంచుకుంటారు. ప్రతి పరికరానికి వెబ్‌సైట్‌లో సహాయం ఉంది.
 Mac Chrome ను మూసినా, ఇంటర్నెట్ కాసేపు పోయినా Kotha ఇక మధ్యలో ఆగదు. యాప్‌లో సెట్టింగ్‌లు, సహాయం, వెర్షన్ కోసం విండో ఉంది.
 ఒకే విండో అనుమతులు తీసుకుంటుంది. తర్వాత Kotha మెనూ బార్‌లో లేదా గడియారం పక్కన ఉంటుంది, మాటలు స్క్రీన్ పైన కనిపిస్తాయి, కంప్యూటర్‌తో పాటు తెరుచుకోగలదు.
@@ -4470,6 +4542,8 @@ Gboard ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ *Languages* ತೆರೆದ
 ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಪರಿಶೀಲಿಸಿ, ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 ಸಂದೇಶ ತಲುಪಿತೇ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ನಮಗೆ ಇಮೇಲ್ ಮಾಡಿ.
 Kotha ದ ಎಲ್ಲ ಆವೃತ್ತಿಗಳು, ಹೊಸದು ಮೊದಲು.
+Rust ನಲ್ಲಿ ನೇಟಿವ್ ಆಗಿ ಮರುನಿರ್ಮಿಸಲಾಗಿದೆ (5 MB, 24 MB RAM): ಧ್ವನಿ ಆದೇಶಗಳು (Kotha stop, Kotha open, Send now, Undo last), 11 ಭಾಷೆಗಳ ಆ್ಯಪ್ ಇಂಟರ್‌ಫೇಸ್, 100+ ಭಾಷೆಗಳಿಗೆ ಐಚ್ಛಿಕ ಉಚಿತ Groq/Gemini AI ಮತ್ತು ಡೆಸ್ಕ್‌ಟಾಪ್ ಹಾಗೂ Chrome ನಲ್ಲಿ 4,208 ಇಂಗ್ಲಿಷ್ ಪದಗಳು.
+ಇನ್ನು ಮೌನವಾಗಿ ಸ್ಥಗಿತಗೊಳ್ಳುವುದಿಲ್ಲ: Chrome ಧ್ವನಿ ಕೇಳಿಯೂ ಪದಗಳನ್ನು ಕಳುಹಿಸದಿದ್ದರೆ Kotha ತಾನಾಗಿಯೇ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ ಮತ್ತು 3 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ.
 ಪಟ್ಟಿ ನಿಮ್ಮ ಧ್ವನಿಯೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ, Esc ನಿಲ್ಲಿಸುತ್ತದೆ, ಶಾರ್ಟ್‌ಕಟ್ ಅನ್ನು ನೀವೇ ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ. ಪ್ರತಿ ಸಾಧನಕ್ಕೂ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಸಹಾಯವಿದೆ.
 Mac Chrome ಮುಚ್ಚಿದರೂ ಇಂಟರ್ನೆಟ್ ಸ್ವಲ್ಪ ಹೊತ್ತು ಹೋದರೂ Kotha ಈಗ ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲುವುದಿಲ್ಲ. ಆ್ಯಪ್‌ನಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್, ಸಹಾಯ ಮತ್ತು ಆವೃತ್ತಿಯ ವಿಂಡೋ ಇದೆ.
 ಒಂದೇ ವಿಂಡೋ ಅನುಮತಿಗಳನ್ನು ಪಡೆಯುತ್ತದೆ. ನಂತರ Kotha ಮೆನು ಬಾರ್‌ನಲ್ಲಿ ಅಥವಾ ಗಡಿಯಾರದ ಪಕ್ಕ ಇರುತ್ತದೆ, ಪದಗಳು ಪರದೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಕಾಣುತ್ತವೆ, ಕಂಪ್ಯೂಟರ್ ಜೊತೆಗೇ ತೆರೆಯಬಹುದು.
@@ -4591,6 +4665,8 @@ Gboard ക്രമീകരണത്തിൽ *Languages* തുറന്ന്
 അയയ്ക്കാനായില്ല. ഇമെയിൽ വിലാസം നോക്കി അൽപസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.
 സന്ദേശം എത്തിയോ എന്ന് ഉറപ്പില്ല. ഇന്റർനെറ്റ് നോക്കുക, അല്ലെങ്കിൽ ഞങ്ങൾക്ക് ഇമെയിൽ അയയ്ക്കുക.
 Kotha-യുടെ എല്ലാ പതിപ്പുകളും, പുതിയത് ആദ്യം.
+Rust-ൽ നേറ്റീവായി പുനർനിർമ്മിച്ചു (5 MB, 24 MB RAM): വോയ്സ് കമാൻഡുകൾ (Kotha stop, Kotha open, Send now, Undo last), 11 ഭാഷകളിലെ ആപ്പ് ഇന്റർഫേസ്, 100+ ഭാഷകൾക്കായി ഓപ്ഷണൽ സൗജന്യ Groq/Gemini AI, ഡെസ്ക്ടോപ്പിലും Chrome-ലും 4,208 ഇംഗ്ലീഷ് വാക്കുകൾ.
+ഇനി നിശബ്ദമായി സ്തംഭിക്കില്ല: Chrome ശബ്ദം കേട്ടിട്ടും വാക്കുകൾ തിരികെ നൽകുന്നില്ലെങ്കിൽ Kotha സ്വയം വീണ്ടെടുക്കുകയും 3 സെക്കൻഡിനുള്ളിൽ കൃത്യമായി നിർത്തുകയും ചെയ്യും.
 ബാർ നിങ്ങളുടെ ശബ്ദത്തിനൊപ്പം അനങ്ങുന്നു, Esc നിർത്തുന്നു, ഷോർട്ട്കട്ട് നിങ്ങൾ തന്നെ തിരഞ്ഞെടുക്കുന്നു. ഓരോ ഉപകരണത്തിനും വെബ്സൈറ്റിൽ സഹായമുണ്ട്.
 Mac Chrome അടച്ചാലും ഇന്റർനെറ്റ് അൽപനേരം പോയാലും Kotha ഇനി പാതിവഴിയിൽ നിൽക്കില്ല. ആപ്പിൽ ക്രമീകരണം, സഹായം, പതിപ്പ് എന്നിവയ്ക്ക് വിൻഡോയുണ്ട്.
 ഒരൊറ്റ വിൻഡോ അനുമതികൾ വാങ്ങുന്നു. പിന്നെ Kotha മെനു ബാറിലോ ക്ലോക്കിനടുത്തോ കാത്തിരിക്കും, വാക്കുകൾ സ്ക്രീനിനു മുകളിൽ കാണും, കമ്പ്യൂട്ടറിനൊപ്പം തുറക്കാനും കഴിയും.
@@ -4712,6 +4788,8 @@ Gboard සැකසීම්වල *Languages* විවෘත කර ඔබේ 
 යැවිය නොහැකි විය. ඔබේ විද්‍යුත් තැපැල් ලිපිනය බලා ටික වේලාවකින් නැවත උත්සාහ කරන්න.
 පණිවිඩය ලැබුණාදැයි තහවුරු නොවීය. අන්තර්ජාලය බලන්න, නැත්නම් අපට විද්‍යුත් තැපෑලක් එවන්න.
 Kotha හි සියලු අනුවාද, අලුත්ම එක මුලින්.
+Rust වලින් අලුතින් නිර්මාණය කරන ලදී (5 MB, 24 MB RAM): හඬ විධාන (Kotha stop, Kotha open, Send now, Undo last), භාෂා 11 ක අතුරුමුහුණත, භාෂා 100+ සඳහා විකල්ප නොමිලේ Groq/Gemini AI සහ ඩෙස්ක්ටොප් හා Chrome දෙකෙහිම ඉංග්‍රීසි වචන 4,208 ක්.
+නිහඬව හිරවීම තවදුරටත් නැත: Chrome හඬ අසා වචන නොඑවන්නේ නම් Kotha ස්වයංක්‍රීයව නැවත ක්‍රියාත්මක වන අතර තත්පර 3 කින් පිරිසිදුව නවතී.
 තීරුව ඔබේ හඬ සමඟ චලනය වේ, Esc නවත්වයි, කෙටිමඟ ඔබම තෝරයි. සෑම උපාංගයකටම වෙබ් අඩවියේ උදව් ඇත.
 Mac විසින් Chrome වැසුවත් අන්තර්ජාලය මොහොතකට ගියත් Kotha තවදුරටත් අතරමග නවතින්නේ නැත. යෙදුමේ සැකසීම්, උදව් සහ අනුවාදය සඳහා කවුළුවක් ඇත.
 එක් කවුළුවක් අවසර සියල්ල ගනී. ඉන්පසු Kotha මෙනු තීරුවේ හෝ ඔරලෝසුව අසල රැඳේ, වචන තිරයේ ඉහළින් පෙනේ, පරිගණකය සමඟම විවෘත විය හැකියි.

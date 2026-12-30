@@ -1,3 +1,6 @@
 node_modules/
-dist/
-bin/
+src-tauri/target/
+.DS_Store
+*.log
+proxy-worker/.wrangler/
+proxy-worker/.dev.vars

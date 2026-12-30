@@ -156,7 +156,7 @@ ${main}${path && (guide || !two) ? tongues(t, path === '/voice-typing' ? '/bangl
 </html>`;
 }
 
-const SPEAK = (t, mac) => t(`Click where you write, press ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} and speak. Press <kbd>Esc</kbd> to stop.`, `যেখানে লিখবেন সেখানে ক্লিক করুন, ${mac ? '<kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>K</kbd>' : '<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd>'} চেপে কথা বলুন। থামতে <kbd>Esc</kbd> চাপুন।`);
+const SPEAK = (t, mac) => t(`Click where you write, press ${mac ? '<kbd>⌥</kbd> <kbd>Space</kbd>' : '<kbd>Alt</kbd> <kbd>Space</kbd>'} and speak. Press <kbd>Esc</kbd> or say “Kotha stop” to finish.`, `যেখানে লিখবেন সেখানে ক্লিক করুন, ${mac ? '<kbd>⌥</kbd> <kbd>Space</kbd>' : '<kbd>Alt</kbd> <kbd>Space</kbd>'} চেপে কথা বলুন। থামতে <kbd>Esc</kbd> চাপুন বা মুখে “কথা স্টপ” বলুন।`);
 
 const keys = (...names) => names.map((name) => `<kbd>${name}</kbd>`).join(' ');
 const TOGGLE = (t) => t('Start and stop', 'চালু ও বন্ধ');
@@ -167,45 +167,60 @@ const copyButton = (copy, copied) => `<button id="copy" type="button" data-done=
 
 /** The ways to install Kotha, one tab each. */
 const WAYS = (t) => [
-  { id: 'windows', name: 'Windows', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Windows', 'Windows-এর জন্য Kotha'),
-    text: t('Types in every program on your computer. New versions install themselves.', 'কম্পিউটারের যেকোনো অ্যাপে লেখে। নতুন ভার্সন নিজে থেকেই বসে যায়।'),
+  { id: 'windows', name: 'Windows', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Windows (Rust · ~5 MB)', 'Windows-এর জন্য Kotha (Rust · ~৫ MB)'),
+    text: t('Lightweight native Rust app (~24 MB RAM) that types in every program. Works 100% free with zero API key, or add your own free Groq/Gemini key for 100+ languages.', 'হালকা নেটিভ Rust অ্যাপ (~২৪ MB RAM), কম্পিউটারের যেকোনো অ্যাপে লেখে। কোনো API Key ছাড়াই ফ্রি, চাইলে নিজের ফ্রি Groq/Gemini Key দিয়ে ১০০+ ভাষা ও AI মোড চালাতে পারবেন।'),
     files: [['Kotha-windows.exe', t('Download for Windows', 'Windows-এর জন্য ডাউনলোড')]],
-    need: t('Windows 10 or 11. Uses Chrome, or the Edge you already have.', 'Windows 10 বা 11। Chrome দিয়ে চলে, না থাকলে কম্পিউটারের Edge দিয়ে।'),
+    need: t('Windows 10 or 11. Zero-key mode uses Edge or Chrome; optional Groq/Gemini mode works anywhere.', 'Windows 10 বা 11। জিরো-কী মোড Edge বা Chrome দিয়ে চলে; অপশনাল Groq/Gemini মোড যেকোনো পিসিতে চলে।'),
     steps: [
       t('Open the file you downloaded.', 'ডাউনলোড করা ফাইলটা খুলুন।'),
       t('If a blue warning appears, choose <b>More info</b>, then <b>Run anyway</b>.', 'নীল সতর্কবার্তা এলে <b>More info</b>, তারপর <b>Run anyway</b> চাপুন।'),
-      t('A window shows what Kotha needs. Try your voice there, then choose <b>Done</b>.', 'একটা জানালায় দেখাবে Kotha-র কী কী লাগবে। ওখানেই কথা বলে দেখুন, তারপর <b>Done</b> চাপুন।'),
+      t('Follow the 1-minute Quick Setup checklist, test your mic, and choose your preferred app language.', '১ মিনিটের Quick Setup চেকলিস্ট দেখে মাইক টেস্ট করুন এবং পছন্দের অ্যাপের ভাষা বেছে নিন।'),
       SPEAK(t),
     ],
-    shortcuts: [[keys('Alt', 'Shift', 'K'), TOGGLE(t)], ESC(t), MOUSE(t, t('. The icon is beside the clock, sometimes behind the ^ arrow.', '। আইকনটা ঘড়ির পাশে, কখনো ^ তীরের ভেতরে।'))] },
-  { id: 'mac', name: 'Mac', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Mac', 'Mac-এর জন্য Kotha'),
-    text: t('Types in every program on your Mac. New versions install themselves.', 'Mac-এর যেকোনো অ্যাপে লেখে। নতুন ভার্সন নিজে থেকেই বসে যায়।'),
+    shortcuts: [
+      [keys('Alt', 'Space'), TOGGLE(t)],
+      ESC(t),
+      [keys('Alt', 'Shift', 'L'), t('Cycle your favorite languages while speaking', 'কথা বলার সময় পছন্দের ভাষায় সুইচ')],
+      [keys('Alt', 'Shift', 'V'), t('Re-paste your last dictation', 'শেষ লেখাটা আবার পেস্ট')],
+      [t('Voice commands', 'ভয়েস কমান্ড'), t('Say “Kotha stop”, “Kotha open”, “Send now”, or “Undo last”', 'মুখে বলুন “কথা স্টপ”, “কথা ওপেন”, “সেন্ড নাও” বা “মুছে ফেলো”')],
+      MOUSE(t, t('. The icon is beside the clock, sometimes behind the ^ arrow.', '। আইকনটা ঘড়ির পাশে, কখনো ^ তীরের ভেতরে।')),
+    ] },
+  { id: 'mac', name: 'Mac', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Mac (Rust · ~5 MB)', 'Mac-এর জন্য Kotha (Rust · ~৫ MB)'),
+    text: t('Ultra-light native Rust app (~5.2 MB, ~24 MB RAM) with direct CoreGraphics Unicode typing in every Mac app. Zero API key needed, plus optional free Groq/Gemini AI mode.', 'খুবই হালকা নেটিভ Rust অ্যাপ (~৫.২ MB, ~২৪ MB RAM), যেকোনো Mac অ্যাপে সরাসরি লেখে। কোনো API Key ছাড়াই ফ্রি, সাথে অপশনাল ফ্রি Groq/Gemini AI মোড।'),
     files: [['Kotha-mac-arm64.dmg', t('Apple chip (M1 or later)', 'Apple চিপ (M1 বা নতুন)')], ['Kotha-mac-x64.dmg', 'Intel']],
-    need: t('Needs Chrome or Edge. Not sure of your chip? Open the Apple menu and choose <b>About This Mac</b>.', 'Chrome বা Edge থাকতে হবে। কোন চিপ জানা না থাকলে Apple মেনু থেকে <b>About This Mac</b> খুলে দেখুন।'),
+    need: t('macOS 11+. Uses Chrome or Edge in Zero-Key mode. Not sure of your chip? Check <b>Apple menu → About This Mac</b>.', 'macOS 11+। জিরো-কী মোডে Chrome বা Edge লাগে। কোন চিপ জানা না থাকলে <b>Apple মেনু → About This Mac</b> দেখুন।'),
     steps: [
       t('Open the file and drag Kotha to <b>Applications</b>. Then open it from there.', 'ফাইলটা খুলে Kotha-কে <b>Applications</b>-এ টেনে আনুন। তারপর সেখান থেকে খুলুন।'),
       t('If the Mac stops it, open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>.', 'Mac আটকালে <b>System Settings</b> থেকে <b>Privacy &amp; Security</b>-তে গিয়ে <b>Open Anyway</b> চাপুন।'),
-      t('A window asks for the microphone and for typing in your apps. Choose <b>Allow</b> for each, then <b>Done</b>.', 'একটা জানালায় মাইক্রোফোন আর অন্য অ্যাপে লেখার অনুমতি চাইবে। দুটোতেই <b>Allow</b>, তারপর <b>Done</b> চাপুন।'),
+      t('In Quick Setup, allow <b>Accessibility</b> (auto-type) and <b>Microphone</b>, then test your voice in the live pad.', 'Quick Setup থেকে <b>Accessibility</b> (অটো-টাইপ) ও <b>Microphone</b> অনুমতি দিয়ে লাইভ প্যাডে টেস্ট করুন।'),
       SPEAK(t, true),
     ],
-    shortcuts: [[keys('⌥', '⇧', 'K'), TOGGLE(t)], ESC(t), MOUSE(t, t('. The icon is in the menu bar at the top.', '। আইকনটা উপরের মেনু বারে।'))] },
-  { id: 'linux', name: 'Linux', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Linux', 'Linux-এর জন্য Kotha'),
-    text: t('For Ubuntu, Debian and Mint. It tells you when a new version is ready.', 'Ubuntu, Debian ও Mint-এর জন্য। নতুন ভার্সন এলে নিজেই জানায়।'),
+    shortcuts: [
+      [keys('⌥', 'Space'), TOGGLE(t)],
+      ESC(t),
+      [keys('⌥', '⇧', 'L'), t('Cycle your favorite languages while speaking', 'কথা বলার সময় পছন্দের ভাষায় সুইচ')],
+      [keys('⌥', '⇧', 'V'), t('Re-paste your last dictation', 'শেষ লেখাটা আবার পেস্ট')],
+      [t('Voice commands', 'ভয়েস কমান্ড'), t('Say “Kotha stop”, “Kotha open”, “Send now”, or “Undo last”', 'মুখে বলুন “কথা স্টপ”, “কথা ওপেন”, “সেন্ড নাও” বা “মুছে ফেলো”')],
+      MOUSE(t, t('. The icon is in the menu bar at the top.', '। আইকনটা উপরের মেনু বারে।')),
+    ] },
+  { id: 'linux', name: 'Linux', sub: t('In every program', 'যেকোনো অ্যাপে'), title: t('Kotha for Linux (Rust · ~5 MB)', 'Linux-এর জন্য Kotha (Rust · ~৫ MB)'),
+    text: t('Lightweight native Rust .deb package for Ubuntu, Debian and Mint (X11 & Wayland). Free Zero-Key mode plus optional Groq/Gemini AI mode.', 'Ubuntu, Debian ও Mint-এর (X11 ও Wayland) জন্য হালকা নেটিভ Rust .deb প্যাকেজ। ফ্রি জিরো-কী মোড এবং অপশনাল Groq/Gemini AI মোড।'),
     files: [['Kotha-linux.deb', t('Download for Linux', 'Linux-এর জন্য ডাউনলোড')]],
-    need: t('Needs Chrome or Edge, on a 64-bit Intel or AMD computer.', 'Chrome বা Edge থাকতে হবে, আর ৬৪-বিটের Intel বা AMD কম্পিউটার।'),
+    need: t('64-bit Intel or AMD Linux with Chrome or Edge (plus <code>xdotool</code> on X11 or <code>wtype</code> on Wayland).', '৬৪-বিট Intel বা AMD Linux, Chrome বা Edge (X11-এ <code>xdotool</code> বা Wayland-এ <code>wtype</code>)।'),
     steps: [
       t('Open the file and choose <b>Install</b>, or run <code>sudo apt install ./Kotha-linux.deb</code>.', 'ফাইলটা খুলে <b>Install</b> চাপুন, অথবা <code>sudo apt install ./Kotha-linux.deb</code> চালান।'),
-      t('Click where you write, then press the shortcut, or click the Kotha mic if it is on your screen. Speak, then click <b>Stop</b>.', 'যেখানে লিখবেন সেখানে ক্লিক করুন। শর্টকাট চাপুন, অথবা স্ক্রিনে Kotha-র মাইক থাকলে তাতে ক্লিক করে কথা বলুন। থামতে <b>Stop</b> চাপুন।'),
-      t('The first time, newer systems ask for a permission. Turn on <b>Allow Remote Interaction</b> and choose <b>Share</b>. That lets Kotha type.', 'নতুন Linux প্রথমবার অনুমতি চায়। <b>Allow Remote Interaction</b> চালু করে <b>Share</b> চাপুন। এতেই Kotha লিখতে পারে।'),
+      t('Click where you write, then press <kbd>Alt</kbd> <kbd>Space</kbd>, or click the floating Kotha mic bar. Speak, then press <kbd>Esc</kbd> or say “Kotha stop”.', 'যেখানে লিখবেন সেখানে ক্লিক করে <kbd>Alt</kbd> <kbd>Space</kbd> চাপুন অথবা ভাসমান মাইক বারে ক্লিক করুন। থামতে <kbd>Esc</kbd> চাপুন বা “কথা স্টপ” বলুন।'),
+      t('On Wayland, install <code>wtype</code> (or allow remote input) so Kotha can type directly at your cursor.', 'Wayland-এ সরাসরি কার্সরে লেখার জন্য <code>wtype</code> ইনস্টল করুন বা রিমোট ইনপুট অনুমতি দিন।'),
     ],
     shortcuts: [
-      [keys('Alt', 'Shift', 'K'), TOGGLE(t)],
+      [keys('Alt', 'Space'), TOGGLE(t)],
       ESC(t),
-      MOUSE(t, t('. Right-clicking the mic does the same.', '। মাইকে ডান ক্লিক করলেও আসে।')),
-      [t('Shortcut does not respond?', 'শর্টকাট কাজ না করলে'), t('Newer systems block both. Add your own in the system’s keyboard settings, with the command <code>kotha-desktop --toggle</code>.', 'নতুন Linux দুটোই আটকে দেয়। সিস্টেমের কিবোর্ড সেটিংসে নিজের একটা শর্টকাট বানান, কমান্ড দিন <code>kotha-desktop --toggle</code>।')],
+      [keys('Alt', 'Shift', 'L'), t('Cycle your favorite languages while speaking', 'কথা বলার সময় পছন্দের ভাষায় সুইচ')],
+      [t('Voice commands', 'ভয়েস কমান্ড'), t('Say “Kotha stop”, “Kotha open”, “Send now”, or “Undo last”', 'মুখে বলুন “কথা স্টপ”, “কথা ওপেন”, “সেন্ড নাও” বা “মুছে ফেলো”')],
+      MOUSE(t, t('. You can also drag the floating mic bar anywhere on screen.', '। ভাসমান মাইক বারটা স্ক্রিনের যেকোনো জায়গায় টেনে রাখা যায়।')),
     ] },
-  { id: 'chrome', name: 'Chrome', sub: t('Only in the browser', 'শুধু ব্রাউজারে'), title: t('Kotha for Chrome', 'Chrome-এর জন্য Kotha'),
-    text: t('Puts a mic on every text box in Chrome, on any computer. It is not in the Chrome Web Store yet, so you add it by hand and download it again to update.', 'যেকোনো কম্পিউটারের Chrome-এ প্রতিটা টেক্সট বক্সে মাইক দেখায়। এখনো Chrome Web Store-এ নেই, তাই নিজে যোগ করতে হয়, আপডেটও নিজে নামাতে হয়।'),
+  { id: 'chrome', name: 'Chrome', sub: t('Only in the browser', 'শুধু ব্রাউজারে'), title: t('Kotha for Chrome (v1.8.2)', 'Chrome-এর জন্য Kotha (v1.8.2)'),
+    text: t('Updated to v1.8.2 with 4,208 mixed English words and duplicate-phrase protection. Puts a draggable mic on every text box in Chrome on any computer.', 'v1.8.2-তে আপডেট হয়েছে: ৪,২০৮টি মিশ্র ইংরেজি শব্দ ও ডুপ্লিকেট-মুক্ত লেখা। যেকোনো কম্পিউটারের Chrome-এ প্রতিটা টেক্সট বক্সে মাইক দেখায়।'),
     files: [['kotha.zip', t('Download for Chrome', 'Chrome-এর জন্য ডাউনলোড')]],
     need: t('Chrome 116 or later.', 'Chrome 116 বা তার পরের ভার্সন।'),
     steps: [
@@ -277,18 +292,18 @@ export function page(lang) {
   <h2>${t('It writes the way you talk', 'আপনি যেভাবে বলেন, সেভাবেই লেখে')}</h2>
   ${lang === 'bn' ? `<picture><source media="(prefers-reduced-motion:reduce)" srcset="/img/demo-still.webp"><img class="clip" src="/img/demo.webp" width="1440" height="741" loading="lazy" alt="${t('A chat. Spoken Bangla is typed into the message box, with the English words in English.', 'একটা চ্যাট। মুখে বলা বাংলা মেসেজ বক্সে লেখা হচ্ছে, ইংরেজি শব্দগুলো ইংরেজিতে।')}"></picture>` : ''}
   <div class="does">${[
-    ...t([[t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়।')], [t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')]], [[t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')], [t('English words stay English', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows 3,982 of them, the same in Chrome and in the Mac, Windows and Linux apps.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন ৩,৯৮২টা শব্দ Kotha চেনে, Chrome-এ আর Mac, Windows, Linux অ্যাপে একই।')]]),
+    ...t([[t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak — and pick from 11 interface languages in the desktop app.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়, আর ডেস্কটপ অ্যাপের গাইড ও মেনু ১১ ভাষায় চলে।')], [t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')]], [[t('Works in any text box', 'যেকোনো টেক্সট বক্সে চলে'), t('WhatsApp Web, Messenger, Gmail, comments, search and forms. It never appears on password fields.', 'WhatsApp Web, Messenger, Gmail, কমেন্ট, সার্চ আর ফর্মে। পাসওয়ার্ডের ঘরে কখনো আসে না।')], [t('English words stay English', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows 4,208 of them, the same in Chrome and in the Mac, Windows and Linux apps.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন ৪,২০৮টা শব্দ Kotha চেনে, Chrome-এ আর Mac, Windows, Linux অ্যাপে একই।')]]),
     [t('Adds your punctuation', 'বিরাম চিহ্ন নিজেই বসায়'), t('Pause, and it adds the mark your language uses: . ? ! or । or ؟ or 。 You can also say “comma” or “question mark”.', 'বাক্য শেষে একটু থামলে দাঁড়ি, প্রশ্নচিহ্ন বা বিস্ময়চিহ্ন বসে যায়। মুখে “কমা” বা “উদ্ধৃতি শুরু” বললেও বসে। অন্য ভাষায় সেই ভাষার চিহ্ন বসে, যেমন ؟ আর 。')],
-    ...t([[t('Bangla with English in it', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows 3,982 of them, the same in Chrome and in the Mac, Windows and Linux apps.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন ৩,৯৮২টা শব্দ Kotha চেনে, Chrome-এ আর Mac, Windows, Linux অ্যাপে একই।')]], [[t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়।')]]),
-    [t('No mouse needed', 'মাউস লাগে না'), t('Press <kbd>Ctrl</kbd> twice to start, and twice again to stop. <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> switches between your last two languages. If the mic is in the way, drag it.', '<kbd>Ctrl</kbd> দুবার চাপলে চালু, আবার দুবার চাপলে বন্ধ। <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> চাপলে শেষ দুই ভাষার মধ্যে বদলে যায়। মাইকটা টেনে যেখানে খুশি রাখা যায়।')],
-    [t('Banglish too', 'বাংলিশেও লেখে'), t('Speak Bangla and get it in English letters: “আজকের কাজটা শেষ” becomes “Ajker kaj ta shesh.”', 'বাংলায় বলুন, ইংরেজি অক্ষরে লেখা হবে: “আজকের কাজটা শেষ” হয়ে যাবে “Ajker kaj ta shesh.”')],
+    ...t([[t('Bangla with English in it', 'ইংরেজি শব্দ ইংরেজিতেই থাকে'), t('Speak Bangla with “meeting” or “office” in it, and those words are typed in English. It knows 4,208 of them, the same in Chrome and in the Mac, Windows and Linux apps.', 'বাংলার মধ্যে “মিটিং” বা “অফিস” বললে meeting, office লেখা হয়। এমন ৪,২০৮টা শব্দ Kotha চেনে, Chrome-এ আর Mac, Windows, Linux অ্যাপে একই।')]], [[t('Starts in your language', 'আপনার দেশের ভাষায় শুরু হয়'), t('Hindi in India, Urdu in Pakistan, Japanese in Japan. You can change it while you speak — and pick from 11 interface languages in the desktop app.', 'বাংলাদেশে বাংলা, ভারতে হিন্দি, পাকিস্তানে উর্দু, জাপানে জাপানি। কথা বলতে বলতেও ভাষা বদলানো যায়, আর ডেস্কটপ অ্যাপের গাইড ও মেনু ১১ ভাষায় চলে।')]]),
+    [t('Voice commands & shortcuts', 'ভয়েস কমান্ড ও শর্টকাট'), t('Desktop: press <kbd>Alt</kbd> <kbd>Space</kbd> to start, <kbd>Esc</kbd> to stop, or say “Kotha stop”, “Send now”, “Kotha open”, or “Undo last”. Chrome: press <kbd>Ctrl</kbd> twice.', 'ডেস্কটপে <kbd>Alt</kbd> <kbd>Space</kbd> চেপে শুরু, <kbd>Esc</kbd> চেপে বন্ধ—অথবা মুখে বলুন “কথা স্টপ”, “সেন্ড নাও”, “কথা ওপেন” বা “মুছে ফেলো”। Chrome-এ <kbd>Ctrl</kbd> দুবার।')],
+    [t('Banglish & optional free AI', 'বাংলিশ ও অপশনাল ফ্রি AI'), t('Speak Bangla in English letters (“Ajker kaj ta shesh.”), or add your own free Groq/Gemini key in the desktop app for 100+ languages & AI polish.', 'বাংলায় বলুন, বাংলিশে লেখা হবে (“Ajker kaj ta shesh.”)। আর ডেস্কটপ অ্যাপে ফ্রি Groq/Gemini Key দিলে ১০০+ ভাষা ও AI ক্লিনআপ পাবেন।')],
   ].map(([h, p]) => `<article><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
   ${tongues(t, '/', lang)}
 </section>
 
 <section class="wrap space" id="desktop">
-  <h2>${t('Type by voice in every program', 'কম্পিউটারের যেকোনো অ্যাপে মুখে বলে লিখুন')}</h2>
-  <p>${t('The Kotha app waits in your menu bar, or beside the clock on Windows. Click where you write, press the shortcut and speak: in Word, Telegram, Notes or a browser. A bar at the top shows what it hears, and the words land at the cursor.', 'Kotha অ্যাপ থাকে উপরের মেনু বারে, Windows-এ ঘড়ির পাশে। যেখানে লিখবেন সেখানে ক্লিক করে শর্টকাট চাপুন, তারপর কথা বলুন। Word, Telegram, Notes বা ব্রাউজার, কার্সর যেখানে সেখানেই লেখা উঠবে। কী শুনছে, তা স্ক্রিনের উপরে একটা বারে দেখা যায়।')}</p>
+  <h2>${t('Built in Rust: type by voice in every program (~5 MB)', 'Rust-এ তৈরি: যেকোনো অ্যাপে মুখে বলে লিখুন (~৫ MB)')}</h2>
+  <p>${t('The Kotha v1.8.2 desktop app is built natively in Rust + Tauri v2 (~5.2 MB bundle, ~24 MB RAM). It waits quietly in your menu bar or tray. Press <kbd>Alt</kbd> <kbd>Space</kbd> (<kbd>⌥</kbd> <kbd>Space</kbd> on Mac), speak naturally in Word, WhatsApp, Notion, Mail, Slack, or VS Code, and press <kbd>Esc</kbd> or say “Kotha stop” when done. Works 100% free with zero API key, or add your own free Groq/Gemini key locally for 100+ languages and AI cleanup.', 'Kotha v1.8.2 ডেস্কটপ অ্যাপটি নেটিভ Rust + Tauri v2 দিয়ে তৈরি (~৫.২ MB, ~২৪ MB RAM)। এটি চুপচাপ মেনু বার বা ট্রে-তে থাকে। <kbd>Alt</kbd> <kbd>Space</kbd> (Mac-এ <kbd>⌥</kbd> <kbd>Space</kbd>) চেপে Word, WhatsApp, Notion, Mail, Slack বা VS Code-এ কথা বলুন, আর থামতে <kbd>Esc</kbd> চাপুন বা “কথা স্টপ” বলুন। কোনো API Key ছাড়াই ফ্রি, চাইলে নিজের ফ্রি Groq/Gemini Key দিয়ে ১০০+ ভাষা ও AI ক্লিনআপ চালাতে পারবেন।')}</p>
   ${lang === 'bn' ? `<img class="clip" src="/img/desktop.webp" width="1440" height="821" loading="lazy" alt="${t('A letter in a writing program. The Kotha bar shows at the top of the screen while spoken Bangla is typed.', 'একটা লেখার অ্যাপে চিঠি। স্ক্রিনের উপরে Kotha-র বার ভাসছে, মুখে বলা বাংলা লেখা হচ্ছে।')}">` : screen(...examples[0])}
 </section>
 
@@ -353,7 +368,7 @@ export function local(lang) {
   const t = (english) => rich(LOCAL[lang].t(english));
   const [box, boxText, marks, marksText, start, startText, mouse, mouseText, every, everyText, whereTo, phone, yours, all, only, need, open, warning, allow, speak, macOpen, macStop, linuxOpen, linuxAsk, unzip, address, developer, load, microphone, copy, copied, voice, voiceText, onPhone, onPhoneText, warn, warnText, helps, tell, write] = rest;
   const examples = [example(lang), EXAMPLES[2], ...['es', 'hi', 'ar', 'ja'].filter((code) => code !== lang).slice(0, 3).map(example)];
-  const keysFor = (mac) => t(speak).replace('<kbd>K</kbd>', mac ? keys('⌥', '⇧', 'K') : keys('Alt', 'Shift', 'K'));
+  const keysFor = (mac) => t(speak).replace('<kbd>K</kbd>', mac ? keys('⌥', 'Space') : keys('Alt', 'Space'));
   const ways = [
     ['windows', 'Windows', all, [['Kotha-windows.exe', 'Windows']], [t(open), t(warning), t(allow), keysFor()]],
     ['mac', 'Mac', all, [['Kotha-mac-arm64.dmg', 'Apple (M1+)'], ['Kotha-mac-x64.dmg', 'Intel']], [t(macOpen), t(macStop), t(allow), keysFor(true)]],
@@ -422,9 +437,9 @@ export function privacy(lang) {
     title: t('Kotha privacy policy', 'Kotha-র গোপনীয়তা নীতি'),
     description: t('What Kotha does with your voice, your words and the messages you send us.', 'আপনার কণ্ঠ, লেখা আর আমাদের পাঠানো বার্তা নিয়ে Kotha কী করে।'),
     main: `<h1>${t('Privacy policy', 'গোপনীয়তা নীতি')}</h1>
-<p>${t('Last updated 30 December 2026. This covers the Kotha extension, the desktop app and this website. Kotha is made by SoftNove.', 'সর্বশেষ হালনাগাদ ৩০ ডিসেম্বর ২০২৬। Kotha এক্সটেনশন, ডেস্কটপ অ্যাপ আর এই ওয়েবসাইট, সবগুলোর জন্য এই নীতি। Kotha বানিয়েছে SoftNove।')}</p>
+<p>${t('Last updated 31 December 2026. This covers the Kotha extension, the Rust desktop app and this website. Kotha is made by SoftNove.', 'সর্বশেষ হালনাগাদ ৩১ ডিসেম্বর ২০২৬। Kotha এক্সটেনশন, Rust ডেস্কটপ অ্যাপ আর এই ওয়েবসাইট, সবগুলোর জন্য এই নীতি। Kotha বানিয়েছে SoftNove।')}</p>
 ${[
-    [t('In short', 'সংক্ষেপে'), t('Kotha never keeps your voice or your words. Neither the extension nor the app has a server of ours behind it, no analytics and no ads, and we do not sell data.', 'Kotha আপনার কণ্ঠ বা লেখা কখনো জমা রাখে না। এক্সটেনশন বা অ্যাপের পেছনে আমাদের কোনো সার্ভার নেই, কোনো অ্যানালিটিক্স বা বিজ্ঞাপনও নেই। আমরা তথ্য বিক্রি করি না।')],
+    [t('In short', 'সংক্ষেপে'), t('Kotha never keeps your voice or your words on any SoftNove server. Neither the extension nor the app has analytics or ads, and if you choose to add your own free Groq or Gemini API key, it stays strictly in your local config file on your computer.', 'Kotha আপনার কণ্ঠ বা লেখা কখনো SoftNove-এর কোনো সার্ভারে জমা রাখে না। এক্সটেনশন বা অ্যাপে কোনো অ্যানালিটিক্স বা বিজ্ঞাপন নেই। আপনি চাইলে নিজের ফ্রি Groq বা Gemini API Key যোগ করতে পারেন—সেটি শুধুমাত্র আপনার কম্পিউটারের লোকাল ফাইলেই থাকে।')],
     [t('Your voice', 'আপনার কণ্ঠ'), t('Kotha uses the microphone only after you start dictation, and stops when you press Stop or Esc, or leave the tab. The desktop app also stops after a minute without words, and it listens through the Chrome or Edge on your computer. Your browser sends the audio to its own speech service to turn it into text: Google for Chrome, Microsoft for Edge. Their privacy policies apply to that audio.', 'আপনি চালু করার পরেই Kotha মাইক্রোফোন ব্যবহার করে। Stop বা Esc চাপলে, কিংবা ট্যাব ছেড়ে গেলে থেমে যায়। ডেস্কটপ অ্যাপ এক মিনিট কথা না শুনলেও থামে, আর শোনে আপনার কম্পিউটারের Chrome বা Edge দিয়ে। অডিওটা লেখায় বদলাতে ব্রাউজার তার নিজের স্পিচ সার্ভিসে পাঠায়: Chrome হলে Google, Edge হলে Microsoft। ওই অডিওর বেলায় তাদের গোপনীয়তা নীতি চলে।')],
     [t('Your words', 'আপনার লেখা'), t('The words go into the text box you chose, or to your clipboard if you press Copy. The desktop app types wherever your cursor is, so look at the cursor before you speak. On Linux, and when typing is not allowed, it uses the clipboard. Kotha does not send your words anywhere.', 'লেখাটা আপনার বেছে নেওয়া টেক্সট বক্সে যায়, আর Copy চাপলে ক্লিপবোর্ডে। ডেস্কটপ অ্যাপ লেখে যেখানে কার্সর আছে সেখানে, তাই বলার আগে কার্সরটা দেখে নিন। Linux-এ, আর লেখার অনুমতি না থাকলে, অ্যাপটা ক্লিপবোর্ড ব্যবহার করে। Kotha আপনার লেখা আর কোথাও পাঠায় না।')],
     [t('The sites you visit', 'আপনি যেসব সাইটে যান'), t('Kotha runs on the pages you visit so it can show the mic and type into the text box you are using. To add a space where needed, it checks the character before the cursor. It does not collect page content or browsing history.', 'মাইক দেখাতে আর আপনার ব্যবহার করা টেক্সট বক্সে লিখতে Kotha সব পাতায় চলে। দরকারে ফাঁকা জায়গা বসাতে কার্সরের আগের অক্ষরটা দেখে। পাতার লেখা বা ব্রাউজিংয়ের ইতিহাস সংগ্রহ করে না।')],
@@ -523,7 +538,7 @@ ${list('ul', [
 ${list('ol', [
     t(`Clone the code: <code>git clone ${REPO}</code>`, `কোড clone করুন: <code>git clone ${REPO}</code>`),
     t('Open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, choose <b>Load unpacked</b> and pick the <code>extension</code> folder. There is no build step.', '<code>chrome://extensions</code> খুলে <b>Developer mode</b> চালু করুন, <b>Load unpacked</b> চেপে <code>extension</code> ফোল্ডারটা দেখিয়ে দিন। কোনো build লাগে না।'),
-    t('For the desktop app: <code>cd desktop</code>, <code>npm install</code>, then <code>npm start</code>. On a Mac, run <code>npm run helper</code> once before that.', 'ডেস্কটপ অ্যাপের জন্য: <code>cd desktop</code>, <code>npm install</code>, তারপর <code>npm start</code>। Mac-এ তার আগে একবার <code>npm run helper</code> চালান।'),
+    t('For the Rust + Tauri v2 desktop app: <code>cd desktop</code>, <code>npm install</code>, then <code>npm run dev</code> (requires Rust toolchain). Run <code>cd desktop/src-tauri && cargo test --release</code> for unit tests.', 'Rust + Tauri v2 ডেস্কটপ অ্যাপের জন্য: <code>cd desktop</code>, <code>npm install</code>, তারপর <code>npm run dev</code> (Rust ইনস্টল থাকতে হবে)। ইউনিট টেস্টের জন্য <code>cd desktop/src-tauri && cargo test --release</code> চালান।'),
   ])}
 <h2>${t('Good places to start', 'শুরু করার মতো কাজ')}</h2>
 ${list('ul', [

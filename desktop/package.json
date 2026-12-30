@@ -1,115 +1,14 @@
 {
   "name": "kotha-desktop",
-  "productName": "Kotha",
-  "version": "1.8.1",
-  "description": "Speak, and Kotha types in any app on your computer.",
-  "homepage": "https://kotha.softnove.com/",
-  "author": "SoftNove <support@softnove.com>",
+  "version": "1.8.2",
   "private": true,
-  "type": "module",
-  "main": "main.js",
+  "description": "Kotha — Ultra-lightweight Rust/Tauri AI Voice Writing Assistant (Bangla, English & Banglish)",
   "scripts": {
-    "start": "electron .",
-    "helper": "swiftc -O -target arm64-apple-macos12 type.swift -o bin/arm && swiftc -O -target x86_64-apple-macos12 type.swift -o bin/intel && lipo -create bin/arm bin/intel -output bin/kotha-type && rm bin/arm bin/intel",
-    "test": "node test/writer.test.mjs && electron test/app.mjs",
-    "package": "electron-builder --publish never"
-  },
-  "dependencies": {
-    "electron-updater": "^6.8.11",
-    "puppeteer-core": "^26.3.0"
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
   },
   "devDependencies": {
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0"
-  },
-  "build": {
-    "appId": "com.softnove.kotha",
-    "copyright": "SoftNove",
-    "files": [
-      "*.js",
-      "!sign.js",
-      "*.cjs",
-      "*.html",
-      "type.ps1",
-      "type-wayland.py",
-      "bin/kotha-type",
-      {
-        "from": "../extension",
-        "to": "extension",
-        "filter": [
-          "english-words.js",
-          "writing.js",
-          "local-language.js",
-          "offscreen.js",
-          "icons/*.png",
-          "fonts/*"
-        ]
-      }
-    ],
-    "asarUnpack": [
-      "type.ps1",
-      "type-wayland.py",
-      "bin/kotha-type"
-    ],
-    "afterSign": "./sign.js",
-    "publish": {
-      "provider": "github",
-      "owner": "roniahamed",
-      "repo": "kotha-voice-to-text"
-    },
-    "mac": {
-      "category": "public.app-category.productivity",
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "arm64",
-            "x64"
-          ]
-        },
-        {
-          "target": "zip",
-          "arch": [
-            "arm64",
-            "x64"
-          ]
-        }
-      ],
-      "artifactName": "Kotha-mac-${arch}.${ext}",
-      "identity": "-",
-      "hardenedRuntime": false,
-      "extendInfo": {
-        "LSUIElement": true,
-        "NSMicrophoneUsageDescription": "Kotha listens while you dictate, to turn your speech into text."
-      }
-    },
-    "win": {
-      "target": "nsis",
-      "artifactName": "Kotha-windows.${ext}"
-    },
-    "linux": {
-      "target": "deb",
-      "artifactName": "Kotha-linux.${ext}",
-      "category": "Utility",
-      "executableArgs": [
-        "--ozone-platform=x11"
-      ]
-    },
-    "deb": {
-      "depends": [
-        "xdotool",
-        "python3-gi",
-        "pkexec | policykit-1",
-        "libgtk-3-0",
-        "libnotify4",
-        "libnss3",
-        "libxss1",
-        "libxtst6",
-        "xdg-utils",
-        "libatspi2.0-0",
-        "libuuid1",
-        "libsecret-1-0"
-      ]
-    }
+    "@tauri-apps/cli": "^2.5.0"
   }
 }

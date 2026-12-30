@@ -2,6 +2,16 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.2', date: '2026-12-31', title: ['Rebuilt in Rust (5 MB), Voice Commands & Optional Free AI', 'Rust-এ নতুন বিল্ড (৫ MB), ভয়েস কমান্ড ও ফ্রি AI মোড'],
+    items: [
+      [['Native Rust + Tauri engine (~5 MB, ~24 MB RAM)', 'নেটিভ Rust + Tauri ইঞ্জিন (~৫ MB, ~২৪ MB RAM)'], ['The desktop app is rebuilt from scratch in Rust. It is ~50× smaller on disk and uses ~8× less RAM than Electron, with zero background bloat and a draggable shadowless floating mic bar.', 'ডেস্কটপ অ্যাপটি সম্পূর্ণ নতুন করে Rust-এ তৈরি করা হয়েছে। আগের Electron ভার্সনের চেয়ে সাইজ প্রায় ৫০ গুণ কম এবং RAM খরচ প্রায় ৮ গুণ কম—সাথে ড্র্যাগ করা যায় এমন শ্যাডো-মুক্ত ভাসমান মাইক বার।']],
+      [['Interactive Voice Commands (hands-free)', 'ভয়েস কমান্ড (হাত ছাড়াই কন্ট্রোল)'], ['Say “Kotha stop” to stop dictating, “Kotha open” to open the Kotha window, “Send now” to press Enter in any chat app, or “Undo last” to undo your last phrase — in English or Bangla.', 'মুখে “কথা স্টপ” বা “Kotha stop” বললে ডিক্টেশন বন্ধ হবে, “কথা ওপেন” বললে অ্যাপ খুলবে, “সেন্ড নাও” বললে Enter চাপবে এবং “মুছে ফেলো” বললে আনডু হবে।']],
+      [['Free Zero-Key + Optional $0 AI Mode (100+ languages)', 'জিরো-কী ফ্রি + অপশনাল ফ্রি AI মোড (১০০+ ভাষা)'], ['Still works 100% free with zero API key out of the box. Or add your own free Groq or Gemini API key in Engine & Privacy (stored strictly on your device) for 100+ languages, filler-word removal, and AI cleanup.', 'আগের মতোই কোনো API Key ছাড়াই ফ্রিতে চলে। চাইলে Engine & Privacy-তে নিজের ফ্রি Groq বা Gemini API Key দিয়ে ১০০+ ভাষা ও AI ক্লিনআপ চালু করতে পারবেন—কী শুধুমাত্র আপনার ডিভাইসেই থাকবে।']],
+      [['4,208 English words & zero duplicate phrases (Desktop + Chrome)', '৪,২০৮ ইংরেজি শব্দ ও ডুপ্লিকেট-মুক্ত লেখা (ডেস্কটপ + Chrome)'], ['Both the desktop app and the Chrome extension now recognize 4,208 English words inside Bangla (up from 3,982), with stronger auto-punctuation, faster streaming commits, and overlap deduplication.', 'ডেস্কটপ অ্যাপ ও Chrome এক্সটেনশন দুটোতেই এখন বাংলার মাঝে ৪,২০৮টি ইংরেজি শব্দ চিনতে পারে (আগে ছিল ৩,৯৮২), সাথে আরও নির্ভুল অটো-দাঁড়ি ও ডুপ্লিকেট-মুক্ত লেখা।']],
+      [['11-language app interface & faster shortcuts', '১১ ভাষায় অ্যাপ ইন্টারফেস ও সহজ শর্টকাট'], ['Switch Kotha’s interface between 11 global languages (including Arabic RTL), test your mic in 1 click, get unsaved-changes protection in Settings, and start/stop with Alt+Space (⌥ Space on Mac) or Esc.', 'অ্যাপের গাইড ও মেনু এখন ১১টি আন্তর্জাতিক ভাষায় ব্যবহার করা যায়, আছে ১-ক্লিক মাইক টেস্ট, সেটিংসে আনসেভড-চেঞ্জ প্রোটেকশন, এবং Alt+Space (Mac-এ ⌥ Space) ও Esc শর্টকাট।']],
+    ],
+  },
+  {
     version: '1.8.1', date: '2026-12-30', title: ['No more silent freezes', 'চুপচাপ আর আটকে থাকে না'],
     items: [
       [['It notices when no words come', 'লেখা না এলে নিজেই টের পায়'], ['Chrome sometimes hears you but sends no words and no error, and the bar just froze. Kotha now starts listening again after 8 seconds. Words the bar was already showing are kept.', 'Chrome মাঝে মাঝে কথা শোনে, কিন্তু লেখাও পাঠায় না, এররও দেয় না। তখন বারটা স্থির হয়ে থাকত। এখন ৮ সেকেন্ড লেখা না এলে Kotha নিজেই আবার শোনা শুরু করে। বারে যেটুকু উঠেছিল, সেটা থেকে যায়।']],

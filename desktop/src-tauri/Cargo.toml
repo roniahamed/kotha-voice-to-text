@@ -1,0 +1,40 @@
+[package]
+name = "kotha-desktop"
+version = "1.8.2"
+description = "Kotha — Ultra-lightweight AI Voice Writing Assistant"
+authors = ["SoftNove"]
+edition = "2021"
+
+[lib]
+name = "kotha_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "process", "io-util"] }
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls"] }
+cpal = "0.15"
+hound = "3.5"
+arboard = "3.4"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+regex = "1"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+enigo = "0.3"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true

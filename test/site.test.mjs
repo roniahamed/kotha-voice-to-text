@@ -66,7 +66,7 @@ for (const url of ['/', '/bn', '/review', '/bn/review', '/report', '/bn/report']
 // Every message Kotha can show is explained on the page of the device that shows it.
 const text = (page) => page.replace(/&amp;/g, '&');
 const messages = async (file) => [...(await readFile(new URL(file, import.meta.url), 'utf8')).match(/const ERRORS = \{[^]*?\n {2,4}?\};|const ERRORS = \{[^]*?\n\};/)[0].matchAll(/: '(.+)',/g)].map(([, message]) => message);
-for (const [file, devices] of [['../desktop/app.js', HELP.slice(0, 3)], ['../extension/content.js', HELP.slice(3)]]) for (const message of await messages(file)) for (const device of devices) {
+for (const [file, devices] of [['../extension/content.js', HELP.slice(3)]]) for (const message of await messages(file)) for (const device of devices) {
   if (/language/.test(message)) continue; // It says itself what to do.
   assert(text(html[device]).includes(message.split('. ')[0]), `${device} explains: ${message}`);
 }

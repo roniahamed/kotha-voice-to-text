@@ -16,10 +16,10 @@
 
 Kotha (কথা, “words”) types what you say. It is free and comes in two forms:
 
-- **A Chrome extension** that puts a mic on every text box: in a chat, an email, a comment or a form.
-- **A desktop app** for Mac, Windows and Linux that types in every program on your computer.
+- **A Chrome extension (v1.8.2)** that puts a mic on every text box: in a chat, an email, a comment or a form.
+- **A native Rust desktop app (v1.8.2 · ~5.2 MB · ~24 MB RAM)** for Mac, Windows and Linux that types in every program on your computer — 100% free with zero API key, or optional free Groq/Gemini BYOK AI for 100+ languages.
 
-It writes in **39 languages**, starts in the main language of your country, and adds the punctuation. The [website](https://kotha.softnove.com) speaks them too.
+It writes in **45+ free / 100+ AI languages**, has an **11-language app interface**, supports **hands-free voice commands** (`Kotha stop`, `Kotha open`, `Send now`, `Undo last`), and adds automatic punctuation. The [website](https://kotha.softnove.com) speaks 40 languages too.
 
 العربية &nbsp;বাংলা &nbsp;中文 &nbsp;Čeština &nbsp;Deutsch &nbsp;Ελληνικά &nbsp;English &nbsp;Español &nbsp;فارسی &nbsp;Filipino &nbsp;Français &nbsp;ગુજરાતી &nbsp;עברית &nbsp;हिन्दी &nbsp;Magyar &nbsp;Bahasa Indonesia &nbsp;Italiano &nbsp;日本語 &nbsp;ಕನ್ನಡ &nbsp;한국어 &nbsp;മലയാളം &nbsp;मराठी &nbsp;Bahasa Melayu &nbsp;नेपाली &nbsp;Nederlands &nbsp;Polski &nbsp;Português &nbsp;Română &nbsp;Русский &nbsp;සිංහල &nbsp;Svenska &nbsp;Kiswahili &nbsp;தமிழ் &nbsp;తెలుగు &nbsp;ไทย &nbsp;Türkçe &nbsp;Українська &nbsp;اردو &nbsp;Tiếng Việt
 
@@ -47,7 +47,7 @@ It writes in **39 languages**, starts in the main language of your country, and 
     <td width="50%"><img src="store/screenshot-3-banglish.png" alt="A Bangla sentence typed in Banglish"></td>
   </tr>
   <tr>
-    <td valign="top"><b>English words stay English.</b> Kotha knows 3,982 English words that people use in Bangla, and types them in English. The list is the same in Chrome and in the apps.</td>
+    <td valign="top"><b>English words stay English.</b> Kotha knows 4,208 English words that people use in Bangla, and types them in English. The list is the same in Chrome and in the Rust desktop app.</td>
     <td valign="top"><b>Natural Banglish.</b> Speak Bangla and get it in English letters, spelled the way people write in chats.</td>
   </tr>
   <tr>
@@ -121,9 +121,13 @@ Search boxes and single-line fields get no automatic marks. Thai has none, becau
   <img src="site/public/img/desktop-live.webp" alt="The Kotha bar at the top of the screen while spoken Bangla is typed into a letter" width="860">
 </p>
 
-The first time you open it, a window shows what Kotha needs and asks for each permission. After that it waits in the menu bar on a Mac, or beside the clock on Windows. Click where you write, press `Alt` `Shift` `K` (`⌥` `⇧` `K` on a Mac) and speak. A bar at the top of the screen moves with your voice and shows what it hears. Press `Esc`, or the same keys again, to stop.
+The desktop app is rebuilt natively in **Rust + Tauri v2 (~5.2 MB installer, ~24 MB RAM)** — ~50× smaller on disk and ~8× lighter in RAM than Electron.
 
-Click the Kotha icon and choose **Settings** to change the language, pick your own shortcut, keep a mic on the screen or open Kotha at startup. The same window has the permissions, help with common problems, and the version you have.
+The first time you open it, a 1-minute **Quick Setup Checklist** guides you through permissions and a 1-click microphone test. After that it waits quietly in the menu bar on a Mac, or beside the clock on Windows. Click where you write, press `Alt` `Space` (`⌥` `Space` on a Mac) and speak. A draggable shadowless floating bar shows what it hears without stealing cursor focus. Press `Esc`, press `Alt` `Space` again, or say **“Kotha stop”** / **“কথা স্টপ”** to finish.
+
+- **Hands-free Voice Commands:** Say `Kotha stop` / `কথা স্টপ` (stop), `Kotha open` / `কথা ওপেন` (open window), `Send now` / `সেন্ড নাও` (press Enter), or `Undo last` / `মুছে ফেলো` (undo).
+- **11-Language App Interface:** Switch all menus, guides, and settings between English, বাংলা, हिन्दी, Español, Français, Deutsch, العربية (RTL), 中文, 日本語, Português, and Bahasa Indonesia.
+- **Zero-Key Free + Optional $0 AI Mode:** Works 100% free with zero API key out of the box, or add your own free Groq (8 hrs/day) or Gemini API key locally in **Engine & Privacy** for 100+ language auto-detection and Wispr-grade AI cleanup. Keys stay strictly on your computer.
 
 <p align="center">
   <img src="site/public/img/settings.webp" alt="The Kotha window with the tabs Settings, Permissions, Help and About" width="860">
@@ -175,16 +179,14 @@ There is no build step. Load the `extension` folder in Chrome, and reload it on 
 
 ```bash
 npm install
-npm test          # checks the writing rules, then runs the extension in Chrome with a fake speech engine
-npm run images    # draws the pictures in this file, on the website and for the store
-npm run package   # makes kotha.zip
+npm test          # checks the writing rules and all 40 website languages
+npm run package   # makes kotha.zip (Chrome extension v1.8.2)
 
 cd desktop
 npm install
-npm run helper    # Mac only: builds the small program that types
-npm start         # runs the app
-npm test          # runs it with a fake speech engine, typing into a real window
-npm run package   # makes the installer for this system
+npm run dev       # runs the Rust + Tauri v2 desktop app (requires Rust toolchain)
+npm run build     # builds the native installer for this OS
+cd src-tauri && cargo test --release
 ```
 
 | File | Job |

@@ -1,73 +1,196 @@
-# Tests the desktop app on each system, letting it type into a real window, and builds the installers.
-# A tag such as v1.5.0 also makes the release, with the extension in it. Installed apps update from there.
+# Builds, tests, and releases Kotha Desktop (Rust + Tauri v2) and the Chrome extension across macOS, Windows, and Linux.
+# Pushing a v* tag (e.g. v1.8.2) publishes all installers, kotha.zip, and Electron-bridge latest*.yml manifests.
 name: Desktop app
+
 on:
   push:
     tags: ['v*']
-    branches: ['**']
-    paths: [desktop/**, extension/**, test/fake-engine.mjs, .github/workflows/desktop.yml]
-  pull_request: # Contributions are tested without access to the signing certificate.
+    branches: ['main']
+    paths: [desktop/**, extension/**, site/releases.js, .github/workflows/desktop.yml]
+  pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: desktop
+  verify:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: node test/writing.test.mjs && node test/site.test.mjs
-        working-directory: .
-      - run: npm ci
-      - if: runner.os == 'macOS'
-        run: mkdir bin && npm run helper
-      - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y xvfb openbox xdotool
-      - if: runner.os == 'Linux'
-        # The sandbox needs a setting that only the installed app has.
-        run: xvfb-run -a bash -c 'openbox & sleep 2; node test/writer.test.mjs && npx electron --no-sandbox --ozone-platform=x11 test/app.mjs'
-      - if: runner.os != 'Linux'
-        timeout-minutes: 5
-        run: npm test
-      - run: npm run package
+      - name: Run writing & 40-language website checks
+        run: node test/writing.test.mjs && node test/site.test.mjs
+
+  build-mac:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            arch: arm64
+          - target: x86_64-apple-darwin
+            arch: x64
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Install desktop dependencies & run Rust tests
+        working-directory: desktop
+        run: |
+          npm ci
+          if [ "${{ matrix.arch }}" = "arm64" ]; then
+            (cd src-tauri && cargo test --release)
+          fi
+      - name: Build native Rust .app bundle
+        working-directory: desktop
+        env:
+          MACOSX_DEPLOYMENT_TARGET: '11.0'
+        run: npx tauri build --target ${{ matrix.target }} --bundles app
+      - name: Sign & package DMG + Electron-bridge ZIP
+        working-directory: desktop
         env:
           KOTHA_CERTIFICATE: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.KOTHA_CERTIFICATE || '' }}
           KOTHA_CERTIFICATE_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.KOTHA_CERTIFICATE_PASSWORD || '' }}
+        run: |
+          mkdir -p dist
+          APP_PATH="src-tauri/target/${{ matrix.target }}/release/bundle/macos/Kotha.app"
+          if [ -n "$KOTHA_CERTIFICATE" ]; then
+            echo "$KOTHA_CERTIFICATE" | base64 --decode > cert.p12
+            security create-keychain -p "build-temp" build.keychain
+            security default-keychain -s build.keychain
+            security unlock-keychain -p "build-temp" build.keychain
+            security import cert.p12 -k build.keychain -P "$KOTHA_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "build-temp" build.keychain
+            IDENTITY=$(security find-identity -v -p codesigning build.keychain | head -n 1 | sed -n 's/.*"\(.*\)".*/\1/p')
+            if [ -n "$IDENTITY" ]; then
+              codesign --force --deep --options runtime --sign "$IDENTITY" "$APP_PATH"
+            fi
+            rm -f cert.p12
+          fi
+          # Create clean DMG via hdiutil (never blocks on Finder AppleScript in headless CI)
+          mkdir -p dmg-stage
+          cp -R "$APP_PATH" dmg-stage/
+          ln -s /Applications dmg-stage/Applications
+          hdiutil create -volname "Kotha" -srcfolder dmg-stage -ov -format UDZO "dist/Kotha-mac-${{ matrix.arch }}.dmg"
+          rm -rf dmg-stage
+          # Create ZIP for seamless v1.8.1 Electron -> v1.8.2 Rust auto-update bridge
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "dist/Kotha-mac-${{ matrix.arch }}.zip"
+          ls -lh dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.os }}
+          name: macos-${{ matrix.arch }}
           path: |
-            desktop/dist/*.dmg
-            desktop/dist/*.exe
-            desktop/dist/*.deb
-            desktop/dist/*.zip
-            desktop/dist/*.blockmap
-            desktop/dist/latest*.yml
+            desktop/dist/Kotha-mac-${{ matrix.arch }}.dmg
+            desktop/dist/Kotha-mac-${{ matrix.arch }}.zip
           if-no-files-found: error
+
+  build-windows:
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Install dependencies & run Rust tests
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          npm ci
+          Push-Location src-tauri
+          cargo test --release
+          Pop-Location
+      - name: Build Windows NSIS installer
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          npx tauri build --bundles nsis
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $exe = Get-ChildItem src-tauri\target\release\bundle\nsis\*.exe | Select-Object -First 1
+          Copy-Item $exe.FullName dist\Kotha-windows.exe
+          Get-ChildItem dist\
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: desktop/dist/Kotha-windows.exe
+          if-no-files-found: error
+
+  build-linux:
+    needs: verify
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Install Linux Tauri + audio dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev libxdo-dev libgtk-3-dev
+      - name: Install dependencies, run Rust tests & build .deb
+        working-directory: desktop
+        run: |
+          npm ci
+          (cd src-tauri && cargo test --release)
+          npx tauri build --bundles deb
+          mkdir -p dist
+          cp src-tauri/target/release/bundle/deb/*.deb dist/Kotha-linux.deb
+          ls -lh dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: desktop/dist/Kotha-linux.deb
+          if-no-files-found: error
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [build-mac, build-windows, build-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v5
         with:
           path: installers
           merge-multiple: true
-      - run: npm run package
-      - run: node store/notes.mjs "${GITHUB_REF_NAME#v}" > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" kotha.zip installers/* --title "Kotha ${GITHUB_REF_NAME#v}" --notes-file notes.md
+      - name: Package Chrome extension (kotha.zip)
+        run: npm run package
+      - name: Generate Electron v1.8.1 -> Rust v1.8.2 updater YAML bridge
+        run: node desktop/scripts/generate-electron-bridge-yml.mjs installers
+      - name: Generate release notes from site/releases.js
+        run: node store/notes.mjs "${GITHUB_REF_NAME#v}" > notes.md
+      - name: Publish GitHub Release
+        run: |
+          ls -lh kotha.zip installers/
+          gh release create "$GITHUB_REF_NAME" kotha.zip installers/* \
+            --title "Kotha ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

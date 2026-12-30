@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotha — AI Voice Assistant</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand-lockup">
+        <img src="./assets/Kotha.svg" alt="Kotha logo">
+        <div>
+          <div class="brand-title">Kotha</div>
+          <div class="brand-sub">by SoftNove</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="home" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          <span data-i18n="nav_studio">Studio</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav_settings">Settings</span>
+        </button>
+        <button class="nav-btn" data-tab="language" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span data-i18n="nav_languages">Languages</span>
+        </button>
+        <button class="nav-btn" data-tab="custom" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span data-i18n="nav_rules">Custom Rules</span>
+        </button>
+        <button class="nav-btn" data-tab="notes" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span data-i18n="nav_notes">Notes &amp; History</span>
+        </button>
+        <button class="nav-btn" data-tab="api" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="nav_engine">Engine &amp; Privacy</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="rail-lang-row">
+          <select id="rail-ui-lang" class="rail-lang-select" aria-label="App interface language"></select>
+          <button class="theme-btn" id="theme-toggle" type="button">Dark</button>
+        </div>
+        <div class="rail-meta">
+          <span id="rail-provider-badge">Free (No Key)</span>
+          <span>v1.8.2</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-inner">
+        <!-- TAB 1: STUDIO / HOME -->
+        <section class="panel active" id="tab-home">
+          <div class="studio-hero" id="studio-hero">
+            <div>
+              <div class="studio-status">
+                <span class="dot"></span>
+                <span id="studio-status-text" data-i18n="status_ready">Ready to write anywhere</span>
+              </div>
+              <h2 data-i18n="hero_title">Speak naturally, write cleanly in any app</h2>
+              <p class="studio-hint">
+                <span data-i18n="hero_hint_start">Start:</span> <span class="kbd-chip" id="hint-hotkey">Alt+Space</span>
+                · <span data-i18n="hero_hint_stop">Stop:</span> <span class="kbd-chip">Esc</span>
+                · <span data-i18n="hero_hint_lang">Language:</span> <span class="kbd-chip" id="hint-lang-hk">Alt+Shift+L</span>
+              </p>
+            </div>
+            <div class="studio-actions">
+              <button class="mic-cta" id="btn-toggle-rec" type="button" data-i18n="btn_start">Start dictating</button>
+              <button class="kbd-chip" id="btn-cycle-lang" type="button" style="cursor:pointer;">Auto · Smart</button>
+            </div>
+          </div>
+
+          <!-- First-Run / Setup Checklist (Localized in user's chosen App Language!) -->
+          <div class="setup-card" id="setup-card">
+            <div class="setup-head">
+              <div>
+                <strong data-i18n="setup_title">Quick Setup Checklist (1-minute setup)</strong>
+                <span class="field-help" style="margin-top:2px;" data-i18n="setup_sub">Once all items show a green check, you can dictate directly into Chrome, WhatsApp, Notes, VS Code, or any app.</span>
+              </div>
+              <button class="btn sm subtle" id="btn-dismiss-setup" type="button" data-i18n="btn_hide">Hide</button>
+            </div>
+            <div class="setup-steps">
+              <div class="setup-step">
+                <span class="step-badge" id="step-access-badge">!</span>
+                <div class="step-body">
+                  <strong data-i18n="step1_title">1. Auto-Type Permission Across All Apps</strong>
+                  <span id="step-access-desc">Checking permission…</span>
+                </div>
+                <button class="btn sm" id="btn-allow-access" type="button" data-i18n="btn_allow_access">Allow Auto-Paste</button>
+              </div>
+              <div class="setup-step">
+                <span class="step-badge ok" id="step-browser-badge">✓</span>
+                <div class="step-body">
+                  <strong data-i18n="step2_title">2. Free Speech Engine (Zero API Key)</strong>
+                  <span id="step-browser-desc">Checking Chrome/Edge…</span>
+                </div>
+                <button class="btn sm subtle" id="btn-goto-engine" type="button" data-i18n="btn_engine">Engine</button>
+              </div>
+              <div class="setup-step">
+                <span class="step-badge ok" id="step-mic-badge">✓</span>
+                <div class="step-body">
+                  <strong data-i18n="step3_title">3. Microphone Setup &amp; Test</strong>
+                  <span id="step-mic-desc" data-i18n="step3_desc">Check in 1 click that your microphone picks up clear voice input.</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn sm secondary" id="btn-quick-mic-test" type="button" data-i18n="btn_test_mic">Test Mic</button>
+                  <button class="btn sm subtle" id="btn-allow-mic" type="button" data-i18n="btn_mic_settings">Mic Settings</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="home-alert" class="notice" hidden></div>
+
+          <div class="metrics-row">
+            <div class="metric">
+              <strong id="stat-words">0</strong>
+              <span data-i18n="stat_words">Total words</span>
+            </div>
+            <div class="metric">
+              <strong id="stat-wpm">0</strong>
+              <span data-i18n="stat_wpm">Avg WPM</span>
+            </div>
+            <div class="metric">
+              <strong id="stat-saved">0m</strong>
+              <span data-i18n="stat_saved">Time saved</span>
+            </div>
+            <div class="metric">
+              <strong id="stat-streak">0d</strong>
+              <span data-i18n="stat_streak">Daily streak</span>
+            </div>
+          </div>
+
+          <h2 data-i18n="try_title">Live test pad (try here or in any other app)</h2>
+          <div class="sheet-box">
+            <textarea id="try-pad" rows="3" data-i18n-ph="try_placeholder" placeholder="Click here, press Alt+Space and speak…"></textarea>
+            <div class="btn-row">
+              <button class="btn sm secondary" id="btn-test-cursor-paste" type="button" data-i18n="btn_test_cursor">Test Auto-Type at Cursor</button>
+              <button class="btn sm subtle" id="btn-clear-try-pad" type="button" data-i18n="btn_clear">Clear</button>
+              <button class="btn sm subtle" id="btn-open-settings-quick" type="button" data-i18n="btn_all_settings">All Settings →</button>
+            </div>
+          </div>
+
+          <h2 data-i18n="quick_title">Quick controls</h2>
+          <div class="sheet-box">
+            <div class="row-grid">
+              <label class="field">
+                <span class="field-label" data-i18n="field_active_lang">Dictation language</span>
+                <select id="quick-language"></select>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="field_style">Writing style</span>
+                <select id="quick-style">
+                  <option value="clean">Clean &amp; natural (Wispr default)</option>
+                  <option value="professional">Professional email</option>
+                  <option value="casual">Casual chat (WhatsApp / Slack)</option>
+                  <option value="concise">Concise &amp; crisp</option>
+                  <option value="developer">Developer / Code mode</option>
+                  <option value="raw">Raw transcript (no rewrite)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="toggle-row" style="margin-top:12px;">
+              <div>
+                <div class="toggle-title" data-i18n="opt_auto_punct">Auto punctuation &amp; smart spacing</div>
+                <div class="toggle-desc" data-i18n="opt_auto_punct_desc">Automatically adds periods, question marks, commas, and clean spaces on pauses</div>
+              </div>
+              <input type="checkbox" id="quick-auto-punct">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_mix_en">Smart English words inside Bangla (5,000+ terms)</div>
+                <div class="toggle-desc" data-i18n="opt_mix_en_desc">Keeps English tech &amp; everyday words in English script when dictating in Bangla</div>
+              </div>
+              <input type="checkbox" id="quick-mix-english">
+            </div>
+          </div>
+
+          <h2 data-i18n="latest_title">Latest dictation</h2>
+          <div class="sheet-box" id="latest-box">
+            <div class="empty-state" id="latest-empty" data-i18n="latest_empty">No dictations yet. Click Start dictating or press Alt+Space.</div>
+            <div id="latest-content" hidden>
+              <p id="latest-text" style="white-space:pre-wrap;"></p>
+              <div class="btn-row">
+                <button class="btn sm subtle" id="btn-copy-latest" type="button" data-i18n="btn_copy">Copy text</button>
+                <button class="btn sm secondary" id="btn-repaste-latest" type="button" data-i18n="btn_repaste">Paste again</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: DEDICATED SETTINGS -->
+        <section class="panel" id="tab-settings">
+          <h1 data-i18n="settings_h1">Settings &amp; custom controls</h1>
+          <p class="lead" data-i18n="settings_lead">Configure your app language, microphone, punctuation, movable mic bar, and custom shortcuts.</p>
+
+          <h2 data-i18n="sec_app_lang">0. App Interface Language</h2>
+          <div class="sheet-box">
+            <label class="field">
+              <span class="field-label" data-i18n="field_ui_lang">Interface language (all guides, menus &amp; labels)</span>
+              <select id="opt-ui-lang"></select>
+              <span class="field-help" data-i18n="field_ui_lang_help">Choose your preferred language for Kotha's interface — separate from your spoken dictation language.</span>
+            </label>
+          </div>
+
+          <h2 data-i18n="sec_mic">1. Microphone &amp; Audio</h2>
+          <div class="sheet-box">
+            <label class="field">
+              <span class="field-label" data-i18n="field_mic">Input microphone (Bluetooth / AirPods fix)</span>
+              <select id="opt-mic"></select>
+              <span class="field-help" data-i18n="field_mic_help">Lock Built-in Mic while using AirPods speakers to prevent Bluetooth audio quality drop.</span>
+            </label>
+
+            <div class="mic-meter-row">
+              <button class="btn sm secondary" id="btn-test-mic" type="button" data-i18n="btn_test_mic_1s">Test Microphone (1s)</button>
+              <div class="mic-meter-track"><div class="mic-meter-fill" id="mic-meter-fill"></div></div>
+              <span class="mic-meter-label" id="mic-meter-label">Ready</span>
+            </div>
+
+            <div class="toggle-row" style="margin-top:12px;">
+              <div>
+                <div class="toggle-title" data-i18n="opt_whisper">Whisper / quiet room mode</div>
+                <div class="toggle-desc" data-i18n="opt_whisper_desc">Boosts mic gain softly so quiet speech stays clear and accurate</div>
+              </div>
+              <input type="checkbox" id="opt-whisper-mode">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_sound">Subtle sound chimes</div>
+                <div class="toggle-desc" data-i18n="opt_sound_desc">Plays a soft cue when dictation starts and stops</div>
+              </div>
+              <input type="checkbox" id="opt-sound-feedback">
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_writing">2. Writing, Punctuation &amp; Typing Mode</h2>
+          <div class="sheet-box">
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_auto_punct">Auto punctuation &amp; smart spacing</div>
+                <div class="toggle-desc" data-i18n="opt_auto_punct_desc">Automatically adds periods, question marks, commas, and clean spaces on pauses</div>
+              </div>
+              <input type="checkbox" id="opt-auto-punct">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_mix_en">Smart English words inside Bangla (5,000+ terms)</div>
+                <div class="toggle-desc" data-i18n="opt_mix_en_desc">Keeps English tech &amp; everyday words in English script when dictating in Bangla</div>
+              </div>
+              <input type="checkbox" id="opt-mix-english">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_ai_cleanup">AI text cleanup &amp; self-correction (Groq / Gemini)</div>
+                <div class="toggle-desc" data-i18n="opt_ai_cleanup_desc">Removes filler words, resolves self-corrections, and formats lists automatically</div>
+              </div>
+              <input type="checkbox" id="opt-ai-cleanup">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_voice_cmds">Interactive Voice Commands (hands-free control)</div>
+                <div class="toggle-desc" data-i18n="opt_voice_cmds_desc">Say “Kotha stop” / “কথা স্টপ” to stop, “Kotha open” / “কথা ওপেন” to open window, “Send now” / “সেন্ড নাও” to hit Enter, or “Undo last” / “মুছে ফেলো” to undo</div>
+                <div class="cmd-chips">
+                  <span class="cmd-chip">“Kotha stop” / “কথা স্টপ” → Stop</span>
+                  <span class="cmd-chip">“Kotha open” / “কথা ওপেন” → Open</span>
+                  <span class="cmd-chip">“Send now” / “সেন্ড নাও” → Enter</span>
+                  <span class="cmd-chip">“Undo last” / “মুছে ফেলো” → Undo</span>
+                </div>
+              </div>
+              <input type="checkbox" id="opt-voice-commands">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_auto_send">“Press Enter” voice auto-send</div>
+                <div class="toggle-desc" data-i18n="opt_auto_send_desc">Saying “press enter” or “সেন্ড করো” at the end automatically hits Enter</div>
+              </div>
+              <input type="checkbox" id="opt-auto-send">
+            </div>
+
+            <label class="field" style="margin-top:14px;">
+              <span class="field-label" data-i18n="field_typing_mode">Cross-app text typing method</span>
+              <select id="opt-typing-mode">
+                <option value="smart">Smart Hybrid (Recommended — Direct Unicode + Clipboard for long text)</option>
+                <option value="unicode">Direct Unicode Typing (Never touches clipboard)</option>
+                <option value="clipboard">Clipboard Paste (Cmd+V / Ctrl+V)</option>
+              </select>
+              <span class="field-help" id="typing-backend-help">Active backend: checking…</span>
+            </label>
+
+            <div class="toggle-row" style="margin-top:10px;">
+              <div>
+                <div class="toggle-title" data-i18n="opt_preserve_cb">Preserve clipboard on paste</div>
+                <div class="toggle-desc" data-i18n="opt_preserve_cb_desc">Automatically restores your previous clipboard contents after pasting</div>
+              </div>
+              <input type="checkbox" id="opt-preserve-clipboard">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_scratchpad">Voice scratchpad mode</div>
+                <div class="toggle-desc" data-i18n="opt_scratchpad_desc">Collects dictated notes inside Kotha Scratchpad instead of typing into other apps</div>
+              </div>
+              <input type="checkbox" id="opt-scratchpad-mode">
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_pill_hk">3. Movable Floating Mic Bar &amp; Custom Hotkeys</h2>
+          <div class="sheet-box">
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_show_pill">Show Floating Mic Bar (draggable anywhere)</div>
+                <div class="toggle-desc" data-i18n="opt_show_pill_desc">Shows live waveform &amp; transcript without stealing cursor focus from your active app</div>
+              </div>
+              <input type="checkbox" id="opt-floating-pill">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_always_pill">Keep movable mic button always on screen</div>
+                <div class="toggle-desc" data-i18n="opt_always_pill_desc">Keeps a compact floating mic badge on screen so you can click or drag it anytime</div>
+              </div>
+              <input type="checkbox" id="opt-always-pill">
+            </div>
+
+            <div class="row-grid-3" style="margin-top:14px;">
+              <label class="field">
+                <span class="field-label" data-i18n="hk_toggle">Start / Stop Hotkey</span>
+                <input type="text" id="opt-toggle-hotkey" placeholder="Alt+Space">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="hk_lang">Switch Language</span>
+                <input type="text" id="opt-lang-hotkey" placeholder="Alt+Shift+L">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="hk_repaste">Re-paste Last</span>
+                <input type="text" id="opt-repaste-hotkey" placeholder="Alt+Shift+V">
+              </label>
+            </div>
+            <span class="field-help" data-i18n="hk_help">Examples: Alt+Space, Alt+Shift+K, CmdOrCtrl+Shift+Space — takes effect immediately on Save. Press Esc while dictating to stop.</span>
+
+            <div class="dirty-banner" id="dirty-settings" hidden data-i18n="dirty_banner">You have unsaved changes — click Save to apply them.</div>
+            <div class="btn-row">
+              <button class="btn" id="btn-save-settings" type="button" data-i18n="btn_save_settings">Save &amp; Apply Settings</button>
+              <button class="btn subtle" id="btn-reset-pill" type="button" data-i18n="btn_reset_pill">Reset Mic Position</button>
+              <button class="btn subtle" id="btn-reset-stats" type="button" data-i18n="btn_reset_stats">Reset WPM Stats</button>
+              <button class="btn subtle" id="btn-show-setup" type="button" data-i18n="btn_show_setup">Show Setup Guide</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LANGUAGES & PROFILES -->
+        <section class="panel" id="tab-language">
+          <h1 data-i18n="lang_h1">Languages &amp; per-app profiles</h1>
+          <p class="lead" data-i18n="lang_lead">Supports 45+ curated languages in Free Instant mode and 100+ languages with Groq/Gemini Free.</p>
+
+          <div class="sheet-box">
+            <label class="field">
+              <span class="field-label" data-i18n="field_search_lang">Search &amp; choose dictation language</span>
+              <input type="search" id="lang-search" data-i18n-ph="ph_search_lang" placeholder="Search English, Bengali, Hindi, Spanish, Arabic, Japanese…">
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="field_selected_lang">Selected dictation language</span>
+              <select id="full-language"></select>
+              <span class="field-help" data-i18n="lang_help">In Free Instant mode, Auto follows your App Language; Groq Free &amp; Gemini Free unlock true 100+ language automatic detection.</span>
+            </label>
+
+            <div class="field" style="margin-top:12px;">
+              <span class="field-label" data-i18n="field_fav_langs">Quick-switch favorite languages (Alt+Shift+L)</span>
+              <div class="chip-wrap" id="fav-lang-chips"></div>
+              <div class="inline-add" style="grid-template-columns:1fr auto;">
+                <select id="fav-lang-picker" aria-label="Pick favorite language"></select>
+                <button class="btn sm secondary" id="btn-add-fav-lang" type="button" data-i18n="btn_add_fav">Add favorite</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_profiles">Per-app auto profiles (Power Mode)</h2>
+          <div class="sheet-box">
+            <p class="field-help" style="margin-top:0;" data-i18n="profiles_help">Automatically switches language &amp; writing style based on the active app.</p>
+            <div class="list-stack" id="profiles-list"></div>
+            <div class="inline-add-3">
+              <input type="text" id="new-profile-app" placeholder="App name (e.g. Slack)">
+              <select id="new-profile-lang"></select>
+              <select id="new-profile-style">
+                <option value="clean">Clean</option>
+                <option value="professional">Professional</option>
+                <option value="casual">Casual</option>
+                <option value="concise">Concise</option>
+                <option value="developer">Developer</option>
+                <option value="raw">Raw</option>
+              </select>
+              <button class="btn sm" id="btn-add-profile" type="button" data-i18n="btn_add">Add</button>
+            </div>
+          </div>
+
+          <div class="dirty-banner" id="dirty-language" hidden data-i18n="dirty_banner">You have unsaved changes — click Save to apply them.</div>
+          <div class="btn-row">
+            <button class="btn" id="btn-save-lang" type="button" data-i18n="btn_save_lang">Save language &amp; profiles</button>
+          </div>
+        </section>
+
+        <!-- TAB 4: CUSTOM RULES -->
+        <section class="panel" id="tab-custom">
+          <h1 data-i18n="rules_h1">Custom dictionary, replacements &amp; snippets</h1>
+          <p class="lead" data-i18n="rules_lead">Save personal names, brand spellings, and reusable voice templates — stored 100% locally.</p>
+
+          <div class="sheet-box">
+            <span class="field-label" data-i18n="field_dict">Personal dictionary (Whisper + AI spelling hints)</span>
+            <div class="chip-wrap" id="dict-chips"></div>
+            <div class="inline-add" style="grid-template-columns:1fr auto;">
+              <input type="text" id="new-dict-word" data-i18n-ph="ph_dict" placeholder="Add a brand, name, or technical term (e.g. SoftNove)">
+              <button class="btn sm" id="btn-add-dict" type="button" data-i18n="btn_add_word">Add word</button>
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_replacements">Custom word replacements (instant, works offline/zero-key)</h2>
+          <div class="sheet-box">
+            <div class="list-stack" id="replacements-list"></div>
+            <div class="inline-add">
+              <input type="text" id="new-rep-from" placeholder="Spoken word">
+              <input type="text" id="new-rep-to" placeholder="Replace with">
+              <button class="btn sm" id="btn-add-rep" type="button" data-i18n="btn_add">Add</button>
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_snippets">Voice snippets (instant text expansion)</h2>
+          <div class="sheet-box">
+            <div class="list-stack" id="snippets-list"></div>
+            <div class="inline-add">
+              <input type="text" id="new-snip-trigger" placeholder="Trigger phrase (e.g. my email)">
+              <input type="text" id="new-snip-expansion" placeholder="Full expanded text or link">
+              <button class="btn sm" id="btn-add-snip" type="button" data-i18n="btn_add">Add</button>
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_custom_ai">Custom AI writing instructions</h2>
+          <div class="sheet-box">
+            <label class="field">
+              <span class="field-label" data-i18n="field_custom_ai">Optional style instruction for Groq / Gemini AI mode</span>
+              <textarea id="opt-custom-instructions" data-i18n-ph="ph_custom_ai" placeholder="Example: Keep emails concise and professional."></textarea>
+            </label>
+          </div>
+
+          <div class="dirty-banner" id="dirty-custom" hidden data-i18n="dirty_banner">You have unsaved changes — click Save to apply them.</div>
+          <div class="btn-row">
+            <button class="btn" id="btn-save-custom" type="button" data-i18n="btn_save_rules">Save custom rules</button>
+            <button class="btn subtle" id="btn-export-json" type="button" data-i18n="btn_export">Export backup JSON</button>
+            <button class="btn subtle" id="btn-import-json" type="button" data-i18n="btn_import">Import JSON</button>
+          </div>
+          <textarea id="json-io-box" hidden placeholder="Paste backup JSON here and click Import JSON again…" style="margin-top:10px;"></textarea>
+        </section>
+
+        <!-- TAB 5: SCRATCHPAD & HISTORY -->
+        <section class="panel" id="tab-notes">
+          <h1 data-i18n="notes_h1">Voice scratchpad &amp; local history</h1>
+          <p class="lead" data-i18n="notes_lead">All history stays strictly on your device — nothing is ever uploaded to SoftNove servers.</p>
+
+          <div class="sheet-box">
+            <span class="field-label" data-i18n="field_scratchpad">Voice Scratchpad</span>
+            <textarea id="scratchpad-text" rows="6" data-i18n-ph="ph_scratchpad" placeholder="Enable Scratchpad mode to collect dictated notes here…"></textarea>
+            <div class="dirty-banner" id="dirty-notes" hidden data-i18n="dirty_banner">You have unsaved changes — click Save to apply them.</div>
+            <div class="btn-row">
+              <button class="btn sm" id="btn-save-scratchpad" type="button" data-i18n="btn_save_note">Save note</button>
+              <button class="btn sm subtle" id="btn-copy-scratchpad" type="button" data-i18n="btn_copy_all">Copy all</button>
+              <button class="btn sm danger" id="btn-clear-scratchpad" type="button" data-i18n="btn_clear_pad">Clear pad</button>
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_history">Recent dictations</h2>
+          <div class="list-stack" id="history-list"></div>
+          <div class="btn-row">
+            <button class="btn sm danger" id="btn-clear-history" type="button" data-i18n="btn_clear_history">Delete local history</button>
+          </div>
+        </section>
+
+        <!-- TAB 6: ENGINE & PRIVACY -->
+        <section class="panel" id="tab-api">
+          <h1 data-i18n="engine_h1">Speech engine &amp; privacy</h1>
+          <p class="lead" data-i18n="engine_lead">Start 100% free with zero API key, or add your own free Groq/Gemini key for Wispr-grade 100+ language AI cleanup.</p>
+
+          <div class="sheet-box">
+            <span class="field-label" data-i18n="field_choose_engine">Choose dictation engine</span>
+            <div class="seg-group" id="provider-group">
+              <button class="seg-btn" data-provider="free_browser" type="button">
+                <strong data-i18n="eng_free_title">Free Instant (No API Key)</strong>
+                <span data-i18n="eng_free_sub">Zero API key · Auto punctuation · Instant streaming</span>
+              </button>
+              <button class="seg-btn" data-provider="groq" type="button">
+                <strong data-i18n="eng_groq_title">Groq Free (BYOK · AI Mode)</strong>
+                <span data-i18n="eng_groq_sub">8 hrs/day free · Whisper Turbo · 100+ languages</span>
+              </button>
+              <button class="seg-btn" data-provider="gemini" type="button">
+                <strong data-i18n="eng_gemini_title">Gemini Free (BYOK · AI Mode)</strong>
+                <span data-i18n="eng_gemini_sub">Single-call 100+ languages &amp; AI rewrite</span>
+              </button>
+              <button class="seg-btn" data-provider="softnove_proxy" type="button">
+                <strong data-i18n="eng_proxy_title">SoftNove Proxy</strong>
+                <span data-i18n="eng_proxy_sub">Zero-key cloud AI quota · zero logging</span>
+              </button>
+            </div>
+
+            <div id="cfg-free" style="margin-top:14px;">
+              <div class="notice" style="margin-top:0;" data-i18n="eng_free_note">
+                No API key needed! Uses your system's Chrome/Edge engine plus Kotha's built-in smart punctuation &amp; 5,000+ word dictionary for free.
+              </div>
+            </div>
+
+            <div id="cfg-groq" style="margin-top:14px;" hidden>
+              <label class="field">
+                <span class="field-label">Your free Groq API key</span>
+                <input type="password" id="input-groq-key" placeholder="gsk_…">
+                <span class="field-help">Get a free key in 30s at <strong>console.groq.com/keys</strong> (no card required, 8 hrs/day audio free).</span>
+              </label>
+            </div>
+
+            <div id="cfg-gemini" style="margin-top:14px;" hidden>
+              <label class="field">
+                <span class="field-label">Your free Google Gemini API key</span>
+                <input type="password" id="input-gemini-key" placeholder="AIza…">
+                <span class="field-help">Get a free key at <strong>aistudio.google.com/apikey</strong> (single-call transcription + AI rewrite).</span>
+              </label>
+            </div>
+
+            <div id="cfg-proxy" style="margin-top:14px;" hidden>
+              <label class="field">
+                <span class="field-label">SoftNove Proxy URL</span>
+                <input type="url" id="input-proxy-url" placeholder="https://kotha-api.softnove.com">
+              </label>
+              <label class="field">
+                <span class="field-label">SoftNove Account Token (optional)</span>
+                <input type="password" id="input-proxy-token" placeholder="Optional Bearer token from accounts.softnove.com">
+              </label>
+            </div>
+
+            <div class="toggle-row" style="margin-top:14px;">
+              <div>
+                <div class="toggle-title" data-i18n="opt_zero_ret">Zero-retention privacy mode</div>
+                <div class="toggle-desc" data-i18n="opt_zero_ret_desc">When enabled, dictation history is never stored even on your local disk</div>
+              </div>
+              <input type="checkbox" id="opt-zero-retention">
+            </div>
+
+            <div id="api-test-result" class="notice" hidden></div>
+            <div class="dirty-banner" id="dirty-api" hidden data-i18n="dirty_banner">You have unsaved changes — click Save to apply them.</div>
+
+            <div class="btn-row">
+              <button class="btn" id="btn-save-api" type="button" data-i18n="btn_save_engine">Save engine settings</button>
+              <button class="btn secondary" id="btn-test-api" type="button" data-i18n="btn_test_conn">Test connection</button>
+            </div>
+          </div>
+
+          <h2 data-i18n="sec_guarantee">Lightweight &amp; privacy guarantee (Kotha v1.8.2 · Rust Engine)</h2>
+          <div class="sheet-box">
+            <p class="field-help" style="margin-top:0;white-space:pre-line;" data-i18n="guarantee_text"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="unsaved-modal" hidden role="dialog" aria-modal="true" aria-labelledby="unsaved-modal-title">
+    <div class="modal-card">
+      <h3 id="unsaved-modal-title" data-i18n="modal_unsaved_title">Unsaved changes</h3>
+      <p id="unsaved-modal-body" data-i18n="modal_unsaved_body">You changed settings on this page that haven't been saved yet. Do you want to save before leaving?</p>
+      <div class="modal-actions">
+        <button class="btn" id="modal-btn-save" type="button" data-i18n="modal_save_leave">Save &amp; Continue</button>
+        <button class="btn danger" id="modal-btn-discard" type="button" data-i18n="modal_discard_leave">Leave without saving</button>
+        <button class="btn subtle" id="modal-btn-stay" type="button" data-i18n="modal_stay">Stay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

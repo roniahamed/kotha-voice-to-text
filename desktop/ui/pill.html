@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <title>Kotha Pill</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Bengali", "Kohinoor Bangla", sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      background: transparent;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      max-height: 64px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 18px;
+      background: linear-gradient(150deg, #072923, #0d483b);
+      border: 1.5px solid rgba(173, 255, 206, 0.35);
+      color: #edf6f2;
+      transition: width 0.16s ease, border-radius 0.16s ease;
+    }
+    .pill.compact {
+      width: 158px;
+      min-height: 44px;
+      max-height: 44px;
+      border-radius: 999px;
+      padding: 0 10px 0 8px;
+    }
+    .pill.compact .waves,
+    .pill.compact .cancel {
+      display: none;
+    }
+    .drag-grip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 30px;
+      color: rgba(173, 255, 206, 0.65);
+      cursor: grab;
+      flex: none;
+      border-radius: 6px;
+    }
+    .drag-grip:hover {
+      color: #adffce;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .drag-grip:active {
+      cursor: grabbing;
+    }
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #adffce;
+      flex: none;
+    }
+    .pill.recording .dot {
+      background: #ff6259;
+      box-shadow: 0 0 0 4px rgba(255, 98, 89, 0.3);
+    }
+    .pill.processing .dot {
+      background: #fbbf24;
+    }
+    .pill.error .dot {
+      background: #ff7c70;
+    }
+    .waves {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+      flex: none;
+    }
+    .bar {
+      width: 3px;
+      height: 5px;
+      border-radius: 999px;
+      background: #adffce;
+      transition: height 65ms ease;
+    }
+    /* Two-line live transcript area — automatically shows the newest words cleanly without clipping */
+    .label {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #f4fbf7;
+      flex: 1;
+      min-width: 0;
+      max-height: 2.75em;
+      overflow-y: auto;
+      overflow-x: hidden;
+      word-break: break-word;
+      scrollbar-width: none;
+    }
+    .label::-webkit-scrollbar {
+      display: none;
+    }
+    .pill.compact .label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lang {
+      border: 0;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #adffce;
+      cursor: pointer;
+      flex: none;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .lang:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .cancel {
+      border: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      flex: none;
+    }
+    .cancel:hover {
+      background: rgba(255, 98, 89, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="pill recording" id="pill">
+      <div class="drag-grip" id="pill-drag" data-tauri-drag-region title="Drag to move anywhere">
+        <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true">
+          <circle cx="2.5" cy="2.5" r="1.3"/><circle cx="7.5" cy="2.5" r="1.3"/>
+          <circle cx="2.5" cy="7" r="1.3"/><circle cx="7.5" cy="7" r="1.3"/>
+          <circle cx="2.5" cy="11.5" r="1.3"/><circle cx="7.5" cy="11.5" r="1.3"/>
+        </svg>
+      </div>
+      <div class="left" id="pill-toggle" title="Click to start/stop · Drag to move">
+        <span class="dot"></span>
+        <div class="waves" id="waves">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+        <div class="label" id="pill-label" dir="auto">Listening…</div>
+      </div>
+      <button class="lang" id="pill-lang" title="Switch language (Alt+Shift+L)" type="button">Auto</button>
+      <button class="cancel" id="pill-cancel" title="Cancel (Esc)" type="button">×</button>
+    </div>
+  </div>
+
+  <script>
+    const tauri = window.__TAURI__;
+    const pill = document.getElementById("pill");
+    const label = document.getElementById("pill-label");
+    const langEl = document.getElementById("pill-lang");
+    const dragGrip = document.getElementById("pill-drag");
+    const toggleZone = document.getElementById("pill-toggle");
+    const bars = Array.from(document.querySelectorAll(".bar"));
+    const multipliers = [0.55, 0.92, 1.25, 0.86, 0.5];
+
+    function startWindowDrag() {
+      try {
+        if (tauri && tauri.window && tauri.window.getCurrentWindow) {
+          tauri.window.getCurrentWindow().startDragging();
+        }
+      } catch {}
+    }
+
+    function updateBars(level, state) {
+      bars.forEach((bar, i) => {
+        if (state === "recording") {
+          const jitter = 0.72 + Math.random() * 0.54;
+          const h = Math.max(5, Math.min(22, Math.round((5 + level * 18) * multipliers[i] * jitter)));
+          bar.style.height = h + "px";
+        } else if (state === "processing") {
+          bar.style.height = (7 + (i % 2) * 6) + "px";
+        } else {
+          bar.style.height = "5px";
+        }
+      });
+    }
+
+    if (tauri && tauri.event) {
+      tauri.event.listen("kotha:pill-state", ({ payload }) => {
+        const cls = "pill " + (payload.state || "idle") + (payload.compact ? " compact" : "");
+        pill.className = cls;
+        label.textContent = payload.compact ? "Kotha" : (payload.message || "");
+        // Always scroll to bottom so the newest words spoken are clearly visible!
+        label.scrollTop = label.scrollHeight;
+        if (payload.language) langEl.textContent = payload.language;
+        updateBars(payload.level || 0, payload.state);
+      });
+    }
+
+    dragGrip.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      startWindowDrag();
+    });
+
+    let downPos = null;
+    let didDrag = false;
+    toggleZone.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      downPos = { x: e.screenX, y: e.screenY };
+      didDrag = false;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!downPos || didDrag) return;
+      if (Math.hypot(e.screenX - downPos.x, e.screenY - downPos.y) > 5) {
+        didDrag = true;
+        downPos = null;
+        startWindowDrag();
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      if (downPos && !didDrag) {
+        if (tauri && tauri.core) tauri.core.invoke("toggle_dictation");
+      }
+      downPos = null;
+      didDrag = false;
+    });
+
+    langEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (tauri && tauri.core) tauri.core.invoke("cycle_language");
+    });
+
+    document.getElementById("pill-cancel").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (tauri && tauri.core) tauri.core.invoke("cancel_dictation");
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && tauri && tauri.core) {
+        tauri.core.invoke("cancel_dictation");
+      }
+    });
+  </script>
+</body>
+</html>

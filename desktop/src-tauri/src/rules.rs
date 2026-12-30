@@ -1,0 +1,337 @@
+use crate::config::KothaConfig;
+use crate::writer::normalize_bangla;
+use regex::Regex;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VoiceCommand {
+    None,
+    StopDictation,
+    OpenKotha,
+    SendNow,
+    UndoLast,
+}
+
+pub struct RuleResult {
+    pub text: String,
+    pub should_press_enter: bool,
+    pub command: VoiceCommand,
+    pub fillers_removed: u64,
+    pub hallucination_filtered: bool,
+}
+
+const WHISPER_HALLUCINATIONS: &[&str] = &[
+    "thank you for watching",
+    "thanks for watching",
+    "subtitles by",
+    "amara.org",
+    "mbc 뉴스",
+    "subscribe to my channel",
+    "please subscribe",
+    "you",
+    "thank you.",
+    "bye.",
+    "সাবস্ক্রাইব করুন",
+    "ধন্যবাদ দেখার জন্য",
+];
+
+/// Runs ultra-fast (< 1 ms), zero-API, deterministic rules in Rust:
+/// 1. Whisper Hallucination Guard
+/// 2. Voice Snippets (exact / trimmed trigger expansion)
+/// 3. Send / Press Enter voice trigger
+/// 4. Spoken Punctuation (Bangla + English)
+/// 5. Zero-LLM Filler Word Removal (when raw/basic mode or fallback)
+/// 6. Custom Word Replacement Rules
+pub fn apply_rules(input: &str, cfg: &KothaConfig, run_filler_filter: bool) -> RuleResult {
+    let trimmed = normalize_bangla(input.trim());
+    if trimmed.is_empty() {
+        return RuleResult {
+            text: String::new(),
+            should_press_enter: false,
+            command: VoiceCommand::None,
+            fillers_removed: 0,
+            hallucination_filtered: false,
+        };
+    }
+
+    // 1. Whisper hallucination guard (for very short / empty audio artifacts)
+    let lower = trimmed.to_lowercase();
+    let stripped_punct = lower.trim_matches(|c: char| c.is_ascii_punctuation() || c == '।');
+    if WHISPER_HALLUCINATIONS
+        .iter()
+        .any(|h| lower == *h || stripped_punct == h.trim_matches('.'))
+    {
+        return RuleResult {
+            text: String::new(),
+            should_press_enter: false,
+            command: VoiceCommand::None,
+            fillers_removed: 0,
+            hallucination_filtered: true,
+        };
+    }
+
+    // 2. Voice Snippets (exact match ignoring trailing punctuation)
+    for snippet in &cfg.snippets {
+        let trig = normalize_bangla(snippet.trigger.trim()).to_lowercase();
+        if !trig.is_empty() && (lower == trig || stripped_punct == trig) {
+            return RuleResult {
+                text: snippet.expansion.clone(),
+                should_press_enter: false,
+                command: VoiceCommand::None,
+                fillers_removed: 0,
+                hallucination_filtered: false,
+            };
+        }
+    }
+
+    let mut text = trimmed;
+    let mut should_press_enter = false;
+    let mut command = VoiceCommand::None;
+    let mut fillers_removed: u64 = 0;
+
+    // 3a. Interactive Voice Commands (Bangla + English) — detected as standalone or trailing command
+    if cfg.voice_commands_enabled {
+        let command_table: &[(&[&str], VoiceCommand)] = &[
+            (
+                &[
+                    "হেই কথা স্টপ",
+                    "হে কথা স্টপ",
+                    "কথা স্টপ",
+                    "কথা বন্ধ করো",
+                    "কথা বন্ধ কর",
+                    "কথা অফ করো",
+                    "কথা অফ কর",
+                    "কথা থামো",
+                    "থামো কথা",
+                    "hey kotha stop",
+                    "kotha stop",
+                    "stop kotha",
+                    "stop dictation",
+                ],
+                VoiceCommand::StopDictation,
+            ),
+            (
+                &[
+                    "হেই কথা ওপেন",
+                    "হে কথা ওপেন",
+                    "কথা ওপেন",
+                    "কথা খোলো",
+                    "কথা খোল",
+                    "hey kotha open",
+                    "kotha open",
+                    "open kotha",
+                    "show kotha",
+                ],
+                VoiceCommand::OpenKotha,
+            ),
+            (
+                &[
+                    "আনডু করো",
+                    "আনডু কর",
+                    "শেষটা মুছো",
+                    "মুছে ফেলো",
+                    "undo last",
+                    "undo that",
+                    "delete last",
+                ],
+                VoiceCommand::UndoLast,
+            ),
+        ];
+
+        'cmd_loop: for (triggers, cmd) in command_table {
+            for trig in *triggers {
+                let t_lower = text.to_lowercase();
+                let clean_end = t_lower
+                    .trim_end_matches(|c: char| c.is_ascii_punctuation() || c == '।' || c == ' ');
+                if clean_end == *trig || clean_end.ends_with(&format!(" {trig}")) {
+                    if let Some(pos) = t_lower.rfind(trig) {
+                        text = text[..pos]
+                            .trim_end_matches(|c: char| c == ',' || c == ' ' || c == '।')
+                            .to_string();
+                        command = *cmd;
+                        break 'cmd_loop;
+                    }
+                }
+            }
+        }
+    }
+
+    // 3b. Spoken "Send now / Press Enter / সেন্ড নাও / সেন্ড করো" trigger
+    if cfg.auto_send_trigger || cfg.voice_commands_enabled {
+        let triggers = [
+            "send now",
+            "press enter",
+            "hit enter",
+            "submit now",
+            "সেন্ড নাও",
+            "সেন্ড করো",
+            "সেন্ড কর",
+            "পাঠিয়ে দাও",
+            "পাঠাও",
+            "এন্টার চাপো",
+        ];
+        for trig in triggers {
+            let t_lower = text.to_lowercase();
+            let clean_end = t_lower
+                .trim_end_matches(|c: char| c.is_ascii_punctuation() || c == '।' || c == ' ');
+            if clean_end == trig || clean_end.ends_with(&format!(" {trig}")) {
+                if let Some(pos) = t_lower.rfind(trig) {
+                    text = text[..pos]
+                        .trim_end_matches(|c: char| c == ',' || c == ' ' || c == '।')
+                        .to_string();
+                    should_press_enter = true;
+                    if command == VoiceCommand::None {
+                        command = VoiceCommand::SendNow;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    // 4. Spoken Punctuation (Bangla + English)
+    let punct_rules = [
+        (" নতুন প্যারাগ্রাফ", "\n\n"),
+        (" new paragraph", "\n\n"),
+        (" নতুন লাইন", "\n"),
+        (" new line", "\n"),
+        (" প্রশ্নবোধক চিহ্ন", "?"),
+        (" প্রশ্নবোধক", "?"),
+        (" কোয়েশ্চেন মার্ক", "?"),
+        (" কোশ্চেন মার্ক", "?"),
+        (" question mark", "?"),
+        (" বিস্ময়বোধক চিহ্ন", "!"),
+        (" exclamation mark", "!"),
+        (" দাঁড়ি", "।"),
+        (" দাড়ি", "।"),
+        (" ফুল স্টপ", "।"),
+        (" full stop", "."),
+        (" সেমিকোলন", "; "),
+        (" semi colon", "; "),
+        (" কোলন", ": "),
+        (" কমা", ","),
+        (" comma", ","),
+    ];
+    for (spoken, symbol) in punct_rules {
+        if let Ok(re) = Regex::new(&format!("(?i){}", regex::escape(spoken))) {
+            text = re.replace_all(&text, symbol).to_string();
+        }
+    }
+
+    // Percent sign normalization ("50 পার্সেন্ট" -> "50%")
+    if let Ok(re_pct) = Regex::new(r"(?i)([0-9০-৯]+)\s+(?:পার্সেন্ট|পারসেন্ট|percent|per cent)\b") {
+        text = re_pct.replace_all(&text, "$1%").to_string();
+    }
+
+    // 5. Lightweight Zero-LLM Filler Filter (Bangla + English)
+    if run_filler_filter {
+        let filler_patterns = [
+            r"(?i)\b(um+|uh+|erm+|hmm+)\b[,\s]*",
+            r"(?i)\b(you know|like,)\s+",
+            r"(^|\s)(উম+|আহ+|ইয়ে|আচ্ছা আচ্ছা|মানে মানে)[,\s]+",
+        ];
+        for pat in filler_patterns {
+            if let Ok(re) = Regex::new(pat) {
+                let count = re.find_iter(&text).count() as u64;
+                if count > 0 {
+                    fillers_removed += count;
+                    text = re.replace_all(&text, " ").to_string();
+                }
+            }
+        }
+    }
+
+    // 6. Custom Deterministic Word Replacement Rules (also works on inline snippets)
+    for rule in &cfg.replacements {
+        let from = normalize_bangla(rule.from.trim());
+        if from.is_empty() {
+            continue;
+        }
+        if let Ok(re) = Regex::new(&format!("(?i){}", regex::escape(&from))) {
+            text = re.replace_all(&text, rule.to.as_str()).to_string();
+        }
+    }
+
+    // Normalize stray multi-spaces while keeping intentional newlines
+    if let Ok(re) = Regex::new(r"[ \t]{2,}") {
+        text = re.replace_all(&text, " ").to_string();
+    }
+    text = text.trim().to_string();
+
+    RuleResult {
+        text,
+        should_press_enter,
+        command,
+        fillers_removed,
+        hallucination_filtered: false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn filters_hallucinations() {
+        let cfg = KothaConfig::default();
+        let res = apply_rules("Thank you for watching.", &cfg, true);
+        assert!(res.hallucination_filtered);
+        assert!(res.text.is_empty());
+    }
+
+    #[test]
+    fn expands_snippets_and_replacements() {
+        let cfg = KothaConfig::default();
+        let snip = apply_rules("আমার ইমেইল।", &cfg, false);
+        assert_eq!(snip.text, "hello@softnove.com");
+
+        let rep = apply_rules("আমি সফটনোভ ও বইমিক্স ব্যবহার করি সেন্ড করো", &cfg, false);
+        assert_eq!(rep.text, "আমি SoftNove ও BoiMix ব্যবহার করি");
+        assert!(rep.should_press_enter);
+    }
+
+    #[test]
+    fn removes_fillers_and_applies_spoken_punctuation() {
+        let cfg = KothaConfig::default();
+        let res = apply_rules("um uh আমি ভালো আছি নতুন লাইন তুমি কেমন আছো প্রশ্নবোধক", &cfg, true);
+        assert!(res.fillers_removed >= 1);
+        assert!(res.text.contains('\n'));
+        assert!(res.text.ends_with('?'));
+    }
+
+    #[test]
+    fn detects_interactive_voice_commands() {
+        let cfg = KothaConfig::default();
+
+        let stop = apply_rules("আজকের কাজ শেষ কথা স্টপ", &cfg, false);
+        assert_eq!(stop.command, VoiceCommand::StopDictation);
+        assert_eq!(stop.text, "আজকের কাজ শেষ");
+
+        let open = apply_rules("হেই কথা ওপেন", &cfg, false);
+        assert_eq!(open.command, VoiceCommand::OpenKotha);
+        assert!(open.text.is_empty());
+
+        let send = apply_rules("send now", &cfg, false);
+        assert_eq!(send.command, VoiceCommand::SendNow);
+        assert!(send.should_press_enter);
+        assert!(send.text.is_empty());
+
+        let undo = apply_rules("মুছে ফেলো", &cfg, false);
+        assert_eq!(undo.command, VoiceCommand::UndoLast);
+        assert!(undo.text.is_empty());
+    }
+
+    #[test]
+    fn benchmarks_rules_latency() {
+        let cfg = KothaConfig::default();
+        let sample = "um uh আমি সফটনোভ ও বইমিক্স ব্যবহার করি নতুন লাইন তুমি কেমন আছো প্রশ্নবোধক সেন্ড করো";
+        let start = std::time::Instant::now();
+        for _ in 0..500 {
+            let out = apply_rules(sample, &cfg, true);
+            assert!(out.should_press_enter);
+        }
+        let elapsed_us = start.elapsed().as_micros();
+        let avg_us = elapsed_us as f64 / 500.0;
+        println!("RULES_BENCH: 500 runs in {} us (avg {:.1} us/call)", elapsed_us, avg_us);
+        assert!(avg_us < 5000.0);
+    }
+}

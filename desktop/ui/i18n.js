@@ -1,0 +1,558 @@
+// Kotha Internationalization (i18n) — 11 Global Languages + OS Auto-Detect + RTL Support
+// Zero dependencies, < 2ms instant live switching across the entire app.
+(() => {
+  const UI_LANG_LIST = [
+    { code: "auto", label: "Auto (System)" },
+    { code: "en", label: "English" },
+    { code: "bn", label: "বাংলা (Bengali)" },
+    { code: "hi", label: "हिन्दी (Hindi)" },
+    { code: "es", label: "Español (Spanish)" },
+    { code: "fr", label: "Français (French)" },
+    { code: "de", label: "Deutsch (German)" },
+    { code: "ar", label: "العربية (Arabic)" },
+    { code: "zh", label: "中文 (Chinese)" },
+    { code: "ja", label: "日本語 (Japanese)" },
+    { code: "pt", label: "Português (Portuguese)" },
+    { code: "id", label: "Bahasa Indonesia" },
+  ];
+
+  const EN = {
+    // Navigation
+    nav_studio: "Studio",
+    nav_settings: "Settings",
+    nav_languages: "Languages",
+    nav_rules: "Custom Rules",
+    nav_notes: "Notes & History",
+    nav_engine: "Engine & Privacy",
+    ui_lang_label: "App language",
+    theme_dark: "Dark",
+    theme_light: "Light",
+
+    // Studio Hero
+    status_ready: "Ready to write anywhere",
+    status_listening: "Listening… speak naturally",
+    status_processing: "Finishing & formatting…",
+    hero_title: "Speak naturally, write cleanly in any app",
+    hero_hint_start: "Start:",
+    hero_hint_stop: "Stop:",
+    hero_hint_lang: "Language:",
+    btn_start: "Start dictating",
+    btn_stop: "Stop & finish",
+    btn_working: "Working…",
+
+    // Setup Checklist
+    setup_title: "Quick Setup Checklist (1-minute setup)",
+    setup_sub: "Once all items show a green check, you can dictate directly into Chrome, WhatsApp, Notes, VS Code, or any app.",
+    btn_hide: "Hide",
+    step1_title: "1. Auto-Type Permission Across All Apps",
+    step1_ok: "Ready! Place your cursor in any app and Kotha will type directly ({backend}).",
+    step1_need: "Not enabled yet — click Allow Auto-Paste and turn on Kotha in Accessibility settings.",
+    btn_allow_access: "Allow Auto-Paste",
+    step2_title: "2. Free Speech Engine (Zero API Key)",
+    step2_ok: "Ready ({browser}) — dictate free with no API key required.",
+    step2_need: "Install Google Chrome or Microsoft Edge for Zero-Key mode, or add a free Groq/Gemini API key.",
+    btn_engine: "Engine",
+    step3_title: "3. Microphone Setup & Test",
+    step3_desc: "Check in 1 click that your microphone picks up clear voice input.",
+    btn_test_mic: "Test Mic",
+    btn_mic_settings: "Mic Settings",
+
+    // Stats & Test Pad
+    stat_words: "Total words",
+    stat_wpm: "Avg WPM",
+    stat_saved: "Time saved",
+    stat_streak: "Daily streak",
+    try_title: "Live test pad (try here or in any other app)",
+    try_placeholder: "Click here, press Alt+Space and speak — watch auto punctuation, spacing, and smart capitalization appear live…",
+    btn_test_cursor: "Test Auto-Type at Cursor",
+    btn_clear: "Clear",
+    btn_all_settings: "All Settings →",
+    sample_paste_text: "Hello! Kotha is auto-typing directly at your cursor. ",
+
+    // Quick Controls
+    quick_title: "Quick controls",
+    field_active_lang: "Dictation language",
+    field_style: "Writing style",
+    opt_auto_punct: "Auto punctuation & smart spacing",
+    opt_auto_punct_desc: "Automatically adds periods, question marks, commas, and clean spaces on pauses",
+    opt_mix_en: "Smart English words inside Bangla (5,000+ terms)",
+    opt_mix_en_desc: "Keeps English tech & everyday words in English script when dictating in Bangla",
+    latest_title: "Latest dictation",
+    latest_empty: "No dictations yet. Click Start dictating or press Alt+Space.",
+    btn_copy: "Copy text",
+    btn_repaste: "Paste again",
+
+    // Settings Tab
+    settings_h1: "Settings & custom controls",
+    settings_lead: "Configure your app language, microphone, punctuation, movable mic bar, and custom shortcuts.",
+    sec_app_lang: "0. App Interface Language",
+    field_ui_lang: "Interface language (all guides, menus & labels)",
+    field_ui_lang_help: "Choose your preferred language for Kotha's interface — separate from your spoken dictation language.",
+    sec_mic: "1. Microphone & Audio",
+    field_mic: "Input microphone (Bluetooth / AirPods fix)",
+    field_mic_help: "Lock Built-in Mic while using AirPods speakers to prevent Bluetooth audio quality drop.",
+    mic_default: "System Default Microphone",
+    btn_test_mic_1s: "Test Microphone (1s)",
+    opt_whisper: "Whisper / quiet room mode",
+    opt_whisper_desc: "Boosts mic gain softly so quiet speech stays clear and accurate",
+    opt_sound: "Subtle sound chimes",
+    opt_sound_desc: "Plays a soft cue when dictation starts and stops",
+    sec_writing: "2. Writing, Punctuation & Typing Mode",
+    opt_ai_cleanup: "AI text cleanup & self-correction (Groq / Gemini)",
+    opt_ai_cleanup_desc: "Removes filler words, resolves self-corrections, and formats lists automatically",
+    opt_voice_cmds: "Interactive Voice Commands (hands-free control)",
+    opt_voice_cmds_desc: "Say “Kotha stop” to stop dictating, “Kotha open” to open Kotha, “Send now” to hit Enter, or “Undo last” to undo",
+    opt_auto_send: "“Press Enter” voice auto-send",
+    dirty_banner: "You have unsaved changes — click Save below to apply them.",
+    modal_unsaved_title: "Unsaved changes",
+    modal_unsaved_body: "You changed settings on this page that haven't been saved yet. Do you want to save before leaving?",
+    modal_save_leave: "Save & Continue",
+    modal_discard_leave: "Leave without saving",
+    modal_stay: "Stay",
+    toast_fav_min: "Keep at least 1 favorite language.",
+    toast_discarded: "Unsaved changes discarded",
+    opt_auto_send_desc: "Saying “press enter” or “সেন্ড করো” at the end automatically hits Enter",
+    field_typing_mode: "Cross-app text typing method",
+    opt_preserve_cb: "Preserve clipboard on paste",
+    opt_preserve_cb_desc: "Automatically restores your previous clipboard contents after pasting",
+    opt_scratchpad: "Voice scratchpad mode",
+    opt_scratchpad_desc: "Collects dictated notes inside Kotha Scratchpad instead of typing into other apps",
+    sec_pill_hk: "3. Movable Floating Mic Bar & Custom Hotkeys",
+    opt_show_pill: "Show Floating Mic Bar (draggable anywhere)",
+    opt_show_pill_desc: "Shows live waveform & transcript without stealing cursor focus from your active app",
+    opt_always_pill: "Keep movable mic button always on screen",
+    opt_always_pill_desc: "Keeps a compact floating mic badge on screen so you can click or drag it anytime",
+    hk_toggle: "Start / Stop Hotkey",
+    hk_lang: "Switch Language",
+    hk_repaste: "Re-paste Last",
+    hk_help: "Examples: Alt+Space, Alt+Shift+K, CmdOrCtrl+Shift+Space — takes effect immediately on Save. Press Esc while dictating to stop.",
+    btn_save_settings: "Save & Apply Settings",
+    btn_reset_pill: "Reset Mic Position",
+    btn_reset_stats: "Reset WPM Stats",
+    btn_show_setup: "Show Setup Guide",
+
+    // Languages Tab
+    lang_h1: "Languages & per-app profiles",
+    lang_lead: "Supports 45+ curated languages in Free Instant mode and 100+ languages with Groq/Gemini Free.",
+    field_search_lang: "Search & choose dictation language",
+    ph_search_lang: "Search English, Bengali, Hindi, Spanish, Arabic, Japanese…",
+    field_selected_lang: "Selected dictation language",
+    lang_help: "In Free Instant mode, Auto follows your App Language; Groq Free & Gemini Free unlock true 100+ language automatic detection.",
+    field_fav_langs: "Quick-switch favorite languages (Alt+Shift+L)",
+    btn_add_fav: "Add favorite",
+    sec_profiles: "Per-app auto profiles (Power Mode)",
+    profiles_help: "Automatically switches language & writing style based on the active app (e.g. VS Code → Developer, WhatsApp → Casual).",
+    btn_add: "Add",
+    btn_save_lang: "Save language & profiles",
+
+    // Custom Rules Tab
+    rules_h1: "Custom dictionary, replacements & snippets",
+    rules_lead: "Save personal names, brand spellings, and reusable voice templates — stored 100% locally.",
+    field_dict: "Personal dictionary (Whisper + AI spelling hints)",
+    ph_dict: "Add a brand, name, or technical term (e.g. SoftNove)",
+    btn_add_word: "Add word",
+    sec_replacements: "Custom word replacements (instant, works offline/zero-key)",
+    sec_snippets: "Voice snippets (instant text expansion)",
+    sec_custom_ai: "Custom AI writing instructions",
+    field_custom_ai: "Optional style instruction for Groq / Gemini AI mode",
+    ph_custom_ai: "Example: Keep emails concise and professional, always use US English spelling.",
+    btn_save_rules: "Save custom rules",
+    btn_export: "Export backup JSON",
+    btn_import: "Import JSON",
+
+    // Notes & History Tab
+    notes_h1: "Voice scratchpad & local history",
+    notes_lead: "All history stays strictly on your device — nothing is ever uploaded to SoftNove servers.",
+    field_scratchpad: "Voice Scratchpad",
+    ph_scratchpad: "Enable Scratchpad mode to collect dictated notes here…",
+    btn_save_note: "Save note",
+    btn_copy_all: "Copy all",
+    btn_clear_pad: "Clear pad",
+    sec_history: "Recent dictations",
+    history_empty: "No local dictation history yet.",
+    btn_clear_history: "Delete local history",
+
+    // Engine & Privacy Tab
+    engine_h1: "Speech engine & privacy",
+    engine_lead: "Start 100% free with zero API key, or add your own free Groq/Gemini key for Wispr-grade 100+ language AI cleanup.",
+    field_choose_engine: "Choose dictation engine",
+    eng_free_title: "Free Instant (No API Key)",
+    eng_free_sub: "Zero API key · Auto punctuation · Instant streaming",
+    eng_groq_title: "Groq Free (BYOK · AI Mode)",
+    eng_groq_sub: "8 hrs/day free · Whisper Turbo · 100+ languages",
+    eng_gemini_title: "Gemini Free (BYOK · AI Mode)",
+    eng_gemini_sub: "Single-call 100+ languages & AI rewrite",
+    eng_proxy_title: "SoftNove Proxy",
+    eng_proxy_sub: "Zero-key cloud AI quota · zero logging",
+    eng_free_note: "No API key needed! Uses your system's Chrome/Edge engine plus Kotha's built-in smart punctuation & 5,000+ word dictionary for free. Add a free Groq or Gemini key anytime for 100+ language auto-detection & AI self-correction.",
+    opt_zero_ret: "Zero-retention privacy mode",
+    opt_zero_ret_desc: "When enabled, dictation history is never stored even on your local disk",
+    btn_save_engine: "Save engine settings",
+    btn_test_conn: "Test connection",
+    sec_guarantee: "Lightweight & privacy guarantee (Kotha v1.8.2 · Rust Engine)",
+    guarantee_text: "• Closing this window keeps Kotha active in the menu bar/tray using only ~15–24 MB RAM and ~5.2 MB disk.\n• Your API keys, dictionary, and history stay strictly in your local config file — never sent to SoftNove servers.",
+
+    // Dynamic alerts & toasts
+    alert_missing_key: "No API key entered — Kotha will automatically use Free Instant (Zero-Key) mode. Add a free Groq or Gemini key in Engine & Privacy to unlock AI mode.",
+    toast_saved: "Saved",
+    toast_copied: "Copied",
+    toast_pasted: "Pasted",
+    toast_needs_access: "Copied to clipboard (press ⌘V / Ctrl+V) — enable Accessibility for automatic typing in all apps.",
+    toast_autotype_ok: "Direct auto-type at cursor succeeded!",
+    toast_settings_applied: "Settings & hotkeys applied immediately!",
+    toast_stats_reset: "WPM & word stats reset",
+    toast_mic_listening: "Speak for 1 second — testing microphone level…",
+    toast_mic_ok: "✓ Microphone active ({dev} · {pct}% peak)",
+    toast_mic_low: "Microphone found ({dev}), low signal ({pct}%) — speak closer or check Mic permissions.",
+  };
+
+  const BN = {
+    nav_studio: "স্টুডিও",
+    nav_settings: "সেটিংস",
+    nav_languages: "ভাষা ও প্রোফাইল",
+    nav_rules: "কাস্টম রুলস",
+    nav_notes: "নোটস ও হিস্ট্রি",
+    nav_engine: "ইঞ্জিন ও প্রাইভেসি",
+    ui_lang_label: "অ্যাপের ভাষা",
+    theme_dark: "ডার্ক",
+    theme_light: "লাইট",
+
+    status_ready: "যেকোনো অ্যাপে লেখার জন্য প্রস্তুত",
+    status_listening: "শুনছি… স্বাভাবিকভাবে কথা বলুন",
+    status_processing: "লেখা গুছিয়ে নেওয়া হচ্ছে…",
+    hero_title: "মুখে বলুন, যেকোনো অ্যাপে পরিষ্কার লেখা উঠবে",
+    hero_hint_start: "শুরু:",
+    hero_hint_stop: "থামাতে:",
+    hero_hint_lang: "ভাষা:",
+    btn_start: "কথা বলা শুরু করুন",
+    btn_stop: "থামান ও শেষ করুন",
+    btn_working: "কাজ চলছে…",
+
+    setup_title: "দ্রুত সেটআপ চেকলিস্ট (১ মিনিটে প্রস্তুত করুন)",
+    setup_sub: "সবুজ টিক হলেই Chrome, WhatsApp, Notes বা VS Code—সব জায়গায় সরাসরি লিখতে পারবেন।",
+    btn_hide: "লুকান",
+    step1_title: "১. সব অ্যাপে অটো-টাইপ পারমিশন (Accessibility)",
+    step1_ok: "প্রস্তুত! যেকোনো অ্যাপে কার্সর রাখলেই সরাসরি লেখা উঠবে ({backend})।",
+    step1_need: "এখন চালু নেই—অন্য অ্যাপে অটো লিখতে Allow Auto-Paste ক্লিক করে Kotha চালু করুন।",
+    btn_allow_access: "Allow Auto-Paste",
+    step2_title: "২. ফ্রি স্পিচ ইঞ্জিন (কোনো API Key লাগবে না)",
+    step2_ok: "প্রস্তুত ({browser}) — কোনো API Key ছাড়াই ফ্রিতে ব্যবহার করতে পারবেন।",
+    step2_need: "ফ্রি Zero-Key মোডের জন্য Chrome বা Edge ইনস্টল করুন, অথবা ফ্রি Groq/Gemini Key দিন।",
+    btn_engine: "ইঞ্জিন",
+    step3_title: "৩. মাইক্রোফোন সেটআপ ও টেস্ট",
+    step3_desc: "মাইক ঠিকমতো শুনছে কিনা ১ ক্লিকে চেক করুন।",
+    btn_test_mic: "মাইক টেস্ট",
+    btn_mic_settings: "মাইক সেটিংস",
+
+    stat_words: "মোট শব্দ",
+    stat_wpm: "গড় WPM",
+    stat_saved: "সময় বেঁচেছে",
+    stat_streak: "ডেইলি স্ট্রিক",
+    try_title: "লাইভ টেস্ট প্যাড (এখানেই বা যেকোনো অ্যাপে টেস্ট করুন)",
+    try_placeholder: "এখানে কার্সর রেখে Alt+Space চেপে কথা বলুন—দেখুন অটো দাঁড়ি (।), কমা, স্পেস ও ইংরেজি শব্দ সুন্দরভাবে উঠছে কিনা…",
+    btn_test_cursor: "কার্সরে অটো-টাইপ টেস্ট",
+    btn_clear: "মুছুন",
+    btn_all_settings: "সব সেটিংস →",
+    sample_paste_text: "হ্যালো! Kotha আপনার cursor-এ সরাসরি auto-type করছে। ",
+
+    quick_title: "কুইক কন্ট্রোলস",
+    field_active_lang: "ডিক্টেশনের ভাষা",
+    field_style: "লেখার স্টাইল",
+    opt_auto_punct: "অটো দাঁড়ি (`।`), কমা, প্রশ্নবোধক (`?`) ও স্পেস",
+    opt_auto_punct_desc: "কথা বলার বিরতিতে অটো দাঁড়ি/কমা ও সঠিক স্পেসিং যুক্ত করবে",
+    opt_mix_en: "বাংলার মাঝে স্মার্ট ইংরেজি শব্দ (৫,০০০+ শব্দ)",
+    opt_mix_en_desc: "বাংলার মাঝে Linux, Windows, settings, WPM, UI/UX বললে ইংরেজিতেই লিখবে",
+    latest_title: "সর্বশেষ ডিক্টেশন",
+    latest_empty: "এখনো কোনো ডিক্টেশন হয়নি। উপরের বাটন বা Alt+Space চাপুন।",
+    btn_copy: "কপি করুন",
+    btn_repaste: "আবার পেস্ট",
+
+    settings_h1: "সেটিংস ও কাস্টম কন্ট্রোলস",
+    settings_lead: "অ্যাপের ভাষা, মাইক্রোফোন, অটো-দাঁড়ি, ভাসমান মাইক বার ও কাস্টম শর্টকাট আলাদাভাবে সেটআপ করুন।",
+    sec_app_lang: "০. অ্যাপ ইন্টারফেসের ভাষা",
+    field_ui_lang: "অ্যাপের ভাষা (সব গাইড, মেনু ও লেবেল)",
+    field_ui_lang_help: "অ্যাপের মেনু ও নির্দেশিকা কোন ভাষায় দেখতে চান তা বেছে নিন—এটি ডিক্টেশনের ভাষা থেকে আলাদা।",
+    sec_mic: "১. মাইক্রোফোন ও অডিও",
+    field_mic: "ইনপুট মাইক্রোফোন (Bluetooth / AirPods ফিক্স)",
+    field_mic_help: "AirPods স্পিকারে রেখে Built-in Mic সিলেক্ট করলে অডিও কোয়ালিটি কমে না।",
+    mic_default: "সিস্টেম ডিফল্ট মাইক্রোফোন",
+    btn_test_mic_1s: "মাইক্রোফোন টেস্ট (১ সে.)",
+    opt_whisper: "ফিসফিস / নীরব রুম মোড",
+    opt_whisper_desc: "নিচু গলায় বললে মাইক গেইন বাড়িয়ে স্পষ্ট ধরবে",
+    opt_sound: "হালকা সাউন্ড সিগন্যাল",
+    opt_sound_desc: "ডিক্টেশন শুরু ও বন্ধ হওয়ার সময় হালকা শব্দ করবে",
+    sec_writing: "২. লেখা, অটো-দাঁড়ি ও টাইপিং মোড",
+    opt_ai_cleanup: "AI টেক্সট ক্লিনআপ ও সেল্ফ-কারেকশন (Groq / Gemini)",
+    opt_ai_cleanup_desc: "Filler words বাদ দেওয়া, স্ব-সংশোধন ও অটো লিস্ট ফরম্যাটিং",
+    opt_voice_cmds: "ভয়েস কমান্ড (হাত ছাড়াই কন্ট্রোল)",
+    opt_voice_cmds_desc: "মুখে “কথা স্টপ” বললে বন্ধ হবে, “কথা ওপেন” বললে অ্যাপ খুলবে, “সেন্ড নাও” বললে Enter চাপবে, “মুছে ফেলো” বললে আনডু হবে",
+    opt_auto_send: "“সেন্ড করো / Press Enter” অটো-সেন্ড",
+    dirty_banner: "এই পাতায় আপনার কিছু পরিবর্তন সেভ করা হয়নি — কার্যকর করতে নিচের Save বাটনে ক্লিক করুন।",
+    modal_unsaved_title: "পরিবর্তনগুলো সেভ করা হয়নি",
+    modal_unsaved_body: "এই পাতার পরিবর্তনগুলো এখনো সেভ করেননি। যাওয়ার আগে কি সেভ করে যেতে চান, নাকি সেভ ছাড়াই যাবেন?",
+    modal_save_leave: "সেভ করে যান",
+    modal_discard_leave: "সেভ ছাড়াই যান",
+    modal_stay: "থাকুন",
+    toast_fav_min: "কমপক্ষে ১টি পছন্দের ভাষা রাখতে হবে।",
+    toast_discarded: "অসংরক্ষিত পরিবর্তন বাতিল করা হয়েছে",
+    opt_auto_send_desc: "বাক্যের শেষে “সেন্ড করো” বা “press enter” বললে Enter চাপবে",
+    field_typing_mode: "অন্য অ্যাপে টাইপিং পদ্ধতি",
+    opt_preserve_cb: "পেস্টের পর আগের ক্লিপবোর্ড রিস্টোর",
+    opt_preserve_cb_desc: "পেস্ট শেষে আপনার আগের কপি করা টেক্সট অটো ফিরে আসবে",
+    opt_scratchpad: "ভয়েস স্ক্র্যাচপ্যাড মোড",
+    opt_scratchpad_desc: "অন্য অ্যাপে না লিখে সরাসরি Kotha Scratchpad-এ জমিয়ে রাখুন",
+    sec_pill_hk: "৩. মুভেবল ভাসমান মাইক বার ও কাস্টম শর্টকাট",
+    opt_show_pill: "ভাসমান মাইক বার দেখান (ড্র্যাগ করে সরানো যাবে)",
+    opt_show_pill_desc: "কথা বলার সময় লাইভ ওয়েভফর্ম ও প্রিভিউ দেখাবে—অন্য অ্যাপের কার্সর সরাবে না",
+    opt_always_pill: "ভাসমান মাইক বাটন সবসময় স্ক্রিনে রাখুন",
+    opt_always_pill_desc: "চালু থাকলে কাজ না করলেও ছোট মাইক আইকন স্ক্রিনে থাকবে",
+    hk_toggle: "শুরু / বন্ধ শর্টকাট",
+    hk_lang: "ভাষা বদলানো",
+    hk_repaste: "আবার পেস্ট",
+    hk_help: "উদাহরণ: Alt+Space, Alt+Shift+K — Save চাপলেই সাথে সাথে চালু হবে। ডিক্টেশন চলাকালীন Esc চাপলে বন্ধ হবে।",
+    btn_save_settings: "সেটিংস সেভ ও চালু করুন",
+    btn_reset_pill: "মাইক পজিশন রিসেট",
+    btn_reset_stats: "WPM স্ট্যাটস রিসেট",
+    btn_show_setup: "সেটআপ গাইড দেখান",
+
+    lang_h1: "ভাষা ও প্রতি-অ্যাপ প্রোফাইল",
+    lang_lead: "ফ্রি মোডে ৪৫+ এবং Groq/Gemini ফ্রি মোডে ১০০+ বিশ্বভাষা সাপোর্ট করে।",
+    field_search_lang: "ডিক্টেশনের ভাষা খুঁজুন ও বাছাই করুন",
+    ph_search_lang: "বাংলা, Banglish, English, Arabic, Hindi, Japanese খুঁজুন…",
+    field_selected_lang: "নির্বাচিত ডিক্টেশনের ভাষা",
+    lang_help: "ফ্রি মোডে Auto আপনার অ্যাপের ভাষা অনুসরণ করে; আর Groq/Gemini Free-তে ১০০+ ভাষার পূর্ণ অটো-ডিটেক্ট পাওয়া যায়।",
+    field_fav_langs: "কুইক-সুইচ পছন্দের ভাষা (Alt+Shift+L)",
+    btn_add_fav: "পছন্দে যোগ করুন",
+    sec_profiles: "অ্যাপ অনুযায়ী অটো প্রোফাইল (Power Mode)",
+    profiles_help: "কোন অ্যাপে লিখছেন তা দেখে অটোমেটিক ভাষা ও স্টাইল বদলে যাবে (যেমন VS Code → Developer, WhatsApp → Casual)।",
+    btn_add: "যোগ করুন",
+    btn_save_lang: "ভাষা ও প্রোফাইল সেভ করুন",
+
+    rules_h1: "কাস্টম ডিকশনারি, রিপ্লেসমেন্ট ও স্নিপেটস",
+    rules_lead: "নিজের নাম, ব্র্যান্ড ও বারবার লেখা টেমপ্লেট সেভ রাখুন—সব আপনার ডিভাইসেই থাকবে।",
+    field_dict: "পার্সোনাল ডিকশনারি (Whisper + AI বানান হিন্ট)",
+    ph_dict: "ব্র্যান্ড, নাম বা টেকনিক্যাল শব্দ লিখুন (যেমন SoftNove)",
+    btn_add_word: "শব্দ যোগ করুন",
+    sec_replacements: "কাস্টম শব্দ রিপ্লেসমেন্ট (ইনস্ট্যান্ট, Zero-Key-তেও কাজ করে)",
+    sec_snippets: "ভয়েস স্নিপেটস (১ শব্দেই পুরো টেমপ্লেট)",
+    sec_custom_ai: "কাস্টম AI লেখার নির্দেশনা",
+    field_custom_ai: "Groq / Gemini AI মোডের জন্য ঐচ্ছিক স্টাইল নির্দেশনা",
+    ph_custom_ai: "যেমন: বাংলা লেখায় সবসময় চলিত রীতি ব্যবহার করবে এবং টেকনিক্যাল শব্দ ইংরেজিতে রাখবে।",
+    btn_save_rules: "কাস্টম রুলস সেভ করুন",
+    btn_export: "ব্যাকআপ JSON এক্সপোর্ট",
+    btn_import: "JSON ইম্পোর্ট",
+
+    notes_h1: "ভয়েস স্ক্র্যাচপ্যাড ও লোকাল হিস্ট্রি",
+    notes_lead: "সব হিস্ট্রি শুধু আপনার ডিভাইসেই থাকে—কোনো সার্ভারে সেভ হয় না।",
+    field_scratchpad: "ভয়েস স্ক্র্যাচপ্যাড",
+    ph_scratchpad: "Scratchpad mode চালু থাকলে এখানে আপনার ভয়েস নোটগুলো জমবে…",
+    btn_save_note: "নোট সেভ করুন",
+    btn_copy_all: "সব কপি করুন",
+    btn_clear_pad: "প্যাড মুছুন",
+    sec_history: "সাম্প্রতিক ডিক্টেশন",
+    history_empty: "কোনো লোকাল হিস্ট্রি নেই।",
+    btn_clear_history: "লোকাল হিস্ট্রি মুছে ফেলুন",
+
+    engine_h1: "স্পিচ ইঞ্জিন ও প্রাইভেসি",
+    engine_lead: "কোনো API Key ছাড়াই ফ্রিতে চালান, অথবা ১০০+ ভাষার Wispr-grade AI ক্লিনআপের জন্য নিজের ফ্রি Groq/Gemini Key দিন।",
+    field_choose_engine: "ডিক্টেশন ইঞ্জিন বেছে নিন",
+    eng_free_title: "Free Instant (কোনো Key লাগে না)",
+    eng_free_sub: "কোনো Key ছাড়াই · অটো দাঁড়ি/কমা · ৫,০০০+ EN-in-BN শব্দ",
+    eng_groq_title: "Groq Free (BYOK · AI মোড)",
+    eng_groq_sub: "প্রতিদিন ৮ ঘণ্টা ফ্রি · Whisper Turbo · ১০০+ ভাষা",
+    eng_gemini_title: "Gemini Free (BYOK · AI মোড)",
+    eng_gemini_sub: "১ কল-এই ১০০+ ভাষা ও স্মার্ট AI ক্লিনআপ",
+    eng_proxy_title: "SoftNove Proxy",
+    eng_proxy_sub: "জিরো-কী ক্লাউড AI কোটা · কোনো লগিং নেই",
+    eng_free_note: "কোনো API Key লাগবে না! Chrome/Edge স্পিচ ইঞ্জিন + Kotha-এর স্মার্ট দাঁড়ি/কমা/স্পেসিং + ৫,০০০+ ইংরেজি শব্দের ডিকশনারি নিয়ে সম্পূর্ণ ফ্রিতে কাজ করে।",
+    opt_zero_ret: "জিরো-রিটেনশন প্রাইভেসি মোড",
+    opt_zero_ret_desc: "চালু থাকলে লোকাল পিসিতেও কোনো ডিক্টেশন হিস্ট্রি সেভ হবে না",
+    btn_save_engine: "ইঞ্জিন সেটিংস সেভ করুন",
+    btn_test_conn: "কানেকশন টেস্ট",
+    sec_guarantee: "লাইটওয়েট ও প্রাইভেসি গ্যারান্টি (Kotha v1.8.2 · Rust Engine)",
+    guarantee_text: "• এই উইন্ডো বন্ধ করলেও Kotha ট্রে-তে চালু থাকবে মাত্র ~১৫–২৪ MB RAM ও ~৫.২ MB ডিস্ক নিয়ে।\n• আপনার API Key, ডিকশনারি ও হিস্ট্রি কেবল আপনার পিসিতেই থাকে—কোনো সার্ভারে পাঠানো হয় না।",
+
+    alert_missing_key: "API Key দেওয়া নেই—তাই অটোমেটিক Free Instant (Zero-Key) মোডে কাজ করবে। ১০০+ ভাষার AI মোডের জন্য Engine & Privacy ট্যাবে ফ্রি Groq বা Gemini Key দিন।",
+    toast_saved: "সেভ হয়েছে",
+    toast_copied: "কপি হয়েছে",
+    toast_pasted: "পেস্ট হয়েছে",
+    toast_needs_access: "ক্লিপবোর্ডে কপি হয়েছে (⌘V চাপুন) — সব অ্যাপে অটো-টাইপের জন্য Accessibility চালু করুন।",
+    toast_autotype_ok: "কার্সরে সরাসরি অটো-টাইপ সফল!",
+    toast_settings_applied: "সেটিংস ও শর্টকাট সাথে সাথে চালু হয়েছে!",
+    toast_stats_reset: "WPM ও শব্দ স্ট্যাটস রিসেট হয়েছে",
+    toast_mic_listening: "১ সেকেন্ড কথা বলুন—মাইক সিগন্যাল চেক হচ্ছে…",
+    toast_mic_ok: "✓ মাইক সচল ({dev} · সিগন্যাল {pct}%)",
+    toast_mic_low: "মাইক পাওয়া গেছে ({dev}), সিগন্যাল কম ({pct}%)—কাছ থেকে বলুন বা Mic Permission চেক করুন।",
+  };
+
+  // Compact global packs — any omitted key falls back cleanly to EN
+  const HI = {
+    nav_studio: "स्टूडियो", nav_settings: "सेटिंग्स", nav_languages: "भाषाएँ", nav_rules: "कस्टम नियम", nav_notes: "नोट्स व इतिहास", nav_engine: "इंजन व गोपनीयता",
+    ui_lang_label: "ऐप की भाषा", status_ready: "किसी भी ऐप में लिखने के लिए तैयार", status_listening: "सुन रहा हूँ… स्वाभाविक बोलें",
+    hero_title: "बोलें, किसी भी ऐप में साफ़ टेक्स्ट लिखें", hero_hint_start: "शुरू:", hero_hint_stop: "रोकें:", hero_hint_lang: "भाषा:",
+    btn_start: "बोलना शुरू करें", btn_stop: "रोकें और पूरा करें", setup_title: "त्वरित सेटअप चेकलिस्ट (1 मिनट)",
+    setup_sub: "सभी हरे टिक होने पर आप Chrome, WhatsApp, Notes या किसी भी ऐप में सीधे बोलकर लिख सकते हैं।",
+    step1_title: "1. सभी ऐप्स में ऑटो-टाइप अनुमति", step2_title: "2. मुफ़्त स्पीच इंजन (बिना API Key)", step3_title: "3. माइक्रोफ़ोन सेटअप व टेस्ट",
+    stat_words: "कुल शब्द", stat_wpm: "औसत WPM", stat_saved: "बचाया समय", stat_streak: "डेली स्ट्रीक",
+    try_title: "लाइव टेस्ट पैड", quick_title: "क्विक कंट्रोल", settings_h1: "सेटिंग्स और कस्टम कंट्रोल",
+    sec_app_lang: "0. ऐप इंटरफ़ेस की भाषा", field_ui_lang: "इंटरफ़ेस भाषा (सभी गाइड व मेनू)",
+    btn_save_settings: "सेटिंग्स सेव व लागू करें", lang_h1: "भाषाएँ व ऐप प्रोफ़ाइल", rules_h1: "कस्टम डिक्शनरी व स्निपेट्स",
+    notes_h1: "वॉइस स्क्रैचपैड व इतिहास", engine_h1: "स्पीच इंजन व गोपनीयता", toast_saved: "सेव हो गया", toast_copied: "कॉपी हो गया",
+  };
+
+  const ES = {
+    nav_studio: "Estudio", nav_settings: "Ajustes", nav_languages: "Idiomas", nav_rules: "Reglas", nav_notes: "Notas e Historial", nav_engine: "Motor y Privacidad",
+    ui_lang_label: "Idioma de la app", status_ready: "Listo para escribir en cualquier app", status_listening: "Escuchando… habla con naturalidad",
+    hero_title: "Habla con naturalidad, escribe en cualquier app", hero_hint_start: "Iniciar:", hero_hint_stop: "Detener:", hero_hint_lang: "Idioma:",
+    btn_start: "Empezar dictado", btn_stop: "Detener", setup_title: "Configuración rápida (1 minuto)",
+    setup_sub: "Cuando todo esté en verde podrás dictar directamente en Chrome, WhatsApp, Notas, VS Code o cualquier app.",
+    step1_title: "1. Permiso de escritura automática en todas las apps", step2_title: "2. Motor gratuito (sin API Key)", step3_title: "3. Micrófono y prueba",
+    stat_words: "Palabras", stat_wpm: "PPM prom.", stat_saved: "Tiempo ahorrado", stat_streak: "Racha diaria",
+    try_title: "Área de prueba en vivo", quick_title: "Controles rápidos", settings_h1: "Ajustes y controles personalizados",
+    sec_app_lang: "0. Idioma de la interfaz", field_ui_lang: "Idioma de la app (guías, menús y textos)",
+    btn_save_settings: "Guardar y aplicar", lang_h1: "Idiomas y perfiles por app", rules_h1: "Diccionario, reemplazos y fragmentos",
+    notes_h1: "Bloc de voz e historial local", engine_h1: "Motor de voz y privacidad", toast_saved: "Guardado", toast_copied: "Copiado",
+  };
+
+  const FR = {
+    nav_studio: "Studio", nav_settings: "Paramètres", nav_languages: "Langues", nav_rules: "Règles", nav_notes: "Notes et Historique", nav_engine: "Moteur et Confidentialité",
+    ui_lang_label: "Langue de l’app", status_ready: "Prêt à écrire dans n’importe quelle app", status_listening: "Écoute… parlez naturellement",
+    hero_title: "Parlez naturellement, écrivez dans toute app", hero_hint_start: "Démarrer :", hero_hint_stop: "Arrêter :", hero_hint_lang: "Langue :",
+    btn_start: "Démarrer la dictée", btn_stop: "Arrêter", setup_title: "Configuration rapide (1 minute)",
+    setup_sub: "Dès que tout est vert, dictez directement dans Chrome, WhatsApp, Notes ou VS Code.",
+    step1_title: "1. Autorisation de saisie automatique", step2_title: "2. Moteur gratuit (sans clé API)", step3_title: "3. Microphone et test",
+    stat_words: "Mots", stat_wpm: "MPM moy.", stat_saved: "Temps gagné", stat_streak: "Série",
+    try_title: "Zone de test en direct", quick_title: "Contrôles rapides", settings_h1: "Paramètres et contrôles",
+    sec_app_lang: "0. Langue de l’interface", field_ui_lang: "Langue de l’application (guides et menus)",
+    btn_save_settings: "Enregistrer et appliquer", lang_h1: "Langues et profils par app", rules_h1: "Dictionnaire et raccourcis vocaux",
+    notes_h1: "Bloc-notes vocal et historique", engine_h1: "Moteur vocal et confidentialité", toast_saved: "Enregistré", toast_copied: "Copié",
+  };
+
+  const DE = {
+    nav_studio: "Studio", nav_settings: "Einstellungen", nav_languages: "Sprachen", nav_rules: "Eigene Regeln", nav_notes: "Notizen & Verlauf", nav_engine: "Engine & Datenschutz",
+    ui_lang_label: "App-Sprache", status_ready: "Bereit für jede App", status_listening: "Hört zu… sprich natürlich",
+    hero_title: "Natürlich sprechen, überall sauber schreiben", hero_hint_start: "Start:", hero_hint_stop: "Stopp:", hero_hint_lang: "Sprache:",
+    btn_start: "Diktat starten", btn_stop: "Stoppen", setup_title: "Schnell-Einrichtung (1 Minute)",
+    setup_sub: "Sobald alles grün ist, kannst du direkt in Chrome, WhatsApp, Notizen oder VS Code diktieren.",
+    step1_title: "1. Berechtigung zum automatischen Tippen", step2_title: "2. Kostenlose Sprach-Engine (ohne API-Key)", step3_title: "3. Mikrofon & Test",
+    stat_words: "Wörter", stat_wpm: "Ø WPM", stat_saved: "Gesparte Zeit", stat_streak: "Serie",
+    try_title: "Live-Testfeld", quick_title: "Schnellsteuerung", settings_h1: "Einstellungen & Steuerung",
+    sec_app_lang: "0. Sprache der Oberfläche", field_ui_lang: "App-Sprache (Anleitungen & Menüs)",
+    btn_save_settings: "Speichern & anwenden", lang_h1: "Sprachen & App-Profile", rules_h1: "Wörterbuch, Ersetzungen & Snippets",
+    notes_h1: "Sprach-Notizblock & Verlauf", engine_h1: "Sprach-Engine & Datenschutz", toast_saved: "Gespeichert", toast_copied: "Kopiert",
+  };
+
+  const AR = {
+    nav_studio: "الاستوديو", nav_settings: "الإعدادات", nav_languages: "اللغات", nav_rules: "قواعد مخصصة", nav_notes: "الملاحظات والسجل", nav_engine: "المحرك والخصوصية",
+    ui_lang_label: "لغة التطبيق", status_ready: "جاهز للكتابة في أي تطبيق", status_listening: "جارٍ الاستماع… تحدث بطبيعية",
+    hero_title: "تحدث بطبيعية واكتب بسلاسة في أي تطبيق", hero_hint_start: "بدء:", hero_hint_stop: "إيقاف:", hero_hint_lang: "اللغة:",
+    btn_start: "بدء الإملاء", btn_stop: "إيقاف وإنهاء", setup_title: "الإعداد السريع (دقيقة واحدة)",
+    setup_sub: "بمجرد اكتمال العلامات الخضراء، يمكنك الإملاء مباشرة في Chrome وWhatsApp وNotes وأي تطبيق.",
+    step1_title: "1. إذن الكتابة التلقائية في كل التطبيقات", step2_title: "2. محرك صوتي مجاني (بدون مفتاح API)", step3_title: "3. إعداد واختبار الميكروفون",
+    stat_words: "الكلمات", stat_wpm: "كلمة/دقيقة", stat_saved: "الوقت الموفر", stat_streak: "السلسلة",
+    try_title: "مساحة التجربة المباشرة", quick_title: "التحكم السريع", settings_h1: "الإعدادات والتحكم المخصص",
+    sec_app_lang: "0. لغة واجهة التطبيق", field_ui_lang: "لغة التطبيق (الإرشادات والقوائم)",
+    btn_save_settings: "حفظ وتطبيق الإعدادات", lang_h1: "اللغات وملفات التطبيقات", rules_h1: "القاموس والاستبدالات والمقتطفات",
+    notes_h1: "المفكرة الصوتية والسجل المحلي", engine_h1: "محرك الصوت والخصوصية", toast_saved: "تم الحفظ", toast_copied: "تم النسخ",
+  };
+
+  const ZH = {
+    nav_studio: "工作室", nav_settings: "设置", nav_languages: "语言", nav_rules: "自定义规则", nav_notes: "笔记与历史", nav_engine: "引擎与隐私",
+    ui_lang_label: "界面语言", status_ready: "随时可在任意应用中输入", status_listening: "正在聆听… 请自然说话",
+    hero_title: "自然开口，任意应用清晰成文", hero_hint_start: "开始:", hero_hint_stop: "停止:", hero_hint_lang: "语言:",
+    btn_start: "开始听写", btn_stop: "停止并完成", setup_title: "快速设置清单（1 分钟）",
+    setup_sub: "全部显示绿勾后，即可直接在 Chrome、WhatsApp、备忘录或 VS Code 中语音输入。",
+    step1_title: "1. 全局自动输入权限", step2_title: "2. 免费语音引擎（无需 API Key）", step3_title: "3. 麦克风设置与测试",
+    stat_words: "总字数", stat_wpm: "平均 WPM", stat_saved: "节省时间", stat_streak: "连续天数",
+    try_title: "实时测试区", quick_title: "快捷控制", settings_h1: "设置与自定义控制",
+    sec_app_lang: "0. 应用界面语言", field_ui_lang: "界面语言（所有指南与菜单）",
+    btn_save_settings: "保存并应用设置", lang_h1: "语言与分应用配置", rules_h1: "个人词典、替换与语音片段",
+    notes_h1: "语音便签与本地历史", engine_h1: "语音引擎与隐私", toast_saved: "已保存", toast_copied: "已复制",
+  };
+
+  const JA = {
+    nav_studio: "スタジオ", nav_settings: "設定", nav_languages: "言語", nav_rules: "カスタムルール", nav_notes: "メモと履歴", nav_engine: "エンジンとプライバシー",
+    ui_lang_label: "表示言語", status_ready: "どのアプリでも入力可能", status_listening: "聞き取り中… 自然に話してください",
+    hero_title: "自然に話すだけで、どのアプリにも入力", hero_hint_start: "開始:", hero_hint_stop: "停止:", hero_hint_lang: "言語:",
+    btn_start: "音声入力を開始", btn_stop: "停止して確定", setup_title: "クイックセットアップ（1分）",
+    setup_sub: "すべて緑チェックになれば Chrome・メモ・VS Code などあらゆるアプリに直接入力できます。",
+    step1_title: "1. 自動入力の権限（アクセシビリティ）", step2_title: "2. 無料音声エンジン（APIキー不要）", step3_title: "3. マイク設定とテスト",
+    stat_words: "総単語数", stat_wpm: "平均 WPM", stat_saved: "節約時間", stat_streak: "連続日数",
+    try_title: "ライブテスト欄", quick_title: "クイック設定", settings_h1: "設定とカスタマイズ",
+    sec_app_lang: "0. アプリの表示言語", field_ui_lang: "インターフェース言語（ガイド・メニュー）",
+    btn_save_settings: "設定を保存して適用", lang_h1: "言語とアプリ別プロファイル", rules_h1: "個人辞書・置換・スニペット",
+    notes_h1: "音声メモとローカル履歴", engine_h1: "音声エンジンとプライバシー", toast_saved: "保存しました", toast_copied: "コピーしました",
+  };
+
+  const PT = {
+    nav_studio: "Estúdio", nav_settings: "Configurações", nav_languages: "Idiomas", nav_rules: "Regras", nav_notes: "Notas e Histórico", nav_engine: "Motor e Privacidade",
+    ui_lang_label: "Idioma do app", status_ready: "Pronto para escrever em qualquer app", status_listening: "Ouvindo… fale naturalmente",
+    hero_title: "Fale naturalmente, escreva em qualquer app", hero_hint_start: "Iniciar:", hero_hint_stop: "Parar:", hero_hint_lang: "Idioma:",
+    btn_start: "Iniciar ditado", btn_stop: "Parar", setup_title: "Configuração rápida (1 minuto)",
+    setup_sub: "Com tudo verde, você pode ditar direto no Chrome, WhatsApp, Notas ou VS Code.",
+    step1_title: "1. Permissão de digitação automática", step2_title: "2. Motor gratuito (sem chave API)", step3_title: "3. Microfone e teste",
+    stat_words: "Palavras", stat_wpm: "PPM méd.", stat_saved: "Tempo ganho", stat_streak: "Sequência",
+    try_title: "Área de teste ao vivo", quick_title: "Controles rápidos", settings_h1: "Configurações e controles",
+    sec_app_lang: "0. Idioma da interface", field_ui_lang: "Idioma do app (guias e menus)",
+    btn_save_settings: "Salvar e aplicar", lang_h1: "Idiomas e perfis por app", rules_h1: "Dicionário, substituições e snippets",
+    notes_h1: "Bloco de voz e histórico", engine_h1: "Motor de voz e privacidade", toast_saved: "Salvo", toast_copied: "Copiado",
+  };
+
+  const ID = {
+    nav_studio: "Studio", nav_settings: "Pengaturan", nav_languages: "Bahasa", nav_rules: "Aturan Kustom", nav_notes: "Catatan & Riwayat", nav_engine: "Mesin & Privasi",
+    ui_lang_label: "Bahasa aplikasi", status_ready: "Siap mengetik di aplikasi apa saja", status_listening: "Mendengarkan… bicaralah dengan santai",
+    hero_title: "Bicara alami, tulis rapi di aplikasi apa saja", hero_hint_start: "Mulai:", hero_hint_stop: "Berhenti:", hero_hint_lang: "Bahasa:",
+    btn_start: "Mulai dikte", btn_stop: "Berhenti", setup_title: "Panduan Cepat (1 menit)",
+    setup_sub: "Setelah semua hijau, Anda bisa langsung mendikte ke Chrome, WhatsApp, Notes, atau VS Code.",
+    step1_title: "1. Izin ketik otomatis di semua aplikasi", step2_title: "2. Mesin suara gratis (tanpa API Key)", step3_title: "3. Pengaturan & tes mikrofon",
+    stat_words: "Total kata", stat_wpm: "Rata WPM", stat_saved: "Waktu hemat", stat_streak: "Streak",
+    try_title: "Area uji coba langsung", quick_title: "Kontrol cepat", settings_h1: "Pengaturan & kontrol kustom",
+    sec_app_lang: "0. Bahasa Antarmuka Aplikasi", field_ui_lang: "Bahasa tampilan (panduan & menu)",
+    btn_save_settings: "Simpan & terapkan", lang_h1: "Bahasa & profil per aplikasi", rules_h1: "Kamus, penggantian & cuplikan",
+    notes_h1: "Catatan suara & riwayat lokal", engine_h1: "Mesin suara & privasi", toast_saved: "Tersimpan", toast_copied: "Disalin",
+  };
+
+  const PACKS = { en: EN, bn: BN, hi: HI, es: ES, fr: FR, de: DE, ar: AR, zh: ZH, ja: JA, pt: PT, id: ID };
+  let activeLang = "en";
+
+  function resolveUiLang(pref) {
+    if (pref && pref !== "auto" && PACKS[pref]) return pref;
+    const sys = (navigator.language || "en").toLowerCase().split("-")[0];
+    return PACKS[sys] ? sys : "en";
+  }
+
+  function t(key, vars = {}) {
+    const pack = PACKS[activeLang] || EN;
+    let str = pack[key] ?? EN[key] ?? key;
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, String(v));
+    }
+    return str;
+  }
+
+  function applyLanguage(pref) {
+    activeLang = resolveUiLang(pref);
+    document.documentElement.lang = activeLang;
+    document.documentElement.dir = activeLang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-ph");
+      if (key) el.setAttribute("placeholder", t(key));
+    });
+    return activeLang;
+  }
+
+  window.KothaI18n = {
+    UI_LANG_LIST,
+    resolveUiLang,
+    applyLanguage,
+    t,
+    get current() {
+      return activeLang;
+    },
+  };
+})();

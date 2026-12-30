@@ -8,7 +8,7 @@ const INDEXNOW_KEY = 'a4e816ff2026c0de730b643350f7a0e1';
 const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/bangla-voice-typing': guide, '/compare/voice-in': compareVoiceIn, '/compare/wispr-flow': compareWisprFlow, '/windows-voice-typing': windowsVoiceTyping, '/mac-voice-typing': macVoiceTyping, '/help': help, '/report': report, '/videos': videos, '/contribute': contribute, ...Object.fromEntries(DEVICES.map(([id]) => [`/help/${id}`, helpFor(id)])) };
 
 const SITE = 'https://kotha.softnove.com';
-const LASTMOD = '2026-12-30';
+const LASTMOD = '2026-12-31';
 const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -75,11 +75,11 @@ const LLMS_TXT = `# Kotha
 
 ## Platforms & Capabilities
 
-- **Desktop App (Windows 10/11, macOS Apple Silicon & Intel, Linux Ubuntu/Debian/Mint)**: Types at your cursor in every program (Word, Telegram, Notion, Gmail, Slack, code editors, terminals). Auto-updates on Windows and Mac.
-- **Chrome Extension**: Adds a draggable microphone button to every text box (WhatsApp Web, Messenger, Gmail, ChatGPT, comments, forms) and skips password fields.
-- **39 Languages**: English, Bangla, Banglish (Bangla spoken into English letters), Bangla+English mixed speech (recognizes 3,982 common English words spoken inside Bangla sentences), Hindi, Urdu, Arabic, Spanish, French, German, Japanese, Korean, Chinese (Simplified & Traditional), and 25+ more.
-- **Automatic Punctuation**: Adds language-appropriate marks (. ? ! । ؟ 。) on pauses or spoken commands.
-- **Privacy**: Kotha has no server and never stores your voice or typed words. Audio goes directly from Chrome/Edge to the browser's speech service.
+- **Desktop App v1.8.2 (Rust + Tauri v2, ~5.2 MB, ~24 MB RAM — Windows 10/11, macOS Apple Silicon & Intel, Linux Ubuntu/Debian/Mint)**: Types directly at your cursor in every program (Word, Telegram, Notion, Gmail, Slack, code editors, terminals). Shortcuts: Alt+Space (⌥ Space on Mac) to start/stop, Esc to stop, Alt+Shift+L to switch languages, Alt+Shift+V to re-paste. Includes 11-language app interface, draggable shadowless floating mic bar, hands-free voice commands (“Kotha stop”, “Kotha open”, “Send now”, “Undo last”), and optional user-owned free Groq/Gemini BYOK AI mode for 100+ languages.
+- **Chrome Extension v1.8.2**: Adds a draggable microphone button to every text box (WhatsApp Web, Messenger, Gmail, ChatGPT, comments, forms), skips password fields, and shares the 4,208-word Bangla+English dictionary.
+- **45+ Free / 100+ AI Languages**: English, Bangla, Banglish (Bangla spoken into English letters), Bangla+English mixed speech (recognizes 4,208 common English words spoken inside Bangla sentences), Hindi, Urdu, Arabic, Spanish, French, German, Japanese, Korean, Chinese (Simplified & Traditional), and more.
+- **Automatic Punctuation & Voice Commands**: Adds language-appropriate marks (. ? ! । ؟ 。) on pauses or spoken commands, plus hands-free commands to stop, open Kotha, press Enter, or undo.
+- **Privacy**: Kotha has no central server and never stores your voice, typed words, or optional BYOK API keys. Everything stays strictly on your device.
 
 ## Languages on Website
 

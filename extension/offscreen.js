@@ -25,6 +25,28 @@ chrome.runtime.onConnect.addListener((port) => {
   let silent = 0; // Sessions in a row that ended that way.
   let restarting = false;
   let watch = null;
+  let lastFinal = '';
+  let lastFinalAt = 0;
+
+  const emitFinal = (raw) => {
+    let clean = (raw || '').trim().replace(/\s+/g, ' ');
+    if (!clean) return;
+    const now = Date.now();
+    if (lastFinal && now - lastFinalAt < 3500) {
+      if (clean === lastFinal || lastFinal.startsWith(clean)) return;
+      if (clean.startsWith(`${lastFinal} `)) {
+        const full = clean;
+        clean = clean.slice(lastFinal.length).trim();
+        lastFinal = full;
+        lastFinalAt = now;
+        if (clean) port.postMessage({ type: 'final', text: clean });
+        return;
+      }
+    }
+    lastFinal = clean;
+    lastFinalAt = now;
+    port.postMessage({ type: 'final', text: clean });
+  };
 
   // Starts recognition again if nothing comes in time. Aborting ends it even when the browser no longer answers.
   const expectAnswer = (time = ANSWER) => {
@@ -64,7 +86,7 @@ chrome.runtime.onConnect.addListener((port) => {
     if (!stopping) expectAnswer();
     let interim = '';
     for (const result of [...event.results].slice(event.resultIndex)) {
-      if (result.isFinal) port.postMessage({ type: 'final', text: result[0].transcript });
+      if (result.isFinal) emitFinal(result[0].transcript);
       else interim += result[0].transcript;
     }
     words = interim;
@@ -77,7 +99,7 @@ chrome.runtime.onConnect.addListener((port) => {
   recognition.onend = () => {
     clearTimeout(watch);
     if (!open) return;
-    if (words) port.postMessage({ type: 'final', text: words });
+    if (words) emitFinal(words);
     if (unanswered) silent++;
     words = '';
     unanswered = false;
