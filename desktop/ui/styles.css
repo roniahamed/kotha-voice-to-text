@@ -655,25 +655,94 @@ input[type="checkbox"] {
 }
 
 .version-check-btn {
-  border: 0;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper);
   color: inherit;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 6px;
-  transition: background 0.15s ease, color 0.15s ease;
+  padding: 3px 8px;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .version-check-btn:hover {
   background: rgba(13, 148, 136, 0.14);
+  border-color: rgba(13, 148, 136, 0.4);
   color: var(--green);
 }
 
 .version-check-btn.has-update {
   background: rgba(13, 148, 136, 0.18);
+  border-color: rgba(13, 148, 136, 0.55);
   color: var(--green);
+}
+
+.refresh-ico {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.is-checking .refresh-ico {
+  animation: kotha-spin 0.85s linear infinite;
+}
+
+@keyframes kotha-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.update-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.update-ver-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.update-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.update-pill.ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--green);
+}
+
+.update-pill.available {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #b45309;
+}
+
+[data-theme="dark"] .update-pill.available {
+  color: #fbbf24;
+}
+
+.update-pill.err {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--live);
 }
 
 .update-banner {

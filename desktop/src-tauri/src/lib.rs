@@ -48,6 +48,7 @@ pub struct UpdateCheckResult {
     pub current_version: String,
     pub latest_version: String,
     pub update_available: bool,
+    pub release_title: String,
     pub download_url: String,
     pub release_url: String,
 }
@@ -968,6 +969,12 @@ async fn check_for_updates() -> Result<UpdateCheckResult, String> {
         .unwrap_or(&current)
         .trim_start_matches('v')
         .to_string();
+    let release_title = body
+        .get("name")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_string();
     let release_url = body
         .get("html_url")
         .and_then(|v| v.as_str())
@@ -980,9 +987,52 @@ async fn check_for_updates() -> Result<UpdateCheckResult, String> {
         current_version: current,
         latest_version: tag,
         update_available,
+        release_title,
         download_url: platform_download_url().to_string(),
         release_url,
     })
+}
+
+#[tauri::command]
+async fn download_and_open_update(download_url: String) -> Result<String, String> {
+    if !download_url.starts_with("https://") {
+        return Err("Only HTTPS download URLs are allowed".to_string());
+    }
+    let file_name = download_url
+        .rsplit('/')
+        .next()
+        .filter(|s| !s.is_empty() && !s.contains(".."))
+        .unwrap_or("Kotha-update");
+    let target_dir = dirs::download_dir()
+        .or_else(dirs::home_dir)
+        .unwrap_or_else(std::env::temp_dir);
+    let target_path = target_dir.join(file_name);
+
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(90))
+        .user_agent(format!("Kotha-Desktop/{}", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| format!("HTTP client error: {e}"))?;
+
+    let resp = client
+        .get(&download_url)
+        .send()
+        .await
+        .map_err(|e| format!("Download failed: {e}"))?;
+    if !resp.status().is_success() {
+        return Err(format!("Download server returned HTTP {}", resp.status()));
+    }
+    let bytes = resp
+        .bytes()
+        .await
+        .map_err(|e| format!("Failed reading update bytes: {e}"))?;
+    if bytes.len() < 100_000 {
+        return Err("Downloaded file was unexpectedly small.".to_string());
+    }
+    std::fs::write(&target_path, &bytes)
+        .map_err(|e| format!("Could not save update to Downloads: {e}"))?;
+    paste::open_local_file(&target_path)?;
+    Ok(target_path.to_string_lossy().to_string())
 }
 
 #[tauri::command]
@@ -1092,6 +1142,13 @@ pub fn run() {
                 true,
                 None::<&str>,
             )?;
+            let check_updates_item = MenuItem::with_id(
+                app,
+                "check_updates",
+                "Check for Updates…",
+                true,
+                None::<&str>,
+            )?;
             let quit_item = MenuItem::with_id(app, "quit", "Quit Kotha", true, None::<&str>)?;
             let menu = Menu::with_items(
                 app,
@@ -1100,6 +1157,7 @@ pub fn run() {
                     &toggle_item,
                     &lang_item,
                     &reset_pill_item,
+                    &check_updates_item,
                     &quit_item,
                 ],
             )?;
@@ -1129,6 +1187,14 @@ pub fn run() {
                                 let (x, y) = clamp_pill_position(&win, None);
                                 let _ = win.set_position(tauri::LogicalPosition::new(x, y));
                             }
+                        });
+                    }
+                    "check_updates" => {
+                        open_main_window(app);
+                        let app_u = app.clone();
+                        tauri::async_runtime::spawn(async move {
+                            tokio::time::sleep(Duration::from_millis(300)).await;
+                            let _ = app_u.emit("kotha:trigger-update-check", true);
                         });
                     }
                     "quit" => {
@@ -1187,6 +1253,7 @@ pub fn run() {
             save_pill_position,
             reset_pill_position,
             check_for_updates,
+            download_and_open_update,
             open_external_url,
             reset_stats,
             repaste_last,

@@ -375,6 +375,34 @@ pub fn open_external_url(url: &str) -> Result<(), String> {
     }
 }
 
+/// Opens a downloaded local installer file (DMG / EXE / DEB) with the OS default handler.
+pub fn open_local_file(path: &std::path::Path) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        Command::new("open")
+            .arg(path)
+            .spawn()
+            .map_err(|e| format!("Could not open installer: {e}"))?;
+        Ok(())
+    }
+    #[cfg(target_os = "windows")]
+    {
+        Command::new("cmd")
+            .args(["/C", "start", "", &path.to_string_lossy()])
+            .spawn()
+            .map_err(|e| format!("Could not launch installer: {e}"))?;
+        Ok(())
+    }
+    #[cfg(target_os = "linux")]
+    {
+        Command::new("xdg-open")
+            .arg(path)
+            .spawn()
+            .map_err(|e| format!("Could not open installer: {e}"))?;
+        Ok(())
+    }
+}
+
 /// Detects the currently focused OS application name without triggering OS permission prompts.
 pub fn get_active_app_name() -> String {
     #[cfg(target_os = "macos")]

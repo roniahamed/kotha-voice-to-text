@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Kotha: Voice to Text",
   "short_name": "Kotha",
-  "version": "1.8.3",
+  "version": "1.8.4",
   "description": "A mic in every text box. Speak, and Kotha types for you. Free, in 39 languages.",
   "homepage_url": "https://kotha.softnove.com/",
   "minimum_chrome_version": "116",

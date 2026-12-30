@@ -2,6 +2,13 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.4', date: '2026-12-31', title: ['Dedicated Update Checker, 1-click installer download & menu bar updates', 'ডেডিকেটেড আপডেট চেকার, ১-ক্লিক ইনস্টলার ডাউনলোড ও মেনু বার আপডেট'],
+    items: [
+      [['Dedicated Software Update Checker in Settings, Sidebar & Tray', 'সেটিংস, সাইডবার ও মেনু বারে ডেডিকেটেড আপডেট চেকার'], ['Refresh anytime from the new App Version & Software Updates card in Settings, the spinning refresh icon beside the version in the sidebar, or “Check for Updates…” in the menu bar / tray. Kotha also checks automatically every 6 hours.', 'সেটিংসের নতুন “অ্যাপ ভার্সন ও সফটওয়্যার আপডেট” কার্ড, সাইডবারের রিফ্রেশ আইকন বা মেনু বারের “Check for Updates…” থেকে যেকোনো সময় রিফ্রেশ করে আপডেট চেক করা যাবে। পাশাপাশি প্রতি ৬ ঘণ্টা পরপর অটো চেক হয়।']],
+      [['1-click Download & Install for Mac, Windows & Linux', 'Mac, Windows ও Linux-এ ১-ক্লিক ডাউনলোড ও ইনস্টল'], ['When a newer version is available, Kotha alerts you right in Studio and Settings—click Download & Install to automatically save the signed installer to your Downloads folder and open it immediately.', 'নতুন ভার্সন এলে স্টুডিও ও সেটিংসে নোটিফিকেশন দেখাবে—“ডাউনলোড ও ইনস্টল” চাপলেই আপনার OS-এর সাইন্ড ইনস্টলার Downloads-এ সেভ হয়ে সাথে সাথে খুলে যাবে।']],
+    ],
+  },
+  {
     version: '1.8.3', date: '2026-12-31', title: ['Seamless macOS auto-update signing, clean floating bar & update checker', 'মসৃণ macOS অটো-আপডেট সাইনিং, ক্লিন ফ্লোটিং বার ও আপডেট চেকার'],
     items: [
       [['Signed macOS builds for seamless v1.5–v1.8.1 auto-updates', 'v1.5–v1.8.1 থেকে মসৃণ অটো-আপডেটের জন্য সাইন্ড macOS বিল্ড'], ['macOS releases are now properly signed with the official SoftNove Kotha certificate so older Electron installs auto-update cleanly into the 5 MB Rust app without losing Accessibility permission or triggering macOS app-modification blocks.', 'macOS বিল্ড এখন অফিসিয়াল SoftNove Kotha সার্টিফিকেট দিয়ে সঠিকভাবে সাইন্ড, ফলে আগের Electron ভার্সন থেকে ৫ MB Rust ভার্সনে কোনো বাধা ছাড়াই অটো-আপডেট হবে এবং Accessibility অনুমতিও টিকে থাকবে।']],

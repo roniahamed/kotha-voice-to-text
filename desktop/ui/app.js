@@ -882,43 +882,127 @@ function bindEvents() {
     }
   });
 
-  // Update checker
+  // Update checker (Sidebar button + Settings Refresh button + Studio Banner)
   $("btn-check-updates").addEventListener("click", () => runUpdateCheck(true));
+  $("btn-refresh-updates").addEventListener("click", () => runUpdateCheck(true));
   $("btn-dismiss-update").addEventListener("click", () => {
     $("update-banner").hidden = true;
   });
-  $("btn-download-update").addEventListener("click", async () => {
-    const url = $("btn-download-update").dataset.url;
-    if (url) {
-      try {
-        await invoke("open_external_url", { url });
-        showToast("Downloading latest Kotha update…");
-      } catch (err) {
-        showToast(String(err));
-      }
+  $("btn-download-update").addEventListener("click", () => installUpdateNow());
+  $("btn-settings-install-update").addEventListener("click", () => installUpdateNow());
+  $("btn-banner-notes").addEventListener("click", () => openReleaseNotes());
+  $("btn-settings-release-notes").addEventListener("click", () => openReleaseNotes());
+}
+
+let lastUpdateInfo = null;
+
+function setCheckingVisual(active) {
+  $("btn-check-updates")?.classList.toggle("is-checking", active);
+  $("btn-refresh-updates")?.classList.toggle("is-checking", active);
+  if ($("btn-refresh-updates")) $("btn-refresh-updates").disabled = active;
+}
+
+async function openReleaseNotes() {
+  const url = (lastUpdateInfo && lastUpdateInfo.releaseUrl) || "https://kotha.softnove.com/releases";
+  try {
+    await invoke("open_external_url", { url });
+  } catch (err) {
+    showToast(String(err));
+  }
+}
+
+async function installUpdateNow() {
+  if (!lastUpdateInfo || !lastUpdateInfo.downloadUrl) return;
+  const ver = lastUpdateInfo.latestVersion;
+  const pill = $("update-status-pill");
+  const btns = [$("btn-download-update"), $("btn-settings-install-update")].filter(Boolean);
+  btns.forEach((b) => { b.disabled = true; });
+  if (pill) {
+    pill.className = "update-pill available";
+    pill.textContent = t("upd_status_downloading");
+  }
+  showToast(t("upd_toast_downloading", { ver }));
+  try {
+    await invoke("download_and_open_update", { downloadUrl: lastUpdateInfo.downloadUrl });
+    showToast(t("upd_toast_opened"));
+  } catch (err) {
+    // Fallback to browser download if direct write fails
+    try {
+      await invoke("open_external_url", { url: lastUpdateInfo.downloadUrl });
+      showToast(t("upd_toast_downloading", { ver }));
+    } catch {
+      showToast(String(err));
     }
-  });
+  } finally {
+    btns.forEach((b) => { b.disabled = false; });
+    if (pill && lastUpdateInfo.updateAvailable) {
+      pill.textContent = t("upd_status_available", { ver });
+    }
+  }
 }
 
 async function runUpdateCheck(manual = false) {
   const verBtn = $("btn-check-updates");
-  if (manual) showToast("Checking for Kotha updates…");
+  const verLabel = $("rail-version-label");
+  const pill = $("update-status-pill");
+  const desc = $("update-status-desc");
+  const curLabel = $("update-current-label");
+  const actionRow = $("update-action-row");
+
+  setCheckingVisual(true);
+  if (pill) {
+    pill.className = "update-pill";
+    pill.textContent = t("upd_status_checking");
+  }
+  if (manual) showToast(t("upd_toast_checking"));
+
   try {
     const info = await invoke("check_for_updates");
-    verBtn.textContent = `v${info.currentVersion}`;
+    lastUpdateInfo = info;
+    const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    if (curLabel) curLabel.textContent = `Kotha v${info.currentVersion}`;
+    if (verLabel) verLabel.textContent = `v${info.currentVersion}`;
+
     if (info.updateAvailable) {
-      verBtn.classList.add("has-update");
-      verBtn.textContent = `v${info.latestVersion} ↑`;
-      $("update-banner-title").textContent = `Kotha v${info.latestVersion} is ready!`;
-      $("update-banner-sub").textContent = `You are on v${info.currentVersion}. Click Download to update smoothly.`;
-      $("btn-download-update").dataset.url = info.downloadUrl;
+      verBtn?.classList.add("has-update");
+      if (verLabel) verLabel.textContent = `v${info.latestVersion} ↑`;
+      if (pill) {
+        pill.className = "update-pill available";
+        pill.textContent = t("upd_status_available", { ver: info.latestVersion });
+      }
+      if (desc) {
+        desc.textContent = info.releaseTitle
+          ? `${t("upd_desc_available", { ver: info.latestVersion })} (${info.releaseTitle})`
+          : t("upd_desc_available", { ver: info.latestVersion });
+      }
+      if (actionRow) actionRow.hidden = false;
+
+      $("update-banner-title").textContent = `Kotha v${info.latestVersion} — ${info.releaseTitle || t("upd_toast_found", { ver: info.latestVersion })}`;
+      $("update-banner-sub").textContent = t("upd_desc_available", { ver: info.latestVersion });
       $("update-banner").hidden = false;
-      if (manual) showToast(`Update available: v${info.latestVersion}`);
-    } else if (manual) {
-      showToast(`You are up to date (v${info.currentVersion})`);
+      if (manual) showToast(t("upd_toast_found", { ver: info.latestVersion }));
+    } else {
+      verBtn?.classList.remove("has-update");
+      if (pill) {
+        pill.className = "update-pill ok";
+        pill.textContent = t("upd_status_latest");
+      }
+      if (desc) {
+        desc.textContent = t("upd_desc_latest", { ver: info.currentVersion, time: nowTime });
+      }
+      if (actionRow) actionRow.hidden = true;
+      $("update-banner").hidden = true;
+      if (manual) showToast(t("upd_toast_latest", { ver: info.currentVersion }));
     }
   } catch (err) {
-    if (manual) showToast(`Update check skipped: ${err}`);
+    if (pill) {
+      pill.className = "update-pill err";
+      pill.textContent = t("upd_status_error");
+    }
+    if (desc) desc.textContent = String(err);
+    if (manual) showToast(String(err));
+  } finally {
+    setCheckingVisual(false);
   }
 }
 
@@ -932,7 +1016,8 @@ async function boot() {
   await refreshPermissions();
   setInterval(refreshPermissions, 3000);
   bindEvents();
-  setTimeout(() => runUpdateCheck(false), 3500);
+  setTimeout(() => runUpdateCheck(false), 3000);
+  setInterval(() => runUpdateCheck(false), 6 * 60 * 60 * 1000);
 
   await listen("kotha:status", ({ payload }) => renderStudioState(payload));
   await listen("kotha:interim", ({ payload }) => {
@@ -952,6 +1037,11 @@ async function boot() {
   });
   await listen("kotha:error", ({ payload }) => {
     showToast(String(payload));
+  });
+  await listen("kotha:trigger-update-check", () => {
+    switchTab("settings");
+    $("update-settings-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    runUpdateCheck(true);
   });
 }
 
