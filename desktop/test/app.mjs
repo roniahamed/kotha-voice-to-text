@@ -142,6 +142,8 @@ app.whenReady().then(async () => {
   await shot('no-words');
   await hear('ঠিক আছে');
   await until(async () => !(await text()).startsWith('I hear you, but'), 'the words are back');
+  await until(async () => (canType ? await area() : await clipboard.readText()).normalize('NFC').endsWith('ঠিক আছে।'.normalize('NFC')), 'the last words arrive');
+  await wait(500); // On Linux the words are pasted with Ctrl+V, and Esc pressed meanwhile would be Ctrl+Esc.
   // A browser that does not answer to stop still stops.
   await speech.page.evaluate(() => { globalThis.engine.stop = () => {}; });
   pressEscape();
