@@ -51,7 +51,7 @@
         </div>
         <div class="rail-meta">
           <span id="rail-provider-badge">Free (No Key)</span>
-          <span>v1.8.2</span>
+          <button class="version-check-btn" id="btn-check-updates" type="button" title="Check for updates">v1.8.3</button>
         </div>
       </div>
     </aside>
@@ -76,6 +76,17 @@
             <div class="studio-actions">
               <button class="mic-cta" id="btn-toggle-rec" type="button" data-i18n="btn_start">Start dictating</button>
               <button class="kbd-chip" id="btn-cycle-lang" type="button" style="cursor:pointer;">Auto · Smart</button>
+            </div>
+          </div>
+
+          <div class="update-banner" id="update-banner" hidden>
+            <div class="update-banner-text">
+              <strong id="update-banner-title">New Kotha update available</strong>
+              <span id="update-banner-sub">A newer version is ready to download.</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn sm" id="btn-download-update" type="button">Download update</button>
+              <button class="btn sm subtle" id="btn-dismiss-update" type="button">Later</button>
             </div>
           </div>
 

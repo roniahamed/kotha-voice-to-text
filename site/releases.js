@@ -2,6 +2,14 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.3', date: '2026-12-31', title: ['Seamless macOS auto-update signing, clean floating bar & update checker', 'মসৃণ macOS অটো-আপডেট সাইনিং, ক্লিন ফ্লোটিং বার ও আপডেট চেকার'],
+    items: [
+      [['Signed macOS builds for seamless v1.5–v1.8.1 auto-updates', 'v1.5–v1.8.1 থেকে মসৃণ অটো-আপডেটের জন্য সাইন্ড macOS বিল্ড'], ['macOS releases are now properly signed with the official SoftNove Kotha certificate so older Electron installs auto-update cleanly into the 5 MB Rust app without losing Accessibility permission or triggering macOS app-modification blocks.', 'macOS বিল্ড এখন অফিসিয়াল SoftNove Kotha সার্টিফিকেট দিয়ে সঠিকভাবে সাইন্ড, ফলে আগের Electron ভার্সন থেকে ৫ MB Rust ভার্সনে কোনো বাধা ছাড়াই অটো-আপডেট হবে এবং Accessibility অনুমতিও টিকে থাকবে।']],
+      [['Borderless floating mic pill on macOS 26/27', 'macOS 26/27-এ সম্পূর্ণ বর্ডার-মুক্ত ফ্লোটিং মাইক বার'], ['Removed the faint grey window outline around the floating mic pill by forcing a pure borderless NSWindow style mask and disabling shadow/frame chrome.', 'ফ্লোটিং মাইক বারের চারপাশে থাকা হালকা ধূসর বর্ডার সম্পূর্ণ সরিয়ে দেওয়া হয়েছে, এখন একদম পরিষ্কার ও শ্যাডো-মুক্ত।']],
+      [['Built-in update checker & main-thread crash protection', 'বিল্ট-ইন আপডেট চেকার ও ক্র্যাশ সুরক্ষা'], ['Click the version number in the sidebar to check for new Kotha releases anytime, with automatic background update notifications and full main-thread safety for all macOS window actions.', 'সাইডবারের ভার্সন নম্বরে ক্লিক করে যেকোনো সময় নতুন আপডেট চেক করা যাবে, সাথে ব্যাকগ্রাউন্ড আপডেট নোটিফিকেশন এবং সব macOS উইন্ডো অ্যাকশনে সম্পূর্ণ ক্র্যাশ সুরক্ষা।']],
+    ],
+  },
+  {
     version: '1.8.2', date: '2026-12-31', title: ['Rebuilt in Rust (5 MB), Voice Commands & Optional Free AI', 'Rust-এ নতুন বিল্ড (৫ MB), ভয়েস কমান্ড ও ফ্রি AI মোড'],
     items: [
       [['Native Rust + Tauri engine (~5 MB, ~24 MB RAM)', 'নেটিভ Rust + Tauri ইঞ্জিন (~৫ MB, ~২৪ MB RAM)'], ['The desktop app is rebuilt from scratch in Rust. It is ~50× smaller on disk and uses ~8× less RAM than Electron, with zero background bloat and a draggable shadowless floating mic bar.', 'ডেস্কটপ অ্যাপটি সম্পূর্ণ নতুন করে Rust-এ তৈরি করা হয়েছে। আগের Electron ভার্সনের চেয়ে সাইজ প্রায় ৫০ গুণ কম এবং RAM খরচ প্রায় ৮ গুণ কম—সাথে ড্র্যাগ করা যায় এমন শ্যাডো-মুক্ত ভাসমান মাইক বার।']],

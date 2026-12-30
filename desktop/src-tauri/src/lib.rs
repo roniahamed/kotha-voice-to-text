@@ -42,6 +42,45 @@ pub struct MicTestResult {
     pub peak_percent: u32,
 }
 
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateCheckResult {
+    pub current_version: String,
+    pub latest_version: String,
+    pub update_available: bool,
+    pub download_url: String,
+    pub release_url: String,
+}
+
+fn parse_semver(v: &str) -> (u32, u32, u32) {
+    let cleaned = v.trim().trim_start_matches('v');
+    let mut parts = cleaned.split('.').map(|s| s.parse::<u32>().unwrap_or(0));
+    (
+        parts.next().unwrap_or(0),
+        parts.next().unwrap_or(0),
+        parts.next().unwrap_or(0),
+    )
+}
+
+fn platform_download_url() -> &'static str {
+    #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+    {
+        "https://accounts.softnove.com/download/Kotha-mac-arm64.dmg"
+    }
+    #[cfg(all(target_os = "macos", not(target_arch = "aarch64")))]
+    {
+        "https://accounts.softnove.com/download/Kotha-mac-x64.dmg"
+    }
+    #[cfg(target_os = "windows")]
+    {
+        "https://accounts.softnove.com/download/Kotha-windows.exe"
+    }
+    #[cfg(target_os = "linux")]
+    {
+        "https://accounts.softnove.com/download/Kotha-linux.deb"
+    }
+}
+
 pub struct AppState {
     pub config: Mutex<KothaConfig>,
     pub recorder: Mutex<Option<AudioRecorder>>,
@@ -102,13 +141,16 @@ fn ensure_pill_window(app: &AppHandle) {
             }
         };
 
-        // Always build invisible + shadowless on main thread so macOS NEVER activates Kotha
-        // and NEVER draws a grey rectangular shadow box behind the floating pill!
+        // Always build invisible + purely borderless + shadowless on main thread so macOS NEVER
+        // activates Kotha and NEVER draws an NSThemeFrame grey outline behind the floating pill!
         let builder =
             WebviewWindowBuilder::new(&app_handle, "pill", WebviewUrl::App("pill.html".into()))
                 .title("Kotha Pill")
                 .inner_size(PILL_WIDTH, PILL_HEIGHT)
                 .resizable(false)
+                .minimizable(false)
+                .maximizable(false)
+                .closable(false)
                 .decorations(false)
                 .transparent(true)
                 .shadow(false)
@@ -886,11 +928,66 @@ fn reset_pill_position(
         cfg.pill_y = None;
         save_config(&cfg)?;
     }
-    if let Some(win) = app.get_webview_window("pill") {
-        let (x, y) = clamp_pill_position(&win, None);
-        let _ = win.set_position(tauri::LogicalPosition::new(x, y));
-    }
+    let app_handle = app.clone();
+    let _ = app.run_on_main_thread(move || {
+        if let Some(win) = app_handle.get_webview_window("pill") {
+            let (x, y) = clamp_pill_position(&win, None);
+            let _ = win.set_position(tauri::LogicalPosition::new(x, y));
+        }
+    });
     Ok(())
+}
+
+#[tauri::command]
+async fn check_for_updates() -> Result<UpdateCheckResult, String> {
+    let current = env!("CARGO_PKG_VERSION").to_string();
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(7))
+        .user_agent(format!("Kotha-Desktop/{current}"))
+        .build()
+        .map_err(|e| format!("HTTP client error: {e}"))?;
+
+    let resp = client
+        .get("https://api.github.com/repos/roniahamed/kotha-voice-to-text/releases/latest")
+        .send()
+        .await
+        .map_err(|e| format!("Update check failed: {e}"))?;
+
+    if !resp.status().is_success() {
+        return Err(format!("GitHub returned HTTP {}", resp.status()));
+    }
+
+    let body: serde_json::Value = resp
+        .json()
+        .await
+        .map_err(|e| format!("Invalid update response: {e}"))?;
+
+    let tag = body
+        .get("tag_name")
+        .and_then(|v| v.as_str())
+        .unwrap_or(&current)
+        .trim_start_matches('v')
+        .to_string();
+    let release_url = body
+        .get("html_url")
+        .and_then(|v| v.as_str())
+        .unwrap_or("https://kotha.softnove.com/releases")
+        .to_string();
+
+    let update_available = parse_semver(&tag) > parse_semver(&current);
+
+    Ok(UpdateCheckResult {
+        current_version: current,
+        latest_version: tag,
+        update_available,
+        download_url: platform_download_url().to_string(),
+        release_url,
+    })
+}
+
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    paste::open_external_url(&url)
 }
 
 #[tauri::command]
@@ -1009,7 +1106,7 @@ pub fn run() {
 
             let mut tray_builder = TrayIconBuilder::new()
                 .menu(&menu)
-                .tooltip("Kotha v1.8.2 — AI Voice Assistant")
+                .tooltip(format!("Kotha v{} — AI Voice Assistant", env!("CARGO_PKG_VERSION")))
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "open" => open_main_window(app),
                     "toggle" => {
@@ -1026,10 +1123,13 @@ pub fn run() {
                             cfg.pill_y = None;
                             let _ = save_config(&cfg);
                         }
-                        if let Some(win) = app.get_webview_window("pill") {
-                            let (x, y) = clamp_pill_position(&win, None);
-                            let _ = win.set_position(tauri::LogicalPosition::new(x, y));
-                        }
+                        let app_handle = app.clone();
+                        let _ = app.run_on_main_thread(move || {
+                            if let Some(win) = app_handle.get_webview_window("pill") {
+                                let (x, y) = clamp_pill_position(&win, None);
+                                let _ = win.set_position(tauri::LogicalPosition::new(x, y));
+                            }
+                        });
                     }
                     "quit" => {
                         cancel_recording_internal(app);
@@ -1086,6 +1186,8 @@ pub fn run() {
             cycle_language,
             save_pill_position,
             reset_pill_position,
+            check_for_updates,
+            open_external_url,
             reset_stats,
             repaste_last,
             paste_text_now,

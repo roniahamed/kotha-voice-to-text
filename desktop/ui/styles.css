@@ -654,6 +654,57 @@ input[type="checkbox"] {
   font-size: 0.79rem;
 }
 
+.version-check-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.version-check-btn:hover {
+  background: rgba(13, 148, 136, 0.14);
+  color: var(--green);
+}
+
+.version-check-btn.has-update {
+  background: rgba(13, 148, 136, 0.18);
+  color: var(--green);
+}
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  background: rgba(13, 148, 136, 0.08);
+}
+
+.update-banner[hidden] {
+  display: none !important;
+}
+
+.update-banner-text strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.update-banner-text span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 /* Key-Value List Items */
 .list-stack {
   display: flex;

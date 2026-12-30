@@ -37,7 +37,14 @@ function writeManifest(outName, files) {
   console.log(`Generated ${join(dir, outName)} (${files.length} file(s))`);
 }
 
-const macFiles = ['Kotha-mac-arm64.zip', 'Kotha-mac-x64.zip']
+// Match v1.8.1's exact order (x64 zip as primary path, arm64 zip for Apple Silicon, plus DMGs)
+// so electron-updater on both Apple Silicon and Intel Macs resolves the right ZIP cleanly.
+const macFiles = [
+  'Kotha-mac-x64.zip',
+  'Kotha-mac-arm64.zip',
+  'Kotha-mac-x64.dmg',
+  'Kotha-mac-arm64.dmg',
+]
   .map((f) => join(dir, f))
   .filter(existsSync)
   .map(entry);

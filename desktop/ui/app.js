@@ -881,6 +881,45 @@ function bindEvents() {
       out.textContent = String(err);
     }
   });
+
+  // Update checker
+  $("btn-check-updates").addEventListener("click", () => runUpdateCheck(true));
+  $("btn-dismiss-update").addEventListener("click", () => {
+    $("update-banner").hidden = true;
+  });
+  $("btn-download-update").addEventListener("click", async () => {
+    const url = $("btn-download-update").dataset.url;
+    if (url) {
+      try {
+        await invoke("open_external_url", { url });
+        showToast("Downloading latest Kotha update…");
+      } catch (err) {
+        showToast(String(err));
+      }
+    }
+  });
+}
+
+async function runUpdateCheck(manual = false) {
+  const verBtn = $("btn-check-updates");
+  if (manual) showToast("Checking for Kotha updates…");
+  try {
+    const info = await invoke("check_for_updates");
+    verBtn.textContent = `v${info.currentVersion}`;
+    if (info.updateAvailable) {
+      verBtn.classList.add("has-update");
+      verBtn.textContent = `v${info.latestVersion} ↑`;
+      $("update-banner-title").textContent = `Kotha v${info.latestVersion} is ready!`;
+      $("update-banner-sub").textContent = `You are on v${info.currentVersion}. Click Download to update smoothly.`;
+      $("btn-download-update").dataset.url = info.downloadUrl;
+      $("update-banner").hidden = false;
+      if (manual) showToast(`Update available: v${info.latestVersion}`);
+    } else if (manual) {
+      showToast(`You are up to date (v${info.currentVersion})`);
+    }
+  } catch (err) {
+    if (manual) showToast(`Update check skipped: ${err}`);
+  }
 }
 
 async function boot() {
@@ -893,6 +932,7 @@ async function boot() {
   await refreshPermissions();
   setInterval(refreshPermissions, 3000);
   bindEvents();
+  setTimeout(() => runUpdateCheck(false), 3500);
 
   await listen("kotha:status", ({ payload }) => renderStudioState(payload));
   await listen("kotha:interim", ({ payload }) => {

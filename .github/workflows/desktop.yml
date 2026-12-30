@@ -67,26 +67,15 @@ jobs:
         run: |
           mkdir -p dist
           APP_PATH="src-tauri/target/${{ matrix.target }}/release/bundle/macos/Kotha.app"
-          if [ -n "$KOTHA_CERTIFICATE" ]; then
-            echo "$KOTHA_CERTIFICATE" | base64 --decode > cert.p12
-            security create-keychain -p "build-temp" build.keychain
-            security default-keychain -s build.keychain
-            security unlock-keychain -p "build-temp" build.keychain
-            security import cert.p12 -k build.keychain -P "$KOTHA_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "build-temp" build.keychain
-            IDENTITY=$(security find-identity -v -p codesigning build.keychain | head -n 1 | sed -n 's/.*"\(.*\)".*/\1/p')
-            if [ -n "$IDENTITY" ]; then
-              codesign --force --deep --options runtime --sign "$IDENTITY" "$APP_PATH"
-            fi
-            rm -f cert.p12
-          fi
+          # Sign with the exact SoftNove Kotha certificate so v1.5–v1.8.1 auto-updates & Accessibility stay intact
+          node scripts/sign-mac.mjs "$APP_PATH"
           # Create clean DMG via hdiutil (never blocks on Finder AppleScript in headless CI)
           mkdir -p dmg-stage
           cp -R "$APP_PATH" dmg-stage/
           ln -s /Applications dmg-stage/Applications
           hdiutil create -volname "Kotha" -srcfolder dmg-stage -ov -format UDZO "dist/Kotha-mac-${{ matrix.arch }}.dmg"
           rm -rf dmg-stage
-          # Create ZIP for seamless v1.8.1 Electron -> v1.8.2 Rust auto-update bridge
+          # Create ZIP for seamless v1.8.1 Electron -> Rust auto-update bridge
           ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "dist/Kotha-mac-${{ matrix.arch }}.zip"
           ls -lh dist/
       - uses: actions/upload-artifact@v4

@@ -96,13 +96,19 @@ mod macos_ffi {
         sel_registerName(c.as_ptr())
     }
 
-    /// Configures an NSWindow so it floats above all Spaces & full-screen apps, has NO grey shadow box,
+    /// Configures an NSWindow so it floats above all Spaces & full-screen apps, has NO grey border/shadow box,
     /// and NEVER steals focus from whichever app the user is currently typing in.
     /// MUST be called on the main thread!
     pub unsafe fn configure_floating_pill_window(ns_window: *mut c_void) {
         if ns_window.is_null() {
             return;
         }
+        // Force pure NSWindowStyleMaskBorderless (0) so macOS 26/27 AppKit NEVER draws a grey
+        // rounded-top NSThemeFrame outline caused by Miniaturizable/Resizable style bits!
+        let set_style_mask: unsafe extern "C" fn(*mut c_void, *const c_void, usize) =
+            std::mem::transmute(objc_msgSend as *const ());
+        set_style_mask(ns_window, sel("setStyleMask:"), 0);
+
         // NSStatusWindowLevel (25) floats above normal apps and full-screen spaces
         let set_level: unsafe extern "C" fn(*mut c_void, *const c_void, isize) =
             std::mem::transmute(objc_msgSend as *const ());
@@ -133,6 +139,11 @@ mod macos_ffi {
                 set_bg(ns_window, sel("setBackgroundColor:"), clear);
             }
         }
+
+        // Invalidate any cached window shadow
+        let send_void: unsafe extern "C" fn(*mut c_void, *const c_void) =
+            std::mem::transmute(objc_msgSend as *const ());
+        send_void(ns_window, sel("invalidateShadow"));
     }
 
     /// Displays the pill window WITHOUT activating Kotha or stealing cursor focus from the active app!
@@ -329,6 +340,37 @@ pub fn open_permission_settings(kind: &str) -> Result<(), String> {
                 .arg("https://www.google.com/chrome/")
                 .spawn();
         }
+        Ok(())
+    }
+}
+
+/// Opens an https:// URL in the user's default browser (used for downloading updates).
+pub fn open_external_url(url: &str) -> Result<(), String> {
+    if !url.starts_with("https://") {
+        return Err("Only HTTPS URLs are allowed".to_string());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        Command::new("open")
+            .arg(url)
+            .spawn()
+            .map_err(|e| format!("Could not open URL: {e}"))?;
+        Ok(())
+    }
+    #[cfg(target_os = "windows")]
+    {
+        Command::new("cmd")
+            .args(["/C", "start", "", url])
+            .spawn()
+            .map_err(|e| format!("Could not open URL: {e}"))?;
+        Ok(())
+    }
+    #[cfg(target_os = "linux")]
+    {
+        Command::new("xdg-open")
+            .arg(url)
+            .spawn()
+            .map_err(|e| format!("Could not open URL: {e}"))?;
         Ok(())
     }
 }
