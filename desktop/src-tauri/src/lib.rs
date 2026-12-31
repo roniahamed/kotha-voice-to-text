@@ -12,13 +12,13 @@ use browser_speech::{BrowserSpeechEvent, BrowserSpeechSession};
 use config::{load_config, save_config, KothaConfig};
 use languages::{language_bcp47_with_ui, language_label, LanguageOption, SUPPORTED_LANGUAGES};
 use paste::{PasteOutcome, PermissionStatus};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
+use tauri::{AppHandle, Emitter, Manager, State, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 use writer::StreamingWriter;
 
@@ -82,6 +82,53 @@ fn platform_download_url() -> &'static str {
     }
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ErrorLogEntry {
+    pub id: String,
+    pub timestamp: String,
+    pub source: String,
+    pub message: String,
+    pub reported: bool,
+}
+
+fn sanitize_error_message(raw: &str) -> String {
+    let mut s = raw.trim().to_string();
+    for pat in [
+        r"(?i)([?&]key=)[^&\s]+",
+        r"gsk_[A-Za-z0-9_-]{10,}",
+        r"AIza[A-Za-z0-9_-]{10,}",
+        r"AQ\.[A-Za-z0-9_.-]{10,}",
+    ] {
+        if let Ok(re) = regex::Regex::new(pat) {
+            s = re.replace_all(&s, "[REDACTED]").to_string();
+        }
+    }
+    s.chars().take(600).collect()
+}
+
+fn record_error_entry(state: &AppState, source: &str, message: &str) -> ErrorLogEntry {
+    let now = chrono::Local::now();
+    let entry = ErrorLogEntry {
+        id: format!("err-{}", now.timestamp_millis()),
+        timestamp: now.format("%Y-%m-%d %H:%M:%S").to_string(),
+        source: source.to_string(),
+        message: sanitize_error_message(message),
+        reported: false,
+    };
+    let mut list = state.recent_errors.lock().unwrap();
+    list.insert(0, entry.clone());
+    if list.len() > 20 {
+        list.truncate(20);
+    }
+    entry
+}
+
+fn emit_and_record_error(app: &AppHandle, state: &AppState, source: &str, message: &str) {
+    let entry = record_error_entry(state, source, message);
+    let _ = app.emit("kotha:error", &entry);
+}
+
 pub struct AppState {
     pub config: Mutex<KothaConfig>,
     pub recorder: Mutex<Option<AudioRecorder>>,
@@ -96,6 +143,7 @@ pub struct AppState {
     pub is_processing: Mutex<bool>,
     pub last_dictated_text: Mutex<String>,
     pub active_app_at_start: Mutex<String>,
+    pub recent_errors: Mutex<Vec<ErrorLogEntry>>,
 }
 
 fn is_actively_dictating(state: &AppState) -> bool {
@@ -272,7 +320,8 @@ fn push_text_to_active_app(
             false
         }
         Err(err) => {
-            let _ = app.emit("kotha:error", &err);
+            let state = app.state::<Arc<AppState>>();
+            emit_and_record_error(app, &state, "auto_paste", &err);
             false
         }
     }
@@ -808,7 +857,7 @@ fn start_browser_speech_session(app: &AppHandle, start_in_standby: bool) -> Resu
                     paste::play_sound_cue("error");
                 }
                 emit_pill(&app_cb, "error", &err, &current_lang, 0.0, false);
-                let _ = app_cb.emit("kotha:error", &err);
+                emit_and_record_error(&app_cb, &state_cb, "speech_engine", &err);
                 schedule_pill_close(app_cb.clone(), 2800);
             }
             BrowserSpeechEvent::Ended => {
@@ -1002,7 +1051,7 @@ fn stop_and_process_internal(app: &AppHandle) {
                     paste::play_sound_cue("error");
                 }
                 emit_pill(&app_handle, "error", &err, &resolved_lang, 0.0, false);
-                let _ = app_handle.emit("kotha:error", &err);
+                emit_and_record_error(&app_handle, &state, "ai_pipeline", &err);
                 let wake_now = state.config.lock().unwrap().wake_word_enabled;
                 let _ = app_handle.emit("kotha:status", if wake_now { "standby" } else { "idle" });
                 schedule_pill_close(app_handle.clone(), 2800);
@@ -1317,6 +1366,66 @@ async fn check_for_updates() -> Result<UpdateCheckResult, String> {
         .build()
         .map_err(|e| format!("HTTP client error: {e}"))?;
 
+    // Tier 1: SoftNove Cloudflare edge endpoint (zero rate limit, ~40ms)
+    if let Ok(resp) = client.get("https://kotha.softnove.com/latest.json").send().await {
+        if resp.status().is_success() {
+            if let Ok(body) = resp.json::<serde_json::Value>().await {
+                if let Some(ver) = body.get("version").and_then(|v| v.as_str()) {
+                    let tag = ver.trim().trim_start_matches('v').to_string();
+                    let release_title = body
+                        .get("title")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("")
+                        .trim()
+                        .to_string();
+                    let release_url = body
+                        .get("releaseUrl")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("https://kotha.softnove.com/releases")
+                        .to_string();
+                    let update_available = parse_semver(&tag) > parse_semver(&current);
+                    return Ok(UpdateCheckResult {
+                        current_version: current,
+                        latest_version: tag,
+                        update_available,
+                        release_title,
+                        download_url: platform_download_url().to_string(),
+                        release_url,
+                    });
+                }
+            }
+        }
+    }
+
+    // Tier 2: GitHub web redirect (NOT the 60 req/hr REST API, so no 403 rate limit!)
+    if let Ok(resp) = client
+        .get("https://github.com/roniahamed/kotha-voice-to-text/releases/latest")
+        .send()
+        .await
+    {
+        let final_url = resp.url().as_str().to_string();
+        if let Some((_, raw_tag)) = final_url.rsplit_once("/releases/tag/") {
+            let tag = raw_tag
+                .split(['?', '#'])
+                .next()
+                .unwrap_or("")
+                .trim_start_matches('v')
+                .to_string();
+            if !tag.is_empty() && tag.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+                let update_available = parse_semver(&tag) > parse_semver(&current);
+                return Ok(UpdateCheckResult {
+                    current_version: current,
+                    latest_version: tag,
+                    update_available,
+                    release_title: String::new(),
+                    download_url: platform_download_url().to_string(),
+                    release_url: final_url,
+                });
+            }
+        }
+    }
+
+    // Tier 3: GitHub REST API fallback
     let resp = client
         .get("https://api.github.com/repos/roniahamed/kotha-voice-to-text/releases/latest")
         .send()
@@ -1324,7 +1433,7 @@ async fn check_for_updates() -> Result<UpdateCheckResult, String> {
         .map_err(|e| format!("Update check failed: {e}"))?;
 
     if !resp.status().is_success() {
-        return Err(format!("GitHub returned HTTP {}", resp.status()));
+        return Err(format!("Update server returned HTTP {}", resp.status()));
     }
 
     let body: serde_json::Value = resp
@@ -1360,6 +1469,124 @@ async fn check_for_updates() -> Result<UpdateCheckResult, String> {
         download_url: platform_download_url().to_string(),
         release_url,
     })
+}
+
+#[tauri::command]
+fn get_recent_errors(state: State<'_, Arc<AppState>>) -> Vec<ErrorLogEntry> {
+    state.recent_errors.lock().unwrap().clone()
+}
+
+#[tauri::command]
+fn record_frontend_error(
+    state: State<'_, Arc<AppState>>,
+    source: String,
+    message: String,
+) -> ErrorLogEntry {
+    record_error_entry(&state, &source, &message)
+}
+
+#[tauri::command]
+fn clear_recent_errors(state: State<'_, Arc<AppState>>) -> Result<(), String> {
+    state.recent_errors.lock().unwrap().clear();
+    Ok(())
+}
+
+#[tauri::command]
+async fn report_error_to_server(
+    state: State<'_, Arc<AppState>>,
+    error_id: Option<String>,
+    note: Option<String>,
+) -> Result<String, String> {
+    let entry = {
+        let list = state.recent_errors.lock().unwrap();
+        if let Some(ref id) = error_id {
+            list.iter().find(|e| &e.id == id).cloned()
+        } else {
+            list.first().cloned()
+        }
+    }
+    .ok_or_else(|| "No recorded error to report.".to_string())?;
+
+    let (provider, lang, wake_word) = {
+        let cfg = state.config.lock().unwrap();
+        (cfg.provider.clone(), cfg.language.clone(), cfg.wake_word_enabled)
+    };
+
+    let device = if cfg!(target_os = "macos") {
+        "mac"
+    } else if cfg!(target_os = "windows") {
+        "windows"
+    } else {
+        "linux"
+    };
+
+    let details = format!(
+        "Kotha v{} | {}/{} | provider={} | lang={} | wakeWord={}",
+        env!("CARGO_PKG_VERSION"),
+        std::env::consts::OS,
+        std::env::consts::ARCH,
+        provider,
+        lang,
+        wake_word
+    );
+
+    let mut message = format!(
+        "[{}] [{}] {}",
+        entry.timestamp, entry.source, entry.message
+    );
+    if let Some(n) = note {
+        let trimmed = n.trim();
+        if !trimmed.is_empty() {
+            message.push_str(&format!("\nUser note: {trimmed}"));
+        }
+    }
+    let message: String = message.chars().take(980).collect();
+
+    let payload = serde_json::json!({
+        "name": "Kotha Desktop Error Reporter",
+        "email": "kotha-errors@softnove.com",
+        "device": device,
+        "problem": format!("App Error ({})", entry.source),
+        "details": details,
+        "message": message,
+        "website": ""
+    });
+
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(12))
+        .user_agent(format!("Kotha-Desktop/{}", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| format!("HTTP client error: {e}"))?;
+
+    let resp = client
+        .post("https://sumtiko.softnove.com/api/contact")
+        .json(&payload)
+        .send()
+        .await
+        .map_err(|e| format!("Could not reach SoftNove server: {e}"))?;
+
+    if !resp.status().is_success() {
+        return Err(format!("Report server returned HTTP {}", resp.status()));
+    }
+
+    let val: serde_json::Value = resp.json().await.unwrap_or_default();
+    if !val.get("ok").and_then(|v| v.as_bool()).unwrap_or(false) {
+        let err = val
+            .get("error")
+            .and_then(|v| v.as_str())
+            .unwrap_or("Report rejected by server");
+        return Err(err.to_string());
+    }
+
+    {
+        let mut list = state.recent_errors.lock().unwrap();
+        if let Some(item) = list.iter_mut().find(|e| e.id == entry.id) {
+            item.reported = true;
+        }
+    }
+
+    let ref_id = val.get("id").and_then(|v| v.as_str()).unwrap_or("ok");
+    Ok(format!("Reported to SoftNove (#{ref_id})"))
 }
 
 #[tauri::command]
@@ -1497,6 +1724,7 @@ pub fn run() {
         is_processing: Mutex::new(false),
         last_dictated_text: Mutex::new(String::new()),
         active_app_at_start: Mutex::new(String::new()),
+        recent_errors: Mutex::new(Vec::new()),
     });
 
     tauri::Builder::default()
@@ -1659,6 +1887,10 @@ pub fn run() {
             check_for_updates,
             download_and_open_update,
             open_external_url,
+            get_recent_errors,
+            record_frontend_error,
+            clear_recent_errors,
+            report_error_to_server,
             reset_stats,
             repaste_last,
             paste_text_now,

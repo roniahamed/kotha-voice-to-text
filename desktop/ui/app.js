@@ -42,10 +42,138 @@ const $ = (id) => document.getElementById(id);
 
 function showToast(msg) {
   const el = $("toast");
+  el.classList.remove("is-error");
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+let recentErrors = [];
+
+async function reportErrorById(errorId, triggerBtn) {
+  if (triggerBtn) {
+    triggerBtn.disabled = true;
+    triggerBtn.textContent = t("btn_reporting");
+  }
+  try {
+    const res = await invoke("report_error_to_server", {
+      errorId: errorId || null,
+      note: null,
+    });
+    if (triggerBtn) triggerBtn.textContent = t("btn_reported");
+    await refreshErrorLog();
+    showToast(res || t("err_reported_toast"));
+  } catch (e) {
+    if (triggerBtn) {
+      triggerBtn.disabled = false;
+      triggerBtn.textContent = t("btn_report_error");
+    }
+    showToast(String(e));
+  }
+}
+
+function showErrorToast(entryOrMsg, source = "app") {
+  const el = $("toast");
+  const isEntry = entryOrMsg && typeof entryOrMsg === "object" && "message" in entryOrMsg;
+  const msg = isEntry ? entryOrMsg.message : String(entryOrMsg || "Unknown error");
+  const entryId = isEntry ? entryOrMsg.id : null;
+
+  const renderInteractive = (id) => {
+    el.innerHTML = "";
+    el.classList.add("is-error");
+    const span = document.createElement("span");
+    span.className = "toast-msg";
+    span.textContent = msg;
+    const btn = document.createElement("button");
+    btn.className = "toast-btn";
+    btn.type = "button";
+    btn.textContent = t("btn_report_error");
+    btn.addEventListener("click", () => reportErrorById(id, btn));
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "toast-close";
+    closeBtn.type = "button";
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", () => {
+      clearTimeout(showToast._t);
+      el.classList.remove("show", "is-error");
+    });
+    el.append(span, btn, closeBtn);
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show", "is-error"), 9000);
+  };
+
+  if (entryId) {
+    renderInteractive(entryId);
+    refreshErrorLog();
+  } else {
+    invoke("record_frontend_error", { source, message: msg })
+      .then((entry) => {
+        renderInteractive(entry.id);
+        refreshErrorLog();
+      })
+      .catch(() => renderInteractive(null));
+  }
+}
+
+async function refreshErrorLog() {
+  try {
+    recentErrors = await invoke("get_recent_errors");
+  } catch {
+    recentErrors = [];
+  }
+  const pill = $("err-count-pill");
+  const listEl = $("error-log-list");
+  const reportBtn = $("btn-report-latest-error");
+  const clearBtn = $("btn-clear-errors");
+  if (!listEl) return;
+
+  if (!recentErrors.length) {
+    if (pill) {
+      pill.className = "update-pill ok";
+      pill.textContent = t("err_none_pill");
+    }
+    if (reportBtn) reportBtn.hidden = true;
+    if (clearBtn) clearBtn.hidden = true;
+    listEl.innerHTML = "";
+    return;
+  }
+
+  if (pill) {
+    pill.className = "update-pill err";
+    pill.textContent = t("err_count_pill", { n: recentErrors.length });
+  }
+  if (reportBtn) {
+    reportBtn.hidden = false;
+    reportBtn.disabled = recentErrors[0].reported;
+    reportBtn.textContent = recentErrors[0].reported ? t("btn_reported") : t("btn_report_latest");
+  }
+  if (clearBtn) clearBtn.hidden = false;
+
+  listEl.innerHTML = "";
+  recentErrors.slice(0, 8).forEach((err) => {
+    const row = document.createElement("div");
+    row.className = "error-log-item";
+    const left = document.createElement("div");
+    const meta = document.createElement("div");
+    meta.className = "error-log-meta";
+    meta.textContent = `${err.timestamp} · ${err.source}`;
+    const text = document.createElement("div");
+    text.className = "error-log-text";
+    text.textContent = err.message;
+    left.append(meta, text);
+
+    const btn = document.createElement("button");
+    btn.className = "btn sm secondary";
+    btn.type = "button";
+    btn.disabled = !!err.reported;
+    btn.textContent = err.reported ? t("btn_reported") : t("btn_report_error");
+    btn.addEventListener("click", () => reportErrorById(err.id, btn));
+
+    row.append(left, btn);
+    listEl.appendChild(row);
+  });
 }
 
 function initTheme() {
@@ -1006,7 +1134,7 @@ async function runUpdateCheck(manual = false) {
       pill.textContent = t("upd_status_error");
     }
     if (desc) desc.textContent = String(err);
-    if (manual) showToast(String(err));
+    if (manual) showErrorToast(String(err), "updater");
   } finally {
     setCheckingVisual(false);
   }
@@ -1024,8 +1152,16 @@ async function boot() {
   } catch {}
   await loadMicrophones();
   await refreshPermissions();
+  await refreshErrorLog();
   setInterval(refreshPermissions, 3000);
   bindEvents();
+  $("btn-report-latest-error")?.addEventListener("click", (e) => {
+    reportErrorById(recentErrors[0]?.id || null, e.currentTarget);
+  });
+  $("btn-clear-errors")?.addEventListener("click", async () => {
+    await invoke("clear_recent_errors");
+    await refreshErrorLog();
+  });
   setTimeout(() => runUpdateCheck(false), 3000);
   setInterval(() => runUpdateCheck(false), 6 * 60 * 60 * 1000);
 
@@ -1046,7 +1182,7 @@ async function boot() {
     hydrateUI();
   });
   await listen("kotha:error", ({ payload }) => {
-    showToast(String(payload));
+    showErrorToast(payload, "backend");
   });
   await listen("kotha:config-updated", async () => {
     cfg = await invoke("get_config");

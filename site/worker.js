@@ -4,6 +4,7 @@ import { DEVICES, help, helpFor, report } from './help.js';
 import { languageFor, LOCAL } from './languages.js';
 import { LOCAL_PAGES } from './local-pages.js';
 import { contribute, guide, page, privacy, releases, review, videos } from './page.js';
+import { RELEASES } from './releases.js';
 
 const INDEXNOW_KEY = 'a4e816ff2026c0de730b643350f7a0e1';
 const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/blog': blogIndex, '/blog/hands-free-voice-typing-byok-ai': blogHandsFreePost, '/bangla-voice-typing': guide, '/compare/voice-in': compareVoiceIn, '/compare/wispr-flow': compareWisprFlow, '/windows-voice-typing': windowsVoiceTyping, '/mac-voice-typing': macVoiceTyping, '/help': help, '/report': report, '/videos': videos, '/contribute': contribute, ...Object.fromEntries(DEVICES.map(([id]) => [`/help/${id}`, helpFor(id)])) };
@@ -143,6 +144,20 @@ export default {
         return send(LLMS_TXT, 'text/plain', { 'Cache-Control': 'public, max-age=3600' });
       case '/sitemap.xml':
         return send(SITEMAP_XML, 'application/xml', { 'Cache-Control': 'public, max-age=3600' });
+      case '/latest.json': {
+        const latest = RELEASES[0];
+        return send(
+          JSON.stringify({
+            version: latest.version,
+            date: latest.date,
+            title: latest.title[0],
+            titleBn: latest.title[1],
+            releaseUrl: `${SITE}/releases#v${latest.version}`,
+          }),
+          'application/json',
+          { 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' },
+        );
+      }
       default:
         return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS } });
     }

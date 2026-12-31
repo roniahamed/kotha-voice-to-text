@@ -85,6 +85,9 @@ assert.equal((await get('/', { 'Accept-Language': 'de' })).headers.get('Location
 assert.equal((await get('/', { 'Accept-Language': 'bn-BD', 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' })).status, 200, 'Googlebot gets canonical English');
 assert.equal((await get('/', { 'Accept-Language': 'de', 'User-Agent': 'OAI-SearchBot/1.0' })).status, 200, 'AI crawler gets canonical English');
 assert.equal((await get('/llms.txt')).status, 200);
+const latestRes = await get('/latest.json');
+assert.equal(latestRes.status, 200);
+assert.equal((await latestRes.json()).version, version);
 assert.equal((await get('/ja')).headers.get('Content-Language'), 'ja');
 const jaHtml = await (await get('/ja')).text();
 assert(jaHtml.includes('application/ld+json') && jaHtml.includes('https://softnove.com/ja') && jaHtml.includes('https://sumtiko.softnove.com/ja') && jaHtml.includes('https://monotiko.softnove.com/ja/'), 'localized Kotha schema and cross-site links');

@@ -1024,22 +1024,99 @@ input[type="checkbox"] {
   position: fixed;
   right: 18px;
   bottom: 16px;
+  max-width: min(620px, calc(100vw - 36px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 10px 15px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--pine-a);
   color: #ffffff;
   font-size: 0.86rem;
   font-weight: 600;
+  line-height: 1.4;
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
   transition: opacity 0.16s ease, transform 0.16s ease;
+  box-shadow: 0 12px 32px rgba(2, 26, 22, 0.35);
   z-index: 999;
 }
 
 .toast.show {
   opacity: 1;
   transform: translateY(0);
+}
+
+.toast.is-error {
+  pointer-events: auto;
+  background: #2b1414;
+  border: 1px solid rgba(255, 130, 115, 0.45);
+}
+
+.toast-msg {
+  flex: 1;
+  word-break: break-word;
+}
+
+.toast-btn {
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #92efc6;
+  color: #063026;
+  white-space: nowrap;
+}
+
+.toast-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.toast-close {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+
+.error-log-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.error-log-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.error-log-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sub);
+  margin-bottom: 3px;
+}
+
+.error-log-text {
+  font-size: 0.83rem;
+  color: var(--ink);
+  word-break: break-word;
+  line-height: 1.45;
 }
 
 /* ---------------- Responsive Layout (Compact Desktop / Split-Screen / Narrow) ---------------- */

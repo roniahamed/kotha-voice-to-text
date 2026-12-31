@@ -2,6 +2,14 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.7', date: '2026-12-31', title: ['Gemini 3.5 Flash Lite support, rate-limit-free updater & 1-click error reporting', 'Gemini 3.5 Flash Lite সাপোর্ট, 403-মুক্ত আপডেট চেকার ও ১-ক্লিক এরর রিপোর্টিং'],
+    items: [
+      [['Fixed Gemini API 404 with Gemini 3.5 Flash Lite & auto-fallback', 'Gemini API 404 ফিক্স (Gemini 3.5 Flash Lite ও অটো-ফলব্যাক)'], ['Upgraded the Gemini audio pipeline from the deprecated gemini-2.5-flash model to Gemini 3.5 Flash Lite with automatic fallback across gemini-flash-lite-latest and gemini-3.5-flash, using secure x-goog-api-key headers.', 'পুরোনো gemini-2.5-flash বাদ দিয়ে এখন Gemini 3.5 Flash Lite ও অটো-ফলব্যাক (gemini-flash-lite-latest, gemini-3.5-flash) যুক্ত হয়েছে, সাথে নিরাপদ x-goog-api-key হেডার।']],
+      [['Rate-limit-free Software Update Checker (no more GitHub 403)', '৪০৩-মুক্ত সফটওয়্যার আপডেট চেকার'], ['Updates now check kotha.softnove.com/latest.json first, falling back to GitHub web release redirects so shared ISP IPs never hit GitHub’s 60 req/hr API 403 limit.', 'আপডেট চেকার এখন প্রথমে kotha.softnove.com/latest.json এবং পরে GitHub ওয়েব রিডাইরেক্ট ব্যবহার করে, ফলে শেয়ার্ড IP-তে আর কখনোই HTTP 403 Forbidden আসবে না।']],
+      [['Last Error tracker & 1-click server error reporting', 'লাস্ট এরর লগ ও ১-ক্লিক সার্ভার এরর রিপোর্টিং'], ['Every error toast now includes a 1-click Report Error button, and Settings includes a Recent Errors log that sends only sanitized diagnostic details (version, OS, error text — never your API keys or words) straight to SoftNove.', 'যেকোনো এরর এলেই নোটিফিকেশন ও সেটিংসের নতুন Error Log কার্ড থেকে ১ ক্লিকেই সেটি SoftNove সার্ভারে রিপোর্ট করা যাবে (কোনো API Key বা লেখা কখনোই পাঠানো হয় না)।']],
+    ],
+  },
+  {
     version: '1.8.6', date: '2026-12-31', title: ['Smarter Google Speech voice command matching & punctuation-boundary triggers', 'Google Speech-এ আরও নির্ভুল ভয়েস কমান্ড ও ফোনেটিক ফিক্স'],
     items: [
       [['Phonetic tolerance for Google Speech voice commands', 'Google Speech-এর বাংলা উচ্চারণ-ভিত্তিক ভয়েস কমান্ড ফিক্স'], ['Added real-world phonetic aliases for Send/Enter and Stop commands (including common speech-recognition variants like “Enter now”, “Sent now”, and mixed Bangla-English triggers) so hands-free commands trigger reliably even when Google Speech slightly bends the wording.', 'Google Speech বাংলায় অনেক সময় “সেন্ড নাও”-কে “সেন্ট নাও”, “এন্টার নাও”-কে “ইন্টার নাউ”, বা “কথা স্টপ”-কে “কথা stock” / “কথা স্টক” শোনে—এখন এসব ফোনেটিক ভ্যারিয়েন্ট সরাসরি সাপোর্ট করা হয়েছে, ফলে ভয়েস কমান্ড আর মিস হবে না।']],

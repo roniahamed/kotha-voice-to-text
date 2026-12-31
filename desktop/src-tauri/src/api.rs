@@ -259,40 +259,66 @@ async fn run_gemini_pipeline(
         }
     });
 
-    let url = format!(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
-    );
+    // Try current Gemini Flash models in order; auto-fallback on 404 (deprecated) or 429/503 (quota/load)
+    let candidate_models = [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.5-flash",
+        "gemini-flash-latest",
+        "gemini-2.5-flash-lite",
+    ];
 
-    let resp = client
-        .post(&url)
-        .json(&payload)
-        .send()
-        .await
-        .map_err(|e| format!("Gemini network error: {e}"))?;
+    let mut last_err = String::from("Gemini API request failed");
+    for model in candidate_models {
+        let url = format!(
+            "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        );
 
-    if !resp.status().is_success() {
+        let resp = match client
+            .post(&url)
+            .header("x-goog-api-key", key)
+            .json(&payload)
+            .send()
+            .await
+        {
+            Ok(r) => r,
+            Err(e) => {
+                last_err = format!("Gemini network error: {e}");
+                continue;
+            }
+        };
+
         let status = resp.status();
+        if status.is_success() {
+            let val: Value = resp
+                .json()
+                .await
+                .map_err(|e| format!("Gemini response parse error: {e}"))?;
+
+            let text = val["candidates"][0]["content"]["parts"][0]["text"]
+                .as_str()
+                .unwrap_or("")
+                .trim()
+                .to_string();
+
+            return Ok(TranscriptionOutcome {
+                raw_text: text.clone(),
+                cleaned_text: text,
+                provider_used: format!("Gemini ({model})"),
+                used_llm_cleanup: cfg.ai_cleanup_enabled && style != "raw",
+            });
+        }
+
         let body = resp.text().await.unwrap_or_default();
-        return Err(format!("Gemini API error ({status}): {}", summarize_error(&body)));
+        last_err = format!("Gemini API error ({status}, {model}): {}", summarize_error(&body));
+
+        // Invalid key / permission error won't be fixed by trying another model
+        if status.as_u16() == 400 || status.as_u16() == 401 || status.as_u16() == 403 {
+            return Err(last_err);
+        }
     }
 
-    let val: Value = resp
-        .json()
-        .await
-        .map_err(|e| format!("Gemini response parse error: {e}"))?;
-
-    let text = val["candidates"][0]["content"]["parts"][0]["text"]
-        .as_str()
-        .unwrap_or("")
-        .trim()
-        .to_string();
-
-    Ok(TranscriptionOutcome {
-        raw_text: text.clone(),
-        cleaned_text: text,
-        provider_used: "Gemini 2.5 Flash".to_string(),
-        used_llm_cleanup: cfg.ai_cleanup_enabled && style != "raw",
-    })
+    Err(last_err)
 }
 
 /// SoftNove Cloudflare Workers Proxy Pipeline (zero-key daily free quota, zero server logging)
@@ -394,16 +420,18 @@ pub async fn test_provider_connection(cfg: &KothaConfig) -> Result<String, Strin
             if key.is_empty() {
                 return Err("Gemini API key is empty.".to_string());
             }
-            let url = format!("https://generativelanguage.googleapis.com/v1beta/models?key={key}");
             let resp = client
-                .get(&url)
+                .get("https://generativelanguage.googleapis.com/v1beta/models")
+                .header("x-goog-api-key", key)
                 .send()
                 .await
                 .map_err(|e| format!("Network error: {e}"))?;
             if resp.status().is_success() {
-                Ok("Google Gemini API connected! Single-call audio cleanup is ready.".to_string())
+                Ok("Google Gemini API connected! Gemini 3.5 Flash Lite audio cleanup is ready.".to_string())
             } else {
-                Err(format!("Gemini key verification failed ({})", resp.status()))
+                let status = resp.status();
+                let body = resp.text().await.unwrap_or_default();
+                Err(format!("Gemini key verification failed ({status}): {}", summarize_error(&body)))
             }
         }
         _ => {

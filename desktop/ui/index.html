@@ -394,10 +394,10 @@
             <div class="update-card-head">
               <div>
                 <div class="update-ver-row">
-                  <strong id="update-current-label">Kotha v1.8.5</strong>
+                  <strong id="update-current-label">Kotha v1.8.7</strong>
                   <span class="update-pill" id="update-status-pill" data-i18n="upd_status_idle">Ready</span>
                 </div>
-                <p class="field-help" id="update-status-desc" style="margin-top:4px;" data-i18n="upd_desc_idle">Click Refresh to check GitHub for newer releases. Kotha also checks automatically every 6 hours.</p>
+                <p class="field-help" id="update-status-desc" style="margin-top:4px;" data-i18n="upd_desc_idle">Click Refresh to check for newer releases. Kotha also checks automatically every 6 hours.</p>
               </div>
               <button class="btn sm secondary" id="btn-refresh-updates" type="button">
                 <svg class="refresh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
@@ -408,6 +408,24 @@
               <button class="btn sm" id="btn-settings-install-update" type="button" data-i18n="btn_download_update">Download &amp; Install</button>
               <button class="btn sm subtle" id="btn-settings-release-notes" type="button" data-i18n="btn_release_notes">Release Notes</button>
             </div>
+          </div>
+
+          <h2 data-i18n="sec_errors">5. Error Diagnostics &amp; 1-Click Reporting</h2>
+          <div class="sheet-box error-log-card" id="error-log-card">
+            <div class="update-card-head">
+              <div>
+                <div class="update-ver-row">
+                  <strong data-i18n="err_card_title">Recent App Errors</strong>
+                  <span class="update-pill ok" id="err-count-pill" data-i18n="err_none_pill">No errors ✓</span>
+                </div>
+                <p class="field-help" style="margin-top:4px;" data-i18n="err_privacy_note">1-click reporting sends only app version, OS, provider, and error text to SoftNove — never your API keys or dictated words.</p>
+              </div>
+              <div class="btn-row" style="margin-top:0;">
+                <button class="btn sm secondary" id="btn-report-latest-error" type="button" hidden data-i18n="btn_report_latest">Report Latest (1-Click)</button>
+                <button class="btn sm subtle" id="btn-clear-errors" type="button" hidden data-i18n="btn_clear_errors">Clear</button>
+              </div>
+            </div>
+            <div class="error-log-list" id="error-log-list"></div>
           </div>
         </section>
 
@@ -612,7 +630,7 @@
             </div>
           </div>
 
-          <h2 data-i18n="sec_guarantee">Lightweight &amp; privacy guarantee (Kotha v1.8.2 · Rust Engine)</h2>
+          <h2 data-i18n="sec_guarantee">Lightweight &amp; privacy guarantee (Kotha v1.8.7 · Rust Engine)</h2>
           <div class="sheet-box">
             <p class="field-help" style="margin-top:0;white-space:pre-line;" data-i18n="guarantee_text"></p>
           </div>
