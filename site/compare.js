@@ -6,6 +6,7 @@ const list = (tag, items) => `<${tag}>${items.map((x) => `<li>${x}</li>`).join('
 
 function relatedLinks(t, base, current) {
   const links = [
+    ['/blog/hands-free-voice-typing-byok-ai', t('Kotha v1.8.6: Hands-Free Wake Word & BYOK AI', 'Kotha v1.8.6: হ্যান্ডস-ফ্রি ভয়েস কমান্ড ও BYOK AI')],
     ['/compare/voice-in', t('Kotha vs Voice In', 'Kotha বনাম Voice In')],
     ['/compare/wispr-flow', t('Kotha vs Wispr Flow', 'Kotha বনাম Wispr Flow')],
     ['/windows-voice-typing', t('Voice typing for Windows', 'Windows-এ ভয়েস টাইপিং')],
@@ -81,12 +82,12 @@ export function compareWisprFlow(lang) {
     head: articleSchema(lang, '/compare/wispr-flow', title, description),
     main: `<h1>${t('Kotha vs Wispr Flow', 'Kotha বনাম Wispr Flow')}</h1>
 <p>${t(
-      '<strong>Short answer:</strong> Wispr Flow is a paid Electron-based AI dictation tool (~250+ MB RAM) that requires a monthly subscription and account. Kotha v1.8.2 is a 100% free, open-source (MIT), native Rust desktop app (~5.2 MB, ~24 MB RAM) for Windows, Mac, Linux, and Chrome. It works out of the box with zero API key, includes hands-free voice commands, and lets you plug in your own free Groq or Gemini key locally for 100+ language AI cleanup — with no subscription, no word cap, and no central server storing your words.',
-      '<strong>সংক্ষেপে:</strong> Wispr Flow একটি পেইড Electron-ভিত্তিক AI ডিক্টেশন অ্যাপ (~২৫০+ MB RAM), যার জন্য অ্যাকাউন্ট ও মাসিক সাবস্ক্রিপশন লাগে। অন্যদিকে Kotha v1.8.2 সম্পূর্ণ ফ্রি ও ওপেন সোর্স (MIT), নেটিভ Rust-এ তৈরি (~৫.২ MB, ~২৪ MB RAM) যা Windows, Mac, Linux ও Chrome-এ চলে। এটি কোনো API Key ছাড়াই ফ্রিতে চলে, আছে ভয়েস কমান্ড, এবং চাইলে নিজের ফ্রি Groq/Gemini Key দিয়ে ১০০+ ভাষা ও AI ক্লিনআপ পাওয়া যায়—কোনো মাসিক ফি বা শব্দ-সীমা ছাড়াই।',
+      '<strong>Short answer:</strong> Wispr Flow is a paid Electron-based AI dictation tool (~250+ MB RAM) that requires a monthly subscription and account. Kotha v1.8.6 is a 100% free, open-source (MIT), native Rust desktop app (~5.2 MB, ~15–24 MB RAM) for Windows, Mac, Linux, and Chrome. It works out of the box with zero API key, includes Hands-Free Wake Word (“Hey Kotha” / “Kotha off”) and voice commands, and lets you plug in your own free Groq or Gemini key locally for 100+ language AI cleanup — with no subscription, no word cap, and no central server storing your words.',
+      '<strong>সংক্ষেপে:</strong> Wispr Flow একটি পেইড Electron-ভিত্তিক AI ডিক্টেশন অ্যাপ (~২৫০+ MB RAM), যার জন্য অ্যাকাউন্ট ও মাসিক সাবস্ক্রিপশন লাগে। অন্যদিকে Kotha v1.8.6 সম্পূর্ণ ফ্রি ও ওপেন সোর্স (MIT), নেটিভ Rust-এ তৈরি (~৫.২ MB, ~১৫–২৪ MB RAM) যা Windows, Mac, Linux ও Chrome-এ চলে। এটি কোনো API Key ছাড়াই ফ্রিতে চলে, আছে হ্যান্ডস-ফ্রি ওয়েক ওয়ার্ড (“কথা অন” / “কথা অফ”) ও ভয়েস কমান্ড, এবং চাইলে নিজের ফ্রি Groq/Gemini Key দিয়ে ১০০+ ভাষা ও AI ক্লিনআপ পাওয়া যায়—কোনো মাসিক ফি বা শব্দ-সীমা ছাড়াই।',
     )}</p>
 <h2>${t('Side-by-side comparison', 'পাশাপাশি তুলনা')}</h2>
 ${table(
-      [t('Feature', 'বৈশিষ্ট্য'), 'Kotha (v1.8.2 Rust)', 'Wispr Flow'],
+      [t('Feature', 'বৈশিষ্ট্য'), 'Kotha (v1.8.6 Rust)', 'Wispr Flow'],
       [
         [t('Pricing', 'খরচ'), t('$0 forever — unlimited words (Free Zero-Key + optional Free BYOK AI)', 'আজীবন ফ্রি — আনলিমিটেড শব্দ (জিরো-কী ফ্রি + অপশনাল ফ্রি BYOK AI)'), t('Free word cap, then paid monthly/annual subscription', 'ফ্রি শব্দ-সীমা শেষ হলে মাসিক বা বার্ষিক সাবস্ক্রিপশন')],
         [t('App size & RAM', 'অ্যাপ সাইজ ও RAM'), t('~5.2 MB native Rust app · ~24 MB RAM', '~৫.২ MB নেটিভ Rust অ্যাপ · ~২৪ MB RAM'), t('~250+ MB Electron app · ~250–400 MB RAM', '~২৫০+ MB Electron অ্যাপ · ~২৫০–৪০০ MB RAM')],

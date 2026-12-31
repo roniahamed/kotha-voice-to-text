@@ -1,6 +1,6 @@
 [package]
 name = "kotha-desktop"
-version = "1.8.5"
+version = "1.8.6"
 description = "Kotha — Ultra-lightweight AI Voice Writing Assistant"
 authors = ["SoftNove"]
 edition = "2021"

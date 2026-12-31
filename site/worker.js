@@ -1,3 +1,4 @@
+import { blogHandsFreePost, blogIndex } from './blog.js';
 import { compareVoiceIn, compareWisprFlow, macVoiceTyping, windowsVoiceTyping } from './compare.js';
 import { DEVICES, help, helpFor, report } from './help.js';
 import { languageFor, LOCAL } from './languages.js';
@@ -5,7 +6,7 @@ import { LOCAL_PAGES } from './local-pages.js';
 import { contribute, guide, page, privacy, releases, review, videos } from './page.js';
 
 const INDEXNOW_KEY = 'a4e816ff2026c0de730b643350f7a0e1';
-const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/bangla-voice-typing': guide, '/compare/voice-in': compareVoiceIn, '/compare/wispr-flow': compareWisprFlow, '/windows-voice-typing': windowsVoiceTyping, '/mac-voice-typing': macVoiceTyping, '/help': help, '/report': report, '/videos': videos, '/contribute': contribute, ...Object.fromEntries(DEVICES.map(([id]) => [`/help/${id}`, helpFor(id)])) };
+const PAGES = { '': page, '/privacy': privacy, '/review': review, '/releases': releases, '/blog': blogIndex, '/blog/hands-free-voice-typing-byok-ai': blogHandsFreePost, '/bangla-voice-typing': guide, '/compare/voice-in': compareVoiceIn, '/compare/wispr-flow': compareWisprFlow, '/windows-voice-typing': windowsVoiceTyping, '/mac-voice-typing': macVoiceTyping, '/help': help, '/report': report, '/videos': videos, '/contribute': contribute, ...Object.fromEntries(DEVICES.map(([id]) => [`/help/${id}`, helpFor(id)])) };
 
 const SITE = 'https://kotha.softnove.com';
 const LASTMOD = '2026-12-31';
@@ -24,7 +25,7 @@ const choose = (lang) => ({ 'Set-Cookie': `lang=${lang}; Path=/; Max-Age=3153600
 
 const ALL_CODES = ['en', 'bn', ...Object.keys(LOCAL)];
 const LOCAL_CODES = Object.keys(LOCAL);
-const TWO_ONLY = new Set(['/bangla-voice-typing', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing', '/privacy', '/videos', '/contribute']);
+const TWO_ONLY = new Set(['/blog', '/blog/hands-free-voice-typing-byok-ai', '/bangla-voice-typing', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing', '/privacy', '/videos', '/contribute']);
 const urlFor = (code, path) => SITE + (code === 'en' ? path || '/' : `/${code}${path}`);
 
 function sitemapXml() {
@@ -51,6 +52,8 @@ const LLMS_TXT = `# Kotha
 ## Key Links
 
 - Homepage: https://kotha.softnove.com/
+- Blog: https://kotha.softnove.com/blog
+- Featured Post (Hands-Free Wake Word & BYOK AI): https://kotha.softnove.com/blog/hands-free-voice-typing-byok-ai
 - Bangla Voice Typing Guide: https://kotha.softnove.com/bangla-voice-typing
 - Windows Voice Typing: https://kotha.softnove.com/windows-voice-typing
 - Mac Voice Typing: https://kotha.softnove.com/mac-voice-typing
@@ -75,8 +78,8 @@ const LLMS_TXT = `# Kotha
 
 ## Platforms & Capabilities
 
-- **Desktop App v1.8.2 (Rust + Tauri v2, ~5.2 MB, ~24 MB RAM — Windows 10/11, macOS Apple Silicon & Intel, Linux Ubuntu/Debian/Mint)**: Types directly at your cursor in every program (Word, Telegram, Notion, Gmail, Slack, code editors, terminals). Shortcuts: Alt+Space (⌥ Space on Mac) to start/stop, Esc to stop, Alt+Shift+L to switch languages, Alt+Shift+V to re-paste. Includes 11-language app interface, draggable shadowless floating mic bar, hands-free voice commands (“Kotha stop”, “Kotha open”, “Send now”, “Undo last”), and optional user-owned free Groq/Gemini BYOK AI mode for 100+ languages.
-- **Chrome Extension v1.8.2**: Adds a draggable microphone button to every text box (WhatsApp Web, Messenger, Gmail, ChatGPT, comments, forms), skips password fields, and shares the 4,208-word Bangla+English dictionary.
+- **Desktop App v1.8.6 (Rust + Tauri v2, ~5.2 MB, ~15–24 MB RAM — Windows 10/11, macOS Apple Silicon & Intel, Linux Ubuntu/Debian/Mint)**: Types directly at your cursor in every program (Word, Telegram, Notion, Gmail, Slack, code editors, terminals). Shortcuts: Alt+Space (⌥ Space on Mac) to start/stop, Esc to stop, Alt+Shift+L to switch languages, Alt+Shift+V to re-paste. Includes Hands-Free Wake Word Standby (“Hey Kotha” / “Kotha on” to start typing without shortcuts, “Kotha off” / “Kotha stop” to return to Standby), 11-language app interface, built-in Software Update Checker, draggable borderless floating mic bar, interactive voice commands (“Send now”, “Enter now”, “Undo last”), and optional user-owned free Groq/Gemini BYOK AI mode for 100+ languages.
+- **Chrome Extension v1.8.6**: Adds a draggable microphone button to every text box (WhatsApp Web, Messenger, Gmail, ChatGPT, comments, forms), skips password fields, and shares the 4,208-word Bangla+English dictionary.
 - **45+ Free / 100+ AI Languages**: English, Bangla, Banglish (Bangla spoken into English letters), Bangla+English mixed speech (recognizes 4,208 common English words spoken inside Bangla sentences), Hindi, Urdu, Arabic, Spanish, French, German, Japanese, Korean, Chinese (Simplified & Traditional), and more.
 - **Automatic Punctuation & Voice Commands**: Adds language-appropriate marks (. ? ! । ؟ 。) on pauses or spoken commands, plus hands-free commands to stop, open Kotha, press Enter, or undo.
 - **Privacy**: Kotha has no central server and never stores your voice, typed words, or optional BYOK API keys. Everything stays strictly on your device.
@@ -117,7 +120,7 @@ export default {
     const [, code, path] = /^(?:\/([a-z]{2,3}(?:-tw)?)(?=\/|$))?(.*?)\/?$/.exec(url.pathname);
     const pages = code === 'bn' ? PAGES : code && Object.hasOwn(LOCAL, code) ? LOCAL_PAGES : null;
     if (pages && Object.hasOwn(pages, path)) return send(pages[path](code), 'text/html', { 'Content-Language': hrefTag(code), 'Cache-Control': 'public, max-age=300' });
-    if (pages === LOCAL_PAGES && ['/privacy', '/videos', '/contribute', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing'].includes(path)) return go(path);
+    if (pages === LOCAL_PAGES && ['/blog', '/blog/hands-free-voice-typing-byok-ai', '/privacy', '/videos', '/contribute', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing'].includes(path)) return go(path);
     if (!code && Object.hasOwn(PAGES, path)) {
       const inLanguage = (code) => (code === 'bn' || (Object.hasOwn(LOCAL_PAGES, path) && Object.hasOwn(LOCAL, code ?? '')) ? `/${code}${path}` : null);
       const chosen = url.searchParams.get('lang');

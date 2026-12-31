@@ -114,6 +114,7 @@ Message received. Thank you!
 Could not send it. Check your email address and try again in a little while.
 Could not tell whether it arrived. Check your internet, or write to us by email.
 Every version of Kotha, newest first.
+Improved Google Speech voice command matching with phonetic tolerances for Send/Enter and Stop triggers, plus punctuation-boundary detection.
 Added Hands-Free Wake Word Standby: say “Hey Kotha” or “Kotha on” to start typing without pressing Alt+Space, and “Kotha off” or “Kotha stop” to stop and return to Standby.
 Added a dedicated Software Updates card in Settings with a Refresh button, menu bar update check, 6-hour automatic checks, and 1-click installer download and open.
 Properly signed macOS builds for seamless auto-updates from older versions, a completely borderless floating mic pill on macOS, and a built-in update checker.
@@ -240,6 +241,7 @@ Mensaje recibido. ¡Gracias!
 No se pudo enviar. Revisa tu correo electrónico e inténtalo de nuevo en un rato.
 No sabemos si ha llegado. Revisa tu conexión a internet o escríbenos por correo.
 Todas las versiones de Kotha, la más nueva primero.
+Mejor reconocimiento de comandos de voz en Google Speech para Enviar/Enter y Detener, incluso después de signos de puntuación.
 Se añadió el modo manos libres por palabra de activación: di “Hey Kotha” o “Kotha on” para empezar a dictar sin pulsar Alt+Space, y “Kotha off” o “Kotha stop” para detenerte.
 Se añadió una tarjeta dedicada de Actualizaciones en Ajustes con botón de actualizar, comprobación desde la barra de menú, revisiones automáticas cada 6 horas y descarga e instalación en 1 clic.
 Compilaciones firmadas para macOS para actualizaciones automáticas sin problemas desde versiones anteriores, una barra flotante completamente sin bordes en macOS y un comprobador de actualizaciones integrado.
@@ -366,6 +368,7 @@ Message reçu. Merci !
 L’envoi a échoué. Vérifiez votre adresse e-mail et réessayez dans un moment.
 Impossible de savoir si le message est arrivé. Vérifiez votre connexion internet ou écrivez-nous par e-mail.
 Toutes les versions de Kotha, la plus récente en premier.
+Meilleure reconnaissance des commandes vocales Google Speech pour Envoyer/Entrée et Arrêter, y compris juste après la ponctuation.
 Ajout du mode veille mains libres par mot d’activation : dites « Hey Kotha » ou « Kotha on » pour dicter sans appuyer sur Alt+Space, et « Kotha off » ou « Kotha stop » pour arrêter.
 Ajout d’une carte dédiée aux mises à jour dans les Paramètres avec bouton Actualiser, vérification depuis la barre de menus, vérifications automatiques toutes les 6 heures et téléchargement/ouverture en 1 clic.
 Versions macOS correctement signées pour des mises à jour automatiques fluides depuis les anciennes versions, une barre flottante totalement sans bordure sur macOS et un vérificateur de mises à jour intégré.
@@ -492,6 +495,7 @@ Nachricht erhalten. Danke!
 Senden nicht möglich. Prüfe deine E-Mail-Adresse und versuche es gleich noch einmal.
 Unklar, ob die Nachricht angekommen ist. Prüfe dein Internet oder schreib uns eine E-Mail.
 Alle Versionen von Kotha, die neueste zuerst.
+Verbesserte Erkennung von Sprachbefehlen bei Google Speech für Senden/Enter und Stopp, auch direkt nach Satzzeichen.
 Freihändiger Aktivierungswort-Standby hinzugefügt: Sage „Hey Kotha“ oder „Kotha on“, um ohne Alt+Space zu diktieren, und „Kotha off“ oder „Kotha stop“, um zu stoppen.
 Neue Update-Karte in den Einstellungen mit Aktualisieren-Schaltfläche, Menüleisteneintrag, automatischer Prüfung alle 6 Stunden sowie 1-Klick-Download und Öffnen des Installers.
 Korrekt signierte macOS-Builds für reibungslose automatische Updates von älteren Versionen, eine völlig randlose schwebende Mikrofonleiste unter macOS und eine integrierte Update-Prüfung.
@@ -618,6 +622,7 @@ Mensagem recebida. Obrigado!
 Não foi possível enviar. Verifique o seu e-mail e tente de novo daqui a pouco.
 Não sabemos se chegou. Verifique a sua internet ou escreva-nos por e-mail.
 Todas as versões do Kotha, a mais nova primeiro.
+Melhor reconhecimento de comandos de voz no Google Speech para Enviar/Enter e Parar, inclusive logo após pontuação.
 Adicionado o modo mãos-livres por palavra de ativação: diga “Hey Kotha” ou “Kotha on” para começar sem pressionar Alt+Space, e “Kotha off” ou “Kotha stop” para parar.
 Adicionado um cartão dedicado de Atualizações nas Configurações com botão Atualizar, verificação na barra de menus, verificações automáticas a cada 6 horas e download/abertura do instalador em 1 clique.
 Versões macOS devidamente assinadas para atualizações automáticas contínuas de versões anteriores, uma barra flutuante totalmente sem bordas no macOS e um verificador de atualizações integrado.
@@ -744,6 +749,7 @@ Messaggio ricevuto. Grazie!
 Invio non riuscito. Controlla il tuo indirizzo email e riprova tra poco.
 Non sappiamo se è arrivato. Controlla la connessione a internet o scrivici un’email.
 Tutte le versioni di Kotha, dalla più recente.
+Riconoscimento migliorato dei comandi vocali Google Speech per Invia/Invio e Stop, anche subito dopo la punteggiatura.
 Aggiunta la modalità standby a mani libere con parola di attivazione: pronuncia “Hey Kotha” o “Kotha on” per iniziare senza premere Alt+Space, e “Kotha off” o “Kotha stop” per fermarti.
 Aggiunta una scheda dedicata agli aggiornamenti nelle Impostazioni con pulsante Aggiorna, controllo dalla barra dei menu, controlli automatici ogni 6 ore e download e apertura in 1 clic.
 Build macOS firmate correttamente per aggiornamenti automatici fluidi dalle versioni precedenti, una barra mobile completamente senza bordi su macOS e un controllo aggiornamenti integrato.
@@ -870,6 +876,7 @@ Bericht ontvangen. Bedankt!
 Verzenden lukt niet. Controleer je e-mailadres en probeer het zo nog eens.
 Niet duidelijk of het is aangekomen. Controleer je internet of stuur ons een e-mail.
 Alle versies van Kotha, de nieuwste eerst.
+Verbeterde herkenning van spraakopdrachten in Google Speech voor Verzenden/Enter en Stop, ook direct na leestekens.
 Handsfree wekwoord-standby toegevoegd: zeg “Hey Kotha” of “Kotha on” om te starten zonder Alt+Space, en “Kotha off” of “Kotha stop” om te stoppen.
 Een speciale kaart voor software-updates toegevoegd in Instellingen met vernieuwknop, menubalkcontrole, automatische controles elke 6 uur en 1-klik downloaden en openen.
 Correct ondertekende macOS-builds voor soepele automatische updates vanaf oudere versies, een volledig randloze zwevende microfoonbalk op macOS en een ingebouwde updatecontrole.
@@ -996,6 +1003,7 @@ Meddelandet har kommit fram. Tack!
 Det gick inte att skicka. Kontrollera din e-postadress och försök igen om en stund.
 Det är oklart om det kom fram. Kontrollera ditt internet eller mejla oss.
 Alla versioner av Kotha, den nyaste först.
+Förbättrad igenkänning av röstkommandon i Google Speech för Skicka/Enter och Stopp, även direkt efter skiljetecken.
 Lade till handsfree väckningsord i vänteläge: säg ”Hey Kotha” eller ”Kotha on” för att börja utan Alt+Space, och ”Kotha off” eller ”Kotha stop” för att stoppa.
 Lade till ett särskilt uppdateringskort i Inställningar med uppdateringsknapp, menyradskontroll, automatiska kontroller var 6:e timme och 1-klicksnedladdning och öppning.
 Korrekt signerade macOS-byggen för smidiga automatiska uppdateringar från äldre versioner, en helt kantlös flytande mikrofonrad på macOS och en inbyggd uppdateringskontroll.
@@ -1122,6 +1130,7 @@ Wiadomość dotarła. Dziękujemy!
 Nie udało się wysłać. Sprawdź adres e-mail i spróbuj ponownie za chwilę.
 Nie wiadomo, czy dotarła. Sprawdź internet albo napisz do nas e-mail.
 Wszystkie wersje Kotha, od najnowszej.
+Lepsze rozpoznawanie poleceń głosowych Google Speech dla Wyślij/Enter i Stop, również bezpośrednio po znakach interpunkcyjnych.
 Dodano tryb czuwania ze słowem wybudzającym: powiedz „Hey Kotha” lub „Kotha on”, aby zacząć pisać bez Alt+Space, i „Kotha off” lub „Kotha stop”, aby zatrzymać.
 Dodano dedykowaną kartę aktualizacji w Ustawieniach z przyciskiem odświeżania, sprawdzaniem z paska menu, automatycznym sprawdzaniem co 6 godzin i pobieraniem instalatora jednym kliknięciem.
 Prawidłowo podpisane kompilacje macOS zapewniające płynne automatyczne aktualizacje ze starszych wersji, całkowicie bezramkowy pływający pasek mikrofonu na macOS oraz wbudowane sprawdzanie aktualizacji.
@@ -1248,6 +1257,7 @@ Zpráva dorazila. Děkujeme!
 Nepodařilo se odeslat. Zkontrolujte e-mailovou adresu a zkuste to za chvíli znovu.
 Není jisté, zda zpráva dorazila. Zkontrolujte internet nebo nám napište e-mail.
 Všechny verze Kotha, nejnovější první.
+Vylepšené rozpoznávání hlasových příkazů v Google Speech pro Odeslat/Enter a Stop, včetně příkazů hned po interpunkci.
 Přidán pohotovostní režim bez použití rukou: řekněte „Hey Kotha“ nebo „Kotha on“ pro zahájení bez Alt+Space a „Kotha off“ nebo „Kotha stop“ pro zastavení.
 Přidána samostatná karta aktualizací v Nastavení s tlačítkem Obnovit, kontrolou z lišty nabídek, automatickou kontrolou každých 6 hodin a stažením a otevřením jedním kliknutím.
 Správně podepsané sestavení pro macOS pro plynulé automatické aktualizace ze starších verzí, zcela bezrámečková plovoucí lišta mikrofonu na macOS a vestavěná kontrola aktualizací.
@@ -1374,6 +1384,7 @@ Mesaj primit. Mulțumim!
 Nu s-a putut trimite. Verifică adresa de e-mail și încearcă din nou puțin mai târziu.
 Nu știm dacă a ajuns. Verifică internetul sau scrie-ne pe e-mail.
 Toate versiunile Kotha, cea mai nouă prima.
+Recunoaștere îmbunătățită a comenzilor vocale Google Speech pentru Trimite/Enter și Stop, inclusiv imediat după semne de punctuație.
 S-a adăugat modul hands-free cu cuvânt de activare: spune „Hey Kotha” sau „Kotha on” pentru a începe fără Alt+Space și „Kotha off” sau „Kotha stop” pentru a opri.
 S-a adăugat un card dedicat de actualizări în Setări cu buton de reîmprospătare, verificare din bara de meniu, verificări automate la 6 ore și descărcare și deschidere cu 1 clic.
 Versiuni macOS semnate corect pentru actualizări automate fără probleme din versiuni mai vechi, o bară flotantă complet fără margini pe macOS și un verificator integrat de actualizări.
@@ -1500,6 +1511,7 @@ Az üzenet megérkezett. Köszönjük!
 Nem sikerült elküldeni. Ellenőrizd az e-mail-címedet, és próbáld újra kicsit később.
 Nem tudni, megérkezett-e. Ellenőrizd az internetet, vagy írj nekünk e-mailt.
 A Kotha összes verziója, a legújabb elöl.
+Továbbfejlesztett Google Speech hangparancs-felismerés a Küldés/Enter és Stop parancsokhoz, közvetlenül írásjelek után is.
 Kihangosított ébresztőszó-készenlét hozzáadva: mondd, hogy „Hey Kotha” vagy „Kotha on” az Alt+Space nélküli indításhoz, és „Kotha off” vagy „Kotha stop” a leállításhoz.
 Külön frissítési kártya került a Beállításokba frissítés gombbal, menüsori ellenőrzéssel, 6 óránkénti automatikus ellenőrzéssel és 1 kattintásos letöltéssel és megnyitással.
 Megfelelően aláírt macOS buildek a régebbi verziókból való zökkenőmentes automatikus frissítéshez, teljesen keret nélküli lebegő mikrofonsáv macOS-en és beépített frissítés-ellenőrző.
@@ -1626,6 +1638,7 @@ Mesajınız ulaştı. Teşekkürler!
 Gönderilemedi. E-posta adresinizi kontrol edip biraz sonra yeniden deneyin.
 Ulaşıp ulaşmadığı anlaşılamadı. İnternetinizi kontrol edin ya da bize e-posta yazın.
 Kotha’nın bütün sürümleri, en yenisi önce.
+Gönder/Enter ve Durdur sesli komutları için Google Speech fonetik uyumluluğu ve noktalama sonrası algılama iyileştirildi.
 Eller serbest uyandırma kelimesi bekleme modu eklendi: Alt+Space tuşuna basmadan başlamak için “Hey Kotha” veya “Kotha on”, durdurmak için “Kotha off” veya “Kotha stop” deyin.
 Ayarlar’a Yenile düğmeli özel Güncellemeler kartı, menü çubuğu güncelleme kontrolü, 6 saatte bir otomatik kontrol ve tek tıkla yükleyici indirme ve açma eklendi.
 Eski sürümlerden sorunsuz otomatik güncellemeler için doğru imzalanmış macOS sürümleri, macOS üzerinde tamamen çerçevesiz yüzen mikrofon çubuğu ve yerleşik güncelleme denetleyici.
@@ -1752,6 +1765,7 @@ el
 Δεν στάλθηκε. Ελέγξτε τη διεύθυνση email σας και δοκιμάστε ξανά σε λίγο.
 Δεν ξέρουμε αν έφτασε. Ελέγξτε το διαδίκτυο ή γράψτε μας με email.
 Όλες οι εκδόσεις του Kotha, η νεότερη πρώτη.
+Βελτιωμένη αναγνώριση φωνητικών εντολών στο Google Speech για Αποστολή/Enter και Διακοπή, ακόμη και αμέσως μετά από σημεία στίξης.
 Προστέθηκε λειτουργία αναμονής hands-free με λέξη αφύπνισης: πείτε “Hey Kotha” ή “Kotha on” για έναρξη χωρίς Alt+Space και “Kotha off” ή “Kotha stop” για διακοπή.
 Προστέθηκε ειδική κάρτα ενημερώσεων στις Ρυθμίσεις με κουμπί ανανέωσης, έλεγχο από τη γραμμή μενού, αυτόματο έλεγχο κάθε 6 ώρες και λήψη και άνοιγμα με 1 κλικ.
 Σωστά υπογεγραμμένες εκδόσεις macOS για ομαλές αυτόματες ενημερώσεις από παλαιότερες εκδόσεις, μια εντελώς χωρίς περίγραμμα αιωρούμενη μπάρα μικροφώνου στο macOS και ενσωματωμένος έλεγχος ενημερώσεων.
@@ -1878,6 +1892,7 @@ Kotha бесплатна. Расширение для Chrome показывае�
 Не удалось отправить. Проверьте адрес почты и попробуйте чуть позже.
 Неизвестно, дошло ли сообщение. Проверьте интернет или напишите нам на почту.
 Все версии Kotha, сначала новые.
+Улучшено распознавание голосовых команд Google Speech для «Отправить/Enter» и «Стоп», включая команды сразу после знаков препинания.
 Добавлен режим ожидания с голосовой активацией: скажите «Hey Kotha» или «Kotha on», чтобы начать диктовку без Alt+Space, и «Kotha off» или «Kotha stop», чтобы остановить.
 Добавлена отдельная карточка обновлений в Настройках с кнопкой обновления, проверка из строки меню, автопроверка каждые 6 часов и загрузка и запуск установщика в 1 клик.
 Корректно подписанные сборки macOS для плавного автообновления со старых версий, полностью безрамочная плавающая панель микрофона на macOS и встроенная проверка обновлений.
@@ -2004,6 +2019,7 @@ Kotha безкоштовна. Розширення для Chrome показує 
 Не вдалося надіслати. Перевірте адресу пошти й спробуйте трохи пізніше.
 Невідомо, чи дійшло повідомлення. Перевірте інтернет або напишіть нам на пошту.
 Усі версії Kotha, спершу найновіші.
+Покращено розпізнавання голосових команд Google Speech для «Надіслати/Enter» та «Стоп», зокрема одразу після розділових знаків.
 Додано режим очікування з голосовою активацією: скажіть «Hey Kotha» або «Kotha on», щоб почати диктування без Alt+Space, і «Kotha off» або «Kotha stop», щоб зупинити.
 Додано окрему картку оновлень у Налаштуваннях із кнопкою оновлення, перевірку з панелі меню, автоперевірку кожні 6 годин та завантаження й відкриття інсталятора в 1 клік.
 Коректно підписані збірки macOS для плавного автооновлення зі старих версій, повністю безрамкова плаваюча панель мікрофона на macOS і вбудована перевірка оновлень.
@@ -2130,6 +2146,7 @@ Pesan diterima. Terima kasih!
 Gagal mengirim. Periksa alamat email Anda dan coba lagi sebentar lagi.
 Belum pasti pesan sudah sampai. Periksa internet Anda atau kirim email kepada kami.
 Semua versi Kotha, yang terbaru di atas.
+Meningkatkan akurasi perintah suara Google Speech untuk Kirim/Enter dan Berhenti, termasuk tepat setelah tanda baca.
 Menambahkan Siaga Kata Bangun Bebas Genggam: ucapkan “Hey Kotha” atau “Kotha on” untuk mulai mengetik tanpa menekan Alt+Space, dan “Kotha off” atau “Kotha stop” untuk berhenti.
 Menambahkan kartu Pembaruan khusus di Pengaturan dengan tombol Refresh, pemeriksaan dari bilah menu, pemeriksaan otomatis setiap 6 jam, dan unduh serta buka pemasang dalam 1 klik.
 Build macOS yang ditandatangani dengan benar untuk pembaruan otomatis mulus dari versi lama, bilah mikrofon mengambang tanpa bingkai di macOS, dan pemeriksa pembaruan bawaan.
@@ -2256,6 +2273,7 @@ Mesej diterima. Terima kasih!
 Tidak dapat dihantar. Periksa alamat e-mel anda dan cuba lagi sebentar nanti.
 Tidak pasti sama ada mesej sampai. Periksa internet anda atau e-mel kepada kami.
 Semua versi Kotha, yang terbaharu dahulu.
+Meningkatkan ketepatan arahan suara Google Speech untuk Hantar/Enter dan Henti, termasuk tepat selepas tanda baca.
 Menambah Siaga Kata Bangun Bebas Tangan: sebut “Hey Kotha” atau “Kotha on” untuk mula menaip tanpa menekan Alt+Space, dan “Kotha off” atau “Kotha stop” untuk berhenti.
 Menambah kad Kemas Kini khusus dalam Tetapan dengan butang Muat Semula, semakan bar menu, semakan automatik setiap 6 jam, dan muat turun serta buka pemasang dengan 1 klik.
 Binaan macOS yang ditandatangani dengan betul untuk kemas kini automatik lancar daripada versi lama, bar mikrofon terapung tanpa bingkai sepenuhnya pada macOS, dan penyemak kemas kini terbina dalam.
@@ -2382,6 +2400,7 @@ Natanggap ang mensahe. Salamat!
 Hindi naipadala. Tingnan ang email address mo at subukan ulit maya-maya.
 Hindi matiyak kung nakarating. Tingnan ang internet mo o mag-email sa amin.
 Lahat ng bersyon ng Kotha, pinakabago ang una.
+Pinahusay ang pagkilala ng Google Speech sa mga voice command para sa Send/Enter at Stop, kahit kasunod ng bantas.
 Nagdagdag ng Hands-Free Wake Word Standby: sabihin ang “Hey Kotha” o “Kotha on” para magsimula nang hindi pumipindot ng Alt+Space, at “Kotha off” o “Kotha stop” para huminto.
 Nagdagdag ng nakalaang Updates card sa Settings na may Refresh button, menu bar check, awtomatikong pag-check kada 6 na oras, at 1-click download at pagbukas ng installer.
 Maayos na pirmadong macOS build para sa maayos na awtomatikong pag-update mula sa mga lumang bersyon, ganap na walang border na lumulutang na mic bar sa macOS, at built-in na update checker.
@@ -2508,6 +2527,7 @@ Nói trọn câu gần micrô và kiểm tra mạng.
 Không gửi được. Hãy kiểm tra địa chỉ email và thử lại sau ít phút.
 Chưa rõ tin nhắn đã đến chưa. Hãy kiểm tra mạng hoặc gửi email cho chúng tôi.
 Mọi phiên bản của Kotha, mới nhất trước.
+Cải thiện độ chính xác nhận diện lệnh giọng nói Google Speech cho Gửi/Enter và Dừng, kể cả ngay sau dấu câu.
 Thêm chế độ chờ kích hoạt bằng giọng nói rảnh tay: nói “Hey Kotha” hoặc “Kotha on” để bắt đầu mà không cần Alt+Space, và “Kotha off” hoặc “Kotha stop” để dừng.
 Thêm thẻ Cập nhật riêng trong Cài đặt với nút Làm mới, kiểm tra từ thanh menu, tự động kiểm tra mỗi 6 giờ và tải xuống kèm mở trình cài đặt chỉ với 1 lần nhấp.
 Bản dựng macOS được ký đúng chuẩn để tự động cập nhật mượt mà từ các phiên bản cũ, thanh mic nổi hoàn toàn không viền trên macOS và trình kiểm tra cập nhật tích hợp.
@@ -2634,6 +2654,7 @@ Ujumbe umepokelewa. Asante!
 Haikutumwa. Angalia anwani yako ya barua pepe na ujaribu tena baada ya muda mfupi.
 Haijulikani kama umefika. Angalia intaneti yako, au tuandikie kwa barua pepe.
 Matoleo yote ya Kotha, jipya kwanza.
+Imeboresha utambuzi wa amri za sauti za Google Speech za Tuma/Enter na Acha, hata mara baada ya alama za uakifishaji.
 Imeongeza Hali ya Kusubiri ya Neno la Kuamsha bila mikono: sema “Hey Kotha” au “Kotha on” kuanza bila kubonyeza Alt+Space, na “Kotha off” au “Kotha stop” kusimamisha.
 Imeongeza kadi maalum ya Masasisho katika Mipangilio yenye kitufe cha Onyesha upya, ukaguzi kwenye upau wa menyu, ukaguzi wa kiotomatiki kila saa 6, na upakuaji na ufunguzi kwa kubofya mara 1.
 Matoleo ya macOS yaliyosainiwa ipasavyo kwa masasisho ya kiotomatiki bila shida kutoka matoleo ya zamani, upau wa maikrofoni unaoelea bila fremu kwenye macOS, na kikagua masasisho kilichojengewa ndani.
@@ -2760,6 +2781,7 @@ Kotha مجاني. تضع إضافة Chrome ميكروفونًا على مربع 
 تعذر الإرسال. تأكد من عنوان بريدك الإلكتروني وحاول بعد قليل.
 لم نتأكد من وصول الرسالة. تحقق من الإنترنت أو راسلنا بالبريد الإلكتروني.
 كل إصدارات Kotha، الأحدث أولًا.
+تحسين مطابقة الأوامر الصوتية في Google Speech لأوامر الإرسال والإيقاف حتى عند نطقها بعد علامات الترقيم.
 تمت إضافة وضع الاستعداد الصوتي دون لمس: قل “Hey Kotha” أو “Kotha on” للبدء دون الضغط على Alt+Space، و“Kotha off” أو “Kotha stop” للإيقاف والعودة للاستعداد.
 تمت إضافة بطاقة تحديثات مخصصة في الإعدادات مع زر تحديث، وفحص من شريط القوائم، وفحص تلقائي كل 6 ساعات، وتنزيل وفتح المثبّت بنقرة واحدة.
 إصدارات macOS موقّعة بشكل صحيح لتحديثات تلقائية سلسة من الإصدارات الأقدم، وشريط ميكروفون عائم بلا حدود تمامًا على macOS، ومدقق تحديثات مدمج.
@@ -2886,6 +2908,7 @@ Kotha رایگان است. افزونهٔ Chrome روی کادر متن شما �
 ارسال نشد. نشانی ایمیل خود را بررسی کنید و کمی بعد دوباره امتحان کنید.
 معلوم نیست پیام رسیده باشد. اینترنت خود را بررسی کنید یا به ما ایمیل بزنید.
 همهٔ نسخه‌های Kotha، تازه‌ترین در ابتدا.
+بهبود تشخیص فرمان‌های صوتی در Google Speech برای ارسال و توقف، حتی بلافاصله پس از علائم نگارشی.
 حالت آماده‌باش صوتی بدون دست اضافه شد: برای شروع بدون زدن Alt+Space بگویید «Hey Kotha» یا «Kotha on» و برای توقف بگویید «Kotha off» یا «Kotha stop».
 کارت اختصاصی به‌روزرسانی با دکمه تازه‌سازی به تنظیمات اضافه شد، همراه با بررسی از نوار منو، بررسی خودکار هر ۶ ساعت و دانلود و باز کردن نصاب با یک کلیک.
 نسخه‌های امضاشده صحیح macOS برای به‌روزرسانی خودکار بی‌دردسر از نسخه‌های قدیمی‌تر، نوار میکروفون شناور کاملاً بدون حاشیه در macOS و بررسی‌کننده داخلی به‌روزرسانی.
@@ -3012,6 +3035,7 @@ Gboard کی سیٹنگز میں *Languages* کھولیں اور اپنی زبا�
 نہیں بھیجا جا سکا۔ اپنا ای میل پتہ دیکھیں اور تھوڑی دیر بعد دوبارہ کوشش کریں۔
 معلوم نہیں ہو سکا کہ پیغام پہنچا یا نہیں۔ انٹرنیٹ دیکھیں یا ہمیں ای میل کریں۔
 Kotha کے تمام ورژن، تازہ ترین پہلے۔
+Google Speech میں سینڈ/انٹر اور اسٹاپ وائس کمانڈز کی شناخت بہتر بنائی گئی، بشمول رموزِ اوقاف کے فوراً بعد۔
 ہینڈز فری ویک ورڈ اسٹینڈ بائی شامل کیا گیا: Alt+Space دبائے بغیر شروع کرنے کے لیے “Hey Kotha” یا “Kotha on” کہیں، اور روکنے کے لیے “Kotha off” یا “Kotha stop” کہیں۔
 سیٹنگز میں ریفریش بٹن کے ساتھ مخصوص اپ ڈیٹس کارڈ، مینو بار چیک، ہر 6 گھنٹے بعد خودکار چیک، اور 1 کلک میں انسٹالر ڈاؤن لوڈ اور کھولنے کی سہولت شامل کی گئی۔
 پرانے ورژنز سے ہموار خودکار اپ ڈیٹس کے لیے درست سائن کردہ macOS بلڈز، macOS پر مکمل طور پر بارڈر کے بغیر فلوٹنگ مائیک بار، اور بلٹ ان اپ ڈیٹ چیکر۔
@@ -3138,6 +3162,7 @@ Kotha חינמית. התוסף ל-Chrome מוסיף מיקרופון לתיבת 
 השליחה נכשלה. בדקו את כתובת האימייל ונסו שוב עוד מעט.
 לא ברור אם ההודעה הגיעה. בדקו את האינטרנט או כתבו לנו באימייל.
 כל הגרסאות של Kotha, החדשה ראשונה.
+שופר זיהוי פקודות הקול ב-Google Speech לשליחה/Enter ועצירה, כולל מיד לאחר סימני פיסוק.
 נוסף מצב המתנה קולי ללא ידיים: אמרו “Hey Kotha” או “Kotha on” כדי להתחיל בלי ללחוץ על Alt+Space, ו-“Kotha off” או “Kotha stop” כדי לעצור.
 נוסף כרטיס עדכונים ייעודי בהגדרות עם כפתור רענון, בדיקה משורת התפריטים, בדיקה אוטומטית כל 6 שעות והורדה ופתיחה בלחיצה אחת.
 גרסאות macOS חתומות כראוי לעדכונים אוטומטיים חלקים מגרסאות ישנות יותר, סרגל מיקרופון צף ללא מסגרת כלל ב-macOS ובודק עדכונים מובנה.
@@ -3264,6 +3289,7 @@ Gboard の設定で *Languages* を開き、使う言語を追加します。
 送信できませんでした。メールアドレスを確認し、少し待ってからもう一度お試しください。
 届いたか確認できませんでした。インターネットを確認するか、メールでご連絡ください。
 Kotha のすべてのバージョン、新しい順です。
+Google Speechの音声コマンド（送信/Enter・停止）の音韻認識精度と句読点直後の検出を改善しました。
 ハンズフリーのウェイクワード待機機能を追加しました。Alt+Spaceを押さずに「Hey Kotha」や「Kotha on」で入力開始、「Kotha off」や「Kotha stop」で停止できます。
 設定に更新ボタン付きの専用アップデートカードを追加し、メニューバーからの確認、6時間ごとの自動チェック、1クリックでのインストーラー取得・起動に対応しました。
 旧バージョンからスムーズに自動更新できる正規署名済みmacOSビルド、macOSでの完全枠なしフローティングマイクバー、内蔵アップデートチェッカーを追加しました。
@@ -3390,6 +3416,7 @@ Gboard 설정에서 *Languages*를 열고 언어를 추가하세요.
 보내지 못했습니다. 이메일 주소를 확인하고 잠시 후 다시 시도하세요.
 도착했는지 확인하지 못했습니다. 인터넷을 확인하거나 이메일로 연락해 주세요.
 Kotha의 모든 버전, 최신순입니다.
+Google Speech에서 전송/Enter 및 중지 음성 명령의 발음 인식과 문장부호 직후 감지를 개선했습니다.
 핸즈프리 호출어 대기 모드를 추가했습니다. Alt+Space 없이 “Hey Kotha” 또는 “Kotha on”으로 입력을 시작하고, “Kotha off” 또는 “Kotha stop”으로 중지할 수 있습니다.
 설정에 새로고침 버튼이 있는 전용 업데이트 카드, 메뉴 막대 업데이트 확인, 6시간 자동 확인, 원클릭 설치 파일 다운로드 및 실행 기능을 추가했습니다.
 이전 버전에서 매끄럽게 자동 업데이트되는 정상 서명된 macOS 빌드, macOS의 완전 무테두리 플로팅 마이크 바, 내장 업데이트 확인 기능을 추가했습니다.
@@ -3516,6 +3543,7 @@ Kotha 免费。它的 Chrome 扩展会在您使用的输入框上显示麦克风
 未能发送。请检查邮箱地址，稍后再试。
 无法确认是否送达。请检查网络，或给我们发邮件。
 Kotha 的所有版本，最新的在前。
+改进了 Google Speech 对发送/回车和停止语音命令的语音容错识别，并支持标点后的直接触发。
 新增免提唤醒词待机模式：无需按 Alt+Space，说出 “Hey Kotha” 或 “Kotha on” 即可开始语音输入，说出 “Kotha off” 或 “Kotha stop” 即可停止并返回待机。
 在设置中新增带刷新按钮的专用软件更新卡片、菜单栏更新检查、每 6 小时自动检测以及一键下载并打开安装程序。
 正确签名的 macOS 版本可从旧版本无缝自动更新，修复了 macOS 悬浮麦克风条的灰框，并内置了更新检查器。
@@ -3642,6 +3670,7 @@ Kotha 免費。它的 Chrome 擴充功能會在您使用的輸入框上顯示麥
 無法傳送。請檢查電子郵件地址，稍後再試。
 無法確認是否送達。請檢查網路，或寄電子郵件給我們。
 Kotha 的所有版本，最新的在前。
+改進了 Google Speech 對傳送/Enter 與停止語音指令的語音容錯辨識，並支援標點後的直接觸發。
 新增免持喚醒詞待機模式：無需按 Alt+Space，說出「Hey Kotha」或「Kotha on」即可開始語音輸入，說出「Kotha off」或「Kotha stop」即可停止並返回待機。
 在設定中新增附重新整理按鈕的專用軟體更新卡片、選單列更新檢查、每 6 小時自動檢查以及一鍵下載並開啟安裝程式。
 正確簽署的 macOS 版本可從舊版本無縫自動更新，修復了 macOS 懸浮麥克風列的灰框，並內建了更新檢查器。
@@ -3768,6 +3797,7 @@ Kotha ใช้ฟรี ส่วนขยาย Chrome จะแสดงไ�
 ส่งไม่สำเร็จ โปรดตรวจอีเมลของคุณแล้วลองใหม่อีกสักครู่
 ยังไม่แน่ใจว่าข้อความถึงหรือไม่ โปรดตรวจอินเทอร์เน็ต หรือส่งอีเมลถึงเรา
 Kotha ทุกรุ่น ใหม่ที่สุดก่อน
+ปรับปรุงความแม่นยำของคำสั่งเสียง Google Speech สำหรับส่ง/Enter และหยุด แม้พูดต่อจากเครื่องหมายวรรคตอน
 เพิ่มโหมดสแตนด์บายคำปลุกแบบแฮนด์ฟรี: พูด “Hey Kotha” หรือ “Kotha on” เพื่อเริ่มพิมพ์โดยไม่ต้องกด Alt+Space และพูด “Kotha off” หรือ “Kotha stop” เพื่อหยุด
 เพิ่มการ์ดอัปเดตเฉพาะในหน้าตั้งค่าพร้อมปุ่มรีเฟรช การตรวจจากแถบเมนู ตรวจอัตโนมัติทุก 6 ชั่วโมง และดาวน์โหลดพร้อมเปิดตัวติดตั้งใน 1 คลิก
 บิลด์ macOS ที่ลงนามอย่างถูกต้องเพื่ออัปเดตอัตโนมัติจากเวอร์ชันเก่าได้อย่างราบรื่น แถบไมค์ลอยแบบไร้ขอบสมบูรณ์บน macOS และตัวตรวจเช็กอัปเดตในตัว
@@ -3894,6 +3924,7 @@ Gboard की सेटिंग में *Languages* खोलें और �
 नहीं भेजा जा सका। अपना ईमेल पता जाँचें और थोड़ी देर बाद फिर कोशिश करें।
 पता नहीं चल सका कि संदेश पहुँचा या नहीं। इंटरनेट जाँचें या हमें ईमेल करें।
 Kotha के सभी वर्शन, सबसे नया पहले।
+Google Speech में Send/Enter और Stop वॉइस कमांड की पहचान बेहतर हुई, जिसमें विराम चिह्नों के तुरंत बाद के कमांड भी शामिल हैं।
 हैंड्स-फ़्री वेक वर्ड स्टैंडबाय जोड़ा गया: बिना Alt+Space दबाए शुरू करने के लिए “Hey Kotha” या “Kotha on” बोलें, और रोकने के लिए “Kotha off” या “Kotha stop” बोलें।
 सेटिंग्स में रिफ्रेश बटन के साथ अलग सॉफ़्टवेयर अपडेट कार्ड, मेनू बार अपडेट चेक, हर 6 घंटे ऑटो-चेक और 1-क्लिक इंस्टॉलर डाउनलोड व ओपन जोड़ा गया।
 पुराने वर्ज़न से बिना रुकावट ऑटो-अपडेट के लिए सही तरीके से साइन किए गए macOS बिल्ड, macOS पर पूरी तरह बॉर्डर-रहित फ्लोटिंग माइक बार, और बिल्ट-इन अपडेट चेकर।
@@ -4020,6 +4051,7 @@ Gboard को सेटिङमा *Languages* खोलेर आफ्नो 
 पठाउन सकिएन। आफ्नो इमेल ठेगाना जाँचेर केही बेरपछि फेरि प्रयास गर्नुहोस्।
 सन्देश पुग्यो कि पुगेन थाहा भएन। इन्टरनेट जाँच्नुहोस् वा हामीलाई इमेल गर्नुहोस्।
 Kotha का सबै संस्करण, नयाँ पहिले।
+Google Speech मा Send/Enter र Stop भ्वाइस कमाण्ड पहिचान अझ सटीक बनाइयो, विरामचिह्नपछि पनि ठीकसँग चल्छ।
 ह्यान्ड्स-फ्री वेक वर्ड स्ट्यान्डबाई थपियो: Alt+Space नथिची सुरु गर्न “Hey Kotha” वा “Kotha on” भन्नुहोस्, र रोक्न “Kotha off” वा “Kotha stop” भन्नुहोस्।
 सेटिङ्समा रिफ्रेस बटनसहित छुट्टै सफ्टवेयर अपडेट कार्ड, मेनु बार अपडेट चेक, प्रत्येक ६ घण्टामा अटो-चेक र १-क्लिक इन्स्टलर डाउनलोड तथा ओपन थपियो।
 पुराना संस्करणहरूबाट सहज अटो-अपडेटका लागि सही रूपमा साइन गरिएका macOS बिल्डहरू, macOS मा पूर्ण रूपमा बोर्डर-रहित फ्लोटिङ माइक बार, र बिल्ट-इन अपडेट चेकर।
@@ -4146,6 +4178,7 @@ Gboard च्या सेटिंगमध्ये *Languages* उघडा �
 पाठवता आले नाही. तुमचा ईमेल पत्ता तपासा आणि थोड्या वेळाने पुन्हा प्रयत्न करा.
 संदेश पोहोचला की नाही ते कळले नाही. इंटरनेट तपासा किंवा आम्हाला ईमेल करा.
 Kotha च्या सर्व आवृत्त्या, नवीनतम आधी.
+Google Speech मध्ये Send/Enter आणि Stop व्हॉइस कमांड्सची अचूकता सुधारली, विरामचिन्हांनंतरही सहज काम करते.
 हँड्स-फ्री वेक वर्ड स्टँडबाय जोडले: Alt+Space न दाबता सुरू करण्यासाठी “Hey Kotha” किंवा “Kotha on” म्हणा आणि थांबवण्यासाठी “Kotha off” किंवा “Kotha stop” म्हणा.
 सेटिंग्जमध्ये रिफ्रेश बटणासह स्वतंत्र सॉफ्टवेअर अपडेट कार्ड, मेनू बार अपडेट चेक, दर ६ तासांनी ऑटो-चेक आणि १-क्लिक इन्स्टॉलर डाउनलोड व ओपन जोडले.
 जुन्या आवृत्त्यांमधून सुरळीत ऑटो-अपडेटसाठी योग्य प्रकारे साइन केलेले macOS बिल्ड, macOS वर पूर्णपणे बॉर्डर-रहित फ्लोटिंग माइक बार आणि इनबिल्ट अपडेट चेकर.
@@ -4272,6 +4305,7 @@ Gboard ના સેટિંગમાં *Languages* ખોલો અને ત
 મોકલી શકાયું નહીં. તમારું ઇમેઇલ સરનામું તપાસો અને થોડી વાર પછી ફરી પ્રયત્ન કરો.
 સંદેશ પહોંચ્યો કે નહીં તે જાણી શકાયું નહીં. ઇન્ટરનેટ તપાસો અથવા અમને ઇમેઇલ કરો.
 Kotha નાં બધાં વર્ઝન, સૌથી નવું પહેલાં.
+Google Speech માં Send/Enter અને Stop વૉઇસ કમાન્ડની ઓળખ સુધારી, વિરામચિહ્નો પછી પણ ચોક્કસ કામ કરે છે.
 હેન્ડ્સ-ફ્રી વેક વર્ડ સ્ટેન્ડબાય ઉમેરાયું: Alt+Space દબાવ્યા વિના શરૂ કરવા “Hey Kotha” અથવા “Kotha on” બોલો, અને બંધ કરવા “Kotha off” અથવા “Kotha stop” બોલો.
 સેટિંગ્સમાં રિફ્રેશ બટન સાથે અલગ સોફ્ટવેર અપડેટ કાર્ડ, મેનુ બાર અપડેટ ચેક, દર 6 કલાકે ઓટો-ચેક અને 1-ક્લિક ઇન્સ્ટોલર ડાઉનલોડ અને ઓપન ઉમેરાયું.
 જૂના વર્ઝનમાંથી સરળ ઓટો-અપડેટ માટે યોગ્ય રીતે સાઇન કરેલા macOS બિલ્ડ, macOS પર સંપૂર્ણ બોર્ડર-રહિત ફ્લોટિંગ માઇક બાર અને બિલ્ટ-ઇન અપડેટ ચેકર.
@@ -4398,6 +4432,7 @@ Gboard அமைப்புகளில் *Languages* திறந்து �
 அனுப்ப முடியவில்லை. உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்த்து, சற்று நேரம் கழித்து முயலுங்கள்.
 செய்தி வந்ததா என்று தெரியவில்லை. இணையத்தைச் சோதியுங்கள் அல்லது எங்களுக்கு மின்னஞ்சல் அனுப்புங்கள்.
 Kotha-வின் எல்லாப் பதிப்புகளும், புதியது முதலில்.
+Google Speech இல் Send/Enter மற்றும் Stop குரல் கட்டளைகளின் துல்லியம் மேம்படுத்தப்பட்டது, நிறுத்தற்குறிகளுக்குப் பிறகும் செயல்படும்.
 ஹேண்ட்ஸ்-ஃப்ரீ வேக் வேர்ட் ஸ்டாண்ட்பை சேர்க்கப்பட்டது: Alt+Space அழுத்தாமல் தொடங்க “Hey Kotha” அல்லது “Kotha on” என்றும், நிறுத்த “Kotha off” அல்லது “Kotha stop” என்றும் சொல்லுங்கள்.
 அமைப்புகளில் புதுப்பிப்பு பொத்தானுடன் தனி மென்பொருள் புதுப்பிப்பு அட்டை, மெனு பார் சரிபார்ப்பு, 6 மணி நேர தானியங்கி சரிபார்ப்பு மற்றும் 1-கிளிக் பதிவிறக்கம் & திறப்பு சேர்க்கப்பட்டது.
 பழைய பதிப்புகளிலிருந்து தடையற்ற தானியங்கி புதுப்பிப்புகளுக்கு சரியாக கையொப்பமிடப்பட்ட macOS உருவாக்கங்கள், macOS-இல் முழுமையாக விளிம்பற்ற மிதக்கும் மைக் பார் மற்றும் உள்ளமைக்கப்பட்ட புதுப்பிப்பு சரிபார்ப்பி.
@@ -4524,6 +4559,7 @@ Gboard సెట్టింగ్‌లలో *Languages* తెరిచి �
 పంపలేకపోయాం. మీ ఈమెయిల్ చిరునామా చూసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
 సందేశం చేరిందో లేదో తెలియలేదు. ఇంటర్నెట్ చూడండి లేదా మాకు ఈమెయిల్ చేయండి.
 Kotha అన్ని వెర్షన్లు, కొత్తది ముందు.
+Google Speech లో Send/Enter మరియు Stop వాయిస్ కమాండ్ల గుర్తింపు మెరుగుపడింది, విరామ చిహ్నాల తర్వాత కూడా ఖచ్చితంగా పనిచేస్తుంది.
 హ్యాండ్స్-ఫ్రీ వేక్ వర్డ్ స్టాండ్‌బై జోడించబడింది: Alt+Space నొక్కకుండా ప్రారంభించడానికి “Hey Kotha” లేదా “Kotha on” అని, ఆపడానికి “Kotha off” లేదా “Kotha stop” అని చెప్పండి.
 సెట్టింగ్స్‌లో రిఫ్రెష్ బటన్‌తో ప్రత్యేక సాఫ్ట్‌వేర్ అప్‌డేట్ కార్డ్, మెను బార్ చెక్, ప్రతి 6 గంటలకు ఆటో-చెక్ మరియు 1-క్లిక్ ఇన్‌స్టాలర్ డౌన్‌లోడ్ & ఓపెన్ చేర్చబడింది.
 పాత వెర్షన్ల నుండి సాఫీగా ఆటో-అప్‌డేట్ కోసం సరిగ్గా సైన్ చేసిన macOS బిల్డ్‌లు, macOS లో పూర్తిగా బోర్డర్ లేని ఫ్లోటింగ్ మైక్ బార్ మరియు అంతర్నిర్మిత అప్‌డేట్ చెకర్.
@@ -4650,6 +4686,7 @@ Gboard ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ *Languages* ತೆರೆದ
 ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಪರಿಶೀಲಿಸಿ, ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 ಸಂದೇಶ ತಲುಪಿತೇ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ನಮಗೆ ಇಮೇಲ್ ಮಾಡಿ.
 Kotha ದ ಎಲ್ಲ ಆವೃತ್ತಿಗಳು, ಹೊಸದು ಮೊದಲು.
+Google Speech ನಲ್ಲಿ Send/Enter ಮತ್ತು Stop ಧ್ವನಿ ಆಜ್ಞೆಗಳ ಗುರುತಿಸುವಿಕೆ ಸುಧಾರಿಸಿದೆ, ವಿರಾಮ ಚಿಹ್ನೆಗಳ ನಂತರವೂ ನಿಖರವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
 ಹ್ಯಾಂಡ್ಸ್-ಫ್ರೀ ವೇಕ್ ವರ್ಡ್ ಸ್ಟ್ಯಾಂಡ್‌ಬೈ ಸೇರಿಸಲಾಗಿದೆ: Alt+Space ಒತ್ತದೆ ಪ್ರಾರಂಭಿಸಲು “Hey Kotha” ಅಥವಾ “Kotha on” ಎಂದು, ನಿಲ್ಲಿಸಲು “Kotha off” ಅಥವಾ “Kotha stop” ಎಂದು ಹೇಳಿ.
 ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ರಿಫ್ರೆಶ್ ಬಟನ್‌ನೊಂದಿಗೆ ಪ್ರತ್ಯೇಕ ಸಾಫ್ಟ್‌ವೇರ್ ಅಪ್‌ಡೇಟ್ ಕಾರ್ಡ್, ಮೆನು ಬಾರ್ ಚೆಕ್, ಪ್ರತಿ 6 ಗಂಟೆಗೊಮ್ಮೆ ಆಟೋ-ಚೆಕ್ ಮತ್ತು 1-ಕ್ಲಿಕ್ ಇನ್‌ಸ್ಟಾಲರ್ ಡೌನ್‌ಲೋಡ್ ಹಾಗೂ ಓಪನ್ ಸೇರಿಸಲಾಗಿದೆ.
 ಹಳೆಯ ಆವೃತ್ತಿಗಳಿಂದ ಸುಗಮ ಆಟೋ-ಅಪ್‌ಡೇಟ್‌ಗಾಗಿ ಸರಿಯಾಗಿ ಸಹಿ ಮಾಡಿದ macOS ಬಿಲ್ಡ್‌ಗಳು, macOS ನಲ್ಲಿ ಸಂಪೂರ್ಣ ಬಾರ್ಡರ್-ರಹಿತ ಫ್ಲೋಟಿಂಗ್ ಮೈಕ್ ಬಾರ್ ಮತ್ತು ಅಂತರ್ನಿರ್ಮಿತ ಅಪ್‌ಡೇಟ್ ಚೆಕರ್.
@@ -4776,6 +4813,7 @@ Gboard ക്രമീകരണത്തിൽ *Languages* തുറന്ന്
 അയയ്ക്കാനായില്ല. ഇമെയിൽ വിലാസം നോക്കി അൽപസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.
 സന്ദേശം എത്തിയോ എന്ന് ഉറപ്പില്ല. ഇന്റർനെറ്റ് നോക്കുക, അല്ലെങ്കിൽ ഞങ്ങൾക്ക് ഇമെയിൽ അയയ്ക്കുക.
 Kotha-യുടെ എല്ലാ പതിപ്പുകളും, പുതിയത് ആദ്യം.
+Google Speech-ൽ Send/Enter, Stop വോയ്‌സ് കമാൻഡുകളുടെ കൃത്യത മെച്ചപ്പെടുത്തി, ചിഹ്നങ്ങൾക്ക് ശേഷവും ശരിയായി പ്രവർത്തിക്കും.
 ഹാൻഡ്സ്-ഫ്രീ വേക്ക് വേർഡ് സ്റ്റാൻഡ്ബൈ ചേർത്തു: Alt+Space അമർത്താതെ തുടങ്ങാൻ “Hey Kotha” അല്ലെങ്കിൽ “Kotha on” എന്നും, നിർത്താൻ “Kotha off” അല്ലെങ്കിൽ “Kotha stop” എന്നും പറയുക.
 സെറ്റിംഗ്സിൽ റിഫ്രഷ് ബട്ടണുള്ള പ്രത്യേക സോഫ്റ്റ്‌വെയർ അപ്‌ഡേറ്റ് കാർഡ്, മെനു ബാർ പരിശോധന, 6 മണിക്കൂർ ഇടവിട്ടുള്ള ഓട്ടോ-ചെക്ക്, 1-ക്ലിക്ക് ഡൗൺലോഡും ഓപ്പണും ചേർത്തു.
 പഴയ പതിപ്പുകളിൽ നിന്ന് തടസ്സമില്ലാതെ ഓട്ടോ-അപ്‌ഡേറ്റ് ചെയ്യാൻ ശരിയായി സൈൻ ചെയ്ത macOS ബിൽഡുകൾ, macOS-ൽ പൂർണ്ണമായും ബോർഡറില്ലാത്ത ഫ്ലോട്ടിംഗ് മൈക്ക് ബാർ, ബിൽറ്റ്-ഇൻ അപ്‌ഡേറ്റ് ചെക്കർ.
@@ -4903,6 +4941,7 @@ Gboard සැකසීම්වල *Languages* විවෘත කර ඔබේ 
 පණිවිඩය ලැබුණාදැයි තහවුරු නොවීය. අන්තර්ජාලය බලන්න, නැත්නම් අපට විද්‍යුත් තැපෑලක් එවන්න.
 Kotha හි සියලු අනුවාද, අලුත්ම එක මුලින්.
 අත්-රහිත Wake Word Standby එක් කරන ලදී: Alt+Space නොඔබා ආරම්භ කිරීමට “Hey Kotha” හෝ “Kotha on” කියන්න, නවතා දැමීමට “Kotha off” හෝ “Kotha stop” කියන්න.
+Google Speech හි Send/Enter සහ Stop හඬ විධාන හඳුනාගැනීම වැඩිදියුණු කළා, විරාම ලකුණු වලින් පසුවද නිවැරදිව ක්‍රියා කරයි.
 සැකසුම් තුළ Refresh බොත්තමක් සහිත වෙනම යාවත්කාලීන කාඩ්පතක්, මෙනු තීරුවෙන් පරීක්ෂා කිරීම, පැය 6කට වරක් ස්වයංක්‍රීය පරීක්ෂාව සහ එක් ක්ලික් කිරීමකින් බාගත කර විවෘත කිරීම එක් කරන ලදී.
 පැරණි අනුවාදවලින් බාධාවකින් තොරව ස්වයංක්‍රීය යාවත්කාලීන කිරීම සඳහා නිවැරදිව අත්සන් කළ macOS ගොඩනැගීම්, macOS හි සම්පූර්ණයෙන්ම මායිම් රහිත පාවෙන මයික් තීරුව සහ බිල්ට්-ඉන් යාවත්කාලීන පරීක්ෂකය.
 Rust වලින් අලුතින් නිර්මාණය කරන ලදී (5 MB, 24 MB RAM): හඬ විධාන (Kotha stop, Kotha open, Send now, Undo last), භාෂා 11 ක අතුරුමුහුණත, භාෂා 100+ සඳහා විකල්ප නොමිලේ Groq/Gemini AI සහ ඩෙස්ක්ටොප් හා Chrome දෙකෙහිම ඉංග්‍රීසි වචන 4,208 ක්.

@@ -76,8 +76,8 @@ export function shell(lang, path, { title, description, main, head = '' }) {
   const t = words(lang);
   const address = (code) => SITE + (code === 'en' ? path || '/' : `/${code}${path}`);
   const guide = path === '/bangla-voice-typing';
-  const article = guide || path === '/voice-typing' || path.startsWith('/compare/') || path === '/windows-voice-typing' || path === '/mac-voice-typing';
-  const two = guide || ['/privacy', '/contribute', '/videos', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing'].includes(path); // Only in English and Bangla. The guide of the other languages is /voice-typing, about their own.
+  const article = guide || path === '/voice-typing' || path === '/blog' || path.startsWith('/blog/') || path.startsWith('/compare/') || path === '/windows-voice-typing' || path === '/mac-voice-typing';
+  const two = guide || ['/blog', '/blog/hands-free-voice-typing-byok-ai', '/privacy', '/contribute', '/videos', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing'].includes(path); // Only in English and Bangla. The guide of the other languages is /voice-typing, about their own.
   const codes = two ? ['en', 'bn'] : path === '/voice-typing' ? Object.keys(LOCAL) : LANGUAGES.map(([code]) => code);
   // What site.js puts in place of the English messages of Sumtiko's contact.js.
   const says = LOCAL[lang] ? Object.entries(FORM_SAYS).map(([name, english]) => ` data-${name}="${more(lang, english)}"`).join('') : '';
@@ -91,7 +91,7 @@ export function shell(lang, path, { title, description, main, head = '' }) {
   const monotiko = `https://monotiko.softnove.com/${lang === 'en' ? '' : `${lang}/`}`;
   const breadcrumb = path ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kotha', item: `${SITE}${base || '/'}` }, { '@type': 'ListItem', position: 2, name: title, item: url }] })}</script>\n` : '';
   const ext = (href, label) => `<a class="link" href="${href}">${label} ${I('out')}</a>`;
-  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${base}/releases">${t('What’s new', 'নতুন কী')}</a><a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${base}/help">${t('Help', 'সমাধান')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
+  const nav = `<a href="${home}#features">${t('What it does', 'যা যা পারে')}</a><a href="${home}#install">${t('Install', 'ইনস্টল')}</a><a href="${base}/releases">${t('What’s new', 'নতুন কী')}</a>${LOCAL[lang] ? '' : `<a href="${base}/blog">${t('Blog', 'ব্লগ')}</a>`}<a href="${home}#questions">${t('Questions', 'প্রশ্ন')}</a><a href="${base}/help">${t('Help', 'সমাধান')}</a><a href="${home}#review">${t('Review', 'রিভিউ')}</a><a href="${home}#contact">${t('Contact', 'যোগাযোগ')}</a>`;
 
   return `<!doctype html>
 <html lang="${LOCAL[lang]?.speech ?? lang}"${['ar', 'fa', 'he', 'ur'].includes(lang) ? ' dir="rtl"' : ''}>
@@ -146,7 +146,7 @@ ${main}${path && (guide || !two) ? tongues(t, path === '/voice-typing' ? '/bangl
   <div class="foot">
     <div><a class="brand" href="${home || '#top'}"><img class="symbol" src="/brand/Kotha.svg" width="39" height="39" alt="">Kotha</a><p>${t('Say it, and it’s written.', 'মুখে বলুন, লেখা হয়ে যাবে।')}</p></div>
     <div>${nav}</div>
-    <div>${ext(softnove, 'SoftNove')}${ext(sumtiko, 'Sumtiko')}${ext(monotiko, 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? `<a href="${base}/voice-typing">${more(lang, 'How to type by voice')}</a>` : `<a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${base}/windows-voice-typing">${t('Windows voice typing', 'Windows ভয়েস টাইপিং')}</a><a href="${base}/mac-voice-typing">${t('Mac voice typing', 'Mac ভয়েস টাইপিং')}</a><a href="${base}/compare/voice-in">${t('Kotha vs Voice In', 'Kotha বনাম Voice In')}</a><a href="${base}/compare/wispr-flow">${t('Kotha vs Wispr Flow', 'Kotha বনাম Wispr Flow')}</a><a href="${base}/videos">${t('Videos', 'ভিডিও')}</a><a href="${base}/contribute">${t('For developers', 'ডেভেলপারদের জন্য')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${LOCAL[lang] ? '' : base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
+    <div>${ext(softnove, 'SoftNove')}${ext(sumtiko, 'Sumtiko')}${ext(monotiko, 'Monotiko')}${ext('https://boimix.com', 'BoiMix')}${LOCAL[lang] ? `<a href="${base}/voice-typing">${more(lang, 'How to type by voice')}</a>` : `<a href="${base}/blog">${t('Blog', 'ব্লগ')}</a><a href="${base}/bangla-voice-typing">${t('Bangla voice typing guide', 'বাংলা ভয়েস টাইপিংয়ের নিয়ম')}</a><a href="${base}/windows-voice-typing">${t('Windows voice typing', 'Windows ভয়েস টাইপিং')}</a><a href="${base}/mac-voice-typing">${t('Mac voice typing', 'Mac ভয়েস টাইপিং')}</a><a href="${base}/compare/voice-in">${t('Kotha vs Voice In', 'Kotha বনাম Voice In')}</a><a href="${base}/compare/wispr-flow">${t('Kotha vs Wispr Flow', 'Kotha বনাম Wispr Flow')}</a><a href="${base}/videos">${t('Videos', 'ভিডিও')}</a><a href="${base}/contribute">${t('For developers', 'ডেভেলপারদের জন্য')}</a>`}<a href="${base}/report">${t('Report a problem', 'সমস্যা জানান')}</a><a href="${LOCAL[lang] ? '' : base}/privacy">${t('Privacy policy', 'গোপনীয়তা নীতি')}</a></div>
   </div>
   <div class="between legal"><span>${t('© 2026 SoftNove', '© ২০২৬ SoftNove')}</span><a href="#top">${t('Back to top', 'উপরে যান')} ${I('up')}</a></div>
 </div></footer>

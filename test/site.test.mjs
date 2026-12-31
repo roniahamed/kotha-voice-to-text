@@ -10,7 +10,7 @@ import '../extension/local-language.js';
 const get = (path, headers) => worker.fetch(new Request('https://kotha.softnove.com' + path, { headers }));
 const html = {};
 const HELP = ['mac', 'windows', 'linux', 'chrome'].map((device) => `/help/${device}`);
-for (const path of ['/', '/privacy', '/review', '/releases', '/bangla-voice-typing', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing', '/videos', '/contribute', '/help', '/report', ...HELP]) for (const url of [path, `/bn${path}`.replace(/\/$/, '')]) {
+for (const path of ['/', '/privacy', '/review', '/releases', '/blog', '/blog/hands-free-voice-typing-byok-ai', '/bangla-voice-typing', '/compare/voice-in', '/compare/wispr-flow', '/windows-voice-typing', '/mac-voice-typing', '/videos', '/contribute', '/help', '/report', ...HELP]) for (const url of [path, `/bn${path}`.replace(/\/$/, '')]) {
   const answer = await get(url);
   assert.equal(answer.status, 200, url);
   html[url] = await answer.text();
@@ -100,7 +100,7 @@ assert(chosen.headers.get('Location') === '/fr' && chosen.headers.get('Set-Cooki
 assert.equal((await get('/review?lang=en', bangla)).headers.get('Location'), '/review');
 for (const path of ['/nothing', '/help/nothing', '/bnx', '/bn/nothing', '/constructor', '/de/nothing', '/de/constructor', '/de/bangla-voice-typing', '/voice-typing', '/bn/voice-typing']) assert.equal((await get(path)).status, 404, path);
 const sitemap = await (await get('/sitemap.xml')).text();
-assert(sitemap.includes('/bn/bangla-voice-typing<') && sitemap.includes('/ja/help/mac<') && sitemap.includes('/compare/voice-in<') && sitemap.includes('/bn/compare/wispr-flow<') && sitemap.includes('/windows-voice-typing<') && sitemap.includes('/mac-voice-typing<'));
+assert(sitemap.includes('/bn/bangla-voice-typing<') && sitemap.includes('/ja/help/mac<') && sitemap.includes('/blog<') && sitemap.includes('/bn/blog/hands-free-voice-typing-byok-ai<') && sitemap.includes('/compare/voice-in<') && sitemap.includes('/bn/compare/wispr-flow<') && sitemap.includes('/windows-voice-typing<') && sitemap.includes('/mac-voice-typing<'));
 assert.equal((await get('/a4e816ff2026c0de730b643350f7a0e1.txt')).status, 200);
 assert(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') && sitemap.includes('hreflang="x-default" href="https://kotha.softnove.com/"'));
 for (const url of ['/bn', '/bn/videos', '/bn/contribute']) assert.equal(html[url].split('<video').length, html[url].split('</video><button').length, `${url}: a press in the middle plays every film`);

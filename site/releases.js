@@ -2,6 +2,13 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.6', date: '2026-12-31', title: ['Smarter Google Speech voice command matching & punctuation-boundary triggers', 'Google Speech-এ আরও নির্ভুল ভয়েস কমান্ড ও ফোনেটিক ফিক্স'],
+    items: [
+      [['Phonetic tolerance for Google Speech voice commands', 'Google Speech-এর বাংলা উচ্চারণ-ভিত্তিক ভয়েস কমান্ড ফিক্স'], ['Added real-world phonetic aliases for Send/Enter and Stop commands (including common speech-recognition variants like “Enter now”, “Sent now”, and mixed Bangla-English triggers) so hands-free commands trigger reliably even when Google Speech slightly bends the wording.', 'Google Speech বাংলায় অনেক সময় “সেন্ড নাও”-কে “সেন্ট নাও”, “এন্টার নাও”-কে “ইন্টার নাউ”, বা “কথা স্টপ”-কে “কথা stock” / “কথা স্টক” শোনে—এখন এসব ফোনেটিক ভ্যারিয়েন্ট সরাসরি সাপোর্ট করা হয়েছে, ফলে ভয়েস কমান্ড আর মিস হবে না।']],
+      [['Punctuation-boundary command detection', 'বিরাম চিহ্নের পরের কমান্ড নির্ভুলভাবে ধরা'], ['Voice commands at the end of a dictated sentence now trigger cleanly even when preceded directly by a full stop or comma without a space.', 'বাক্যের শেষে দাঁড়ি বা কমার পরপরই ভয়েস কমান্ড বললেও এখন নির্ভুলভাবে কাজ করে এবং মূল লেখা অক্ষত রেখে কমান্ডটুকু বাদ দেয়।']],
+    ],
+  },
+  {
     version: '1.8.5', date: '2026-12-31', title: ['Hands-Free Wake Word: start and stop typing purely by voice', 'হ্যান্ডস-ফ্রি ওয়েক ওয়ার্ড: Alt+Space ছাড়াই মুখে বলে লেখা অন/অফ'],
     items: [
       [['Start & stop dictation without pressing Alt+Space', 'Alt+Space ছাড়াই মুখে বলে ডিক্টেশন অন ও অফ করুন'], ['Turn on “Hands-Free Wake Word” in Studio, Settings, or the menu bar. Kotha stays in silent Standby without typing anything—say “Hey Kotha” or “Kotha on” (or the Bangla equivalent) to start typing immediately, and “Kotha off” or “Kotha stop” to stop and return to Standby.', 'স্টুডিও, সেটিংস বা মেনু বার থেকে “হ্যান্ডস-ফ্রি ওয়েক ওয়ার্ড” চালু করুন। কথা নীরব স্ট্যান্ডবাইয়ে থাকবে—মুখে “হে কথা” / “কথা অন” / “কথা ওপেন” বললেই সাথে সাথে লেখা চালু হবে, আর “কথা অফ” / “কথা স্টপ” বললেই লেখা বন্ধ হয়ে আবার স্ট্যান্ডবাইয়ে চলে যাবে।']],
