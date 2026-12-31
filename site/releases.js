@@ -2,6 +2,13 @@
 // Each text is [English, Bangla].
 export const RELEASES = [
   {
+    version: '1.8.5', date: '2026-12-31', title: ['Hands-Free Wake Word: start and stop typing purely by voice', 'হ্যান্ডস-ফ্রি ওয়েক ওয়ার্ড: Alt+Space ছাড়াই মুখে বলে লেখা অন/অফ'],
+    items: [
+      [['Start & stop dictation without pressing Alt+Space', 'Alt+Space ছাড়াই মুখে বলে ডিক্টেশন অন ও অফ করুন'], ['Turn on “Hands-Free Wake Word” in Studio, Settings, or the menu bar. Kotha stays in silent Standby without typing anything—say “Hey Kotha” or “Kotha on” (or the Bangla equivalent) to start typing immediately, and “Kotha off” or “Kotha stop” to stop and return to Standby.', 'স্টুডিও, সেটিংস বা মেনু বার থেকে “হ্যান্ডস-ফ্রি ওয়েক ওয়ার্ড” চালু করুন। কথা নীরব স্ট্যান্ডবাইয়ে থাকবে—মুখে “হে কথা” / “কথা অন” / “কথা ওপেন” বললেই সাথে সাথে লেখা চালু হবে, আর “কথা অফ” / “কথা স্টপ” বললেই লেখা বন্ধ হয়ে আবার স্ট্যান্ডবাইয়ে চলে যাবে।']],
+      [['Zero-latency Standby & smart wake-phrase stripping', 'জিরো-লেটেন্সি স্ট্যান্ডবাই ও স্মার্ট ওয়েক-ফ্রেজ ফিল্টার'], ['Wakes up in under 300ms and automatically strips the wake phrase (“Hey Kotha” / “Kotha on”) so it never gets typed into your chat or document, while keeping any words spoken right after it.', '৩০০ মিলিসেকেন্ডেরও কম সময়ে চালু হয় এবং “হে কথা” / “কথা অন” শব্দগুলো অটো বাদ দিয়ে ঠিক তার পরের আসল লেখাটাই আপনার কার্সরে লিখে দেয়।']],
+    ],
+  },
+  {
     version: '1.8.4', date: '2026-12-31', title: ['Dedicated Update Checker, 1-click installer download & menu bar updates', 'ডেডিকেটেড আপডেট চেকার, ১-ক্লিক ইনস্টলার ডাউনলোড ও মেনু বার আপডেট'],
     items: [
       [['Dedicated Software Update Checker in Settings, Sidebar & Tray', 'সেটিংস, সাইডবার ও মেনু বারে ডেডিকেটেড আপডেট চেকার'], ['Refresh anytime from the new App Version & Software Updates card in Settings, the spinning refresh icon beside the version in the sidebar, or “Check for Updates…” in the menu bar / tray. Kotha also checks automatically every 6 hours.', 'সেটিংসের নতুন “অ্যাপ ভার্সন ও সফটওয়্যার আপডেট” কার্ড, সাইডবারের রিফ্রেশ আইকন বা মেনু বারের “Check for Updates…” থেকে যেকোনো সময় রিফ্রেশ করে আপডেট চেক করা যাবে। পাশাপাশি প্রতি ৬ ঘণ্টা পরপর অটো চেক হয়।']],

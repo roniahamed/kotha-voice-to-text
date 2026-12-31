@@ -298,6 +298,9 @@ function renderStudioState(state) {
   } else if (state === "processing") {
     statusEl.textContent = t("status_processing");
     btn.textContent = t("btn_working");
+  } else if (state === "standby") {
+    statusEl.textContent = t("status_standby");
+    btn.textContent = t("btn_start");
   } else {
     statusEl.textContent = t("status_ready");
     btn.textContent = t("btn_start");
@@ -476,9 +479,11 @@ function hydrateUI() {
 
   $("quick-auto-punct").checked = cfg.autoPunctuation !== false;
   $("quick-mix-english").checked = cfg.mixEnglishInBangla !== false;
+  $("quick-wake-word").checked = Boolean(cfg.wakeWordEnabled);
 
   $("opt-auto-punct").checked = cfg.autoPunctuation !== false;
   $("opt-mix-english").checked = cfg.mixEnglishInBangla !== false;
+  $("opt-wake-word").checked = Boolean(cfg.wakeWordEnabled);
   $("opt-ai-cleanup").checked = cfg.aiCleanupEnabled;
   $("opt-preserve-clipboard").checked = cfg.preserveClipboard;
   $("opt-whisper-mode").checked = cfg.whisperMode;
@@ -630,6 +635,7 @@ function bindEvents() {
 
   bindPairedToggle(["quick-auto-punct", "opt-auto-punct"], "autoPunctuation");
   bindPairedToggle(["quick-mix-english", "opt-mix-english"], "mixEnglishInBangla");
+  bindPairedToggle(["quick-wake-word", "opt-wake-word"], "wakeWordEnabled");
 
   const bindToggle = (id, key) => {
     $(id).addEventListener("change", async (e) => {
@@ -1012,6 +1018,10 @@ async function boot() {
   allLanguages = await invoke("get_languages");
   cfg = await invoke("get_config");
   hydrateUI();
+  try {
+    const st = await invoke("get_status");
+    renderStudioState(st);
+  } catch {}
   await loadMicrophones();
   await refreshPermissions();
   setInterval(refreshPermissions, 3000);
@@ -1037,6 +1047,14 @@ async function boot() {
   });
   await listen("kotha:error", ({ payload }) => {
     showToast(String(payload));
+  });
+  await listen("kotha:config-updated", async () => {
+    cfg = await invoke("get_config");
+    hydrateUI();
+    try {
+      const st = await invoke("get_status");
+      renderStudioState(st);
+    } catch {}
   });
   await listen("kotha:trigger-update-check", () => {
     switchTab("settings");

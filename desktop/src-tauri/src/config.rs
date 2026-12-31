@@ -102,6 +102,9 @@ pub struct KothaConfig {
     pub auto_send_trigger: bool,
     #[serde(default = "default_true")]
     pub voice_commands_enabled: bool,
+    /// Keeps Kotha in hands-free Standby listening for "Hey Kotha" / "কথা অন" / "কথা ওপেন" to start typing without Alt+Space
+    #[serde(default)]
+    pub wake_word_enabled: bool,
     pub ai_cleanup_enabled: bool,
     pub show_floating_pill: bool,
     pub scratchpad_mode: bool,
@@ -159,6 +162,7 @@ impl Default for KothaConfig {
             sound_feedback: true,
             auto_send_trigger: true,
             voice_commands_enabled: true,
+            wake_word_enabled: false,
             ai_cleanup_enabled: true,
             show_floating_pill: true,
             scratchpad_mode: false,

@@ -30,6 +30,7 @@
 
     // Studio Hero
     status_ready: "Ready to write anywhere",
+    status_standby: "Hands-Free Standby — say “Hey Kotha” or “কথা অন” to start",
     status_listening: "Listening… speak naturally",
     status_processing: "Finishing & formatting…",
     hero_title: "Speak naturally, write cleanly in any app",
@@ -100,6 +101,8 @@
     sec_writing: "2. Writing, Punctuation & Typing Mode",
     opt_ai_cleanup: "AI text cleanup & self-correction (Groq / Gemini)",
     opt_ai_cleanup_desc: "Removes filler words, resolves self-corrections, and formats lists automatically",
+    opt_wake_word: "Hands-Free Wake Word (Start & Stop by voice — no Alt+Space!)",
+    opt_wake_word_desc: "Stays in silent Standby: say “Hey Kotha” / “Kotha on” / “কথা অন” to start writing, and “Kotha off” / “কথা অফ” to stop",
     opt_voice_cmds: "Interactive Voice Commands (hands-free control)",
     opt_voice_cmds_desc: "Say “Kotha stop” to stop dictating, “Kotha open” to open Kotha, “Send now” to hit Enter, or “Undo last” to undo",
     opt_auto_send: "“Press Enter” voice auto-send",
@@ -208,7 +211,7 @@
     opt_zero_ret_desc: "When enabled, dictation history is never stored even on your local disk",
     btn_save_engine: "Save engine settings",
     btn_test_conn: "Test connection",
-    sec_guarantee: "Lightweight & privacy guarantee (Kotha v1.8.4 · Rust Engine)",
+    sec_guarantee: "Lightweight & privacy guarantee (Kotha v1.8.5 · Rust Engine)",
     guarantee_text: "• Closing this window keeps Kotha active in the menu bar/tray using only ~15–24 MB RAM and ~5.2 MB disk.\n• Your API keys, dictionary, and history stay strictly in your local config file — never sent to SoftNove servers.",
 
     // Dynamic alerts & toasts
@@ -237,6 +240,7 @@
     theme_light: "লাইট",
 
     status_ready: "যেকোনো অ্যাপে লেখার জন্য প্রস্তুত",
+    status_standby: "হ্যান্ডস-ফ্রি স্ট্যান্ডবাই — শুরু করতে “হে কথা” বা “কথা অন” বলুন",
     status_listening: "শুনছি… স্বাভাবিকভাবে কথা বলুন",
     status_processing: "লেখা গুছিয়ে নেওয়া হচ্ছে…",
     hero_title: "মুখে বলুন, যেকোনো অ্যাপে পরিষ্কার লেখা উঠবে",
@@ -303,6 +307,8 @@
     sec_writing: "২. লেখা, অটো-দাঁড়ি ও টাইপিং মোড",
     opt_ai_cleanup: "AI টেক্সট ক্লিনআপ ও সেল্ফ-কারেকশন (Groq / Gemini)",
     opt_ai_cleanup_desc: "Filler words বাদ দেওয়া, স্ব-সংশোধন ও অটো লিস্ট ফরম্যাটিং",
+    opt_wake_word: "হ্যান্ডস-ফ্রি ওয়েক ওয়ার্ড (Alt+Space ছাড়াই মুখে বলে অন/অফ!)",
+    opt_wake_word_desc: "নীরব স্ট্যান্ডবাইয়ে থাকবে: “হে কথা” / “কথা অন” / “কথা ওপেন” বললেই লেখা চালু হবে, আর “কথা অফ” / “কথা স্টপ” বললেই বন্ধ হবে",
     opt_voice_cmds: "ভয়েস কমান্ড (হাত ছাড়াই কন্ট্রোল)",
     opt_voice_cmds_desc: "মুখে “কথা স্টপ” বললে বন্ধ হবে, “কথা ওপেন” বললে অ্যাপ খুলবে, “সেন্ড নাও” বললে Enter চাপবে, “মুছে ফেলো” বললে আনডু হবে",
     opt_auto_send: "“সেন্ড করো / Press Enter” অটো-সেন্ড",

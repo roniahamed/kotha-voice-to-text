@@ -11,6 +11,149 @@ pub enum VoiceCommand {
     UndoLast,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum WakeAction {
+    None,
+    /// Start writing right away; `trailing_text` holds any words spoken right after the wake phrase.
+    StartDictation { trailing_text: String },
+    /// Open the Kotha window directly from standby.
+    OpenKotha,
+}
+
+const WAKE_OPEN_APP_TRIGGERS: &[&str] = &[
+    "কথা অ্যাপ ওপেন",
+    "কথা অ্যাপ খোলো",
+    "কথা অ্যাপ খোল",
+    "অ্যাপ ওপেন করো",
+    "অ্যাপ ওপেন কর",
+    "অ্যাপ খোলো",
+    "open kotha app",
+    "show kotha",
+    "show kotha app",
+];
+
+// Longest phrases first so "হেই কথা ওপেন" matches before "হেই কথা"
+const WAKE_START_TRIGGERS: &[&str] = &[
+    "হেই কথা ওপেন করো",
+    "হে কথা ওপেন করো",
+    "হেই কথা ওপেন কর",
+    "হে কথা ওপেন কর",
+    "হেই কথা ওপেন",
+    "হে কথা ওপেন",
+    "হেই কথা চালু করো",
+    "হে কথা চালু করো",
+    "হেই কথা চালু",
+    "হে কথা চালু",
+    "হেই কথা অন করো",
+    "হে কথা অন করো",
+    "হেই কথা অন",
+    "হে কথা অন",
+    "হেই কথা শুরু করো",
+    "হে কথা শুরু করো",
+    "হেই কথা শুরু",
+    "হে কথা শুরু",
+    "কথা ওপেন করো",
+    "কথা ওপেন কর",
+    "কথা ওপেন",
+    "কথা চালু করো",
+    "কথা চালু কর",
+    "কথা চালু",
+    "কথা অন করো",
+    "কথা অন কর",
+    "কথা অন",
+    "কথা শুরু করো",
+    "কথা শুরু কর",
+    "কথা শুরু",
+    "কথা স্টার্ট",
+    "লেখা অন করো",
+    "লেখা অন কর",
+    "লেখা অন",
+    "লেখা চালু করো",
+    "লেখা চালু",
+    "লেখা শুরু করো",
+    "লেখা শুরু",
+    "হ্যালো কথা",
+    "হেই কথা",
+    "হে কথা",
+    "hey kotha open",
+    "hey kotha start",
+    "hey kotha on",
+    "turn on kotha",
+    "start dictation",
+    "start kotha",
+    "kotha start",
+    "kotha open",
+    "kotha on",
+    "hello kotha",
+    "hey kotha",
+];
+
+fn trim_edge_punct(s: &str) -> &str {
+    s.trim_matches(|c: char| c.is_ascii_punctuation() || c == '।' || c == '،' || c.is_whitespace())
+}
+
+/// Detects hands-free Wake Word triggers while Kotha is in Standby mode.
+/// Works on both interim and final speech so wakeup feels instant (< 300ms).
+pub fn detect_wake_command(input: &str) -> WakeAction {
+    let normalized = normalize_bangla(input.trim());
+    if normalized.is_empty() {
+        return WakeAction::None;
+    }
+    let lower = normalized.to_lowercase();
+    let cleaned = trim_edge_punct(&lower);
+
+    for trig in WAKE_OPEN_APP_TRIGGERS {
+        if cleaned == *trig || cleaned.ends_with(&format!(" {trig}")) || cleaned.starts_with(&format!("{trig} ")) {
+            return WakeAction::OpenKotha;
+        }
+    }
+
+    for trig in WAKE_START_TRIGGERS {
+        if cleaned == *trig {
+            return WakeAction::StartDictation {
+                trailing_text: String::new(),
+            };
+        }
+        if let Some(pos) = lower.find(trig) {
+            let before_ok = pos == 0
+                || lower[..pos]
+                    .chars()
+                    .last()
+                    .map(|c| c.is_whitespace() || c.is_ascii_punctuation() || c == '।')
+                    .unwrap_or(true);
+            let after_idx = pos + trig.len();
+            let after_ok = after_idx >= lower.len()
+                || lower[after_idx..]
+                    .chars()
+                    .next()
+                    .map(|c| c.is_whitespace() || c.is_ascii_punctuation() || c == '।')
+                    .unwrap_or(true);
+            if before_ok && after_ok {
+                let tail = normalized
+                    .get(after_idx..)
+                    .map(trim_edge_punct)
+                    .unwrap_or("")
+                    .to_string();
+                return WakeAction::StartDictation {
+                    trailing_text: tail,
+                };
+            }
+        }
+    }
+
+    WakeAction::None
+}
+
+/// Strips a leading wake phrase from the very first Final utterance right after interim wakeup,
+/// ensuring "হে কথা" / "কথা অন" / "Hey Kotha" is never accidentally typed into the user's text box.
+pub fn strip_leading_wake_phrase(input: &str) -> String {
+    match detect_wake_command(input) {
+        WakeAction::StartDictation { trailing_text } => trailing_text,
+        WakeAction::OpenKotha => String::new(),
+        WakeAction::None => input.to_string(),
+    }
+}
+
 pub struct RuleResult {
     pub text: String,
     pub should_press_enter: bool,
@@ -95,27 +238,51 @@ pub fn apply_rules(input: &str, cfg: &KothaConfig, run_filler_filter: bool) -> R
                 &[
                     "হেই কথা স্টপ",
                     "হে কথা স্টপ",
+                    "হেই কথা অফ করো",
+                    "হে কথা অফ করো",
+                    "হেই কথা অফ",
+                    "হে কথা অফ",
                     "কথা স্টপ",
                     "কথা বন্ধ করো",
                     "কথা বন্ধ কর",
+                    "কথা বন্ধ",
                     "কথা অফ করো",
                     "কথা অফ কর",
+                    "কথা অফ",
+                    "কথা of",
+                    "লেখা অফ করো",
+                    "লেখা অফ কর",
+                    "লেখা অফ",
+                    "লেখা বন্ধ করো",
+                    "লেখা বন্ধ কর",
+                    "লেখা বন্ধ",
                     "কথা থামো",
                     "থামো কথা",
                     "hey kotha stop",
+                    "hey kotha off",
+                    "turn off kotha",
                     "kotha stop",
+                    "kotha off",
+                    "kotha of",
                     "stop kotha",
                     "stop dictation",
+                    "stop writing",
                 ],
                 VoiceCommand::StopDictation,
             ),
             (
                 &[
+                    "কথা অ্যাপ ওপেন",
+                    "কথা অ্যাপ খোলো",
+                    "কথা অ্যাপ খোল",
+                    "অ্যাপ ওপেন করো",
+                    "অ্যাপ খোলো",
                     "হেই কথা ওপেন",
                     "হে কথা ওপেন",
                     "কথা ওপেন",
                     "কথা খোলো",
                     "কথা খোল",
+                    "open kotha app",
                     "hey kotha open",
                     "kotha open",
                     "open kotha",
@@ -318,6 +485,37 @@ mod tests {
         let undo = apply_rules("মুছে ফেলো", &cfg, false);
         assert_eq!(undo.command, VoiceCommand::UndoLast);
         assert!(undo.text.is_empty());
+
+        let off_bn = apply_rules("কাজটা হয়ে গেছে কথা অফ", &cfg, false);
+        assert_eq!(off_bn.command, VoiceCommand::StopDictation);
+        assert_eq!(off_bn.text, "কাজটা হয়ে গেছে");
+
+        let off_en = apply_rules("kotha off", &cfg, false);
+        assert_eq!(off_en.command, VoiceCommand::StopDictation);
+        assert!(off_en.text.is_empty());
+    }
+
+    #[test]
+    fn detects_hands_free_wake_word_triggers() {
+        assert_eq!(
+            detect_wake_command("হে কথা"),
+            WakeAction::StartDictation { trailing_text: String::new() }
+        );
+        assert_eq!(
+            detect_wake_command("কথা অন আজকের মিটিং পাঁচটায়"),
+            WakeAction::StartDictation { trailing_text: "আজকের মিটিং পাঁচটায়".to_string() }
+        );
+        assert_eq!(
+            detect_wake_command("Hey Kotha open"),
+            WakeAction::StartDictation { trailing_text: String::new() }
+        );
+        assert_eq!(
+            detect_wake_command("কথা অ্যাপ ওপেন"),
+            WakeAction::OpenKotha
+        );
+        assert_eq!(detect_wake_command("আজকে অনেক বৃষ্টি হচ্ছে"), WakeAction::None);
+        assert_eq!(strip_leading_wake_phrase("হে কথা কেমন আছেন"), "কেমন আছেন");
+        assert_eq!(strip_leading_wake_phrase("কথা অন"), "");
     }
 
     #[test]

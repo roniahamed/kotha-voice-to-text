@@ -53,7 +53,7 @@
           <span id="rail-provider-badge">Free (No Key)</span>
           <button class="version-check-btn" id="btn-check-updates" type="button" title="Check for updates">
             <svg class="refresh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-            <span id="rail-version-label">v1.8.4</span>
+            <span id="rail-version-label">v1.8.5</span>
           </button>
         </div>
       </div>
@@ -199,6 +199,13 @@
               </div>
               <input type="checkbox" id="quick-mix-english">
             </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_wake_word">Hands-Free Wake Word (Start &amp; Stop by voice — no Alt+Space!)</div>
+                <div class="toggle-desc" data-i18n="opt_wake_word_desc">Say “Hey Kotha” / “কথা অন” / “কথা ওপেন” to start writing, and “Kotha off” / “কথা অফ” / “কথা স্টপ” to stop</div>
+              </div>
+              <input type="checkbox" id="quick-wake-word">
+            </div>
           </div>
 
           <h2 data-i18n="latest_title">Latest dictation</h2>
@@ -280,6 +287,18 @@
                 <div class="toggle-desc" data-i18n="opt_ai_cleanup_desc">Removes filler words, resolves self-corrections, and formats lists automatically</div>
               </div>
               <input type="checkbox" id="opt-ai-cleanup">
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title" data-i18n="opt_wake_word">Hands-Free Wake Word (Start &amp; Stop by voice — no Alt+Space!)</div>
+                <div class="toggle-desc" data-i18n="opt_wake_word_desc">Say “Hey Kotha” / “কথা অন” / “কথা ওপেন” to start writing, and “Kotha off” / “কথা অফ” / “কথা স্টপ” to stop</div>
+                <div class="cmd-chips">
+                  <span class="cmd-chip">“হে কথা” / “কথা অন” / “Hey Kotha” → Start</span>
+                  <span class="cmd-chip">“কথা অফ” / “কথা স্টপ” / “Kotha off” → Stop</span>
+                  <span class="cmd-chip">“কথা অ্যাপ ওপেন” → Open App</span>
+                </div>
+              </div>
+              <input type="checkbox" id="opt-wake-word">
             </div>
             <div class="toggle-row">
               <div>
@@ -375,7 +394,7 @@
             <div class="update-card-head">
               <div>
                 <div class="update-ver-row">
-                  <strong id="update-current-label">Kotha v1.8.4</strong>
+                  <strong id="update-current-label">Kotha v1.8.5</strong>
                   <span class="update-pill" id="update-status-pill" data-i18n="upd_status_idle">Ready</span>
                 </div>
                 <p class="field-help" id="update-status-desc" style="margin-top:4px;" data-i18n="upd_desc_idle">Click Refresh to check GitHub for newer releases. Kotha also checks automatically every 6 hours.</p>

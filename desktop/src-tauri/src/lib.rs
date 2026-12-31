@@ -13,7 +13,7 @@ use config::{load_config, save_config, KothaConfig};
 use languages::{language_bcp47_with_ui, language_label, LanguageOption, SUPPORTED_LANGUAGES};
 use paste::{PasteOutcome, PermissionStatus};
 use serde::Serialize;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tauri::menu::{Menu, MenuItem};
@@ -86,12 +86,36 @@ pub struct AppState {
     pub config: Mutex<KothaConfig>,
     pub recorder: Mutex<Option<AudioRecorder>>,
     pub browser_session: Mutex<Option<BrowserSpeechSession>>,
+    pub is_standby: Arc<AtomicBool>,
+    pub woke_at: Mutex<Option<Instant>>,
+    pub last_stop_at: Mutex<Option<Instant>>,
+    pub last_open_at: Mutex<Option<Instant>>,
     pub stream_writer: Mutex<StreamingWriter>,
     pub active_session_lang: Mutex<String>,
     pub pause_seq: Arc<AtomicU64>,
     pub is_processing: Mutex<bool>,
     pub last_dictated_text: Mutex<String>,
     pub active_app_at_start: Mutex<String>,
+}
+
+fn is_actively_dictating(state: &AppState) -> bool {
+    state.recorder.lock().unwrap().is_some()
+        || (state.browser_session.lock().unwrap().is_some()
+            && !state.is_standby.load(Ordering::SeqCst))
+}
+
+fn current_status_string(state: &AppState) -> &'static str {
+    if *state.is_processing.lock().unwrap() {
+        "processing"
+    } else if is_actively_dictating(state) {
+        "recording"
+    } else if state.browser_session.lock().unwrap().is_some()
+        && state.is_standby.load(Ordering::SeqCst)
+    {
+        "standby"
+    } else {
+        "idle"
+    }
 }
 
 fn emit_pill(app: &AppHandle, state: &str, message: &str, language: &str, level: f32, compact: bool) {
@@ -174,10 +198,11 @@ fn hide_or_park_pill_window(app: &AppHandle) {
     let app_handle = app.clone();
     let _ = app.run_on_main_thread(move || {
         let state = app_handle.state::<Arc<AppState>>();
-        let (always_show, lang) = {
+        let (always_show, wake_on, lang) = {
             let cfg = state.config.lock().unwrap();
             (
                 cfg.always_show_pill && cfg.show_floating_pill,
+                cfg.wake_word_enabled,
                 cfg.language.clone(),
             )
         };
@@ -187,7 +212,12 @@ fn hide_or_park_pill_window(app: &AppHandle) {
             } else {
                 ensure_pill_window(&app_handle);
             }
-            emit_pill(&app_handle, "idle", "Click or Alt+Space", &lang, 0.0, true);
+            let idle_msg = if wake_on {
+                "Standby · হে কথা"
+            } else {
+                "Click or Alt+Space"
+            };
+            emit_pill(&app_handle, "idle", idle_msg, &lang, 0.0, true);
         } else if let Some(win) = app_handle.get_webview_window("pill") {
             paste::hide_pill_without_focus(&win);
             let _ = win.close();
@@ -406,9 +436,7 @@ fn set_escape_shortcut(app: &AppHandle, active: bool) {
             let _ = gs.on_shortcut("Escape", |app, _, event| {
                 if event.state == ShortcutState::Pressed {
                     let state = app.state::<Arc<AppState>>();
-                    let is_rec = state.recorder.lock().unwrap().is_some()
-                        || state.browser_session.lock().unwrap().is_some();
-                    if is_rec {
+                    if is_actively_dictating(&state) {
                         stop_and_process_internal(app);
                     } else {
                         set_escape_shortcut(app, false);
@@ -421,12 +449,84 @@ fn set_escape_shortcut(app: &AppHandle, active: bool) {
     }
 }
 
-fn start_recording_internal(app: &AppHandle) -> Result<(), String> {
-    let state = app.state::<Arc<AppState>>().inner().clone();
-    if *state.is_processing.lock().unwrap() {
-        return Err("Processing previous dictation...".to_string());
+/// Promotes an already-warm Standby browser speech session into Active Dictation in 0 ms!
+fn promote_standby_to_active(app: &AppHandle, state: &Arc<AppState>) {
+    let cfg = state.config.lock().unwrap().clone();
+    let active_app = paste::get_active_app_name();
+    *state.active_app_at_start.lock().unwrap() = active_app.clone();
+    let (resolved_lang, _) = cfg.resolve_context_for_app(&active_app);
+    let prev_lang = state.active_session_lang.lock().unwrap().clone();
+    *state.active_session_lang.lock().unwrap() = resolved_lang.clone();
+
+    if prev_lang != resolved_lang {
+        if let Some(sess) = state.browser_session.lock().unwrap().as_ref() {
+            sess.change_language(language_bcp47_with_ui(&resolved_lang, &cfg.ui_language).to_string());
+        }
     }
-    if state.recorder.lock().unwrap().is_some() || state.browser_session.lock().unwrap().is_some() {
+
+    state.stream_writer.lock().unwrap().begin_session();
+    state.pause_seq.fetch_add(1, Ordering::SeqCst);
+    *state.woke_at.lock().unwrap() = Some(Instant::now());
+    state.is_standby.store(false, Ordering::SeqCst);
+
+    if cfg.sound_feedback {
+        paste::play_sound_cue("start");
+    }
+    if cfg.show_floating_pill {
+        ensure_pill_window(app);
+    }
+    set_escape_shortcut(app, true);
+    emit_pill(app, "recording", "Listening (Free)…", &resolved_lang, 0.25, false);
+    let _ = app.emit("kotha:status", "recording");
+}
+
+/// Smoothly drops Active Free-Instant dictation back into silent Standby Wake-Word listening (0 ms teardown).
+fn demote_active_to_standby(app: &AppHandle, state: &Arc<AppState>) {
+    set_escape_shortcut(app, false);
+    state.pause_seq.fetch_add(1, Ordering::SeqCst);
+    flush_streaming_pause(app, state);
+    *state.last_stop_at.lock().unwrap() = Some(Instant::now());
+    *state.woke_at.lock().unwrap() = None;
+    state.is_standby.store(true, Ordering::SeqCst);
+
+    let cfg = state.config.lock().unwrap().clone();
+    if cfg.sound_feedback {
+        paste::play_sound_cue("stop");
+    }
+    let _ = app.emit("kotha:status", "standby");
+    hide_or_park_pill_window(app);
+}
+
+fn ensure_standby_listener(app: &AppHandle) {
+    let state = app.state::<Arc<AppState>>().inner().clone();
+    let wake_on = state.config.lock().unwrap().wake_word_enabled;
+    if !wake_on {
+        return;
+    }
+    if *state.is_processing.lock().unwrap()
+        || state.recorder.lock().unwrap().is_some()
+        || state.browser_session.lock().unwrap().is_some()
+    {
+        return;
+    }
+    let _ = start_browser_speech_session(app, true);
+}
+
+fn stop_standby_listener(app: &AppHandle) {
+    let state = app.state::<Arc<AppState>>().inner().clone();
+    if state.is_standby.load(Ordering::SeqCst) {
+        state.is_standby.store(false, Ordering::SeqCst);
+        if let Some(sess) = state.browser_session.lock().unwrap().take() {
+            sess.cancel();
+        }
+        let _ = app.emit("kotha:status", "idle");
+        hide_or_park_pill_window(app);
+    }
+}
+
+fn start_browser_speech_session(app: &AppHandle, start_in_standby: bool) -> Result<(), String> {
+    let state = app.state::<Arc<AppState>>().inner().clone();
+    if state.browser_session.lock().unwrap().is_some() {
         return Ok(());
     }
 
@@ -436,16 +536,16 @@ fn start_recording_internal(app: &AppHandle) -> Result<(), String> {
     let (resolved_lang, _) = cfg.resolve_context_for_app(&active_app);
     *state.active_session_lang.lock().unwrap() = resolved_lang.clone();
 
-    if should_use_free_browser(&cfg) {
-        state.stream_writer.lock().unwrap().begin_session();
-        state.pause_seq.fetch_add(1, Ordering::SeqCst);
+    state.is_standby.store(start_in_standby, Ordering::SeqCst);
+    state.stream_writer.lock().unwrap().begin_session();
+    state.pause_seq.fetch_add(1, Ordering::SeqCst);
 
-        let app_cb = app.clone();
-        let state_cb = state.clone();
-        let active_app_cb = active_app.clone();
-        let utterance_started: Arc<Mutex<Option<Instant>>> = Arc::new(Mutex::new(None));
-        let bcp47 = language_bcp47_with_ui(&resolved_lang, &cfg.ui_language).to_string();
+    let app_cb = app.clone();
+    let state_cb = state.clone();
+    let utterance_started: Arc<Mutex<Option<Instant>>> = Arc::new(Mutex::new(None));
+    let bcp47 = language_bcp47_with_ui(&resolved_lang, &cfg.ui_language).to_string();
 
+    if !start_in_standby {
         if cfg.sound_feedback {
             paste::play_sound_cue("start");
         }
@@ -454,115 +554,326 @@ fn start_recording_internal(app: &AppHandle) -> Result<(), String> {
         }
         emit_pill(app, "recording", "Starting mic…", &resolved_lang, 0.14, false);
         let _ = app.emit("kotha:status", "recording");
+    } else {
+        let _ = app.emit("kotha:status", "standby");
+        hide_or_park_pill_window(app);
+    }
 
-        let session = browser_speech::start_session(bcp47, move |event| {
-            let current_lang = state_cb.active_session_lang.lock().unwrap().clone();
+    let session = browser_speech::start_session(bcp47, move |event| {
+        let standby = state_cb.is_standby.load(Ordering::SeqCst);
+        let current_lang = state_cb.active_session_lang.lock().unwrap().clone();
+
+        if standby {
             match event {
-                BrowserSpeechEvent::Listening { stuck } => {
-                    let msg = if stuck {
-                        "Hearing mic, reconnecting speech…"
-                    } else {
-                        "Listening (Free)…"
-                    };
-                    emit_pill(&app_cb, "recording", msg, &current_lang, 0.22, false);
-                    let _ = app_cb.emit("kotha:status", "recording");
-                }
-                BrowserSpeechEvent::Speech(on) => {
-                    if on {
-                        state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
-                        let mut start_slot = utterance_started.lock().unwrap();
-                        if start_slot.is_none() {
-                            *start_slot = Some(Instant::now());
-                        }
-                    }
-                    emit_pill(
-                        &app_cb,
-                        "recording",
-                        if on { "Hearing speech…" } else { "Listening (Free)…" },
-                        &current_lang,
-                        if on { 0.82 } else { 0.2 },
-                        false,
-                    );
+                BrowserSpeechEvent::Listening { .. } => {
+                    let _ = app_cb.emit("kotha:status", "standby");
                 }
                 BrowserSpeechEvent::Interim(text) => {
-                    state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
-                    {
-                        let mut start_slot = utterance_started.lock().unwrap();
-                        if start_slot.is_none() {
-                            *start_slot = Some(Instant::now());
-                        }
-                    }
-                    let mix = state_cb.config.lock().unwrap().mix_english_in_bangla;
-                    let pretty = StreamingWriter::format_preview(&text, &current_lang, mix);
-                    emit_pill(&app_cb, "recording", &pretty, &current_lang, 0.68, false);
-                    let _ = app_cb.emit("kotha:interim", &pretty);
-                }
-                BrowserSpeechEvent::Final(raw) => {
-                    let words = raw.split_whitespace().count().max(1) as u64;
-                    let elapsed_ms = utterance_started
+                    let in_cooldown = state_cb
+                        .last_stop_at
                         .lock()
                         .unwrap()
-                        .take()
-                        .map(|t| t.elapsed().as_millis() as u64)
-                        .unwrap_or(words * 420);
-                    // Clamp to realistic utterance speaking bounds so pauses never distort WPM!
-                    let dur_ms = elapsed_ms.clamp(450, (words * 1200).max(2500));
-
-                    let delivered = deliver_final_text(
-                        &app_cb,
-                        &state_cb,
-                        raw.clone(),
-                        raw,
-                        &current_lang,
-                        &active_app_cb,
-                        "Kotha Free Instant (Zero Key)".to_string(),
-                        dur_ms,
-                        false,
-                        true,
-                    );
-
-                    // Schedule 1.8s pause timer to flush held sentence mark (। / . / ?) automatically
-                    if delivered.is_some() {
-                        let ticket = state_cb.pause_seq.fetch_add(1, Ordering::SeqCst) + 1;
-                        let app_p = app_cb.clone();
-                        let state_p = state_cb.clone();
-                        tauri::async_runtime::spawn(async move {
-                            tokio::time::sleep(Duration::from_millis(1800)).await;
-                            if state_p.pause_seq.load(Ordering::SeqCst) == ticket
-                                && state_p.browser_session.lock().unwrap().is_some()
-                            {
-                                flush_streaming_pause(&app_p, &state_p);
+                        .map(|t| t.elapsed() < Duration::from_millis(1800))
+                        .unwrap_or(false);
+                    if in_cooldown {
+                        return;
+                    }
+                    match rules::detect_wake_command(&text) {
+                        rules::WakeAction::StartDictation { .. } => {
+                            let cfg_now = state_cb.config.lock().unwrap().clone();
+                            if should_use_free_browser(&cfg_now) {
+                                promote_standby_to_active(&app_cb, &state_cb);
+                            } else {
+                                // Switch from Zero-Key Standby into Groq/Gemini audio recording!
+                                state_cb.is_standby.store(false, Ordering::SeqCst);
+                                if let Some(sess) = state_cb.browser_session.lock().unwrap().take() {
+                                    sess.cancel();
+                                }
+                                let app_s = app_cb.clone();
+                                tauri::async_runtime::spawn(async move {
+                                    tokio::time::sleep(Duration::from_millis(80)).await;
+                                    let _ = start_recording_internal(&app_s);
+                                });
                             }
-                        });
+                        }
+                        rules::WakeAction::OpenKotha => {
+                            let mut last_open = state_cb.last_open_at.lock().unwrap();
+                            let debounced = last_open
+                                .map(|t| t.elapsed() < Duration::from_secs(3))
+                                .unwrap_or(false);
+                            if !debounced {
+                                *last_open = Some(Instant::now());
+                                drop(last_open);
+                                open_main_window(&app_cb);
+                            }
+                        }
+                        rules::WakeAction::None => {}
                     }
                 }
-                BrowserSpeechEvent::Error(err) => {
-                    state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
-                    flush_streaming_pause(&app_cb, &state_cb);
-                    if state_cb.config.lock().unwrap().sound_feedback {
-                        paste::play_sound_cue("error");
+                BrowserSpeechEvent::Final(raw) => {
+                    let in_cooldown = state_cb
+                        .last_stop_at
+                        .lock()
+                        .unwrap()
+                        .map(|t| t.elapsed() < Duration::from_millis(1800))
+                        .unwrap_or(false);
+                    if in_cooldown {
+                        return;
                     }
-                    emit_pill(&app_cb, "error", &err, &current_lang, 0.0, false);
-                    let _ = app_cb.emit("kotha:error", &err);
-                    schedule_pill_close(app_cb.clone(), 2800);
+                    match rules::detect_wake_command(&raw) {
+                        rules::WakeAction::StartDictation { trailing_text } => {
+                            let cfg_now = state_cb.config.lock().unwrap().clone();
+                            if should_use_free_browser(&cfg_now) {
+                                promote_standby_to_active(&app_cb, &state_cb);
+                                if !trailing_text.is_empty() {
+                                    let active_now = state_cb.active_app_at_start.lock().unwrap().clone();
+                                    let lang_now = state_cb.active_session_lang.lock().unwrap().clone();
+                                    let _ = deliver_final_text(
+                                        &app_cb,
+                                        &state_cb,
+                                        trailing_text.clone(),
+                                        trailing_text,
+                                        &lang_now,
+                                        &active_now,
+                                        "Kotha Free Instant (Zero Key)".to_string(),
+                                        800,
+                                        false,
+                                        true,
+                                    );
+                                }
+                            } else {
+                                state_cb.is_standby.store(false, Ordering::SeqCst);
+                                if let Some(sess) = state_cb.browser_session.lock().unwrap().take() {
+                                    sess.cancel();
+                                }
+                                let app_s = app_cb.clone();
+                                tauri::async_runtime::spawn(async move {
+                                    tokio::time::sleep(Duration::from_millis(80)).await;
+                                    let _ = start_recording_internal(&app_s);
+                                });
+                            }
+                        }
+                        rules::WakeAction::OpenKotha => {
+                            let mut last_open = state_cb.last_open_at.lock().unwrap();
+                            let debounced = last_open
+                                .map(|t| t.elapsed() < Duration::from_secs(3))
+                                .unwrap_or(false);
+                            if !debounced {
+                                *last_open = Some(Instant::now());
+                                drop(last_open);
+                                open_main_window(&app_cb);
+                            }
+                        }
+                        rules::WakeAction::None => {}
+                    }
                 }
+                BrowserSpeechEvent::Speech(_) => {}
+                BrowserSpeechEvent::Error(_) => {}
                 BrowserSpeechEvent::Ended => {
-                    state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
-                    flush_streaming_pause(&app_cb, &state_cb);
                     *state_cb.browser_session.lock().unwrap() = None;
-                    set_escape_shortcut(&app_cb, false);
-                    let _ = app_cb.emit("kotha:status", "idle");
-                    schedule_pill_close(app_cb.clone(), 1100);
+                    state_cb.is_standby.store(false, Ordering::SeqCst);
+                    let wake_still_on = state_cb.config.lock().unwrap().wake_word_enabled;
+                    if wake_still_on {
+                        let app_r = app_cb.clone();
+                        tauri::async_runtime::spawn(async move {
+                            tokio::time::sleep(Duration::from_millis(2500)).await;
+                            ensure_standby_listener(&app_r);
+                        });
+                    } else {
+                        let _ = app_cb.emit("kotha:status", "idle");
+                    }
                 }
             }
-        })?;
+            return;
+        }
 
-        *state.browser_session.lock().unwrap() = Some(session);
+        // Active dictation mode
+        match event {
+            BrowserSpeechEvent::Listening { stuck } => {
+                let msg = if stuck {
+                    "Hearing mic, reconnecting speech…"
+                } else {
+                    "Listening (Free)…"
+                };
+                emit_pill(&app_cb, "recording", msg, &current_lang, 0.22, false);
+                let _ = app_cb.emit("kotha:status", "recording");
+            }
+            BrowserSpeechEvent::Speech(on) => {
+                if on {
+                    state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
+                    let mut start_slot = utterance_started.lock().unwrap();
+                    if start_slot.is_none() {
+                        *start_slot = Some(Instant::now());
+                    }
+                }
+                emit_pill(
+                    &app_cb,
+                    "recording",
+                    if on { "Hearing speech…" } else { "Listening (Free)…" },
+                    &current_lang,
+                    if on { 0.82 } else { 0.2 },
+                    false,
+                );
+            }
+            BrowserSpeechEvent::Interim(text) => {
+                state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
+                {
+                    let mut start_slot = utterance_started.lock().unwrap();
+                    if start_slot.is_none() {
+                        *start_slot = Some(Instant::now());
+                    }
+                }
+                let just_woke = state_cb
+                    .woke_at
+                    .lock()
+                    .unwrap()
+                    .map(|t| t.elapsed() < Duration::from_millis(3200))
+                    .unwrap_or(false);
+                let shown = if just_woke {
+                    rules::strip_leading_wake_phrase(&text)
+                } else {
+                    text
+                };
+                if shown.trim().is_empty() {
+                    return;
+                }
+                let mix = state_cb.config.lock().unwrap().mix_english_in_bangla;
+                let pretty = StreamingWriter::format_preview(&shown, &current_lang, mix);
+                emit_pill(&app_cb, "recording", &pretty, &current_lang, 0.68, false);
+                let _ = app_cb.emit("kotha:interim", &pretty);
+            }
+            BrowserSpeechEvent::Final(raw) => {
+                let just_woke = {
+                    let mut slot = state_cb.woke_at.lock().unwrap();
+                    let active = slot
+                        .map(|t| t.elapsed() < Duration::from_millis(3400))
+                        .unwrap_or(false);
+                    if active {
+                        *slot = None;
+                    }
+                    active
+                };
+                let cleaned_raw = if just_woke {
+                    rules::strip_leading_wake_phrase(&raw)
+                } else {
+                    raw
+                };
+                if cleaned_raw.trim().is_empty() {
+                    return;
+                }
+
+                let active_app_now = state_cb.active_app_at_start.lock().unwrap().clone();
+                let words = cleaned_raw.split_whitespace().count().max(1) as u64;
+                let elapsed_ms = utterance_started
+                    .lock()
+                    .unwrap()
+                    .take()
+                    .map(|t| t.elapsed().as_millis() as u64)
+                    .unwrap_or(words * 420);
+                // Clamp to realistic utterance speaking bounds so pauses never distort WPM!
+                let dur_ms = elapsed_ms.clamp(450, (words * 1200).max(2500));
+
+                let delivered = deliver_final_text(
+                    &app_cb,
+                    &state_cb,
+                    cleaned_raw.clone(),
+                    cleaned_raw,
+                    &current_lang,
+                    &active_app_now,
+                    "Kotha Free Instant (Zero Key)".to_string(),
+                    dur_ms,
+                    false,
+                    true,
+                );
+
+                // Schedule 1.8s pause timer to flush held sentence mark (। / . / ?) automatically
+                if delivered.is_some() {
+                    let ticket = state_cb.pause_seq.fetch_add(1, Ordering::SeqCst) + 1;
+                    let app_p = app_cb.clone();
+                    let state_p = state_cb.clone();
+                    tauri::async_runtime::spawn(async move {
+                        tokio::time::sleep(Duration::from_millis(1800)).await;
+                        if state_p.pause_seq.load(Ordering::SeqCst) == ticket
+                            && is_actively_dictating(&state_p)
+                        {
+                            flush_streaming_pause(&app_p, &state_p);
+                        }
+                    });
+                }
+            }
+            BrowserSpeechEvent::Error(err) => {
+                state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
+                flush_streaming_pause(&app_cb, &state_cb);
+                if state_cb.config.lock().unwrap().sound_feedback {
+                    paste::play_sound_cue("error");
+                }
+                emit_pill(&app_cb, "error", &err, &current_lang, 0.0, false);
+                let _ = app_cb.emit("kotha:error", &err);
+                schedule_pill_close(app_cb.clone(), 2800);
+            }
+            BrowserSpeechEvent::Ended => {
+                state_cb.pause_seq.fetch_add(1, Ordering::SeqCst);
+                flush_streaming_pause(&app_cb, &state_cb);
+                *state_cb.browser_session.lock().unwrap() = None;
+                state_cb.is_standby.store(false, Ordering::SeqCst);
+                set_escape_shortcut(&app_cb, false);
+                let wake_on = state_cb.config.lock().unwrap().wake_word_enabled;
+                if wake_on {
+                    let _ = app_cb.emit("kotha:status", "standby");
+                    let app_r = app_cb.clone();
+                    tauri::async_runtime::spawn(async move {
+                        tokio::time::sleep(Duration::from_millis(800)).await;
+                        ensure_standby_listener(&app_r);
+                    });
+                } else {
+                    let _ = app_cb.emit("kotha:status", "idle");
+                }
+                schedule_pill_close(app_cb.clone(), 1100);
+            }
+        }
+    })?;
+
+    *state.browser_session.lock().unwrap() = Some(session);
+    if !start_in_standby {
         set_escape_shortcut(app, true);
+    }
+    Ok(())
+}
+
+fn start_recording_internal(app: &AppHandle) -> Result<(), String> {
+    let state = app.state::<Arc<AppState>>().inner().clone();
+    if *state.is_processing.lock().unwrap() {
+        return Err("Processing previous dictation...".to_string());
+    }
+    if is_actively_dictating(&state) {
         return Ok(());
     }
 
-    // Cloud Free AI Mode (Groq Free / Gemini Free / SoftNove Proxy)
+    let cfg = state.config.lock().unwrap().clone();
+    if should_use_free_browser(&cfg) {
+        // If already warm in Standby mode, promote instantly (0 ms)!
+        if state.browser_session.lock().unwrap().is_some()
+            && state.is_standby.load(Ordering::SeqCst)
+        {
+            promote_standby_to_active(app, &state);
+            return Ok(());
+        }
+        return start_browser_speech_session(app, false);
+    }
+
+    // Cloud Free AI Mode (Groq Free / Gemini Free / SoftNove Proxy): pause Standby while recording
+    if state.is_standby.load(Ordering::SeqCst) {
+        state.is_standby.store(false, Ordering::SeqCst);
+        if let Some(sess) = state.browser_session.lock().unwrap().take() {
+            sess.cancel();
+        }
+    }
+
+    let active_app = paste::get_active_app_name();
+    *state.active_app_at_start.lock().unwrap() = active_app.clone();
+    let (resolved_lang, _) = cfg.resolve_context_for_app(&active_app);
+    *state.active_session_lang.lock().unwrap() = resolved_lang.clone();
+
     let app_for_lvl = app.clone();
     let lang_for_lvl = resolved_lang.clone();
 
@@ -589,15 +900,23 @@ fn stop_and_process_internal(app: &AppHandle) {
     let state = app.state::<Arc<AppState>>().inner().clone();
 
     // Free Instant Browser Speech mode stop
-    let browser_sess = state.browser_session.lock().unwrap().take();
-    if let Some(sess) = browser_sess {
-        let cfg = state.config.lock().unwrap().clone();
-        if cfg.sound_feedback {
-            paste::play_sound_cue("stop");
+    let has_browser = state.browser_session.lock().unwrap().is_some();
+    if has_browser && !state.is_standby.load(Ordering::SeqCst) {
+        let wake_on = state.config.lock().unwrap().wake_word_enabled;
+        if wake_on {
+            // Keep Chrome warm and drop smoothly back into Hands-Free Standby!
+            demote_active_to_standby(app, &state);
+            return;
         }
-        emit_pill(app, "processing", "Finishing…", &cfg.language, 0.0, false);
-        let _ = app.emit("kotha:status", "processing");
-        sess.stop();
+        if let Some(sess) = state.browser_session.lock().unwrap().take() {
+            let cfg = state.config.lock().unwrap().clone();
+            if cfg.sound_feedback {
+                paste::play_sound_cue("stop");
+            }
+            emit_pill(app, "processing", "Finishing…", &cfg.language, 0.0, false);
+            let _ = app.emit("kotha:status", "processing");
+            sess.stop();
+        }
         return;
     }
 
@@ -620,14 +939,20 @@ fn stop_and_process_internal(app: &AppHandle) {
         Err(err) => {
             emit_pill(app, "error", &err, &resolved_lang, 0.0, false);
             schedule_pill_close(app.clone(), 2200);
+            if cfg.wake_word_enabled {
+                ensure_standby_listener(app);
+            }
             return;
         }
     };
 
     if recording.duration_ms < 350 || recording.peak_rms < 0.004 {
         emit_pill(app, "idle", "No speech detected", &resolved_lang, 0.0, false);
-        let _ = app.emit("kotha:status", "idle");
+        let _ = app.emit("kotha:status", if cfg.wake_word_enabled { "standby" } else { "idle" });
         schedule_pill_close(app.clone(), 900);
+        if cfg.wake_word_enabled {
+            ensure_standby_listener(app);
+        }
         return;
     }
 
@@ -665,8 +990,12 @@ fn stop_and_process_internal(app: &AppHandle) {
                 if delivered.is_none() {
                     emit_pill(&app_handle, "idle", "Filtered silence", &resolved_lang, 0.0, false);
                 }
-                let _ = app_handle.emit("kotha:status", "idle");
-                schedule_pill_close(app_handle, 1400);
+                let wake_now = state.config.lock().unwrap().wake_word_enabled;
+                let _ = app_handle.emit("kotha:status", if wake_now { "standby" } else { "idle" });
+                schedule_pill_close(app_handle.clone(), 1400);
+                if wake_now {
+                    ensure_standby_listener(&app_handle);
+                }
             }
             Err(err) => {
                 if cfg.sound_feedback {
@@ -674,8 +1003,12 @@ fn stop_and_process_internal(app: &AppHandle) {
                 }
                 emit_pill(&app_handle, "error", &err, &resolved_lang, 0.0, false);
                 let _ = app_handle.emit("kotha:error", &err);
-                let _ = app_handle.emit("kotha:status", "idle");
-                schedule_pill_close(app_handle, 2800);
+                let wake_now = state.config.lock().unwrap().wake_word_enabled;
+                let _ = app_handle.emit("kotha:status", if wake_now { "standby" } else { "idle" });
+                schedule_pill_close(app_handle.clone(), 2800);
+                if wake_now {
+                    ensure_standby_listener(&app_handle);
+                }
             }
         }
     });
@@ -685,9 +1018,7 @@ fn schedule_pill_close(app: AppHandle, delay_ms: u64) {
     tauri::async_runtime::spawn(async move {
         tokio::time::sleep(Duration::from_millis(delay_ms)).await;
         let state = app.state::<Arc<AppState>>();
-        let busy = state.recorder.lock().unwrap().is_some()
-            || state.browser_session.lock().unwrap().is_some()
-            || *state.is_processing.lock().unwrap();
+        let busy = is_actively_dictating(&state) || *state.is_processing.lock().unwrap();
         if !busy {
             hide_or_park_pill_window(&app);
         }
@@ -696,11 +1027,13 @@ fn schedule_pill_close(app: AppHandle, delay_ms: u64) {
 
 fn toggle_dictation_internal(app: &AppHandle) -> Result<String, String> {
     let state = app.state::<Arc<AppState>>();
-    let is_recording = state.recorder.lock().unwrap().is_some()
-        || state.browser_session.lock().unwrap().is_some();
-    if is_recording {
+    if is_actively_dictating(&state) {
         stop_and_process_internal(app);
-        Ok("processing".to_string())
+        Ok(if state.config.lock().unwrap().wake_word_enabled {
+            "standby".to_string()
+        } else {
+            "processing".to_string()
+        })
     } else {
         start_recording_internal(app)?;
         Ok("recording".to_string())
@@ -709,10 +1042,20 @@ fn toggle_dictation_internal(app: &AppHandle) -> Result<String, String> {
 
 fn cancel_recording_internal(app: &AppHandle) {
     set_escape_shortcut(app, false);
-    let state = app.state::<Arc<AppState>>();
+    let state = app.state::<Arc<AppState>>().inner().clone();
     state.pause_seq.fetch_add(1, Ordering::SeqCst);
+
+    if state.browser_session.lock().unwrap().is_some()
+        && !state.is_standby.load(Ordering::SeqCst)
+        && state.config.lock().unwrap().wake_word_enabled
+    {
+        demote_active_to_standby(app, &state);
+        return;
+    }
+
     let rec = state.recorder.lock().unwrap().take();
     let browser = state.browser_session.lock().unwrap().take();
+    state.is_standby.store(false, Ordering::SeqCst);
     let mut cancelled = false;
     if let Some(rec) = rec {
         rec.cancel();
@@ -769,8 +1112,7 @@ fn register_hotkeys(app: &AppHandle, cfg: &KothaConfig) {
             if event.state == ShortcutState::Pressed {
                 if let Ok(next) = cycle_language_internal(app) {
                     let state = app.state::<Arc<AppState>>();
-                    let is_rec = state.browser_session.lock().unwrap().is_some()
-                        || state.recorder.lock().unwrap().is_some();
+                    let is_rec = is_actively_dictating(&state);
                     ensure_pill_window(app);
                     emit_pill(
                         app,
@@ -802,6 +1144,21 @@ fn register_hotkeys(app: &AppHandle, cfg: &KothaConfig) {
     }
 }
 
+fn shutdown_all_sessions(app: &AppHandle) {
+    set_escape_shortcut(app, false);
+    let state = app.state::<Arc<AppState>>();
+    state.pause_seq.fetch_add(1, Ordering::SeqCst);
+    state.is_standby.store(false, Ordering::SeqCst);
+    let rec = state.recorder.lock().unwrap().take();
+    if let Some(rec) = rec {
+        rec.cancel();
+    }
+    let sess = state.browser_session.lock().unwrap().take();
+    if let Some(sess) = sess {
+        sess.cancel();
+    }
+}
+
 // ---------------- Tauri Commands ----------------
 
 #[tauri::command]
@@ -810,20 +1167,27 @@ fn get_config(state: tauri::State<'_, Arc<AppState>>) -> KothaConfig {
 }
 
 #[tauri::command]
+fn get_status(state: tauri::State<'_, Arc<AppState>>) -> String {
+    current_status_string(&state).to_string()
+}
+
+#[tauri::command]
 fn save_app_config(
     app: AppHandle,
     new_config: KothaConfig,
     state: tauri::State<'_, Arc<AppState>>,
 ) -> Result<(), String> {
-    let (hotkeys_changed, pill_pref_changed, lang_changed) = {
+    let (hotkeys_changed, pill_pref_changed, lang_changed, wake_changed) = {
         let old = state.config.lock().unwrap();
         (
             old.toggle_hotkey != new_config.toggle_hotkey
                 || old.lang_switch_hotkey != new_config.lang_switch_hotkey
                 || old.repaste_hotkey != new_config.repaste_hotkey,
             old.always_show_pill != new_config.always_show_pill
-                || old.show_floating_pill != new_config.show_floating_pill,
+                || old.show_floating_pill != new_config.show_floating_pill
+                || old.wake_word_enabled != new_config.wake_word_enabled,
             old.language != new_config.language,
+            old.wake_word_enabled != new_config.wake_word_enabled,
         )
     };
 
@@ -841,10 +1205,15 @@ fn save_app_config(
             );
         }
     }
+    if wake_changed {
+        if new_config.wake_word_enabled {
+            ensure_standby_listener(&app);
+        } else {
+            stop_standby_listener(&app);
+        }
+    }
     if pill_pref_changed {
-        let busy = state.recorder.lock().unwrap().is_some()
-            || state.browser_session.lock().unwrap().is_some()
-            || *state.is_processing.lock().unwrap();
+        let busy = is_actively_dictating(&state) || *state.is_processing.lock().unwrap();
         if !busy {
             hide_or_park_pill_window(&app);
         }
@@ -1118,6 +1487,10 @@ pub fn run() {
         config: Mutex::new(initial_cfg.clone()),
         recorder: Mutex::new(None),
         browser_session: Mutex::new(None),
+        is_standby: Arc::new(AtomicBool::new(false)),
+        woke_at: Mutex::new(None),
+        last_stop_at: Mutex::new(None),
+        last_open_at: Mutex::new(None),
         stream_writer: Mutex::new(StreamingWriter::new()),
         active_session_lang: Mutex::new(initial_cfg.language.clone()),
         pause_seq: Arc::new(AtomicU64::new(0)),
@@ -1133,6 +1506,13 @@ pub fn run() {
             let open_item = MenuItem::with_id(app, "open", "Open Kotha", true, None::<&str>)?;
             let toggle_item =
                 MenuItem::with_id(app, "toggle", "Start / Stop Dictation", true, None::<&str>)?;
+            let wake_item = MenuItem::with_id(
+                app,
+                "toggle_wake",
+                "Toggle Hands-Free Wake Word (Hey Kotha)",
+                true,
+                None::<&str>,
+            )?;
             let lang_item =
                 MenuItem::with_id(app, "cycle_lang", "Switch Language", true, None::<&str>)?;
             let reset_pill_item = MenuItem::with_id(
@@ -1155,6 +1535,7 @@ pub fn run() {
                 &[
                     &open_item,
                     &toggle_item,
+                    &wake_item,
                     &lang_item,
                     &reset_pill_item,
                     &check_updates_item,
@@ -1169,6 +1550,21 @@ pub fn run() {
                     "open" => open_main_window(app),
                     "toggle" => {
                         let _ = toggle_dictation_internal(app);
+                    }
+                    "toggle_wake" => {
+                        let state = app.state::<Arc<AppState>>();
+                        let next = {
+                            let mut cfg = state.config.lock().unwrap();
+                            cfg.wake_word_enabled = !cfg.wake_word_enabled;
+                            let _ = save_config(&cfg);
+                            cfg.wake_word_enabled
+                        };
+                        if next {
+                            ensure_standby_listener(app);
+                        } else {
+                            stop_standby_listener(app);
+                        }
+                        let _ = app.emit("kotha:config-updated", true);
                     }
                     "cycle_lang" => {
                         let _ = cycle_language_internal(app);
@@ -1198,7 +1594,7 @@ pub fn run() {
                         });
                     }
                     "quit" => {
-                        cancel_recording_internal(app);
+                        shutdown_all_sessions(app);
                         app.exit(0);
                     }
                     _ => {}
@@ -1223,6 +1619,13 @@ pub fn run() {
             if initial_cfg.always_show_pill && initial_cfg.show_floating_pill {
                 hide_or_park_pill_window(app.handle());
             }
+            if initial_cfg.wake_word_enabled {
+                let app_w = app.handle().clone();
+                tauri::async_runtime::spawn(async move {
+                    tokio::time::sleep(Duration::from_millis(1200)).await;
+                    ensure_standby_listener(&app_w);
+                });
+            }
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -1241,6 +1644,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             get_config,
+            get_status,
             save_app_config,
             get_languages,
             get_microphones,
@@ -1270,11 +1674,11 @@ pub fn run() {
                 if code.is_none() {
                     api.prevent_exit();
                 } else {
-                    cancel_recording_internal(app_handle);
+                    shutdown_all_sessions(app_handle);
                 }
             }
             tauri::RunEvent::Exit => {
-                cancel_recording_internal(app_handle);
+                shutdown_all_sessions(app_handle);
             }
             _ => {}
         });
